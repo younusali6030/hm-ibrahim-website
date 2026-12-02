@@ -447,7 +447,7 @@ const ownCategories: Category[] = [
             notes: "Tata Wiron D-Fence chain link, made by Tata in 15 m and 30 m compacted bundles.",
           },
         ],
-        indicativeRate: "Approx. ₹61–85 per kg (varies by mesh and gauge). Confirm for current price.",
+        indicativeRate: "Approx. ₹60–85 per kg (varies by mesh and gauge). Confirm for current price.",
       },
       {
         slug: "barbed-wire",

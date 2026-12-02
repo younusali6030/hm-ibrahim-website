@@ -4,11 +4,15 @@
  * shop's quote, and the page says so. Product pages keep the owner's own indicativeRate (content/products.ts).
  *
  * Update monthly: change asOf, low and high; mid is (low + high) / 2 (tests/marketRates.test.mjs checks it).
- * Sources checked 8 Nov 2026:
- * - TMT: Tata nexarc Indore steel price page (Oct 2026, branded ₹55–62/kg); IndiaMART Indore listings
- *   (Kamdhenu 10 mm ₹57/kg, 15 Oct 2026; Goel 16 mm ₹55/kg, 28 Sep 2026).
- * - Chain link: IndiaMART GI chain link listings quoted per kg (₹61–85/kg).
- * - Perforated sheet: plain MS sheet ₹70–92/kg (Aug 2026 metro average) plus a 10–25 % perforation adder,
+ * Sources checked 2 Dec 2026 (TMT, chain link); perforated sheet last checked 8 Nov 2026:
+ * - TMT: Tata nexarc Indore TMT price page (updated 9 Nov 2026; branded Fe 500D Tata Tiscon ₹64–70, JSW ₹65–72,
+ *   Kamdhenu ₹64–72/kg retail; trade ₹57.7–58.1/kg); IndiaMART Indore TMT directory (updated 30 Nov 2026; JSW Fe 500D
+ *   8 mm ₹55.50/kg, SAIL Fe 500D 10 mm ₹60/kg, Fe 500D 8 mm ₹62/kg). Range ₹55–72/kg.
+ * - Chain link: IndiaMART Indore chain link directory (updated 30 Nov 2026; GI listings mostly ₹59–90/kg, e.g. Maurya
+ *   ₹70, Himachal ₹73, Vansh ₹81, S.K. Hardware ₹82); TradeIndia Indore chain link fence page (undated, read 2 Dec 2026;
+ *   GI ₹66–94/kg, e.g. Taj ₹66, Al Aqmar Tata ₹79, Maurya ₹80, Wiremate ₹82). Heavy-gauge, 1 inch and coated mesh
+ *   (₹105–150/kg) left out. Range ₹60–85/kg.
+ * - Perforated sheet (8 Nov 2026): plain MS sheet ₹70–92/kg (Aug 2026 metro average) plus a 10–25 % perforation adder,
  *   cross-checked with an MS perforated sheet listing at ₹120/kg: ₹90–130/kg.
  */
 import type { IndorePageSlug } from "@/content/indorePages";
@@ -28,19 +32,19 @@ export type MarketRate = {
 
 export const marketRates: Partial<Record<IndorePageSlug, MarketRate>> = {
   "tmt-bars": {
-    asOf: "2026-11-09",
+    asOf: "2026-12-02",
     low: 55,
-    high: 62,
-    mid: 58.5,
+    high: 72,
+    mid: 63.5,
     unit: "kg",
     basis: { en: "branded Fe 500D TMT bars, by brand and diameter", hi: "ब्रांडेड Fe 500D टीएमटी सरिया, ब्रांड और डायमीटर के हिसाब से" },
     topic: { en: "TMT bars (sariya)", hi: "सरिया" },
   },
   "chain-link-fencing-jaali": {
-    asOf: "2026-11-09",
-    low: 61,
+    asOf: "2026-12-02",
+    low: 60,
     high: 85,
-    mid: 73,
+    mid: 72.5,
     unit: "kg",
     basis: { en: "GI chain link jali, by wire gauge and mesh opening", hi: "जीआई चेन लिंक जाली, तार की मोटाई और जाली के छेद के हिसाब से" },
     topic: { en: "chain link fencing (taar fencing jali)", hi: "चेन लिंक जाली (तार फेंसिंग)" },
