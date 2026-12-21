@@ -37,6 +37,13 @@ export type IndorePage = {
   topic?: string;
   /** Visible FAQs; also emitted as FAQPage JSON-LD. Only on pages whose questions are answered on the page. */
   faqs?: { question: string; answer: string }[];
+  /**
+   * Pages with a dated market rate (content/marketRates.ts): title and description with a "{rate}" token, filled with
+   * the range and month ("₹55–72/kg (Dec 2026)") so the search result shows the figure people search for.
+   * Search Console 10 Nov–18 Dec 2026: /hi/indore/tmt-bars 12,568 impressions at 0.75 % CTR (TASK-035).
+   */
+  rateTitle?: string;
+  rateDescription?: string;
 };
 
 /**
@@ -94,7 +101,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
   "chain-link-fencing-jaali": {
     slug: "chain-link-fencing-jaali",
     // Owns: "jali Indore", "jaali Indore", "chain link fencing Indore", "jali for compound wall".
-    title: "Chain Link Taar Fencing Jali Manufacturer in Indore",
+    title: "Chain Link Fencing Jali Manufacturer in Indore",
     description:
       "We manufacture chain link taar fencing (jali): GI and PVC-coated rolls, 1 to 4 inch mesh, 3 to 10 ft high, with this month's market rate. Siyaganj, Indore.",
     h1: "Chain Link Fencing and Jali Manufacturer in Indore",
@@ -187,6 +194,9 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     slug: "perforated-sheets",
     // Owns: "perforated sheet Indore". Category page /categories/perforated-sheets is the range page.
     title: "Perforated Sheet (Chaddar Jali) in Indore: Rate, MS, GI",
+    rateTitle: "Perforated Sheet in Indore: {rate}",
+    rateDescription:
+      "Perforated sheet (chaddar jali) in Indore: MS around {rate}, a market estimate. MS and GI, 0.5 to 3 mm, round, square, slot and hex holes. Siyaganj.",
     description:
       "Perforated sheet (chaddar jali) in Indore: MS and GI, 0.5 to 3 mm, round, square, slot and hexagonal holes. SS and aluminium on request. Siyaganj shop.",
     h1: "Perforated Sheets in Indore",
@@ -475,6 +485,9 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     slug: "tmt-bars",
     // Owns: "TMT bars Indore", "sariya Indore", "TMT bar supplier near me". /products/tmt-bars keeps sizes and grades; the weight chart stays in the blog.
     title: "Sariya Rate in Indore Today: TMT Bars Fe 500D, Fe 550",
+    rateTitle: "Sariya Rate Today in Indore: {rate}",
+    rateDescription:
+      "Sariya (TMT bar) rate in Indore: {rate} for branded Fe 500D, a market estimate. 6 to 32 mm, Fe 500, Fe 500D, Fe 550. Retail and wholesale at Siyaganj.",
     description:
       "TMT bars (sariya) in Indore with this month's market rate. 6 to 32 mm, typically 12 m, Fe 500, Fe 500D and Fe 550. Retail and wholesale at Siyaganj.",
     h1: "TMT Bars (Sariya) in Indore",

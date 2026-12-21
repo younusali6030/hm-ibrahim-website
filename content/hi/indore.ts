@@ -14,6 +14,9 @@ export type IndorePageHi = {
   faqs?: { question: string; answer: string }[];
   specs: string[];
   useCases: string[];
+  /** Must be set whenever the English page sets it, or the English text leaks into the Hindi metadata (tests/marketRates). */
+  rateTitle?: string;
+  rateDescription?: string;
 };
 
 export const indorePagesHi: Record<IndorePageSlug, IndorePageHi> = {
@@ -147,6 +150,9 @@ export const indorePagesHi: Record<IndorePageSlug, IndorePageHi> = {
   },
   "perforated-sheets": {
     title: "इंदौर में परफोरेटेड शीट (चादर जाली): रेट, एमएस, जीआई",
+    rateTitle: "इंदौर में चादर जाली (परफोरेटेड शीट): {rate}",
+    rateDescription:
+      "इंदौर में परफोरेटेड शीट (चादर जाली): एमएस लगभग {rate}, बाज़ार का अनुमान। एमएस और जीआई, 0.5 से 3 mm, गोल, चौकोर, स्लॉट छेद। सियागंज।",
     description:
       "इंदौर में परफोरेटेड शीट: एमएस और जीआई, 0.5 से 3 mm मोटी, गोल, चौकोर, स्लॉट और षट्कोणीय छेद। सियागंज की दुकान पर नाप से कटाई। रेट पूछें।",
     h1: "इंदौर में परफोरेटेड शीट",
@@ -411,6 +417,9 @@ export const indorePagesHi: Record<IndorePageSlug, IndorePageHi> = {
   },
   "tmt-bars": {
     title: "इंदौर में सरिया का रेट आज: टीएमटी Fe 500D, Fe 550",
+    rateTitle: "सरिया का भाव / रेट आज, इंदौर: {rate}",
+    rateDescription:
+      "इंदौर में आज सरिया का भाव: ब्रांडेड Fe 500D {rate}, बाज़ार का अनुमान। 6 से 32 mm, Fe 500, Fe 500D, Fe 550। सियागंज में रिटेल और थोक।",
     description:
       "इंदौर में टीएमटी सरिया, इस महीने के बाज़ार भाव के साथ। 6 से 32 mm, आम तौर पर 12 मीटर, Fe 500, Fe 500D और Fe 550। सियागंज में रिटेल और थोक।",
     h1: "इंदौर में टीएमटी सरिया",

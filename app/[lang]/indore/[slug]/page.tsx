@@ -19,7 +19,7 @@ import { ContactStrip } from "@/components/story/ContactStrip";
 import { T } from "@/lib/i18n";
 import { indorePagesHi } from "@/content/hi/indore";
 import { siteHi } from "@/content/hi/site";
-import { marketRates, marketRateFaq, formatAsOf, rupees } from "@/content/marketRates";
+import { marketRates, marketRateFaq, formatAsOf, rupees, withRate } from "@/content/marketRates";
 import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 import "@/components/story/story.css";
@@ -39,7 +39,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const base = getIndorePage(slug);
   if (!base) return { title: "Products in Indore" };
   const page = lang === "hi" ? { ...base, ...indorePagesHi[base.slug] } : base;
-  return buildPageMeta({ lang, title: page.title, description: page.description, path: `indore/${page.slug}` });
+  const rate = marketRates[base.slug];
+  const hi = lang === "hi";
+  const title = withRate(page.rateTitle, page.title, rate, hi);
+  const description = withRate(page.rateDescription, page.description, rate, hi);
+  // A dated rate title wins over the static Hindi table in content/hi/seo.ts (TASK-035).
+  const hiRate = hi && rate && page.rateTitle ? { title, description } : undefined;
+  return buildPageMeta({ lang, title, description, hi: hiRate, path: `indore/${page.slug}` });
 }
 
 export default async function IndoreLandingPage(props: Props) {

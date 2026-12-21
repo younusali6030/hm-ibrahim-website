@@ -13,7 +13,7 @@ image3Alt: "Bundles of TMT bars tied and laid out beside a coil of wire"
 ---
 **Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand and the quantity. A rate quoted last week may not hold today. To get a usable quote, send the diameter, the grade, the weight or number of bars and your delivery town.
 
-Everyone asks "sariya ka rate kya hai?" first. We do not print a rate on this page, because steel moves with the market and a number here would be wrong by the time you read it. What we can tell you is what decides the rate, so you can compare two quotes fairly.
+Everyone asks "sariya ka rate kya hai?" first. We do not print a rate on this page, because steel moves with the market and a number here would be wrong by the time you read it. For a dated figure, our [TMT bars in Indore page shows this month's sariya rate in Indore](/indore/tmt-bars), a market range checked monthly. What we can tell you here is what decides the rate, so you can compare two quotes fairly.
 
 ## What changes the rate
 

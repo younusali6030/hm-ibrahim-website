@@ -19,6 +19,9 @@ const OFTEN_ASKED: { href: string; en: string; hi: string }[] = [
   { href: "/products/sr-hoe-faurdha-with-handle", en: "Shovel (faurdha, phawda) with handle", hi: "दस्ते सहित फौड़ा" },
   { href: "/products/sr-sledge-hammer", en: "Sledge hammer", hi: "घन (स्लेज हैमर)" },
   { href: "/indore/construction-hardware", en: "Construction hardware in Indore", hi: "इंदौर में निर्माण हार्डवेयर" },
+  // "wire mesh indore" showed the homepage at #8 instead of /indore/wire-mesh (live SERP 21 Dec 2026, TASK-035).
+  { href: "/indore/wire-mesh", en: "Wire mesh in Indore", hi: "इंदौर में वायर मेश (जाली)" },
+  { href: "/indore/tmt-bars", en: "Sariya rate in Indore today", hi: "इंदौर में आज सरिया का भाव" },
 ];
 
 /** The counter as a ledger: one ruled row per range, a few real photos, a count, and a way in. */

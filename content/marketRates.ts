@@ -74,6 +74,20 @@ export function rupees(n: number): string {
   return `₹${Number.isInteger(n) ? n.toLocaleString("en-IN") : n.toFixed(1)}`;
 }
 
+/**
+ * "₹55–72/kg (Dec 2026)" / "₹55–72/kg (दिसंबर 2026)": the range and month a rate page puts in its title and
+ * description (IndorePage.rateTitle / rateDescription, "{rate}" token), built from the same numbers as the box.
+ */
+export function rateTag(r: MarketRate, hi: boolean): string {
+  const [y, m] = r.asOf.split("-").map(Number);
+  return `${rupees(r.low)}–${rupees(r.high).slice(1)}/kg (${(hi ? MONTHS_HI : MONTHS_EN)[m - 1]} ${y})`;
+}
+
+/** Fill the "{rate}" token; without a rate the fallback text is used instead. */
+export function withRate(template: string | undefined, fallback: string, r: MarketRate | undefined, hi: boolean): string {
+  return template && r ? template.replace("{rate}", rateTag(r, hi)) : fallback;
+}
+
 /** The FAQ every rate page carries, built from the same numbers as the box so they never disagree. */
 export function marketRateFaq(r: MarketRate, hi: boolean): { question: string; answer: string } {
   const date = formatAsOf(r.asOf, hi);

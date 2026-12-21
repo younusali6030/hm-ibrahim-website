@@ -1,8 +1,9 @@
 // Run: npm test. Guards the dated Indore market rates (content/marketRates.ts, decision D-018).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { marketRates, marketRateFaq, formatAsOf, rupees } from "../content/marketRates.ts";
-import { indorePageSlugs } from "../content/indorePages.ts";
+import { marketRates, marketRateFaq, formatAsOf, rupees, rateTag, withRate } from "../content/marketRates.ts";
+import { indorePageSlugs, getIndorePage } from "../content/indorePages.ts";
+import { indorePagesHi } from "../content/hi/indore.ts";
 
 test("every market rate is on a real Indore page, dated, and its midpoint is the middle of its range", () => {
   for (const [slug, r] of Object.entries(marketRates)) {
@@ -26,4 +27,25 @@ test("date and rupee formatting", () => {
   assert.equal(formatAsOf("2026-11-08", true), "8 नवंबर 2026");
   assert.equal(rupees(58.5), "₹58.5");
   assert.equal(rupees(73), "₹73");
+});
+
+test("rate titles: only on rate pages, set in both languages, filled, and short enough to show whole (TASK-035)", () => {
+  assert.equal(rateTag({ asOf: "2026-12-02", low: 55, high: 72 }, false), "₹55–72/kg (Dec 2026)");
+  assert.equal(rateTag({ asOf: "2026-12-02", low: 55, high: 72 }, true), "₹55–72/kg (दिसंबर 2026)");
+  for (const slug of indorePageSlugs) {
+    const en = getIndorePage(slug);
+    const hi = indorePagesHi[slug];
+    const r = marketRates[slug];
+    for (const key of ["rateTitle", "rateDescription"]) {
+      assert.equal(Boolean(en[key]), Boolean(hi[key]), `${slug} ${key} must be set in EN and HI together`);
+      if (en[key]) assert.ok(r, `${slug} has ${key} but no market rate`);
+      for (const t of [en[key], hi[key]].filter(Boolean)) assert.ok(t.includes("{rate}"), `${slug} ${key} has no {rate} token`);
+    }
+    if (r && en.rateTitle) {
+      for (const [t, isHi] of [[en.rateTitle, false], [hi.rateTitle, true]]) {
+        const title = withRate(t, "", r, isHi);
+        assert.ok(!title.includes("{rate}") && title.length <= 60, `${slug} title too long or unfilled: ${title}`);
+      }
+    }
+  }
 });
