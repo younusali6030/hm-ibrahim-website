@@ -2,14 +2,14 @@
 title: "Concrete Cover Blocks: Why 20 mm of Cover Decides How Long Your Slab Lasts"
 description: "What concrete cover is, typical cover for slabs, beams, columns and footings, and how many cover blocks you need. A site guide from the Siyaganj counter."
 date: "2026-09-24"
-updated: "2026-09-24"
+updated: "2026-12-23"
 category: "Construction"
-image: "/blog/cover-1.webp"
-imageAlt: "Concrete cover blocks with 20, 25 and 40 mm cover marked on the side"
-image2: "/blog/cover-2.webp"
-image2Alt: "Cement cover block, side view"
-image3: "/blog/cover-3.webp"
-image3Alt: "Cover spacers holding steel mesh off the shuttering"
+image: "/blog/guide-cover-bulk.webp"
+imageAlt: "Concrete cover blocks stacked, three shown in front"
+image2: "/blog/guide-cover-rebar.webp"
+image2Alt: "Cover blocks holding the steel off the shuttering"
+image3: "/blog/guide-cover-grid.webp"
+image3Alt: "Cement cover blocks laid out in rows"
 ---
 
 Open a thirty year old slab that has started to crack and you will often find the same thing. The steel inside has rusted, swelled and pushed the concrete off. The bars were never in the right place.
@@ -58,6 +58,12 @@ Use spacers that the engineer's specification approves, such as precast cover bl
 A rough rule for a slab is about one block every 0.5 to 1 metre in each direction, with bars supported so they do not sag between blocks. For a typical 1,000 sq ft slab that means several hundred blocks. Treat this as a budgeting figure only.
 
 The spacing comes from the site engineer's specification. For beams, use blocks on the sides and the bottom at every 1 metre or so. For columns, place blocks on every face at each stirrup level.
+
+## Cover block calculator
+
+Type the slab area and pick the spacing your engineer has given. The number includes 10% extra for edges and breakage.
+
+<!-- cover-block-calculator -->
 
 ## Sizes
 

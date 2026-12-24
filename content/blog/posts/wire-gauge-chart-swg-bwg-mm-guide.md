@@ -2,14 +2,14 @@
 title: "Wire Gauge to mm Chart: SWG and BWG (8 SWG = 4.06 mm)"
 description: "8 SWG = 4.06 mm, 10 SWG = 3.25 mm, 12 SWG = 2.64 mm, 12 BWG = 2.77 mm. SWG and BWG to mm for GI, binding and fencing wire, from an Indore stockist."
 date: "2026-10-03"
-updated: "2026-11-09"
+updated: "2026-12-23"
 category: "Wire"
-image: "/blog/gauge-1.webp"
-imageAlt: "Binding wire coils in different gauges stacked at the shop"
-image2: "/blog/gauge-2.webp"
-image2Alt: "Heavy coil of black annealed wire in close-up"
-image3: "/blog/gauge-3.webp"
-image3Alt: "Yellow wrapped Tata Wiron coil on top of loose wire"
+image: "/blog/gauge-counter.webp"
+imageAlt: "Shoeb with binding wire coils stacked at the shop"
+image2: "/blog/guide-gauge-4mm.webp"
+image2Alt: "GI wire coils, 4 mm"
+image3: "/blog/guide-gauge-close.webp"
+image3Alt: "Tata GI wire strands, close up"
 ---
 **Quick answer:** A higher gauge number means thinner wire. 8 SWG is 4.06 mm, 10 SWG is 3.25 mm, 12 SWG is 2.64 mm, 14 SWG is 2.03 mm, 16 SWG is 1.63 mm and 18 SWG is 1.22 mm. Rebar tying uses 16 to 18 SWG annealed binding wire. Fence tying uses 12 to 14 SWG GI. In BWG, 12 is 2.77 mm and 14 is 2.11 mm. Buying in Indore? See [GI wire in Indore](/indore/gi-wire) for the gauges and coils we keep.
 
@@ -71,7 +71,13 @@ Annealing is the heat treatment that makes the wire soft. A coil that feels stif
 
 Steel wire is a solid cylinder, so the same rule as for rebar applies: weight per metre is about d² ÷ 162 kg, where d is in millimetres. For 2.64 mm (12 SWG) that is about 0.043 kg per metre, so one kg is roughly 23 metres.
 
-That means a 25 kg coil of 12 SWG wire holds about 575 metres. Use that when you compare coils from different suppliers. A galvanised coat adds a little.
+That means a 25 kg coil of 12 SWG wire holds about 580 metres. Use that when you compare coils from different suppliers. A galvanised coat adds a little.
+
+## Wire weight calculator
+
+Pick the gauge, then type the metres or the kilos you have in mind. It uses the same rule as above.
+
+<!-- wire-calculator -->
 
 ## Tell us the job, not just the number
 

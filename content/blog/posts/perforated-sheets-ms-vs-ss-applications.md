@@ -4,12 +4,12 @@ description: "MS or GI perforated sheet? Material choice, hole patterns, thickne
 date: "2025-02-05"
 updated: "2026-10-11"
 category: "Sheets"
-image: "/blog/perf-ms-ss-1.webp"
-imageAlt: "Perforated sheets rolled and stacked in a truck"
-image2: "/blog/perf-ms-ss-2.webp"
-image2Alt: "Rolling out a perforated sheet before cutting"
-image3: "/blog/perf-ms-ss-3.webp"
-image3Alt: "Slotted and perforated sheet cylinders in stock"
+image: "/blog/guide-perf-range.webp"
+imageAlt: "Perforated sheets in rolls and flat panels"
+image2: "/blog/guide-perf-godown.webp"
+image2Alt: "Perforated sheet rolls in the godown"
+image3: "/blog/perf-ms-ss-1.webp"
+image3Alt: "Slotted and round hole sheet rolls standing in stock"
 ---
 **Quick answer:** MS perforated sheet is the cheaper choice for indoor use or where you will paint it. GI perforated sheet has a zinc coat and is the better choice outdoors. Thickness runs from 0.5 to 3 mm. Choose the hole shape and open area for the airflow or the screening you need.
 

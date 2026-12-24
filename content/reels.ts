@@ -4,11 +4,12 @@
  * Google indexes a video only where it is the main content of the page, so the home page carousel, the
  * Indore page and the CM / Border brand pages embed these reels without schema and link to the watch page.
  *
- * Files live in /public/reels: <id>.mp4 and the 720x1280 poster <id>.jpg.
+ * Files live in /public/reels: <id>.mp4 and the 720x1280 poster <id>.jpg (reelPoster gives its name).
  * uploadDate is the day the encoded file was added to the site; duration (seconds) was read from the file.
  * No transcript exists (see content/captions.ts), so the text below only says what the title and the
  * shop already state. Never add claims about what is said in a clip without someone listening to it.
  */
+import { reelPoster } from "../lib/reelPoster";
 import type { Lang } from "@/lib/locale";
 
 type ReelText = {
@@ -330,7 +331,7 @@ export function getReel(id: string): Reel | undefined {
 
 export const reelText = (r: Reel, lang: Lang): ReelText => (lang === "hi" ? r.hi : r.en);
 
-export const reelSrc = (id: string) => ({ video: `/reels/${id}.mp4`, poster: `/reels/${id}.jpg` });
+export const reelSrc = (id: string) => ({ video: `/reels/${id}.mp4`, poster: reelPoster(id) });
 
 /** "0:28" for cards. */
 export function clock(seconds: number): string {

@@ -1,0 +1,269 @@
+/* Quote page (TASK-036): the person who will answer on one side, the form on the other. ----------- */
+.q-shop-in {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 27rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.q-shop-in img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 100%; /* the face sits low in the photo */
+}
+.q-shop-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(16, 23, 28, 0) 38%, rgba(16, 23, 28, 0.82) 60%, #10171c 84%);
+}
+.q-shop-in > div {
+  padding: 1rem;
+}
+.q-shop h1 {
+  font-size: clamp(3rem, 14vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+}
+.q-shop p {
+  max-width: 44ch;
+}
+.q-shop h1 + p {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #d3dbdf;
+}
+.q-shop ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0.35rem 0 0.25rem;
+}
+.q-shop li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 0.3rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.q-side {
+  padding: 1.75rem 1rem 2.5rem;
+}
+.q-form {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+.q-form label:not(.q-file label) {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+.q-form p[id$="-hint"] {
+  font-size: 0.975rem;
+  line-height: 1.4;
+  color: hsl(var(--muted-foreground));
+}
+.q-form #items-hint,
+.q-form #email-hint {
+  margin: -0.3rem 0 0.5rem;
+}
+.q-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+.q-err {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: #a81111;
+}
+.q-two {
+  display: grid;
+  gap: 1.5rem 1.1rem;
+}
+.q-phone {
+  position: relative;
+}
+.q-phone span {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+.q-phone .fld {
+  padding-left: 3.3rem;
+}
+/* What was chosen on the product page. */
+.q-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem;
+  padding-right: 1rem;
+  border-radius: 5px;
+  background: hsl(var(--card));
+}
+.q-pic {
+  position: relative;
+  width: 104px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.q-pic img {
+  object-fit: cover;
+}
+.q-logo img {
+  object-fit: contain;
+}
+.q-item b,
+.q-item div > span {
+  display: block;
+  line-height: 1.35;
+}
+.q-item b {
+  font-size: 1.125rem;
+}
+.q-item div > span {
+  color: hsl(var(--muted-foreground));
+}
+.q-item strong {
+  color: hsl(var(--foreground));
+}
+.q-file {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.q-file label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0.5rem 0.9rem;
+  border: 2px dashed hsl(var(--input));
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.q-file label:hover {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--card));
+}
+.q-file input:focus-visible + label {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.q-file button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+}
+.q-form #attachment-hint {
+  margin-top: 0.4rem;
+}
+.q-form .acc {
+  border-block: 1px solid hsl(var(--border));
+  font-weight: 700;
+}
+.q-more {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0.4rem 0 1.5rem;
+  font-weight: 400;
+}
+.q-fail {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-left: 5px solid #a81111;
+  background: hsl(var(--card));
+  font-weight: 600;
+}
+.q-go {
+  display: grid;
+  gap: 8px;
+}
+.q-go .btn {
+  min-height: 56px;
+}
+.q-go [aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+.q-visit {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid hsl(var(--border));
+}
+.q-visit h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 0.95;
+}
+.q-mail {
+  margin-top: 1.75rem;
+}
+.q-mail dt {
+  font-weight: 700;
+}
+.q-mail dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+/* Large phones and tablets: the photo is wider than it is tall, so follow the face up. */
+@media (min-width: 440px) and (max-width: 899px) {
+  .q-shop-in {
+    min-height: 35rem;
+  }
+  .q-shop-in img {
+    object-position: 50% 64%;
+  }
+}
+@media (min-width: 560px) {
+  .q-two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .q-go {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+@media (min-width: 900px) {
+  .q {
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+  }
+  .q-shop-in {
+    position: sticky;
+    top: 0;
+    height: calc(100svh - 72px);
+    min-height: 34rem;
+    max-height: 60rem;
+  }
+  .q-shop-in > div {
+    padding: 0 2rem 2.75rem max(2rem, calc((100vw - 1280px) / 2 + 2rem));
+  }
+  .q-shop h1 {
+    font-size: clamp(4rem, 6.4vw, 6rem);
+  }
+  .q-side {
+    padding: 3.25rem 2rem 4rem 4rem;
+  }
+}
+html[lang="hi-IN"] .q-shop h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+}

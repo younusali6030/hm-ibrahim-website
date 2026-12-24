@@ -1,175 +1,113 @@
 import type { ReactNode } from "react";
-import Link from "@/components/LocaleLink";
 import NextLink from "next/link";
-import { ContextQuoteLinks } from "@/components/product/ContextQuoteLinks";
-import { sheetKind } from "@/components/product/specSheet";
-import { enquiryFields } from "@/lib/enquiry";
+import Link from "@/components/LocaleLink";
+import { ProductTile, type TileItem } from "@/components/catalog/ProductTile";
 import type { ProductSeoContent as ProductSeoContentType } from "@/content/productSeoContent";
-import type { ProductWithCategory } from "@/content/products";
-import type { Category } from "@/content/products";
-import { getCategoryBySlug } from "@/content/products";
 import { tt, type Lang } from "@/lib/locale";
 
 type Props = {
   content: ProductSeoContentType;
-  product: ProductWithCategory;
-  category: Category | null;
-  relatedProducts: ProductWithCategory[];
-  relatedBlogPosts: { slug: string; title: string; lang?: Lang }[];
-  /** Two or three shop reviews, placed after the FAQs and before the related links. */
+  category: { slug: string; name: string } | null;
+  similar: TileItem[];
+  posts: { slug: string; title: string; lang?: Lang }[];
+  /** Shop reviews, placed between the guide and the questions. */
   reviews?: ReactNode;
   lang?: Lang;
 };
 
-export function ProductSeoContent({
-  content,
-  product,
-  category,
-  relatedProducts,
-  relatedBlogPosts,
-  reviews,
-  lang = "en",
-}: Props) {
+/** Everything under the spec sheet: similar products, the buying guide, reviews, questions and reading. */
+export function ProductSeoContent({ content, category, similar, posts, reviews, lang = "en" }: Props) {
   const t = tt(lang);
-
+  const guide: [string, string][] = [
+    [t("Overview", "संक्षिप्त परिचय"), content.overview],
+    [t("Uses in Indore", "इंदौर में उपयोग"), content.usesInIndore],
+    [t("Buying guide", "खरीदने की गाइड"), content.buyingGuide],
+    [t("Pricing factors", "रेट किन बातों पर निर्भर करता है"), content.pricingFactors],
+    [t("Why buy from HM Ibrahim & Co", "एच एम इब्राहिम एंड कंपनी से क्यों खरीदें"), content.whyUs],
+    [t("Service area", "सेवा क्षेत्र"), content.serviceArea],
+  ];
   return (
-    <div className="mt-12 space-y-3 border-t-2 border-border pt-8">
-      <details className="group border-b border-border py-4" open>
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Overview", "संक्षिप्त परिचय")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <div className="text-[0.97rem] text-muted-foreground leading-relaxed whitespace-pre-line">{content.overview}</div>
-        </div>
-      </details>
-
-      <details className="group border-b border-border py-4">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Uses in Indore", "इंदौर में उपयोग")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <div className="text-[0.97rem] text-muted-foreground leading-relaxed whitespace-pre-line">{content.usesInIndore}</div>
-        </div>
-      </details>
-
-      <details className="group border-b border-border py-4">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Buying guide", "खरीदने की गाइड")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <div className="text-[0.97rem] text-muted-foreground leading-relaxed whitespace-pre-line">{content.buyingGuide}</div>
-        </div>
-      </details>
-
-      <details className="group border-b border-border py-4">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Pricing factors", "रेट किन बातों पर निर्भर करता है")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <div className="text-[0.97rem] text-muted-foreground leading-relaxed whitespace-pre-line">{content.pricingFactors}</div>
-        </div>
-      </details>
-
-      <details className="group border-b border-border py-4">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Why buy from HM Ibrahim & Co", "एच एम इब्राहिम एंड कंपनी से क्यों खरीदें")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <div className="text-[0.97rem] text-muted-foreground leading-relaxed whitespace-pre-line">{content.whyUs}</div>
-        </div>
-      </details>
-
-      {content.faqs.length > 0 && (
-        <section aria-labelledby="product-faq-heading" className="mx-auto max-w-3xl py-10 text-center">
-          <h2 id="product-faq-heading" className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">
-            {t("FAQs", "अक्सर पूछे जाने वाले सवाल")}
-          </h2>
-          <div className="mt-6 space-y-1">
-            {content.faqs.map((faq, i) => (
-              <details key={i} className="group" open={i === 0}>
-                <summary className="relative flex min-h-[52px] cursor-pointer list-none items-center justify-center px-10 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-lg font-medium text-foreground">{faq.question}</h3>
-                  <span aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-                </summary>
-                <p className="mx-auto max-w-2xl px-4 pb-4 pt-1 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-              </details>
-            ))}
+    <>
+      {similar.length > 0 && (
+        <section className="surface-light hm-sec" aria-labelledby="similar-heading">
+          <div className="page-container">
+            <div className="hm-head">
+              <h2 id="similar-heading">{t("Not this one?", "यह नहीं चाहिए?")}</h2>
+              {category && (
+                <Link href={`/categories/${category.slug}`} className="link">
+                  {t(`All ${category.name.toLowerCase()}`, `${category.name}: पूरी रेंज`)}
+                </Link>
+              )}
+            </div>
+            <ul className="pts pts-row">
+              {similar.map((s) => (
+                <ProductTile key={s.slug} item={s} />
+              ))}
+            </ul>
           </div>
         </section>
       )}
 
-      <details className="group border-b border-border py-4">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <h2 className="font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Service area", "सेवा क्षेत्र")}</h2>
-          <span aria-hidden="true" className="text-2xl text-primary transition-transform duration-300 group-open:rotate-45">+</span>
-        </summary>
-        <div className="mt-4">
-        <p className="text-muted-foreground leading-relaxed">{content.serviceArea}</p>
+      <section className="surface-light hm-sec" aria-labelledby="guide-heading">
+        <div className="page-container pd-ask">
+          <h2 id="guide-heading">{t("Before you buy", "खरीदने से पहले")}</h2>
+          <div>
+            {guide
+              .filter(([, text]) => text)
+              .map(([title, text], i) => (
+                <details key={title} className="acc" open={i === 0}>
+                  <summary>
+                    <h3>{title}</h3>
+                  </summary>
+                  <p>{text}</p>
+                </details>
+              ))}
+          </div>
         </div>
-      </details>
+      </section>
 
       {reviews}
 
-      {(relatedProducts.length > 0 || relatedBlogPosts.length > 0) && (
-        <section className="border-t border-border pt-8">
-          <h2 className="mb-3 font-display text-2xl font-extrabold uppercase leading-none text-foreground">{t("Related products and reading", "संबंधित उत्पाद और पढ़ने की सामग्री")}</h2>
-          <div className="flex flex-wrap gap-x-6 gap-y-1">
-            {category && (
-              <Link
-                href={`/categories/${category.slug}`}
-                className="inline-flex min-h-[44px] items-center border-b border-border py-2 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {category.name}
-              </Link>
-            )}
-            {relatedProducts.slice(0, 6).map((p) => (
-              <Link
-                key={p.slug}
-                href={`/products/${p.slug}`}
-                className="inline-flex min-h-[44px] items-center border-b border-border py-2 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                {p.name}
-              </Link>
-            ))}
-            {relatedBlogPosts.map((b) => (
-              b.lang && b.lang !== lang ? (
-                // No Hindi edition: link the English guide directly and say so, instead of a Hindi URL with English text.
-                <NextLink
-                  key={b.slug}
-                  href={`/blog/${b.slug}`}
-                  hrefLang="en"
-                  lang="en"
-                  className="inline-flex min-h-[44px] items-center border-b border-border py-2 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  {b.title}
-                  <span lang="hi" className="ml-2 text-xs text-muted-foreground">(अंग्रेज़ी में उपलब्ध)</span>
-                </NextLink>
-              ) : (
-                <Link
-                  key={b.slug}
-                  href={`/blog/${b.slug}`}
-                  className="inline-flex min-h-[44px] items-center border-b border-border py-2 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  {b.title}
-                </Link>
-              )
-            ))}
+      {(content.faqs.length > 0 || posts.length > 0) && (
+        <section className="surface-light hm-sec" aria-labelledby="product-faq-heading">
+          <div className="page-container pd-ask">
+            <div>
+              <h2 id="product-faq-heading">{t("Questions buyers ask", "खरीदार क्या पूछते हैं")}</h2>
+              {posts.length > 0 && (
+                <div className="pd-read">
+                  <h3>{t("Read more", "और पढ़ें")}</h3>
+                  <ul>
+                    {posts.map((b) => (
+                      <li key={b.slug}>
+                        {b.lang && b.lang !== lang ? (
+                          // No Hindi edition: link the English guide directly and say so, not a Hindi URL with English text.
+                          <NextLink href={`/blog/${b.slug}`} hrefLang="en" lang="en" className="link">
+                            {b.title} <span lang="hi">(अंग्रेज़ी में उपलब्ध)</span>
+                          </NextLink>
+                        ) : (
+                          <Link href={`/blog/${b.slug}`} className="link">
+                            {b.title}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+            <div>
+              {content.faqs.map((f, i) => (
+                <details key={f.question} className="acc" open={i === 0}>
+                  <summary>
+                    <h3>{f.question}</h3>
+                  </summary>
+                  <p>{f.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       )}
-
-      <ContextQuoteLinks
-        productSlug={product.slug}
-        productName={product.name}
-        categorySlug={product.categorySlug}
-        fields={enquiryFields(sheetKind(product))}
-        lang={lang}
-      />
-    </div>
+    </>
   );
 }

@@ -2,27 +2,27 @@ import type { Metadata } from "next";
 import { buildPageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
-import Image from "next/image";
 import { indorePageSlugs, getIndorePage } from "@/content/indorePages";
 import { getProductBySlug, getProductImages, getCategoryBySlug } from "@/content/products";
 import { site, baseUrl } from "@/lib/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
-import { FAQAccordion } from "@/components/FAQAccordion";
 import { faqPage, itemList } from "@/lib/schema";
 import { localePath } from "@/lib/locale";
-import { PageHero, btnMain, btnGhostDark } from "@/components/site/PageHero";
+import { PageHero } from "@/components/site/PageHero";
+import { Seam } from "@/components/site/Seam";
+import { Faqs } from "@/components/site/Faqs";
 import { ReviewsList } from "@/components/trust/ReviewsList";
-import { SectionHead } from "@/components/story/SectionHead";
-import { ContactStrip } from "@/components/story/ContactStrip";
-import { T } from "@/lib/i18n";
+import { ClosingBand } from "@/components/site/ClosingBand";
+import { ProductTile } from "@/components/catalog/ProductTile";
+import { tileFor } from "@/components/catalog/tile";
+import { MessageCircle } from "lucide-react";
 import { indorePagesHi } from "@/content/hi/indore";
 import { siteHi } from "@/content/hi/site";
 import { marketRates, marketRateFaq, formatAsOf, rupees, withRate } from "@/content/marketRates";
 import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
-import "@/components/story/story.css";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -88,157 +88,133 @@ export default async function IndoreLandingPage(props: Props) {
         ]}
       />
       <PageHero
-        eyebrow={
-          <>
-            <Link href="/indore" className="hover:text-white">{t("Indore", "इंदौर")}</Link> / {page.h1}
-          </>
-        }
+        long={page.h1.length > 24}
+        crumbs={[
+          { name: t("Home", "होम"), url: "/" },
+          { name: t("Indore", "इंदौर"), url: "/indore" },
+          { name: page.h1, url: `/indore/${page.slug}` },
+        ]}
+        lang={lang}
         title={page.h1}
         lede={page.intro}
-        compact
-        image={hero ? { src: hero, alt: hi ? `${page.h1}: एच एम इब्राहिम एंड कंपनी, सियागंज` : `${page.h1} from HM Ibrahim & Co, Siyaganj` } : undefined}
+        photo={hero ? { src: hero, alt: hi ? `${page.h1}: एच एम इब्राहिम एंड कंपनी, सियागंज` : `${page.h1} from HM Ibrahim & Co, Siyaganj` } : undefined}
       >
-        <Link href={`/contact?product=${page.productSlugs[0] ?? ""}`} className={btnMain}><T en="Get a quote" hi="कोटेशन पाएँ" /></Link>
-        <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className={btnGhostDark}>
+        <Link href={`/contact?product=${page.productSlugs[0] ?? ""}`} className="btn btn-main">
+          {t("Get a quote", "कोटेशन पाएँ")}
+        </Link>
+        <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="btn">
+          <MessageCircle className="h-5 w-5" aria-hidden />
           {t("WhatsApp for a rate", "रेट के लिए व्हाट्सएप")}
         </a>
       </PageHero>
 
-      <section className="st-sec">
-        <div className="page-container grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <section className="surface-light hm-sec">
+        <div className="page-container two two-flip">
           <div>
-            {rate && (
-              <section className="mb-8 rounded-[14px] border border-border bg-card p-5 md:p-6" aria-labelledby="market-rate-heading">
-                <p className="st-eyebrow" id="market-rate-heading">
-                  {hi ? `इंदौर बाज़ार भाव · ${formatAsOf(rate.asOf, true)}` : `Indore market rate · ${formatAsOf(rate.asOf, false)}`}
-                </p>
-                <p className="mt-2 font-display text-4xl font-extrabold leading-none text-foreground">
-                  {hi ? "लगभग " : "About "}
-                  {rupees(rate.mid)}
-                  <span className="ml-1 text-lg font-semibold text-muted-foreground">{hi ? "/ किलो" : "/ kg"}</span>
-                </p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {hi
-                    ? `${rupees(rate.low)}–${rupees(rate.high)} प्रति किलो का बीच का भाव, ${rate.basis.hi}। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और महीने के बीच भी बदल सकता है।`
-                    : `Midpoint of ${rupees(rate.low)}–${rupees(rate.high)} per kg for ${rate.basis.en}. A market estimate, not our quote; it can move within the month.`}
-                </p>
-                <a
-                  href={getWhatsAppLink(site.whatsapp, waMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-[40px] items-center text-sm font-semibold text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  {t("WhatsApp us for today's rate", "आज का रेट व्हाट्सएप पर पूछें")}
-                </a>
-              </section>
-            )}
-            {page.intro2 && <p className="text-lg leading-relaxed text-muted-foreground">{page.intro2}</p>}
-            <p className="mt-4 text-muted-foreground">
-              {hi ? (
-                <>
-                  हम <strong className="text-foreground">सियागंज, इंदौर</strong> में हैं, और सियागंज, लोहा मंडी, नई सियागंज, देवास, उज्जैन, महू, पीथमपुर और आसपास के इलाकों में माल देते हैं। पूरे भारत से ऑर्डर स्वीकार किए जाते हैं; डिलीवरी की व्यवस्था हर कोटेशन के साथ तय की जाती है।
-                </>
-              ) : (
-                <>
-                  We are in <strong className="text-foreground">Siyaganj, Indore</strong>, and supply Siyaganj, Loha Mandi, New Siyaganj, Dewas, Ujjain, Mhow, Pithampur and nearby areas. Orders accepted across India; delivery arrangements confirmed with each quotation.
-                </>
-              )}
-            </p>
-
+            <div className="say">
+              {page.intro2 && <p>{page.intro2}</p>}
+              <p>
+                {hi ? (
+                  <>
+                    हम <strong>सियागंज, इंदौर</strong> में हैं, और सियागंज, लोहा मंडी, नई सियागंज, देवास, उज्जैन, महू, पीथमपुर और आसपास के इलाकों में माल देते हैं। पूरे भारत से ऑर्डर स्वीकार किए जाते हैं; डिलीवरी की व्यवस्था हर कोटेशन के साथ तय की जाती है।
+                  </>
+                ) : (
+                  <>
+                    We are in <strong>Siyaganj, Indore</strong>, and supply Siyaganj, Loha Mandi, New Siyaganj, Dewas, Ujjain, Mhow, Pithampur and nearby areas. Orders accepted across India; delivery arrangements confirmed with each quotation.
+                  </>
+                )}
+              </p>
+            </div>
             {page.specs.length > 0 && (
               <>
-                <h2 className="mt-12 text-foreground">{t("What we offer", "हम क्या देते हैं")}</h2>
-                <ul className="st-ledger mt-5">
+                <h2 className="h-md mt-12">{t("What we offer", "हम क्या देते हैं")}</h2>
+                <ul className="rows mt-5">
                   {page.specs.map((s) => (
-                    <li key={s} className="border-b border-border py-3.5 text-foreground">{s}</li>
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {page.useCases.length > 0 && (
+              <>
+                <h2 className="h-md mt-12">{t("Used for", "उपयोग")}</h2>
+                <ul className="rows mt-5">
+                  {page.useCases.map((u) => (
+                    <li key={u}>{u}</li>
                   ))}
                 </ul>
               </>
             )}
           </div>
 
-          <aside>
-            {page.useCases.length > 0 && (
-              <>
-                <p className="st-eyebrow">{t("Used for", "उपयोग")}</p>
-                <ul className="st-ledger mt-4">
-                  {page.useCases.map((u) => (
-                    <li key={u} className="border-b border-border py-3 font-semibold text-foreground">{u}</li>
-                  ))}
-                </ul>
-              </>
+          <div className="grid gap-10 max-md:-order-1">
+            {rate && (
+              <section className="oslip" aria-labelledby="market-rate-heading">
+                <h2 id="market-rate-heading">{hi ? "इंदौर बाज़ार भाव" : "Indore market rate"}</h2>
+                <p>{hi ? `${formatAsOf(rate.asOf, true)} को, लगभग` : `On ${formatAsOf(rate.asOf, false)}, about`}</p>
+                <p className="oslip-n !mt-1">
+                  {rupees(rate.mid)} <small>{hi ? "प्रति किलो" : "per kg"}</small>
+                </p>
+                <p>
+                  {hi
+                    ? `${rupees(rate.low)}–${rupees(rate.high)} प्रति किलो का बीच का भाव, ${rate.basis.hi}। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और महीने के बीच भी बदल सकता है।`
+                    : `Midpoint of ${rupees(rate.low)}–${rupees(rate.high)} per kg for ${rate.basis.en}. A market estimate, not our quote; it can move within the month.`}
+                </p>
+                <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="btn">
+                  {t("Ask us today's rate", "आज का रेट पूछें")}
+                  <span className="sr-only"> {t("on WhatsApp (opens in a new tab)", "व्हाट्सएप पर (नए टैब में खुलेगा)")}</span>
+                </a>
+              </section>
             )}
             {/* How to order (TASK-033): only facts already stated on the site (hours, address, orderReach). */}
-            <section className={page.useCases.length > 0 ? "mt-10" : ""} aria-labelledby="how-to-order-heading">
-              <p className="st-eyebrow" id="how-to-order-heading">{t("How to order in Indore", "इंदौर में ऑर्डर कैसे करें")}</p>
-              <ol className="st-ledger mt-4">
-                <li className="border-b border-border py-3 text-foreground">
-                  <span className="font-semibold">1. </span>
+            <section className={rate ? "" : "oslip"} aria-labelledby="how-to-order-heading">
+              <h2 id="how-to-order-heading" className={rate ? "h-md" : undefined}>{t("How to order in Indore", "इंदौर में ऑर्डर कैसे करें")}</h2>
+              <ol className={"order-steps" + (rate ? " rows mt-4" : "")}>
+                <li>
                   {hi ? "उत्पाद, साइज़ और मात्रा " : "Send the product, size and quantity on "}
-                  <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-primary">
+                  <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-2 underline-offset-4">
                     {hi ? "व्हाट्सएप" : "WhatsApp"}
                   </a>
                   {hi ? " पर भेजें या " : ", or call "}
-                  <a href={telHref(site.phone)} className="whitespace-nowrap font-semibold underline underline-offset-4 hover:text-primary">{site.phone}</a>
+                  <a href={telHref(site.phone)} className="whitespace-nowrap font-bold underline decoration-2 underline-offset-4">{site.phone}</a>
                   {hi ? " पर कॉल करें।" : "."}
                 </li>
-                <li className="border-b border-border py-3 text-foreground">
-                  <span className="font-semibold">2. </span>
-                  {hi ? "हम उस दिन के बाज़ार के हिसाब से आपके ऑर्डर का रेट बताते हैं।" : "We quote the rate for your order at that day's market."}
-                </li>
-                <li className="border-b border-border py-3 text-foreground">
-                  <span className="font-semibold">3. </span>
+                <li>{hi ? "हम उस दिन के बाज़ार के हिसाब से आपके ऑर्डर का रेट बताते हैं।" : "We quote the rate for your order at that day's market."}</li>
+                <li>
                   {hi
                     ? `${siteHi.address.line1}, ${siteHi.address.line2} से ले जाएँ (${siteHi.hours.weekdays}), या डिलीवरी पूछें। ${siteHi.orderReach}`
                     : `Collect from ${site.address.line1}, ${site.address.line2} (${site.hours.weekdays}), or ask for delivery. ${site.orderReach}`}
                 </li>
               </ol>
             </section>
-          </aside>
+          </div>
         </div>
       </section>
 
       {products.length > 0 && (
-        <section className="st-sec st-sec-tint" aria-labelledby="related-heading">
-          <div className="page-container">
-            <SectionHead eyebrow={t("Product pages", "उत्पाद पेज")} id="related-heading" title={t("Related products", "संबंधित उत्पाद")} />
-            <ul className="st-ledger mt-8" style={{ ["--st-cols" as string]: "6rem minmax(0,1fr) auto" }}>
-              {productsL.map((p) => {
-                const img = getProductImages(p, getCategoryBySlug(p.categorySlug))[0];
-                return (
-                  <li key={p.slug} className="st-row items-center !py-4">
-                    <span className="relative block aspect-[4/3] w-24 overflow-hidden rounded-[10px] bg-secondary">
-                      {img && <Image src={img} alt="" fill sizes="96px" className="object-cover" />}
-                    </span>
-                    <h3 className="st-title" style={{ fontSize: "1.5rem" }}>{p.name}</h3>
-                    <Link href={`/products/${p.slug}`} className="st-link">
-                      {t("Sizes and rate", "साइज़ और रेट")}<span className="sr-only">: {p.name}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        <>
+          <Seam to="dark" />
+          <section className="surface-dark hm-sec" aria-labelledby="related-heading">
+            <div className="page-container">
+              <h2 id="related-heading" className="h-md mb-7 md:mb-9">{t("Sizes and rates, item by item", "हर आइटम के साइज़ और रेट")}</h2>
+              <ul className="pts">
+                {products.map((p) => {
+                  const item = tileFor(p, lang);
+                  // The market rate above speaks for the page's own product: never two different rates for one item on a page.
+                  const clash = rate && p.slug === page.productSlugs[0] && item.rate?.amount !== `${rupees(rate.low)}–${rupees(rate.high)}`;
+                  return <ProductTile key={p.slug} item={clash ? { ...item, rate: null } : item} />;
+                })}
+              </ul>
+            </div>
+          </section>
+          <Seam to="light" />
+        </>
       )}
 
-      {pageFaqs.length > 0 && (
-        <section className="st-sec" aria-labelledby="faq-heading">
-          <div className="page-container">
-            <SectionHead eyebrow={t("Questions", "सवाल")} id="faq-heading" title={t("Common questions", "आम सवाल")} />
-            <FAQAccordion
-              inline
-              faqs={pageFaqs.map((f, i) => ({ id: `${page.slug}-${i + 1}`, question: f.question, answer: f.answer }))}
-            />
-          </div>
-        </section>
-      )}
+      <Faqs heading={t("Common questions", "आम सवाल")} faqs={pageFaqs.map((f, i) => ({ id: `${page.slug}-${i + 1}`, question: f.question, answer: f.answer }))} />
+      <ReviewsList lang={lang} max={4} productSlugs={page.productSlugs} />
 
-      <div className="page-container st-sec">
-        <ReviewsList lang={lang} max={4} productSlugs={page.productSlugs} />
-      </div>
-
-      <ContactStrip
+      <ClosingBand
         heading={hi ? `${topic} चाहिए?` : `Need ${topic}?`}
         quoteHref={`/contact?product=${page.productSlugs[0] ?? ""}`}
         waMessage={waMessage}

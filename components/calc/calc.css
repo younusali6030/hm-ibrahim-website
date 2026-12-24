@@ -1,0 +1,227 @@
+/* Calculators in the guides and on the product pages. .barcalc is the shared dark card. */
+.barcalc {
+  max-width: 42rem;
+  margin: 1.5rem 0 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 5px;
+}
+.barcalc legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.barcalc fieldset + fieldset {
+  margin-top: 1.3rem;
+}
+.barcalc-len {
+  display: flex;
+  gap: 8px;
+}
+.barcalc-len button {
+  min-width: 6.5rem;
+  min-height: 48px;
+  padding: 0.3rem 1.1rem;
+  border: 2px solid #7f8e98;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.barcalc-len button:hover {
+  border-color: #fff;
+}
+.barcalc-len button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #10171c;
+}
+.barcalc-rows label {
+  display: grid;
+  grid-template-columns: 4.2rem 6rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #2c3840;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+.barcalc-rows input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid #7f8e98;
+  border-radius: 5px;
+  background: #fff;
+  color: #10171c;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.barcalc-rows input::placeholder {
+  color: #5b6870;
+  font-weight: 400;
+  opacity: 1;
+}
+.barcalc :is(input, button):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.barcalc-rows span {
+  text-align: right;
+  color: #b4c0c7;
+}
+.barcalc-rows .on {
+  font-weight: 700;
+  color: #fff;
+}
+.barcalc-sum {
+  margin-top: 0.35rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid #f4f7f8;
+}
+.barcalc-sum p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+.barcalc-sum strong {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.barcalc-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  margin-top: 1rem;
+}
+.barcalc-clear {
+  min-height: 48px;
+  padding: 0 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .barcalc {
+    padding: 1.75rem;
+  }
+  .barcalc-rows {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template: repeat(4, auto) / 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+  .barcalc-rows label {
+    grid-template-columns: 3.6rem 5rem 1fr;
+  }
+}
+
+/* Fence, cover block, net and wire calculators. */
+.calc-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calc-picks button {
+  min-width: 3.4rem;
+  min-height: 48px;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid #7f8e98;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.calc-picks button:hover {
+  border-color: #fff;
+}
+.calc-picks button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #10171c;
+}
+.calc-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+  align-items: end;
+  margin-top: 1.3rem;
+}
+.calc-nums label {
+  display: block;
+  font-weight: 600;
+}
+.calc-nums input {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid #7f8e98;
+  border-radius: 5px;
+  background: #fff;
+  color: #10171c;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.calc-nums input::placeholder {
+  color: #5b6870;
+  font-weight: 400;
+  opacity: 1;
+}
+.calc-more {
+  margin-top: 1.3rem;
+}
+.barcalc-sum.calc-answer {
+  margin-top: 1.6rem;
+}
+.calc-out > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+.calc-out > div + div {
+  border-top: 1px solid #2c3840;
+}
+.calc-out dt {
+  color: #dbe2e5;
+}
+.calc-out dd {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: right;
+}
+.calc-note {
+  margin-top: 0.9rem;
+  color: #b4c0c7;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.barcalc-sum > p.calc-wait {
+  color: #dbe2e5;
+}
+/* On a product page: heading and one line beside the card. */
+.pd-calc {
+  display: grid;
+  gap: 0.25rem 4rem;
+}
+.pd-calc > div > p {
+  margin-top: 0.9rem;
+  max-width: 46ch;
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 640px) {
+  .calc-nums {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .pd-calc {
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+  }
+  .pd-calc .barcalc {
+    margin-top: 0;
+  }
+}

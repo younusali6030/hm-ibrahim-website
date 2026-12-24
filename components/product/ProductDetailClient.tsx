@@ -1,324 +1,376 @@
 "use client";
 
-import { useState, useMemo, useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { MessageCircle } from "lucide-react";
 import Link from "@/components/LocaleLink";
-import { Phone, MessageCircle } from "lucide-react";
-import { getProductImages, getProductMedia, getBrandVariant } from "@/content/products";
-import { getBrandById } from "@/content/brands";
+import { getProductMedia, getBrandVariant } from "@/content/products";
+import { getBrandById, type BrandId } from "@/content/brands";
 import type { Product, Category } from "@/content/products";
 import { site } from "@/content/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { ProductImageGallery } from "@/components/ProductImageGallery";
 import { ProductBrandSelector, ProductBrandComparison } from "@/components/product/ProductBrandPicker";
-import { LookingForMoreSection } from "@/components/LookingForMoreSection";
-import { StencilTag, CounterStamp } from "@/components/motif/Motif";
 import { buildSheet, isCutToSize, sheetKind, splitSheetRows, trimRepeatedPacking } from "@/components/product/specSheet";
-import type { BrandId } from "@/content/brands";
+import { ShopStatus } from "@/components/visit/VisitUs";
 import { trackProductView, trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 import { T, useT, useLang } from "@/lib/i18n";
-import { enquiryFields, enquiryText, enquiryTextHi, quoteHrefFor, type EnquiryContext } from "@/lib/enquiry";
-import { setEnquiryContext } from "@/lib/enquiryStore";
+import { enquiryMessage, quoteHrefFor, type EnquiryContext } from "@/lib/enquiry";
+import { setBarYields, setEnquiryContext } from "@/lib/enquiryStore";
 import { parseIndicativeRate } from "@/lib/indicativeRate";
+import { rateText } from "@/lib/rateText";
+import { quantityUnits, quantityWords, sizeGroups, sizeWords, SIZE_QUESTION, UNIT_WORDS, type QtyUnit, type SizeKey } from "@/lib/askChoices";
+import "./product.css";
 
 type Props = {
   product: Product;
   category: Category | null;
-  defaultImages: string[];
   /** { english: hindi } for the strings of this product, category and brands. Empty in English. */
   tx?: Record<string, string>;
-  /** Server-rendered pointer to the local-supply page that owns "<product> Indore", shown under the summary. */
+  /** The counter name, e.g. "Sariya, सरिया". */
+  say: string | null;
+  crumbs: ReactNode;
+  /** Server-rendered pointer to the local-supply page that owns "<product> Indore". */
   localNote?: ReactNode;
-  /** Server-rendered trade reference, shown straight after the spec sheet. */
+  /** Server-rendered trade reference, shown under the spec sheet. */
   afterSpecs?: ReactNode;
+  /** Quantity calculator, first under the spec sheet. */
+  calculator?: ReactNode;
 };
 
-const btn =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm px-5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
-type SheetRowLike = { key: string };
-
-/** A definition list of spec rows. Label and value come from the caller so translation stays in one place. */
-function SheetRows<R extends SheetRowLike>({ rows, label, value }: { rows: R[]; label: (r: R) => string; value: (r: R) => ReactNode }) {
-  return (
-    <dl className="mt-3 border-t border-border">
-      {rows.map((r) => (
-        <div key={r.key} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-3 border-b border-border py-2 text-[0.95rem] sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-4 sm:py-2.5 sm:text-base">
-          <dt className="font-mono-brand text-xs uppercase tracking-[0.1em] text-muted-foreground">{label(r)}</dt>
-          <dd className="text-foreground">{value(r)}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export function ProductDetailClient({ product, category, tx = {}, localNote, afterSpecs }: Props) {
+export function ProductDetailClient({ product, category, tx = {}, say, crumbs, localNote, afterSpecs, calculator }: Props) {
   const t = useT();
   const { lang } = useLang();
   const hi = lang === "hi";
-  // The page logic below runs on the English record (spec labels are matched by pattern); only display is translated.
+  // The page logic runs on the English record (spec labels are matched by pattern); only display is translated.
   const L = (s: string): string => tx[s] ?? s;
   const Lj = (s: string): string => (tx[s] ? tx[s] : s.includes(", ") ? s.split(", ").map(L).join(", ") : s);
+  const name = L(product.name);
+
   useEffect(() => {
     trackProductView(product.slug, product.name, category?.name);
   }, [product.slug, product.name, category?.name]);
 
-  const hasBrandVariants = !!product.brandVariants && product.brandVariants.length > 0;
-  // No brand is chosen for the visitor: the page shows the product family until one is picked.
-  const [selectedBrandId, setSelectedBrandId] = useState<BrandId | null>(null);
+  // Nothing is chosen for the visitor: the message carries a brand, size or quantity only once they pick one.
+  const [brandId, setBrandId] = useState<BrandId | null>(null);
+  const [picks, setPicks] = useState<Partial<Record<SizeKey, string>>>({});
+  const [other, setOther] = useState("");
+  const [otherOpen, setOtherOpen] = useState(false);
+  const kind = sheetKind(product);
+  const rate = rateText(product.indicativeRate, lang);
+  const units = quantityUnits(kind, parseIndicativeRate(product.indicativeRate)?.unit ?? null);
+  const [amount, setAmount] = useState("");
+  const [unit, setUnit] = useState<QtyUnit>(units[0]);
 
-  const media = useMemo(
-    () => getProductMedia(product, category, selectedBrandId ?? undefined),
-    [product, category, selectedBrandId]
-  );
+  const variant = brandId ? getBrandVariant(product, brandId) : null;
+  const brandName = brandId ? L(getBrandById(brandId)?.name ?? "") : "";
+  const media = getProductMedia(product, category, brandId ?? undefined);
+  const sizes = variant?.sizes ?? product.sizes;
+  const groups = sizeGroups(sizes, kind);
 
-  const variant = selectedBrandId ? getBrandVariant(product, selectedBrandId) : null;
-  const displayUseCases = variant?.useCases ?? product.useCases;
-  const displayNotes = variant?.notes ?? product.notes;
+  // A size typed by hand replaces the first list; a pick that the chosen brand does not list is dropped.
+  const typed = other.trim().slice(0, 60);
+  const byHand = groups.length === 0 || otherOpen;
+  const live: Partial<Record<SizeKey, string>> = {};
+  groups.forEach((g, i) => {
+    const v = picks[g.key];
+    if (v && g.options.includes(v) && !(i === 0 && byHand)) live[g.key] = v;
+  });
+  const size = [byHand ? typed : "", sizeWords(live, lang)].filter(Boolean).join(", ");
+  const quantity = quantityWords(amount, unit, lang);
 
-  // A Tata Wiron variant is already offered by the brand picker; other Tata lines are obtained on request.
-  const hasTataVariant = !!product.brandVariants?.some((v) => v.brandId === "tata");
-  const tataLine =
-    (product.tataOfficial || product.tataAvailable) && !hasTataVariant
-      ? t("Tata product available on request.", "टाटा उत्पाद माँगने पर उपलब्ध।")
-      : null;
-  const sheet = useMemo(
-    () =>
-      buildSheet(
-        {
-          specs: variant?.specs ?? product.specs,
-          sizes: variant?.sizes ?? product.sizes,
-          materials: variant?.materials ?? product.materials,
-          variants: product.variants,
-          useCases: displayUseCases,
-          notes: displayNotes,
-        },
-        { slug: product.slug, categorySlug: product.categorySlug },
-        // brand variant of Tata already says it in its own specs
-        variant ? null : tataLine
-      ),
-    [variant, product, displayUseCases, displayNotes, tataLine]
-  );
-
-  const { known: knownRows, unknown: unknownRows } = splitSheetRows(sheet.rows);
-  const nothingOnFile = knownRows.length === 0 && sheet.extras.length === 0;
-  const packShown = sheet.rows.some((r) => r.key === "pack" && r.value);
-  // Built from translated parts: the joined English sentence is not a dictionary key.
-  const baseAlt = product.imageAlt ? L(product.imageAlt) : `${L(product.name)} – ${L(product.shortDesc)}`;
-  const brandName = selectedBrandId ? L(getBrandById(selectedBrandId)?.name ?? "") : "";
-  // One context for the page buttons and the mobile bar. Only the brand is a choice the visitor made here:
-  // sizes are never filled in on their behalf.
   const enquiry = useMemo<EnquiryContext>(
-    () => ({
-      productSlug: product.slug,
-      productName: L(product.name),
-      categorySlug: product.categorySlug,
-      brandId: selectedBrandId,
-      brandName: brandName || null,
-      fields: enquiryFields(sheetKind(product)),
-    }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [product.slug, product.categorySlug, selectedBrandId, brandName, hi]
+    () => ({ productSlug: product.slug, productName: name, categorySlug: product.categorySlug, brandId, brandName: brandName || null, size, quantity }),
+    [product.slug, product.categorySlug, name, brandId, brandName, size, quantity],
   );
   useEffect(() => {
     setEnquiryContext(enquiry);
     return () => setEnquiryContext(null);
   }, [enquiry]);
-  const whatsAppMessage = hi
-    ? `नमस्ते, ${enquiryTextHi(enquiry)}। कृपया भाव और उपलब्धता बताइए।`
-    : `Hi, ${enquiryText(enquiry)}. Please share the price and availability.`;
-  const quoteHref = quoteHrefFor(enquiry);
-  const cutToSize = isCutToSize(product);
-  const code = product.slug.toUpperCase();
 
-  // Key rows go above the enquiry buttons; the rest of the sheet follows them. Nothing is listed twice.
-  const KEY_ROWS = 4;
+  // While these buttons are on screen the phone bar steps aside: one way to ask at a time.
+  const acts = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = acts.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setBarYields(e.isIntersecting));
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      setBarYields(false);
+    };
+  }, []);
+
+  const useCases = variant?.useCases ?? product.useCases;
+  const notes = variant?.notes ?? product.notes;
+  // A Tata Wiron variant is already offered by the brand picker; other Tata lines are obtained on request.
+  const hasTataVariant = !!product.brandVariants?.some((v) => v.brandId === "tata");
+  const tataLine =
+    (product.tataOfficial || product.tataAvailable) && !hasTataVariant ? t("Tata product available on request.", "टाटा उत्पाद माँगने पर उपलब्ध।") : null;
+  const sheet = buildSheet(
+    {
+      specs: variant?.specs ?? product.specs,
+      sizes: variant?.sizes ?? product.sizes,
+      materials: variant?.materials ?? product.materials,
+      variants: product.variants,
+      useCases,
+      notes,
+    },
+    { slug: product.slug, categorySlug: product.categorySlug },
+    variant ? null : tataLine,
+  );
+  const { known, unknown } = splitSheetRows(sheet.rows);
+  const nothingOnFile = known.length === 0 && sheet.extras.length === 0;
+  const packShown = sheet.rows.some((r) => r.key === "pack" && r.value);
   // With no brand chosen, a make whose shelf configuration is on file is named first, so the stocked pack is not
   // buried under the maker's wider catalogue range.
-  const stockedRows = variant
+  const stocked = variant
     ? []
     : (product.brandVariants ?? []).flatMap((v) => {
         const spec = v.specs?.find((sp) => sp.label === "Stocked configuration");
         const b = getBrandById(v.brandId);
-        if (!spec || !b) return [];
-        return [
-          {
-            key: `stocked-${v.brandId}`,
-            label: `${b.name} stocked`,
-            hi: `${L(b.name)} स्टॉक में`,
-            value: spec.value,
-          },
-        ];
+        return spec && b ? [{ key: `stocked-${v.brandId}`, label: `${b.name} stocked`, hi: `${L(b.name)} स्टॉक में`, value: spec.value }] : [];
       });
-  const allRows = [...stockedRows, ...knownRows, ...sheet.extras];
-  const keyRows = allRows.slice(0, KEY_ROWS);
-  const moreRows = allRows.slice(KEY_ROWS);
-  const rowLabel = (r: (typeof allRows)[number]) => (hi ? (r.hi !== r.label ? r.hi : L(r.label)) : r.label);
-  const rowValue = (r: (typeof allRows)[number]) =>
-    r.key === "availability"
-      ? t("Depends on stock. Confirm at the counter.", "स्टॉक पर निर्भर। काउंटर पर पुष्टि कर लीजिए।")
-      : r.value
-        ? Lj(r.value)
-        : null;
+  const rows = [...stocked, ...known, ...sheet.extras];
+  const label = (r: { label: string; hi: string }) => (hi ? (r.hi !== r.label ? r.hi : L(r.label)) : r.label);
+  const value = (r: (typeof rows)[number]) =>
+    r.key === "availability" ? t("Depends on stock. Confirm at the counter.", "स्टॉक पर निर्भर। काउंटर पर पुष्टि कर लीजिए।") : r.value ? Lj(r.value) : null;
+  // Built from translated parts: the joined English sentence is not a dictionary key.
+  const alt = product.imageAlt ? L(product.imageAlt) : `${name} – ${L(product.shortDesc)}`;
+  const message = enquiryMessage(enquiry, lang);
+
   return (
     <>
-      <header data-speakable className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <StencilTag className="hidden !text-base sm:inline-block">{code}</StencilTag>
-          {category && (
-            <Link
-              href={`/categories/${category.slug}`}
-              className="inline-flex min-h-[40px] items-center font-mono-brand text-xs uppercase tracking-[0.14em] text-muted-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              {L(category.name)}
-            </Link>
-          )}
-        </div>
-        <h1 className="text-[2.1rem] leading-[0.98] text-foreground sm:text-5xl lg:text-6xl">{L(product.name)}</h1>
-        <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{L(product.shortDesc)}</p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          <T
-            en={`Siyaganj, Indore · shop rating ${site.googleReview.rating} on Google (${site.googleReview.reviewCount} reviews of the shop)`}
-            hi={`सियागंज, इंदौर · गूगल पर दुकान की रेटिंग ${site.googleReview.rating} (दुकान के ${site.googleReview.reviewCount} रिव्यू)`}
-          />
-        </p>
-      </header>
-
-      <div className="mt-4 grid min-w-0 gap-5 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
-        <ProductImageGallery
-          key={`${product.slug}-${selectedBrandId ?? "default"}`}
-          media={media}
-          alt={baseAlt}
-          productName={L(product.name)}
-          productSlug={product.slug}
-        />
-
-        <div className="min-w-0">
-          {hasBrandVariants && (
-            <ProductBrandSelector
-              variants={product.brandVariants!}
-              selectedBrandId={selectedBrandId}
-              onSelect={setSelectedBrandId}
-              L={L}
-              Lj={Lj}
-            />
-          )}
-
-          <h2 className="mt-5 font-display text-2xl font-extrabold uppercase leading-none text-foreground">
-            <T en="Key specifications" hi="मुख्य स्पेसिफ़िकेशन" />
-            {brandName && <span className="ml-2 text-primary">{brandName}</span>}
-          </h2>
-          {keyRows.length > 0 && <SheetRows rows={keyRows} label={rowLabel} value={rowValue} />}
-          {(unknownRows.length > 0 || nothingOnFile) && (
-            <p className="mt-3 border-l-2 border-border pl-4 text-sm leading-relaxed text-muted-foreground" data-spec-gap>
-              {nothingOnFile && unknownRows.length === 0 ? (
-                <T
-                  en="Size and pack details for this item are confirmed when you ask for the rate. Tell us the size and quantity you need."
-                  hi="इस आइटम का साइज़ और पैक रेट पूछते समय पक्का किया जाता है। अपनी ज़रूरत का साइज़ और मात्रा बताइए।"
-                />
-              ) : (
-                <>
-                  <T en="Confirmed when you ask for the rate: " hi="रेट पूछते समय पक्का किया जाता है: " />
-                  {unknownRows.map((r) => (hi ? (r.hi !== r.label ? r.hi : L(r.label)) : r.label)).join(", ")}.
-                </>
-              )}
-            </p>
-          )}
-
-          <div className="mt-5" data-product-enquiry>
-            {/* The same range is the AggregateOffer in this page's Product schema: keep the two together. */}
-            {parseIndicativeRate(product.indicativeRate) && (
-              <p className="mb-3 text-sm text-foreground" data-indicative-rate>
-                <span className="font-mono-brand text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                  <T en="Indicative rate" hi="अनुमानित रेट" />
-                </span>{" "}
-                <span className="font-semibold">{L(product.indicativeRate!)}</span>
-              </p>
-            )}
-            <div className="flex items-start justify-between gap-4">
-              <p className="text-sm text-foreground/85">
-                <T
-                  en="Tell us the size and quantity. We check stock and call back with the rate."
-                  hi="साइज़ और मात्रा बताइए। हम स्टॉक देखकर रेट बताते हैं।"
-                />
-              </p>
-              {cutToSize && (
-                <CounterStamp sub={t("Siyaganj counter", "सियागंज काउंटर")} className="shrink-0">
-                  {t("Cut to size", "नाप से कटाई")}
-                </CounterStamp>
-              )}
+      <section className="surface-dark pd" aria-labelledby="product-heading">
+        <div className="page-container">
+          {crumbs}
+          <div className="pd-top">
+            <div className="pd-pic">
+              <ProductImageGallery key={`${product.slug}-${brandId ?? "default"}`} media={media} alt={alt} productName={name} productSlug={product.slug} />
             </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-[1.4fr_1fr_1fr]">
-              <Link href={quoteHref} className={`${btn} bg-primary font-bold text-primary-foreground hover:brightness-110`}>
-                <T en="Ask for rate" hi="रेट पूछें" />
-              </Link>
-              <a
-                href={telHref(site.phone)}
-                onClick={() => trackCallClick(`product_${product.slug}`)}
-                className={`${btn} border border-input bg-card text-foreground hover:border-foreground/50`}
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                <T en="Call" hi="कॉल" />
-              </a>
-              <a
-                href={getWhatsAppLink(site.whatsapp, whatsAppMessage)}
-                onClick={() => trackWhatsAppClick(`product_${product.slug}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${btn} border border-input bg-card text-foreground hover:border-foreground/50`}
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <T en="WhatsApp" hi="व्हाट्सएप" />
-              </a>
+
+            <header className="pd-name" data-speakable>
+              <h1 id="product-heading">{name}</h1>
+              {say && (
+                <p className="pd-say">
+                  {t("Also called", "इसे यह भी कहते हैं:")} <b>{say}</b>
+                </p>
+              )}
+              <p>{L(product.shortDesc)}</p>
+            </header>
+
+            <div className="surface-light askc" data-product-enquiry>
+              {/* The same range is the AggregateOffer in this page's Product schema: keep the two together. */}
+              <div className="card-rate" {...(rate ? { "data-indicative-rate": "" } : {})}>
+                {rate ? (
+                  <p>
+                    <b>{rate.amount}</b> {rate.unit}
+                  </p>
+                ) : (
+                  <p>
+                    <b>{t("Ask for the rate", "रेट पूछें")}</b>
+                  </p>
+                )}
+                <span>
+                  {rate
+                    ? t("Approximate. Size and quantity decide the final rate.", "अनुमानित। पक्का रेट साइज़ और मात्रा से तय होता है।")
+                    : t("It depends on size and quantity.", "रेट साइज़ और मात्रा पर निर्भर है।")}
+                </span>
+              </div>
+
+              <div className="card-b">
+                {product.brandVariants && product.brandVariants.length > 0 && (
+                  <ProductBrandSelector variants={product.brandVariants} selectedBrandId={brandId} onSelect={setBrandId} L={L} />
+                )}
+
+                {groups.map((g, i) => (
+                  <fieldset key={g.key}>
+                    <legend>{SIZE_QUESTION[g.key][lang]}</legend>
+                    <div className="picks">
+                      {g.options.map((o) => {
+                        const on = live[g.key] === o;
+                        return (
+                          <button
+                            key={o}
+                            type="button"
+                            className="pick"
+                            aria-pressed={on}
+                            onClick={() => {
+                              if (i === 0) setOtherOpen(false);
+                              setPicks((p) => ({ ...p, [g.key]: on ? undefined : o }));
+                            }}
+                          >
+                            {o}
+                          </button>
+                        );
+                      })}
+                      {i === 0 && (
+                        <button
+                          type="button"
+                          className="pick"
+                          aria-pressed={otherOpen}
+                          aria-expanded={otherOpen}
+                          aria-controls="other-size"
+                          onClick={() => setOtherOpen((v) => !v)}
+                        >
+                          {t("Another size", "दूसरा साइज़")}
+                        </button>
+                      )}
+                    </div>
+                    {i === 0 && otherOpen && (
+                      <input
+                        id="other-size"
+                        className="fld"
+                        value={other}
+                        onChange={(e) => setOther(e.target.value)}
+                        maxLength={60}
+                        autoFocus
+                        autoComplete="off"
+                        aria-label={t("The size you need", "आपको जो साइज़ चाहिए")}
+                        placeholder={t("The size you need", "आपको जो साइज़ चाहिए")}
+                      />
+                    )}
+                  </fieldset>
+                ))}
+                {groups.length === 0 && (
+                  <div>
+                    <label htmlFor="other-size">{t("Which size?", "कौन सा साइज़?")}</label>
+                    <input
+                      id="other-size"
+                      className="fld"
+                      value={other}
+                      onChange={(e) => setOther(e.target.value)}
+                      maxLength={60}
+                      autoComplete="off"
+                      placeholder={t("Leave empty if you are not sure", "पक्का न हो तो खाली छोड़ दीजिए")}
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="ask-amount">{t("How much?", "कितना चाहिए?")}</label>
+                  <div className="qty">
+                    <input
+                      id="ask-amount"
+                      className="fld"
+                      inputMode="decimal"
+                      autoComplete="off"
+                      maxLength={8}
+                      value={amount}
+                      onChange={(e) => setAmount(e.target.value.replace(/[^\d.,]/g, ""))}
+                      placeholder={t("e.g. 50", "जैसे 50")}
+                    />
+                    {units.length > 1 ? (
+                      <select className="fld" aria-label={t("Unit", "इकाई")} value={unit} onChange={(e) => setUnit(e.target.value as QtyUnit)}>
+                        {units.map((u) => (
+                          <option key={u} value={u}>
+                            {hi ? UNIT_WORDS[u].hi : UNIT_WORDS[u].many}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span>{hi ? UNIT_WORDS[unit].hi : UNIT_WORDS[unit].many}</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="card-go">
+                  <div className="acts" ref={acts}>
+                    <a
+                      href={getWhatsAppLink(site.whatsapp, message)}
+                      onClick={() => trackWhatsAppClick(`product_${product.slug}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-main"
+                    >
+                      <MessageCircle className="h-5 w-5" aria-hidden />
+                      <T en="Ask on WhatsApp" hi="व्हाट्सएप पर पूछें" />
+                      <span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>
+                    </a>
+                    <Link href={quoteHrefFor(enquiry)} className="btn">
+                      <T en="Request a call back" hi="कॉल बैक माँगें" />
+                    </Link>
+                  </div>
+                  <p className="msg">
+                    <span>{t("Your message", "आपका मैसेज")}</span>
+                    {message}
+                  </p>
+                  <div className="card-call">
+                    <ShopStatus />
+                    <a href={telHref(site.phone)} onClick={() => trackCallClick(`product_${product.slug}`)} className="link">
+                      {t("Call", "कॉल करें")} {site.phone.replace("+91 ", "")}
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          {localNote && <div className="mt-4">{localNote}</div>}
-
-          {moreRows.length > 0 && (
-            <>
-              <h2 className="mt-8 font-display text-2xl font-extrabold uppercase leading-none text-foreground">
-                <T en="Full specifications" hi="पूरे स्पेसिफ़िकेशन" />
-              </h2>
-              <SheetRows rows={moreRows} label={rowLabel} value={rowValue} />
-            </>
-          )}
-
-          {hasBrandVariants && (
-            <ProductBrandComparison
-              variants={product.brandVariants!}
-              selectedBrandId={selectedBrandId}
-              L={L}
-              Lj={Lj}
-              className="mt-8"
-            />
-          )}
-
-          {afterSpecs}
-
-          {displayUseCases && displayUseCases.length > 0 && (
-            <>
-              <h2 className="mt-8 font-display text-2xl font-extrabold uppercase leading-none text-foreground">
-                <T en="Common uses" hi="कहाँ लगता है" />
-              </h2>
-              <ul className="mt-3 border-t border-border">
-                {displayUseCases.map((u) => (
-                  <li key={u} className="border-b border-border py-2.5 text-foreground">
-                    {L(u)}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          {displayNotes && (
-            <p className="mt-6 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-foreground/85">
-              {trimRepeatedPacking(L(displayNotes), packShown)}
-            </p>
-          )}
-
-          <LookingForMoreSection variant="product" className="mt-8" />
         </div>
-      </div>
+      </section>
+
+      <section className="surface-light pd-specs" aria-labelledby="spec-heading">
+        <div className="page-container pd-cols">
+          <div>
+            <h2 id="spec-heading">
+              <T en="Specifications" hi="स्पेसिफ़िकेशन" />
+            </h2>
+            {brandName && <p className="pd-for">{brandName}</p>}
+            {rows.length > 0 && (
+              <dl className="sheet">
+                {rows.map((r) => (
+                  <div key={r.key}>
+                    <dt>{label(r)}</dt>
+                    <dd>{value(r)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {(unknown.length > 0 || nothingOnFile) && (
+              <p className="pd-gap" data-spec-gap>
+                {nothingOnFile && unknown.length === 0 ? (
+                  <T
+                    en="Size and pack details for this item are confirmed when you ask for the rate. Tell us the size and quantity you need."
+                    hi="इस आइटम का साइज़ और पैक रेट पूछते समय पक्का किया जाता है। अपनी ज़रूरत का साइज़ और मात्रा बताइए।"
+                  />
+                ) : (
+                  <>
+                    <T en="Confirmed when you ask for the rate: " hi="रेट पूछते समय पक्का किया जाता है: " />
+                    {unknown.map(label).join(", ")}.
+                  </>
+                )}
+              </p>
+            )}
+          </div>
+
+          <div className="pd-side">
+            {useCases && useCases.length > 0 && (
+              <>
+                <h2>
+                  <T en="Used for" hi="कहाँ लगता है" />
+                </h2>
+                <ul>
+                  {useCases.map((u) => (
+                    <li key={u}>{L(u)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {isCutToSize(product) && <p>{t("We cut this to size at our Indore counter.", "इंदौर के अपने काउंटर पर हम इसे नाप से काट देते हैं।")}</p>}
+            {notes && <p>{trimRepeatedPacking(L(notes), packShown)}</p>}
+            {localNote}
+          </div>
+        </div>
+
+        {calculator && <div className="page-container pd-more empty:hidden">{calculator}</div>}
+        {(product.brandVariants?.length ?? 0) > 1 && (
+          <div className="page-container pd-more">
+            <h2>
+              <T en="Compare the brands" hi="ब्रांड की तुलना" />
+            </h2>
+            <ProductBrandComparison variants={product.brandVariants!} selectedBrandId={brandId} L={L} Lj={Lj} />
+          </div>
+        )}
+        {afterSpecs && <div className="page-container pd-more">{afterSpecs}</div>}
+      </section>
     </>
   );
 }

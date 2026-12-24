@@ -25,7 +25,7 @@ export function BrandVideo() {
         type="button"
         onClick={toggle}
         aria-label={playing ? t("Pause video", "वीडियो रोकें") : t("Play video: chain link fencing walkthrough", "वीडियो चलाएँ: चेन लिंक फेंसिंग की झलक")}
-        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-sm bg-[#0b121a] ring-1 ring-border"
+        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[5px] bg-[#1b252c]"
       >
         <video
           ref={ref}
@@ -46,14 +46,14 @@ export function BrandVideo() {
           className={"absolute inset-0 flex items-center justify-center bg-black/25 transition-opacity " + (playing ? "opacity-0 group-hover:opacity-100" : "")}
           aria-hidden="true"
         >
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <Play className="ml-1 h-7 w-7" />
           </span>
         </span>
       </button>
-      <figcaption className="mt-3 text-sm text-muted-foreground">
+      <figcaption className="mt-3 text-[#c3ced4]">
         {t("Chain link fencing, walked through at our shop. Tap to play with sound.", "हमारी दुकान पर चेन लिंक फेंसिंग की झलक। आवाज़ के साथ चलाने के लिए टैप कीजिए।")}{" "}
-        <Link href="/videos/chainlink-walkthrough" className="inline-flex min-h-[44px] items-center font-semibold text-foreground underline underline-offset-4 hover:text-primary">
+        <Link href="/videos/chainlink-walkthrough" className="inline-flex min-h-[44px] items-center link !text-white">
           {t("Video page", "वीडियो पेज")}
         </Link>
       </figcaption>

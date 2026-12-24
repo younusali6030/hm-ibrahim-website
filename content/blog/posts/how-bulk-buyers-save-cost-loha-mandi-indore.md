@@ -4,12 +4,12 @@ description: "How bulk buyers in Loha Mandi and Siyaganj, Indore, get better rat
 date: "2025-02-11"
 updated: "2026-10-11"
 category: "Buying guide"
-image: "/blog/bulk-1.webp"
-imageAlt: "Material being unloaded from a goods vehicle in Loha Mandi"
-image2: "/blog/bulk-2.webp"
-image2Alt: "Porter carrying a boxed load through Siyaganj market"
-image3: "/blog/bulk-3.webp"
-image3Alt: "Wire and tape being weighed and packed at the counter"
+image: "/blog/guide-bulk-loading.webp"
+imageAlt: "Mesh rolls being tied onto an auto for delivery"
+image2: "/blog/guide-bulk-weldmesh.webp"
+image2Alt: "Welded mesh rolls stacked in quantity"
+image3: "/blog/guide-bulk-counter.webp"
+image3Alt: "Customers at the HM Ibrahim counter in Siyaganj"
 ---
 Bulk buyers of steel, wire, mesh, and hardware in Loha Mandi, Siyaganj, and New Siyaganj may be able to get better rates and smoother supply. This guide outlines practical ways to plan orders when buying in volume from Indore's iron and hardware market. What we ourselves offer is stated separately below.
 

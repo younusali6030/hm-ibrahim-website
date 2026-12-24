@@ -12,27 +12,24 @@ import { getPostBySlug } from "@/content/blog/posts";
 import { CategoryGuide } from "@/components/catalog/CategoryGuide";
 import { localPageForProductSlug, getIndorePage } from "@/content/indorePages";
 import { indorePagesHi } from "@/content/hi/indore";
-import { localize, tr } from "@/lib/localize";
+import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 import { pageUrl } from "@/lib/seo";
 
-import { PageHero, btnMain, btnGhostDark } from "@/components/site/PageHero";
+import { PageHero } from "@/components/site/PageHero";
+import { Seam } from "@/components/site/Seam";
+import { Faqs } from "@/components/site/Faqs";
 import { ReviewsList } from "@/components/trust/ReviewsList";
 import { ClosingBand } from "@/components/site/ClosingBand";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import type { FAQ } from "@/content/faqs";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ProductTile } from "@/components/catalog/ProductTile";
+import { tileFor } from "@/components/catalog/tile";
+import { RANGE_TILES } from "@/components/home/rangeTiles";
 import { getWhatsAppLink } from "@/lib/utils";
-import { GaugeRule } from "@/components/motif/Motif";
-import { LedgerRow } from "@/components/catalog/LedgerRow";
-import { sizeTag, tataFlag } from "@/components/catalog/ledger";
 import { T } from "@/lib/i18n";
+import { MessageCircle } from "lucide-react";
 
 type Props = { params: Promise<{ lang: string; category: string }> };
 
@@ -171,7 +168,7 @@ export default async function CategoryPage(props: Props) {
   const faqSchema = getCategoryFaqSchema(shownFaqs);
   const itemListSchema = getCategoryItemListSchema(category, lang);
 
-  const heroImg = category.products[0]?.images?.[0] ?? category.image;
+  const heroImg = RANGE_TILES.find((r) => r.slug === category.slug)?.src ?? category.image;
 
   // Guides that the category's products already point to, most-shared first. Missing posts are skipped.
   const guideCount = new Map<string, number>();
@@ -199,127 +196,70 @@ export default async function CategoryPage(props: Props) {
       <SeoJsonLd data={[itemListSchema, ...(faqSchema ? [faqSchema] : [])]} lang={lang} />
 
       <PageHero
-        eyebrow={
-          <>
-            <Link href="/products" className="inline-flex min-h-[24px] items-center hover:text-white"><T en="Products" hi="उत्पाद" /></Link> / {category.name}
-          </>
-        }
+        crumbs={breadcrumbItems}
+        lang={lang}
         title={hi ? `${category.name}, इंदौर` : `${category.name} in Indore`}
+        long={category.name.length > 16}
         lede={
           hi
-            ? `${category.description} सियागंज की दुकान पर, इंदौर, देवास, उज्जैन, महू और पीथमपुर के रिटेल और थोक खरीदारों के लिए।`
-            : `${category.description} Stocked at our Siyaganj shop for retail and wholesale buyers across Indore, Dewas, Ujjain, Mhow and Pithampur.`
+            ? `${category.description} हमारी इंदौर की दुकान पर, यहाँ के और देवास, उज्जैन, महू और पीथमपुर के रिटेल और थोक खरीदारों के लिए।`
+            : `${category.description} Stocked at our Indore shop for retail and wholesale buyers here and in Dewas, Ujjain, Mhow and Pithampur.`
         }
-        compact
-        image={heroImg ? { src: heroImg, alt: hi ? `${category.name}, एच एम इब्राहिम एंड कंपनी, सियागंज, इंदौर` : `${category.name} at HM Ibrahim & Co, Siyaganj, Indore` } : undefined}
+        photo={heroImg ? { src: heroImg, alt: hi ? `${category.name}, एच एम इब्राहिम एंड कंपनी, सियागंज, इंदौर` : `${category.name} at HM Ibrahim & Co, Siyaganj, Indore` } : undefined}
       >
-        <Link href={`/contact?category=${category.slug}`} className={btnMain}><T en={`Ask for rate: ${category.name}`} hi={`रेट पूछें: ${category.name}`} /></Link>
+        <Link href={`/contact?category=${category.slug}`} className="btn btn-main">
+          <T en="Ask for the rate" hi="रेट पूछें" />
+          <span className="sr-only">: {category.name}</span>
+        </Link>
         <a
           href={getWhatsAppLink(site.whatsapp, hi ? `नमस्ते, मुझे ${category.name} में रुचि है। कृपया भाव और उपलब्धता बताइए।` : `Hi, I'm interested in ${category.name}. Please share price and availability.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className={btnGhostDark}
+          className="btn"
         >
+          <MessageCircle className="h-5 w-5" aria-hidden />
           <T en="WhatsApp us" hi="व्हाट्सएप करें" />
         </a>
       </PageHero>
 
-      <section className="pb-10 pt-6 md:pb-14 md:pt-10" aria-labelledby="products-heading">
-        <div className="page-container lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-          {/* Jump list: desktop only. On a phone the ledger itself is short enough to scroll. */}
-          <nav aria-label={hi ? `${category.name} सूची` : `${category.name} index`} className="hidden lg:block">
-            <div className="sticky top-24">
-              <p className="font-mono-brand text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                <T en="Jump to" hi="सीधे जाएँ" />
-              </p>
-              <ol className="mt-3 border-t border-border">
-                {category.products.map((p, i) => (
-                  <li key={p.slug} className="border-b border-border">
-                    <a
-                      href={`#p-${p.slug}`}
-                      className="flex min-h-[44px] items-center gap-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <span className="font-mono-brand text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                      {p.name}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </nav>
-
-          <div className="min-w-0">
-            <GaugeRule tone="primary" label={`${category.products.length}`} />
-            <h2 id="products-heading" className="mt-2 text-foreground">
-              {hi ? `${category.name} में ${category.products.length} आइटम` : `${category.products.length} products in ${category.name}`}
-            </h2>
-            <ul className="mt-3 border-t border-border">
-              {category.products.map((product, i) => (
-                <LedgerRow
-                  key={product.slug}
-                  index={i}
-                  anchor
-                  item={{
-                    slug: product.slug,
-                    name: product.name,
-                    shortDesc: product.shortDesc,
-                    image: product.images?.[0] ?? product.image ?? category.image ?? "",
-                    image2: product.images?.[1],
-                    imageAlt: product.imageAlt || product.name,
-                    categorySlug: category.slug,
-                    // Spec labels are matched in English, so build the tag from the English record, then translate it.
-                    tag: sizeTag(categoryEn.products.find((q) => q.slug === product.slug) ?? product, (s) => tr(s, lang)),
-                    tata: tataFlag(product),
-                  }}
-                />
-              ))}
-            </ul>
-            {localPages.length > 0 && (
-              <p className="mt-4 text-sm text-muted-foreground">
-                {hi ? "इंदौर में खरीदने की जानकारी, पिकअप और डिलीवरी: " : "Buying in Indore, with pickup and delivery: "}
-                {localPages.map((p, i) => (
-                  <span key={p.slug}>
-                    {i > 0 && ", "}
-                    <Link
-                      href={`/indore/${p.slug}`}
-                      className="inline-flex min-h-[24px] items-center font-semibold text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
+      <section className="surface-light hm-sec" aria-labelledby="products-heading">
+        <div className="page-container">
+          <h2 id="products-heading" className="h-md mb-7 md:mb-9">
+            {hi ? `${category.name} में ${category.products.length} आइटम` : `${category.products.length} ${category.products.length === 1 ? "product" : "products"} in ${category.name}`}
+          </h2>
+          <ul className="pts">
+            {categoryEn.products.map((p, i) => (
+              <ProductTile key={p.slug} id={`p-${p.slug}`} item={tileFor(p, lang)} eager={i < 2} />
+            ))}
+          </ul>
+          {localPages.length > 0 && (
+            <div className="mt-10 md:mt-14">
+              <h3 className="h-sm">{hi ? "इंदौर में खरीदने की जानकारी, पिकअप और डिलीवरी" : "Buying in Indore, with pickup and delivery"}</h3>
+              <ul className="mt-1 flex flex-wrap gap-x-7">
+                {localPages.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/indore/${p.slug}`} className="link">
                       {p.h1}
                     </Link>
-                  </span>
+                  </li>
                 ))}
-              </p>
-            )}
-          </div>
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
+      <Seam to="dark" />
       <CategoryGuide categoryEn={categoryEn} category={category} lang={lang} guides={guides} />
+      <Seam to="light" />
 
-      <section className="border-t border-border bg-card py-10 md:py-14" aria-labelledby="faq-heading">
-        <div className="page-container grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="min-w-0">
-            <GaugeRule tone="primary" label={hi ? "सवाल" : "Questions"} />
-            <h2 id="faq-heading" className="mt-2 text-foreground"><T en="Before you order" hi="ऑर्डर से पहले" /></h2>
-            <Accordion type="single" collapsible className="mt-3">
-              {shownFaqs.map((faq) => (
-                <AccordionItem key={faq.id} value={faq.id}>
-                  <AccordionTrigger className="text-left text-base">{faq.question}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-          <div className="min-w-0">
-            <ReviewsList lang={lang} max={2} categorySlug={category.slug} title={hi ? "खरीदार क्या कहते हैं" : "What buyers say"} />
-          </div>
-        </div>
-      </section>
+      <Faqs heading={<T en="Before you order" hi="ऑर्डर से पहले" />} faqs={shownFaqs} />
+      <ReviewsList lang={lang} max={3} categorySlug={category.slug} title={hi ? "खरीदार क्या कहते हैं" : "What buyers say"} />
 
       <ClosingBand
         heading={hi ? `${category.name} चाहिए?` : `Need ${category.name.toLowerCase()}?`}
         quoteHref={`/contact?category=${category.slug}`}
-        quoteLabel={<T en="Ask for rate" hi="रेट पूछें" />}
+        quoteLabel={<T en="Ask for the rate" hi="रेट पूछें" />}
       />
     </>
   );

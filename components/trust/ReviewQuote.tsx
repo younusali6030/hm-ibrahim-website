@@ -1,27 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import { flowReview } from "@/lib/reviewText";
 
-/** A verbatim Google review, clamped to a few lines with a toggle so long item lists don't push the page down. */
+/** Above this many characters a review is cut to nine lines with a toggle. Only one review is that long today. */
+const LONG = 400;
+
+/** A Google review in the customer's own words, shown whole. Their line breaks run on (lib/reviewText.ts). */
 export function ReviewQuote({ text, more, less }: { text: string; more: string; less: string }) {
   const [open, setOpen] = useState(false);
-  const long = text.length > 180 || text.split("\n").length > 3;
+  const long = text.length > LONG;
   return (
     <div>
       <blockquote
         lang="en"
         className={
-          "whitespace-pre-line text-[15px] leading-relaxed text-foreground/90 " + (long && !open ? "line-clamp-3" : "")
+          "text-[15px] leading-relaxed text-foreground/90 " + (long && !open ? "line-clamp-[9]" : "")
         }
       >
-        {text}
+        {flowReview(text)}
       </blockquote>
       {long && (
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="mt-1 inline-flex min-h-[36px] items-center text-sm font-semibold text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="mt-1 inline-flex min-h-[44px] items-center text-sm font-semibold text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {open ? less : more}
         </button>

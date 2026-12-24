@@ -4,12 +4,12 @@ description: "A checklist of the steel, mesh, wire and tools contractors usually
 date: "2025-02-07"
 updated: "2026-10-13"
 category: "Buying guide"
-image: "/blog/contractors-1.webp"
-imageAlt: "Bins of nuts, bolts and wire rope clips"
-image2: "/blog/contractors-2.webp"
-image2Alt: "Staff carrying a mesh roll through the shop"
-image3: "/blog/contractors-3.webp"
-image3Alt: "Weighing nails and wire in an orange bowl"
+image: "/blog/guide-tools.webp"
+imageAlt: "Hoes, shovels, crowbars, pickaxes and hammers"
+image2: "/blog/guide-structural.webp"
+image2Alt: "Flats, angles, TMT bars, FRP bars and cover blocks"
+image3: "/blog/guide-ropes.webp"
+image3Alt: "Wire rope drums, coils and clamps"
 ---
 **Quick answer:** Group the list by material: steel sections, TMT and binding wire, mesh and fencing, nails and fasteners, tools and consumables. One list, one counter, one delivery.
 

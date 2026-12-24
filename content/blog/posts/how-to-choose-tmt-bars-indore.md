@@ -4,12 +4,10 @@ description: "How to choose TMT bars in Indore: Fe 500, Fe 550 and Fe 500D grade
 date: "2025-02-04"
 updated: "2026-10-11"
 category: "Structural steel"
-image: "/blog/tmt-choose-2.webp"
-imageAlt: "TMT bar with the rib pattern in close-up"
-image2: "/blog/tmt-choose-1.webp"
-image2Alt: "Steel bars bundled and tied on a table for inspection"
-image3: "/blog/tmt-choose-3.webp"
-image3Alt: "Tied bundles of TMT bar next to wire coils"
+image: "/blog/guide-tmt-goel.webp"
+imageAlt: "Goel TMT bars with the maker's tag on the bundle"
+image2: "/blog/guide-tmt-standing.webp"
+image2Alt: "Rib pattern on TMT bars, side by side"
 ---
 **Quick answer:** For most houses in Indore the engineer specifies Fe 500. Fe 500D is chosen where ductility matters, such as seismic zones. Fe 550 is used where a design needs more strength per bar. Follow the drawing for grade and diameter. 8, 10, 12, 16 and 20 mm are the common sizes.
 

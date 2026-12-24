@@ -69,6 +69,8 @@ const SPECIFIC: Record<string, string[]> = {
   "roofing-nail": ["roof nail", "छत की कील"],
   "sr-hoe-faurdha": ["phawda", "phavda", "fawda", "faurdha", "fauda", "hoe", "फावड़ा", "फौड़ा"],
   "sr-hoe-faurdha-with-handle": ["phawda", "phavda", "fawda", "faurdha", "fauda", "hoe with handle", "फावड़ा", "फौड़ा"],
+  // The owner's own words, 23 Dec 2026: "showel D handle". "Belcha" is the usual Hindi word; owner to confirm it.
+  "shovel-d-handle": ["d handle shovel", "d shovel", "showel", "square shovel", "belcha", "बेलचा"],
   "sr-pickaxe-geti": ["geti", "gaiti", "pickaxe", "pick axe", "गेंती", "गैंती"],
   "sr-crowbar": ["sabbal", "sabal", "saabal", "crow bar", "सब्बल", "सबल"],
   "sr-sledge-hammer": ["ghan", "ghun", "hammer", "घन", "हथौड़ा"],

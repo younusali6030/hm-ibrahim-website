@@ -7,9 +7,9 @@ import { T } from "@/lib/i18n";
 /** Honest stand-in when a product has no photograph yet: a stencil plate, not a fake picture. */
 export function NoPhoto({ name }: { name: string }) {
   return (
-    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[repeating-linear-gradient(135deg,hsl(210_30%_10%)_0_10px,hsl(210_30%_12%)_10px_20px)] text-center">
-      <span className="font-display text-xl font-extrabold uppercase leading-none text-foreground/80">{name}</span>
-      <span className="font-mono-brand text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#26323a] p-3 text-center">
+      <span className="font-display text-xl font-extrabold uppercase leading-none text-white">{name}</span>
+      <span className="text-sm text-white/80">
         <T en="Photo on request" hi="फ़ोटो माँगने पर" />
       </span>
     </span>

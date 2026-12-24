@@ -4,12 +4,12 @@ description: "Welded wire mesh or chain link? How they differ in strength, flexi
 date: "2025-02-03"
 updated: "2026-10-11"
 category: "Fencing"
-image: "/blog/weld-vs-chain-1.webp"
-imageAlt: "Welded wire mesh rolls standing in the stock room"
-image2: "/blog/weld-vs-chain-2.webp"
-image2Alt: "Shop owner seated beside welded mesh rolls"
-image3: "/blog/weld-vs-chain-3.webp"
-image3Alt: "Welded mesh in a rolled cylinder, close view"
+image: "/blog/guide-weldmesh.webp"
+imageAlt: "Welded wire mesh rolls in different heights"
+image2: "/blog/guide-chainlink-cm.webp"
+image2Alt: "Chain link rolls, for comparison"
+image3: "/blog/guide-weld-panels.webp"
+image3Alt: "Square openings of welded mesh, close up"
 ---
 **Quick answer:** Chain link is the usual choice for a boundary fence, because it is flexible, follows the ground and costs less per square metre. Welded mesh is rigid and flat, so it suits panels, partitions, cages and slab reinforcement.
 

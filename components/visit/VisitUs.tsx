@@ -74,7 +74,7 @@ function MapEmbed() {
   const [on, setOn] = useState(false);
   const t = useT();
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border border-border bg-muted lg:aspect-auto lg:min-h-[22rem]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[5px] border border-border bg-muted lg:aspect-auto lg:min-h-[22rem]">
       {on ? (
         <iframe
           title={t("HM Ibrahim & Co on the map, Siyaganj, Indore", "नक्शे पर एच एम इब्राहिम एंड कंपनी, सियागंज, इंदौर")}
@@ -103,14 +103,10 @@ function MapEmbed() {
 }
 
 type Props = {
-  /** strip: one compact band (footer). full: address, hours, actions, optional map (contact page, home). */
-  variant?: "strip" | "full";
   /** Value for data-track on the actions, so analytics knows where the tap came from. */
   source?: string;
-  /** Tap-to-load Google map beside the details (full only). */
+  /** Tap-to-load Google map beside the details. */
   embed?: boolean;
-  /** full only, no map: one compact bordered row (address, landmark, hours, actions) instead of the tall stacked block. */
-  compact?: boolean;
   className?: string;
 };
 
@@ -118,131 +114,20 @@ type Props = {
  * The shop's address as a first-class thing: map pin out to Google Maps, landmark, hours and a live open/closed line.
  * No parking or entry notes are shown because none exist in the repo copy yet (see docs/design/handoff-C.md).
  */
-export function VisitUs({ variant = "full", source = "visit_us", embed = false, compact = false, className }: Props) {
+export function VisitUs({ source = "visit_us", embed = false, className }: Props) {
   const t = useT();
   const { lang } = useLang();
   const a = lang === "hi" ? siteHi.address : site.address;
 
-  if (variant === "strip") {
-    return (
-      <div
-        data-track={source}
-        className={cn("grid gap-5 border-b border-white/15 pb-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10", className)}
-      >
-        <div className="flex items-start gap-3">
-          <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
-          <div className="min-w-0">
-            <p className="font-mono-brand text-xs uppercase tracking-[0.16em] text-white/60">
-              <T en="Visit us" hi="दुकान पर आइए" />
-            </p>
-            <p className="mt-1 text-base font-semibold text-white">
-              {a.line1}, {a.line2}, {a.city} {a.pincode}
-            </p>
-            <p className="mt-0.5 text-[15px] text-white/75">
-              <T en="Landmark: Opposite Tijori Gali" hi="पहचान: तिजोरी गली के सामने" />
-            </p>
-            <ShopStatus tone="dark" className="mt-2" />
-          </div>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track={`${source}_map`}
-            aria-label={t("Open in Google Maps (opens in a new tab)", "गूगल मैप्स पर खोलें (नए टैब में)")}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-primary px-5 font-bold text-primary-foreground transition hover:brightness-110"
-          >
-            <MapPin className="h-4 w-4" aria-hidden />
-            <T en="Open in Google Maps" hi="गूगल मैप्स पर खोलें" />
-          </a>
-          <a
-            href={phoneHref}
-            data-track={`${source}_call`}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-white/40 px-5 font-semibold text-white hover:bg-white/10"
-          >
-            <Phone className="h-4 w-4" aria-hidden />
-            <T en="Call the shop" hi="दुकान पर कॉल करें" />
-          </a>
-        </div>
-      </div>
-    );
-  }
-
-  if (compact && !embed) {
-    return (
-      <div
-        data-track={source}
-        className={cn(
-          "grid gap-5 rounded-[14px] border border-border bg-card p-5 md:p-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-8",
-          className
-        )}
-      >
-        <div>
-          <p className="font-mono-brand text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-            <T en="Visit the shop" hi="दुकान पर आइए" />
-          </p>
-          <h2 className="mt-1 text-2xl text-foreground md:text-3xl">
-            <T en="Find us on Siyaganj Main Road" hi="सियागंज मेन रोड पर आइए" />
-          </h2>
-          <p className="mt-2 text-[15px] text-muted-foreground">
-            {a.line1}, {a.line2}, {a.city}, {a.state} {a.pincode}
-          </p>
-        </div>
-        <div className="text-[15px]">
-          <p className="text-sm font-semibold text-foreground">
-            <T en="Landmark" hi="पहचान" />
-          </p>
-          <p className="mt-1 text-muted-foreground">
-            <T en="Opposite Tijori Gali. Ask for HM Ibrahim & Co." hi="तिजोरी गली के सामने। एच एम इब्राहिम एंड कंपनी पूछ लीजिए।" />
-          </p>
-        </div>
-        <div className="text-[15px]">
-          <p className="text-sm font-semibold text-foreground">
-            <T en="Hours" hi="समय" />
-          </p>
-          <p className="mt-1 text-muted-foreground">
-            <T en="Mon to Sat, 10 am to 8 pm. Sunday closed." hi="सोम से शनि, सुबह 10 से रात 8 बजे। रविवार बंद।" />
-          </p>
-          <ShopStatus className="mt-1" />
-        </div>
-        <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track={`${source}_map`}
-            aria-label={t("Open in Google Maps (opens in a new tab)", "गूगल मैप्स पर खोलें (नए टैब में)")}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-primary px-5 font-bold text-primary-foreground transition hover:brightness-110"
-          >
-            <MapPin className="h-4 w-4" aria-hidden />
-            <T en="Open in Google Maps" hi="गूगल मैप्स पर खोलें" />
-          </a>
-          <a
-            href={phoneHref}
-            data-track={`${source}_call`}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-input bg-card px-5 font-semibold text-foreground hover:border-foreground/50"
-          >
-            <Phone className="h-4 w-4" aria-hidden />
-            <T en="Call before you come" hi="आने से पहले कॉल करें" />
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div data-track={source} className={cn("grid gap-6 lg:gap-12", embed && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]", className)}>
       <div>
-        <p className="font-mono-brand text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-          <T en="Visit the shop" hi="दुकान पर आइए" />
-        </p>
-        <h2 className="mt-2 text-foreground">
+        <h2 className="text-balance text-foreground">
           <T en="Find us on Siyaganj Main Road" hi="सियागंज मेन रोड पर आइए" />
         </h2>
         <dl className="mt-4 space-y-3 text-base md:mt-7 md:space-y-5">
           <div>
-            <dt className="text-sm font-semibold text-foreground">
+            <dt className="font-bold text-foreground">
               <T en="Address" hi="पता" />
             </dt>
             <dd className="mt-1 text-muted-foreground">
@@ -250,7 +135,7 @@ export function VisitUs({ variant = "full", source = "visit_us", embed = false, 
             </dd>
           </div>
           <div>
-            <dt className="text-sm font-semibold text-foreground">
+            <dt className="font-bold text-foreground">
               <T en="Landmark" hi="पहचान" />
             </dt>
             <dd className="mt-1 text-muted-foreground">
@@ -258,7 +143,7 @@ export function VisitUs({ variant = "full", source = "visit_us", embed = false, 
             </dd>
           </div>
           <div>
-            <dt className="text-sm font-semibold text-foreground">
+            <dt className="font-bold text-foreground">
               <T en="Hours" hi="समय" />
             </dt>
             <dd className="mt-1 text-muted-foreground">
@@ -274,7 +159,7 @@ export function VisitUs({ variant = "full", source = "visit_us", embed = false, 
             rel="noopener noreferrer"
             data-track={`${source}_map`}
             aria-label={t("Open in Google Maps (opens in a new tab)", "गूगल मैप्स पर खोलें (नए टैब में)")}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-primary px-6 font-bold text-primary-foreground transition hover:brightness-110"
+            className="btn btn-main"
           >
             <MapPin className="h-5 w-5" aria-hidden />
             <T en="Open in Google Maps" hi="गूगल मैप्स पर खोलें" />
@@ -282,7 +167,7 @@ export function VisitUs({ variant = "full", source = "visit_us", embed = false, 
           <a
             href={phoneHref}
             data-track={`${source}_call`}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-input bg-card px-6 font-semibold text-foreground hover:border-foreground/50"
+            className="btn"
           >
             <Phone className="h-5 w-5" aria-hidden />
             <T en="Call before you come" hi="आने से पहले कॉल करें" />

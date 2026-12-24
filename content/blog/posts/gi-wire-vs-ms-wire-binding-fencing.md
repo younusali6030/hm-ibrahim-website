@@ -4,12 +4,12 @@ description: "GI wire or MS wire? Which to use for rebar binding and which for f
 date: "2025-02-06"
 updated: "2026-10-11"
 category: "Wire"
-image: "/blog/giwire-1.webp"
-imageAlt: "Coils of annealed binding wire stacked to the ceiling"
-image2: "/blog/giwire-2.webp"
-image2Alt: "Large coil of black wire up close"
-image3: "/blog/giwire-3.webp"
-image3Alt: "Tata Wiron coils in yellow packing next to loose black wire"
+image: "/blog/guide-wires.webp"
+imageAlt: "GI wire, black binding wire, Tata Wiron coils and wire rope"
+image2: "/blog/guide-giwire.webp"
+image2Alt: "GI wire coils with a bright zinc finish"
+image3: "/blog/guide-binding.webp"
+image3Alt: "Black MS binding wire coils and Tata Wiron coils in yellow packing"
 ---
 **Quick answer:** Use GI (galvanised) wire outdoors and for fencing. Use black annealed binding wire (kala taar) to tie rebar. MS wire costs less, but it rusts if it stays wet.
 

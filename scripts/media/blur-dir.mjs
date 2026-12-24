@@ -1,4 +1,4 @@
-// Usage: node scripts/media/blur-dir.mjs   -> content/media/blur.json (products) and blur-blog.json (blog)
+// Usage: node scripts/media/blur-dir.mjs [blog]   -> content/media/blur.json (products) and blur-blog.json (blog)
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,8 +8,12 @@ const jobs = [
   { dirs: ["products", "products/v2"], out: "content/media/blur.json" },
   { dirs: ["blog"], out: "content/media/blur-blog.json" },
 ];
+const only = process.argv[2];
 for (const { dirs, out } of jobs) {
-  const map = {};
+  if (only && !dirs.includes(only)) continue;
+  // Keep entries made by the other scripts (such as products/front); only the listed folders are refreshed.
+  const outFile = path.join(root, out);
+  const map = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : {};
   for (const d of dirs) {
     const abs = path.join(root, "public", d);
     for (const f of fs.readdirSync(abs)) {

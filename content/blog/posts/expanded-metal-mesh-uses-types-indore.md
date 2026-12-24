@@ -4,14 +4,14 @@ description: "Expanded metal mesh is cut and stretched from a single steel sheet
 date: "2026-09-12"
 updated: "2026-09-12"
 category: "Mesh and nets"
-video: "/videos/expanded-mesh-closeup.mp4"
-videoCaption: "Expanded metal mesh at our counter."
-image: "/blog/expanded-1.webp"
-imageAlt: "Shop owner showing rolls of expanded metal mesh"
+image: "/blog/guide-expanded.webp"
+imageAlt: "Expanded metal mesh in rolls and flat sheets"
 image2: "/blog/expanded-2.webp"
 image2Alt: "Diamond pattern of expanded metal mesh up close"
-image3: "/blog/expanded-3.webp"
-image3Alt: "Expanded mesh roll standing in the stock room"
+image3: "/blog/expanded-1.webp"
+image3Alt: "Shoeb showing rolls of expanded metal mesh"
+video: "/videos/expanded-mesh-closeup.mp4"
+videoCaption: "Expanded metal mesh at our counter."
 ---
 
 Expanded metal mesh is a strange product. It looks woven but is not. It is not welded either. It is made from a single sheet of steel that is slit and stretched, so the metal opens into a diamond pattern without a single join.

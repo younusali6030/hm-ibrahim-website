@@ -4,12 +4,12 @@ description: "When to use pigeon spikes and when to use netting, how to fix each
 date: "2025-02-10"
 updated: "2026-10-11"
 category: "Safety and nets"
-image: "/blog/pigeon-spikes-1.webp"
-imageAlt: "Black pigeon spike strip"
-image2: "/blog/pigeon-spikes-2.webp"
-image2Alt: "Bird spikes shown beside pigeon net rolls"
-image3: "/blog/pigeon-spikes-3.webp"
-image3Alt: "Pigeon spike strip, white"
+image: "/blog/guide-spikes.webp"
+imageAlt: "Clear, white and black bird spike strips"
+image2: "/blog/guide-spikes-white.webp"
+image2Alt: "White bird spike strip, close up"
+image3: "/blog/guide-nets-spikes.webp"
+image3Alt: "Nets and bird spikes shown together"
 ---
 **Quick answer:** Use spikes on ledges, parapets and beams. Use net for open spaces such as balconies and shafts. Fix the net taut on a wire or rope frame with no gaps.
 

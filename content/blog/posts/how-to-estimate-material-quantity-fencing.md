@@ -1,19 +1,27 @@
 ---
 title: "How to Estimate Material Quantity for Fencing Projects"
-description: "How to work out the chain link, barbed wire, posts and binding wire a fence needs, with a worked example for a 100 m x 100 m plot."
+description: "How to work out the chain link, barbed wire, posts and binding wire a fence needs, with a calculator and a worked example for a 100 m x 100 m plot."
 date: "2025-02-08"
-updated: "2026-10-11"
+updated: "2026-12-23"
 category: "Fencing"
-image: "/blog/fence-estimate-1.webp"
-imageAlt: "Cutting welded wire mesh with bolt cutters"
-image2: "/blog/fence-estimate-2.webp"
-image2Alt: "Measuring a mesh roll with a tape on the ground"
-image3: "/blog/fence-estimate-3.webp"
-image3Alt: "Rolled welded mesh cylinder on a Siyaganj street"
+image: "/blog/guide-chainlink-border.webp"
+imageAlt: "Border chain link rolls in stock"
+image2At: 2
+image3At: 4
+image2: "/blog/fence-estimate-3.webp"
+image2Alt: "Welded mesh being rolled up on a Siyaganj street"
+image3: "/blog/guide-mesh-cutting.webp"
+image3Alt: "Cutting welded mesh with a bolt cutter"
 ---
 **Quick answer:** Measure the perimeter. Mesh length is the perimeter plus 5 to 10 per cent. Posts go about every 2.5 to 3 m, plus extras at corners and gates. Barbed wire length is the perimeter times the number of strands. Budget 1 to 2 kg of binding wire per 10 m of fence.
 
 Estimating fencing material correctly helps you budget and order the right quantity from the shop. This guide covers chain link, barbed wire, posts, and GI pipe so you can plan your fencing project in Indore, Dewas, Pithampur, or Ujjain.
+
+## Fencing material calculator
+
+Type the length and width of your plot. The calculator uses the same steps as this guide and gives the chain link rolls, barbed wire and posts to ask for.
+
+<!-- fence-calculator -->
 
 ## Step 1: Measure the Perimeter
 

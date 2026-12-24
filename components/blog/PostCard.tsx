@@ -1,9 +1,12 @@
 import Link from "@/components/LocaleLink";
 import NextLink from "next/link";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { BlogPost } from "@/content/blog/posts";
 import type { Lang } from "@/lib/locale";
 import { blogBlur } from "@/lib/media-blog";
+import "@/components/site/site.css";
+import "./article.css";
 
 export function formatDate(iso: string, lang: Lang = "en") {
   if (!iso) return "";
@@ -13,50 +16,54 @@ export function formatDate(iso: string, lang: Lang = "en") {
 
 export type PostCardData = Pick<BlogPost, "slug" | "title" | "description" | "date" | "image" | "imageAlt" | "imagePosition" | "category" | "readingMinutes" | "lang">;
 
-export function PostCard({ post, priority = false, lang = "en" }: { post: PostCardData; priority?: boolean; lang?: Lang }) {
+type Props = { post: PostCardData; lang?: Lang; /** The newest guide, set large. */ lead?: boolean };
+
+export function PostCard({ post, lang = "en", lead = false }: Props) {
   // A guide with no Hindi edition links straight to the English page and says so, instead of a Hindi URL with English text.
   const englishOnly = lang === "hi" && post.lang !== "hi";
-  const inner = (
-    <>
-      <span className="relative block aspect-square w-28 shrink-0 overflow-hidden bg-secondary sm:aspect-[16/10] sm:w-auto">
+  const H = lead ? "h2" : "h3";
+  const link = (children: ReactNode) =>
+    englishOnly ? (
+      <NextLink href={`/blog/${post.slug}`} hrefLang="en">
+        {children}
+      </NextLink>
+    ) : (
+      <Link href={`/blog/${post.slug}`}>{children}</Link>
+    );
+  const minutes = lang === "hi" ? `${post.readingMinutes} मिनट में पढ़ें` : `${post.readingMinutes} min read`;
+  return (
+    <article className={"gcard" + (lead ? " gcard-lead" : "")}>
+      <div className="tile">
         {post.image && (
           <Image
             src={post.image}
-            alt={post.imageAlt || post.title}
+            alt=""
             fill
-            priority={priority}
+            priority={lead}
             {...(blogBlur(post.image) ? { placeholder: "blur" as const, blurDataURL: blogBlur(post.image) } : {})}
-            sizes="(max-width:640px) 112px, (max-width:1024px) 50vw, 33vw"
-            className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:[transform:perspective(1000px)_rotateX(1deg)_rotateY(-2deg)_scale(1.06)]"
+            sizes={lead ? "(min-width: 900px) 700px, 100vw" : "(min-width: 1000px) 400px, (min-width: 640px) 48vw, 132px"}
             style={{ objectPosition: post.imagePosition || "50% 50%" }}
           />
         )}
-        <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" aria-hidden="true" />
-        {post.category && (
-          <span className="absolute left-3 top-3 hidden rounded-[6px] bg-[#070d14]/85 px-2.5 py-1 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-white sm:block">{post.category}</span>
+      </div>
+      <div>
+        <H lang={post.lang !== lang ? post.lang : undefined}>{link(post.title)}</H>
+        {post.description && (
+          <p className={lead ? undefined : "gcard-d"} lang={post.lang !== lang ? post.lang : undefined}>
+            {post.description}
+          </p>
         )}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:justify-start sm:p-5">
-        <span lang={post.lang !== lang ? post.lang : undefined} className="font-display text-xl font-extrabold uppercase leading-[1.05] text-foreground sm:text-[1.7rem] sm:leading-[1.02]">{post.title}</span>
-        {post.description && <span className="mt-3 line-clamp-3 text-[0.95rem] text-muted-foreground max-sm:hidden">{post.description}</span>}
-        <span className="mt-1 flex items-center justify-between font-mono-brand sm:mt-auto sm:pt-4 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          <span>{lang === "hi" ? `${post.readingMinutes} मिनट में पढ़ें` : `${post.readingMinutes} min read`}</span>
-          <span className="text-foreground underline decoration-primary underline-offset-4">
-            {englishOnly ? "अंग्रेज़ी में उपलब्ध" : lang === "hi" ? "पढ़ें" : "Read"}
-          </span>
-        </span>
-      </span>
-    </>
-  );
-  const cls =
-    "group flex h-full overflow-hidden rounded-[14px] border border-border bg-card transition-colors hover:border-foreground/40 sm:flex-col";
-  return englishOnly ? (
-    <NextLink href={`/blog/${post.slug}`} hrefLang="en" className={cls}>
-      {inner}
-    </NextLink>
-  ) : (
-    <Link href={`/blog/${post.slug}`} className={cls}>
-      {inner}
-    </Link>
+        <p>
+          {lead && post.date ? (
+            <>
+              <time dateTime={post.date}>{formatDate(post.date, lang)}</time>, {minutes}
+            </>
+          ) : (
+            minutes
+          )}
+          {englishOnly && ", अंग्रेज़ी में"}
+        </p>
+      </div>
+    </article>
   );
 }

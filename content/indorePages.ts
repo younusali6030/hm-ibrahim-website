@@ -273,7 +273,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       "Wire nails and roofing nails",
     ],
     useCases: ["Site work and digging", "Demolition", "Slab and beam shuttering", "Welding and fabrication", "General construction"],
-    productSlugs: ["sr-crowbar", "sr-pickaxe-geti", "sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "sr-sledge-hammer", "santing-shikanja", "concrete-cover-block", "welding-rods", "cutting-discs-grinding-wheels", "fasteners-nails"],
+    productSlugs: ["sr-crowbar", "sr-pickaxe-geti", "sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "shovel-d-handle", "sr-sledge-hammer", "santing-shikanja", "concrete-cover-block", "welding-rods", "cutting-discs-grinding-wheels", "fasteners-nails"],
   },
   "wire-rope": {
     slug: "wire-rope",
@@ -660,6 +660,7 @@ export const localPageForProductSlug: Record<string, IndorePageSlug> = {
   "sr-pickaxe-geti": "construction-hardware",
   "sr-hoe-faurdha": "construction-hardware",
   "sr-hoe-faurdha-with-handle": "construction-hardware",
+  "shovel-d-handle": "construction-hardware",
   "sr-sledge-hammer": "construction-hardware",
   "santing-shikanja": "construction-hardware",
   "jhatka-machine-fencing-wire": "fencing",

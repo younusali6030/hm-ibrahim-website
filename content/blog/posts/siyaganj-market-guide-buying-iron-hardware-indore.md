@@ -4,12 +4,12 @@ description: "Siyaganj and Loha Mandi are Indore's hardware and iron wholesale m
 date: "2026-09-20"
 updated: "2026-11-09"
 category: "Buying guide"
-image: "/blog/siyaganj-1.webp"
-imageAlt: "The HM Ibrahim shopfront in Siyaganj lit at night"
+image: "/blog/guide-shopfront.webp"
+imageAlt: "The HM Ibrahim & Co shop front in Siyaganj"
 image2: "/blog/siyaganj-2.webp"
 image2Alt: "A Siyaganj street early in the morning"
-image3: "/blog/siyaganj-3.webp"
-image3Alt: "Siyaganj lane with shop shutters and goods vehicles"
+image3: "/blog/guide-bulk-counter.webp"
+image3Alt: "Customers at the HM Ibrahim counter"
 ---
 
 If you buy iron and hardware in Indore, sooner or later you end up in Siyaganj. It is crowded, loud and the lanes are narrow. It is also where you find the range, the wholesale rate and the person who can tell you what you actually need.

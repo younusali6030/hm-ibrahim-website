@@ -5,17 +5,17 @@
  * Blog posts use their own frontmatter (updated, else date).
  */
 export const CONTENT_DATES = {
-  home: "2026-10-12",
-  about: "2026-10-12",
-  products: "2026-10-12",
-  services: "2026-10-11",
-  contact: "2026-10-12",
-  brands: "2026-10-12",
-  brandPages: "2026-10-12",
+  home: "2026-12-24",
+  about: "2026-12-24",
+  products: "2026-12-24",
+  services: "2026-12-24",
+  contact: "2026-12-24",
+  brands: "2026-12-24",
+  brandPages: "2026-12-24",
   catalog: "2026-10-12",
-  indore: "2026-10-12",
-  blogIndex: "2026-10-12",
-  categories: "2026-10-12",
+  indore: "2026-12-24",
+  blogIndex: "2026-12-24",
+  categories: "2026-12-24",
   /** Product catalog data (content/products.ts) and SEO copy (content/productSeoContent.ts). */
   product: "2026-10-12",
   privacy: "2026-10-12",

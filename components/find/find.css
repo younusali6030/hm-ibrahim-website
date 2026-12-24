@@ -1,0 +1,149 @@
+.find-back {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 13, 17, 0.72);
+  backdrop-filter: blur(6px);
+}
+.find {
+  position: fixed;
+  z-index: 91;
+  top: min(12vh, 110px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(720px, calc(100vw - 32px));
+  max-height: min(680px, 78vh);
+  display: flex;
+  flex-direction: column;
+  border-top: 6px solid hsl(var(--primary));
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.7);
+}
+.find:focus {
+  outline: none;
+}
+.find-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px 0 20px;
+  background: #fff;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.find-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 68px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 1.35rem;
+}
+.find-bar input::placeholder {
+  color: #5a6770;
+  opacity: 1;
+}
+.find-x {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.find-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+}
+.find-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 10px 12px;
+}
+.find-words button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 5px;
+  background: #fff;
+  font-weight: 600;
+}
+.find-words button:hover {
+  border-color: hsl(var(--foreground));
+}
+.find-body li a {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 64px;
+  padding: 6px 12px 6px 6px;
+}
+.find-body li a[aria-selected="true"] {
+  background: #fff;
+  box-shadow: inset 5px 0 0 hsl(var(--primary));
+  padding-left: 14px;
+}
+.find-pic {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  background: hsl(var(--secondary));
+}
+.find-pic img {
+  width: 64px;
+  height: 52px;
+  object-fit: cover;
+}
+.find-name b,
+.find-name span {
+  display: block;
+  line-height: 1.3;
+}
+.find-name span {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+}
+.find-rate {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+.find-none {
+  padding: 18px 14px 24px;
+}
+.find-none p {
+  margin-bottom: 16px;
+}
+.find-foot {
+  padding: 10px 20px;
+  border-top: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .find {
+    inset: 0;
+    translate: none;
+    width: auto;
+    max-height: none;
+  }
+  .find-bar input {
+    height: 60px;
+    font-size: 1.15rem;
+  }
+  .find-body {
+    flex: 1;
+    padding-bottom: calc(10px + var(--kb, 0px));
+  }
+  .find-rate {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .find-rate span {
+    display: block;
+  }
+  .find-rate span + span {
+    font-weight: 400;
+    color: hsl(var(--muted-foreground));
+  }
+}

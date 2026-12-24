@@ -4,12 +4,12 @@ description: "How to store steel sections, TMT bars, wire and mesh so they do no
 date: "2025-02-12"
 updated: "2026-10-11"
 category: "Warehouse"
-image: "/blog/storing-1.webp"
-imageAlt: "Wire mesh rolls racked on high shelves in the Siyaganj godown"
-image2: "/blog/storing-2.webp"
-image2Alt: "Chain link rolls stored upright near the shop entrance"
-image3: "/blog/storing-3.webp"
-image3Alt: "Expanded mesh rolls laid out for stock checking"
+image: "/blog/guide-store-coated.webp"
+imageAlt: "Black coated mesh sorted and stacked in the store room"
+image2: "/blog/guide-store-mesh.webp"
+image2Alt: "Welded mesh rolls standing upright, sorted by height"
+image3: "/blog/guide-store-hexa.webp"
+image3Alt: "Chicken mesh rolls stacked by type in the godown"
 ---
 **Quick answer:** Keep steel and wire off the ground, under cover, with air moving round the stack. Stack bars flat on level bearers and keep coils on pallets. Check the bottom of a stack first, because that is where rust starts.
 

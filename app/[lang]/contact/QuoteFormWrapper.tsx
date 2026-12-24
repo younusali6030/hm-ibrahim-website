@@ -8,7 +8,7 @@ export function QuoteFormWrapper({ tx }: { tx?: Record<string, string> }) {
   return (
     <Suspense
       fallback={
-        <div className="mt-8 min-h-[24rem] text-muted-foreground" role="status">
+        <div className="min-h-[36rem]" role="status">
           <T en="Loading the form…" hi="फ़ॉर्म खुल रहा है…" />
         </div>
       }

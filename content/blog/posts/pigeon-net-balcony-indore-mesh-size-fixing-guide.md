@@ -2,16 +2,14 @@
 title: "Pigeon Net for Balconies in Indore: Mesh Size, Thickness and How to Fix It So It Stays"
 description: "Which pigeon net to buy, what mesh size, how thick and how to fix it on a balcony, duct or window. Why bad installation fails and what to do about it."
 date: "2026-09-08"
-updated: "2026-09-08"
+updated: "2026-12-23"
 category: "Safety and nets"
+image: "/blog/guide-pigeon-net.webp"
+imageAlt: "White pigeon net folded and opened out"
+image2: "/blog/guide-pigeon-hand.webp"
+image2Alt: "Hole size of a pigeon net shown against a hand"
 video: "/videos/pigeon-net.mp4"
 videoCaption: "Pigeon net at our Siyaganj counter."
-image: "/blog/pigeon-balcony-1.webp"
-imageAlt: "Pigeon net and bird spikes displayed at the counter"
-image2: "/blog/pigeon-balcony-2.webp"
-image2Alt: "Pigeon net being handled at the shop"
-image3: "/blog/pigeon-balcony-3.webp"
-image3Alt: "Green and orange pigeon net rolls with spike strips"
 ---
 
 Pigeons are not a cosmetic problem. Droppings corrode paint and metal, block drains and carry diseases. A balcony full of pigeons is also a balcony you cannot use.
@@ -43,6 +41,12 @@ For pigeons alone, 1 inch is fine. For sparrows too, go to 0.75 inch.
 ## Thickness
 
 Thickness is quoted as number of strands or in mm or "ply". Thicker strands last longer in sun and resist cutting by beaks and claws. For a balcony that sees full sun, choose a thicker net. Thin nets sag, fray and are chewed through.
+
+## Pigeon net size calculator
+
+Measure the opening and type it here. The calculator adds 6 inches on every side, so the net can be pulled tight.
+
+<!-- net-calculator -->
 
 ## How to fix it
 

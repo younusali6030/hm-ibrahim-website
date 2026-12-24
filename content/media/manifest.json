@@ -2,7 +2,7 @@
  {
   "id": "ms-flats-1",
   "slug": "ms-flats",
-  "src": "angle pati.jpeg",
+  "src": "Product Photos/Clean Product Photos/MS Angle/MS angle bars stacked.jpg",
   "dest": "/products/v2/ms-flats-1",
   "alt": "MS flat bars stacked in long lengths",
   "source": "client media folder (HM pictures)",
@@ -11,7 +11,7 @@
  {
   "id": "ms-flats-2",
   "slug": "ms-flats",
-  "src": "angle.jpeg",
+  "src": "Product Photos/Clean Product Photos/MS Angle/MS angle bars on rack.jpg",
   "dest": "/products/v2/ms-flats-2",
   "alt": "MS flats in bundles at the yard",
   "source": "client media folder (HM pictures)",
@@ -20,7 +20,7 @@
  {
   "id": "ms-channels-1",
   "slug": "ms-channels",
-  "src": "angle pati 2.jpeg",
+  "src": "Product Photos/Raw Product Photos/MS Angle/MS angle bars stacked in godown.jpg",
   "dest": "/products/v2/ms-channels-1",
   "alt": "Structural steel sections stacked in long lengths",
   "source": "client media folder (HM pictures)",
@@ -29,7 +29,7 @@
  {
   "id": "tmt-bars-1",
   "slug": "tmt-bars",
-  "src": "tmt bar-Photoroom.png",
+  "src": "Product Photos/Clean Product Photos/TMT Bar/TMT bars close-up cutout.png",
   "dest": "/products/v2/tmt-bars-1",
   "alt": "TMT bars with ribbed surface in a stack",
   "source": "client media folder (HM pictures)",
@@ -38,7 +38,7 @@
  {
   "id": "tmt-bars-2",
   "slug": "tmt-bars",
-  "src": "tmt bar 2-Photoroom.png",
+  "src": "Product Photos/Clean Product Photos/TMT Bar/Goel TMT bars bundle cutout.png",
   "dest": "/products/v2/tmt-bars-2",
   "alt": "TMT bar coils and bundles with tag",
   "source": "client media folder (HM pictures)",
@@ -47,7 +47,7 @@
  {
   "id": "tmt-bars-3",
   "slug": "tmt-bars",
-  "src": "tmt bar 1.jpg",
+  "src": "Product Photos/Clean Product Photos/TMT Bar/TMT bars standing.jpg",
   "dest": "/products/v2/tmt-bars-3",
   "alt": "Upright TMT bars showing rib pattern",
   "source": "client media folder (HM pictures)",
@@ -56,7 +56,7 @@
  {
   "id": "aluminium-wiremesh-1",
   "slug": "aluminium-wiremesh",
-  "src": "ss fine mesh 1.jpeg",
+  "src": "Product Photos/Clean Product Photos/SS Woven Wire Mesh/Stainless steel fine mesh roll.jpg",
   "dest": "/products/v2/aluminium-wiremesh-1",
   "alt": "Roll of fine woven wire cloth",
   "source": "client media folder (HM pictures)",
@@ -65,7 +65,7 @@
  {
   "id": "aluminium-wiremesh-2",
   "slug": "aluminium-wiremesh",
-  "src": "ss fine mesh.jpeg",
+  "src": "Product Photos/Clean Product Photos/SS Woven Wire Mesh/Stainless steel fine mesh roll 2.jpg",
   "dest": "/products/v2/aluminium-wiremesh-2",
   "alt": "Fine woven wire cloth unrolling off a core",
   "source": "client media folder (HM pictures)",
@@ -74,7 +74,7 @@
  {
   "id": "aluminium-wiremesh-3",
   "slug": "aluminium-wiremesh",
-  "src": "mosquto net-Photoroom.png",
+  "src": "Product Photos/Clean Product Photos/Mosquito Net/Mosquito net rolls cutout.png",
   "dest": "/products/v2/aluminium-wiremesh-3",
   "alt": "Woven wire cloth rolls in three widths",
   "source": "client media folder (HM pictures)",
@@ -83,7 +83,7 @@
  {
   "id": "ms-wiremesh-1",
   "slug": "ms-wiremesh",
-  "src": "welded-wire-mesh.jpg",
+  "src": "Product Photos/Clean Product Photos/Welded Wire Mesh/Welded mesh panels.jpg",
   "dest": "/products/v2/ms-wiremesh-1",
   "alt": "Square-grid welded wire mesh panel",
   "source": "client media folder (HM pictures)",
@@ -92,7 +92,7 @@
  {
   "id": "ms-wiremesh-2",
   "slug": "ms-wiremesh",
-  "src": "unnamed.jpg",
+  "src": "Product Photos/Raw Product Photos/Welded Wire Mesh/Welded mesh rolls in shop.jpg",
   "dest": "/products/v2/ms-wiremesh-2",
   "alt": "Rolls of welded and woven mesh on a shelf",
   "source": "client media folder (HM pictures)",
@@ -101,7 +101,7 @@
  {
   "id": "ms-wire-rope-1",
   "slug": "ms-wire-rope",
-  "src": "ms wire rope 2.jpeg",
+  "src": "Product Photos/Clean Product Photos/Wire Rope/MS wire rope drum close-up.jpg",
   "dest": "/products/v2/ms-wire-rope-1",
   "alt": "Steel wire rope wound on a large drum",
   "source": "client media folder (HM pictures)",
@@ -110,7 +110,7 @@
  {
   "id": "ms-wire-rope-2",
   "slug": "ms-wire-rope",
-  "src": "Ms wire rope.jpeg",
+  "src": "Product Photos/Clean Product Photos/Wire Rope/MS wire rope drum.jpg",
   "dest": "/products/v2/ms-wire-rope-2",
   "alt": "Wire rope on a wooden drum",
   "source": "client media folder (HM pictures)",
@@ -148,7 +148,7 @@
  {
   "id": "chain-link-fencing-stock-1",
   "slug": "chain-link-fencing",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/chain-link-rolls-GI_IMG_7377.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/chain-link-rolls-GI_IMG_7377.jpg",
   "dest": "/products/v2/chain-link-fencing-stock-1",
   "alt": "Rolls of galvanised chain link fencing standing in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -157,7 +157,7 @@
  {
   "id": "chicken-net-stock-1",
   "slug": "chicken-net",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/hexagonal-netting-chicken-mesh-rolls_IMG_7378.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/hexagonal-netting-chicken-mesh-rolls_IMG_7378.jpg",
   "dest": "/products/v2/chicken-net-stock-1",
   "alt": "Rolls of hexagonal wire netting (chicken mesh) in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -166,7 +166,7 @@
  {
   "id": "pvc-coated-weldmesh-stock-1",
   "slug": "pvc-coated-weldmesh",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/welded-mesh-rolls-GI-and-black-PVC_IMG_7369.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/welded-mesh-rolls-GI-and-black-PVC_IMG_7369.jpg",
   "dest": "/products/v2/pvc-coated-weldmesh-stock-1",
   "alt": "Welded mesh rolls, galvanised and black PVC-coated, in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -175,7 +175,7 @@
  {
   "id": "gi-weldmesh-stock-1",
   "slug": "gi-weldmesh",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/welded-mesh-and-hexa-netting-rolls_IMG_7375.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/welded-mesh-and-hexa-netting-rolls_IMG_7375.jpg",
   "dest": "/products/v2/gi-weldmesh-stock-1",
   "alt": "Welded mesh and hexagonal netting rolls in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -184,7 +184,7 @@
  {
   "id": "ms-perforated-sheet-stock-1",
   "slug": "ms-perforated-sheet",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/perforated-sheet-rolls-stock-2_IMG_7368.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/perforated-sheet-rolls-stock-2_IMG_7368.jpg",
   "dest": "/products/v2/ms-perforated-sheet-stock-1",
   "alt": "Perforated sheet rolls in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -193,7 +193,7 @@
  {
   "id": "gi-perforated-sheet-stock-1",
   "slug": "gi-perforated-sheet",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/perforated-sheet-rolls-stock-1_IMG_7367.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/perforated-sheet-rolls-stock-1_IMG_7367.jpg",
   "dest": "/products/v2/gi-perforated-sheet-stock-1",
   "alt": "Perforated sheet rolls of different hole patterns in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -202,7 +202,7 @@
  {
   "id": "sponge-1",
   "slug": "sponge",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/packaged-goods-stacked-colour-packs_IMG_7373.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/packaged-goods-stacked-colour-packs_IMG_7373.jpg",
   "dest": "/products/v2/sponge-1",
   "alt": "Packs of construction sponge stacked in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -211,7 +211,7 @@
  {
   "id": "aluminium-wiremesh-stock-1",
   "slug": "aluminium-wiremesh",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/boxed-nets-stock-godown_IMG_7376.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/boxed-nets-stock-godown_IMG_7376.jpg",
   "dest": "/products/v2/aluminium-wiremesh-stock-1",
   "alt": "Cartons and rolls of aluminium wire mesh in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -220,7 +220,7 @@
  {
   "id": "sr-hoe-faurdha-stock-1",
   "slug": "sr-hoe-faurdha",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/tools-shovels-handles-closer_IMG_7344.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/tools-shovels-handles-closer_IMG_7344.jpg",
   "dest": "/products/v2/sr-hoe-faurdha-stock-1",
   "alt": "Phawda (faurdha) blades and handles lined up in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -229,7 +229,7 @@
  {
   "id": "sr-hoe-faurdha-with-handle-1",
   "slug": "sr-hoe-faurdha-with-handle",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/shovel-close-ZYPLY-top-view_IMG_7351.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/shovel-close-ZYPLY-top-view_IMG_7351.jpg",
   "dest": "/products/v2/sr-hoe-faurdha-with-handle-1",
   "alt": "Phawda with wooden handle, close view of the blade",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -238,7 +238,7 @@
  {
   "id": "sr-hoe-faurdha-with-handle-2",
   "slug": "sr-hoe-faurdha-with-handle",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/shovel-close-red-KW-top-view_IMG_7352.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/shovel-close-red-KW-top-view_IMG_7352.jpg",
   "dest": "/products/v2/sr-hoe-faurdha-with-handle-2",
   "alt": "Red phawda blade with wooden handle among other blades",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
@@ -247,7 +247,7 @@
  {
   "id": "sr-pickaxe-geti-stock-1",
   "slug": "sr-pickaxe-geti",
-  "src": "2026-03 Godown and Shop (added Oct 2026)/_web-ready/pickaxe-and-shovels-top-view_IMG_7353.jpg",
+  "src": "Website Ready Photos (Godown and Shop, Mar 2026)/_web-ready/pickaxe-and-shovels-top-view_IMG_7353.jpg",
   "dest": "/products/v2/sr-pickaxe-geti-stock-1",
   "alt": "Pickaxe (geti) and phawda blades in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",

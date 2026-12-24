@@ -9,9 +9,14 @@ import { buildProductMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
 import { localize, collectStrings } from "@/lib/localize";
 import { inHouseBrands, getBrandById } from "@/content/brands";
+import { ProductCalculator } from "@/components/calc";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 import { ProductSeoContent } from "@/components/ProductSeoContent";
 import { ProductReference } from "@/components/product/ProductReference";
+import { ContextQuoteLinks } from "@/components/product/ContextQuoteLinks";
+import { Seam } from "@/components/site/Seam";
+import { tileFor } from "@/components/catalog/tile";
+import { localNameFor } from "@/content/localNames";
 import { ProductReviewsRail } from "@/components/trust/ProductReviewsRail";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -66,12 +71,11 @@ export default async function ProductDetailPage(props: Props) {
   const images = getProductImages(product, category);
   const seoContent = getProductSeoContent(slug, product, lang);
   const relatedProductSlugs = seoContent?.relatedProductSlugs;
-  const relatedProducts: ProductWithCategory[] = (relatedProductSlugs?.length
-    ? relatedProductSlugs
-        .map((s) => getProductBySlug(s))
-        .filter((p): p is ProductWithCategory => p != null)
-    : getRelatedProducts(slug, 6)
-  ).map((p) => localize(p, lang));
+  const relatedEn: ProductWithCategory[] = relatedProductSlugs?.length
+    ? relatedProductSlugs.map((r) => getProductBySlug(r)).filter((p): p is ProductWithCategory => p != null)
+    : getRelatedProducts(slug, 6);
+  // Four across on a desk, two by two on a phone: top the list up from the same range when it is short.
+  const similar = [...new Map([...relatedEn, ...getRelatedProducts(slug, 6)].map((p) => [p.slug, p])).values()].slice(0, 4).map((p) => tileFor(p, lang));
   // Strings of this product, its category and the brand cards, for the client-side spec sheet.
   const tx = collectStrings([productEn, categoryEn, inHouseBrands], lang);
   const blogSlugs = getRelatedBlogSlugsForProduct(slug);
@@ -141,7 +145,7 @@ export default async function ProductDetailPage(props: Props) {
       : (manufacturedProductSlugs as readonly string[]).includes(product.slug)
         ? { manufacturer: { "@id": ids.organization } }
         : {}),
-    isRelatedTo: relatedProducts.slice(0, 4).map((r) => ({ "@id": `${pageUrl(`products/${r.slug}`, lang)}#product` })),
+    isRelatedTo: relatedEn.slice(0, 4).map((r) => ({ "@id": `${pageUrl(`products/${r.slug}`, lang)}#product` })),
   };
 
   const faqsForSchema = seoContent?.faqs?.length
@@ -163,11 +167,11 @@ export default async function ProductDetailPage(props: Props) {
   const localBase = getIndorePage(localPageForProductSlug[product.slug] ?? "");
   const localPage = localBase ? (hi ? { ...localBase, ...indorePagesHi[localBase.slug] } : localBase) : null;
   const localNote = localPage ? (
-    <p className="mt-2 text-sm text-muted-foreground">
+    <p>
       {hi ? "इंदौर में खरीदने की जानकारी, पिकअप और डिलीवरी: " : "Buying in Indore, with pickup and delivery: "}
       <Link
         href={`/indore/${localPage.slug}`}
-        className="font-semibold text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4"
       >
         {localPage.h1}
       </Link>
@@ -175,32 +179,34 @@ export default async function ProductDetailPage(props: Props) {
   ) : null;
 
   return (
-    <article className="page-container pb-28 pt-4 md:pb-16 md:pt-6">
+    <article>
       <JsonLdBreadcrumb items={breadcrumbItems} lang={lang} />
       {productSchema && <SeoJsonLd data={productSchema} lang={lang} />}
       {productFaqSchema && <SeoJsonLd data={productFaqSchema} lang={lang} />}
-      <Breadcrumbs items={breadcrumbItems} className="mb-3 md:mb-6" lang={lang} />
 
       <ProductDetailClient
         product={productEn}
         category={categoryEn ?? null}
-        defaultImages={getProductImages(productEn, categoryEn)}
         tx={tx}
+        say={localNameFor(slug, product.name, lang)}
+        crumbs={<Breadcrumbs items={breadcrumbItems} className="pd-crumbs" lang={lang} />}
         localNote={localNote}
         afterSpecs={<ProductReference slug={product.slug} lang={lang} />}
+        calculator={<ProductCalculator slug={product.slug} lang={lang} />}
       />
 
       {seoContent && (
         <ProductSeoContent
           content={seoContent}
-          product={product}
           category={category ?? null}
-          relatedProducts={relatedProducts}
-          relatedBlogPosts={relatedBlogPosts}
+          similar={similar}
+          posts={relatedBlogPosts}
           reviews={<ProductReviewsRail lang={lang} productSlug={product.slug} productName={product.name} max={3} />}
           lang={lang}
         />
       )}
+      <Seam to="dark" />
+      <ContextQuoteLinks productSlug={product.slug} productName={product.name} categorySlug={product.categorySlug} lang={lang} />
     </article>
   );
 }

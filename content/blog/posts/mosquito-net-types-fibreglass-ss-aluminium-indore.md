@@ -4,14 +4,14 @@ description: "Which mosquito mesh suits which window? Mesh count, wire gauge, ru
 date: "2026-10-09"
 updated: "2026-10-09"
 category: "Mesh and nets"
+image: "/blog/guide-mosquito.webp"
+imageAlt: "Mosquito net rolls in different widths and colours"
+image2: "/blog/guide-mosquito-dark.webp"
+image2Alt: "Metal mosquito net rolls, close up"
+image3: "/blog/guide-ss-net.webp"
+image3Alt: "Stainless steel fine mesh roll opened out"
 video: "/videos/mosquito-net-cutting.mp4"
 videoCaption: "Mosquito mesh cut to size at our Siyaganj counter."
-image: "/blog/mosquito-1.webp"
-imageAlt: "Rolls of steel and fibreglass mosquito net of different widths"
-image2: "/blog/mosquito-2.webp"
-image2Alt: "Mosquito net rolls with printed labels"
-image3: "/blog/mosquito-3.webp"
-image3Alt: "Green and blue mosquito net rolls on a shelf"
 ---
 
 Most people buy mosquito net the way they buy a bucket. They ask for the cheapest roll and find out about the difference two monsoons later, when the corners have rusted through or the mesh has gone brittle in the sun.

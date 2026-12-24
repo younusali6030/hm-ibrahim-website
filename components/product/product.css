@@ -1,0 +1,321 @@
+/* Product page (TASK-036): the photo and the ask card on steel, the reading on light. ------------- */
+.pd {
+  position: relative;
+  padding-bottom: 0;
+  /* The card hangs over the edge into the light section. */
+  background: linear-gradient(#10171c calc(100% - 7rem), #edf1f1 calc(100% - 7rem));
+}
+.pd-crumbs {
+  color: #b4c0c7;
+}
+.pd-crumbs [aria-current] {
+  color: #f4f7f8;
+}
+/* One line on phones, as on the other pages. */
+@media (max-width: 767px) {
+  .pd-crumbs ol {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .pd-crumbs li:last-child,
+  .pd-crumbs li:last-child span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.pd-top {
+  display: grid;
+  gap: 1.1rem;
+}
+.pd-name h1 {
+  font-size: clamp(2.9rem, 13vw, 4.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.pd-name p {
+  margin-top: 0.55rem;
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #d3dbdf;
+}
+.pd-name .pd-say {
+  font-size: 1.25rem;
+}
+.pd-name .pd-say b {
+  color: #fff;
+}
+
+/* The ask card: the rate on orange, the choices on white. */
+.askc {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border-radius: 5px;
+  background: hsl(var(--card));
+  box-shadow: 0 34px 60px -30px rgba(16, 23, 28, 0.6);
+}
+.card-rate {
+  padding: 1rem 1.1rem 0.95rem;
+  border-radius: 5px 5px 0 0;
+  background: hsl(var(--primary));
+  color: #1c0e01;
+}
+.card-rate p {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.card-rate b {
+  font-family: var(--font-display), var(--font-deva), sans-serif;
+  font-size: clamp(2.9rem, 13vw, 4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+.card-rate span {
+  display: block;
+  margin-top: 0.4rem;
+  line-height: 1.35;
+}
+.card-b {
+  display: grid;
+  gap: 1.35rem;
+  padding: 1.25rem 1.1rem 1.1rem;
+}
+.card-b :is(legend, label) {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.picks + .fld {
+  margin-top: 8px;
+}
+.pick-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pick-brand span {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 2px;
+  background: #fff;
+}
+.pick-brand img {
+  object-fit: contain;
+  padding: 2px;
+}
+.pick-note {
+  margin-top: 0.5rem;
+  color: hsl(var(--muted-foreground));
+}
+.qty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  max-width: 22rem;
+}
+.card-go {
+  display: grid;
+  gap: 1rem;
+}
+.acts {
+  display: grid;
+  gap: 8px;
+}
+.msg {
+  position: relative;
+  padding: 0.75rem 0.9rem;
+  border-radius: 5px;
+  background: hsl(var(--background));
+  line-height: 1.4;
+}
+.msg::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  top: -7px;
+  border: 8px solid transparent;
+  border-top: 0;
+  border-bottom-color: hsl(var(--background));
+}
+.msg span {
+  display: block;
+  font-size: 0.95rem;
+  color: hsl(var(--muted-foreground));
+}
+.card-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.25rem;
+}
+
+/* Specifications ---------------------------------------------------------------------------------- */
+.pd-specs {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+.pd-specs h2,
+.pd-ask h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pd-cols {
+  display: grid;
+  gap: 2.5rem;
+}
+.pd-for {
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.pd-gap {
+  margin-top: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+.pd-side ul {
+  margin-top: 1.1rem;
+}
+.pd-side li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 1.125rem;
+}
+.pd-side p {
+  margin-top: 1.1rem;
+  max-width: 52ch;
+}
+.pd-more {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.pd-more [role="region"] {
+  margin-top: 1rem;
+}
+.pd-ref {
+  display: grid;
+  gap: 0.5rem 4rem;
+}
+.pd-ref > div > p {
+  margin-top: 0.9rem;
+  max-width: 46ch;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Guide, reviews, questions ----------------------------------------------------------------------- */
+.pts-row > li:nth-child(n + 5) {
+  display: none;
+}
+.pd-ask {
+  display: grid;
+  gap: 1.5rem;
+}
+.pd-read {
+  margin-top: 2rem;
+}
+.pd-read li {
+  margin-top: 0.6rem;
+}
+/* Under 900px the answers come first and the guides close the section. */
+@media (max-width: 899px) {
+  .pd-ask > div:first-child {
+    display: contents;
+  }
+  .pd-read {
+    order: 1;
+    margin-top: 0.5rem;
+  }
+}
+.pd-end {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: #c3ced4;
+}
+
+@media (min-width: 640px) {
+  .acts {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .acts .btn {
+    padding-inline: 0.8rem;
+  }
+  .card-rate,
+  .card-b {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .pd {
+    padding-top: 0.5rem;
+  }
+  .pd-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27.5rem);
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem 3.5rem;
+  }
+  .pd-pic {
+    grid-area: 1 / 1 / 3 / 2;
+    padding-bottom: 9rem;
+  }
+  /* A tall ask card scrolls past the photo instead of leaving a hole under it. */
+  .pd-pic > div {
+    position: sticky;
+    top: 92px;
+  }
+  .pd-name h1 {
+    font-size: clamp(3.4rem, 5.2vw, 5rem);
+  }
+  .card-rate[data-indicative-rate] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .card-rate p {
+    white-space: nowrap;
+  }
+  .card-rate[data-indicative-rate] span {
+    margin: 0;
+    max-width: 17ch;
+    font-size: 0.95rem;
+  }
+  .card-rate b {
+    font-size: 3.5rem;
+  }
+  .pd-cols {
+    grid-template-columns: 7fr 5fr;
+    gap: 5rem;
+  }
+  .pd-ref {
+    grid-template-columns: 4fr 8fr;
+  }
+  .pd-ref .sheet {
+    margin-top: 0.4rem;
+  }
+  .pd-ask {
+    grid-template-columns: 4fr 8fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .pd-ask > :first-child {
+    position: sticky;
+    top: 104px;
+  }
+}
+html[lang="hi-IN"] .pd-name h1 {
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+}

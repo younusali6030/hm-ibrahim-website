@@ -206,7 +206,7 @@ export function SceneHost({
           type="button"
           onClick={togglePause}
           aria-pressed={paused}
-          className="absolute bottom-3 right-3 z-10 inline-flex h-9 items-center gap-2 rounded-full border border-white/20 bg-nav/80 px-3 font-mono-brand text-[11px] uppercase tracking-[0.12em] text-white/80 backdrop-blur hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="absolute bottom-3 right-3 z-10 inline-flex h-9 items-center gap-2 rounded-full border border-white/20 bg-nav/80 px-3 text-sm font-semibold text-white/80 backdrop-blur hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {paused ? <Play className="h-3.5 w-3.5" aria-hidden /> : <Pause className="h-3.5 w-3.5" aria-hidden />}
           <span>{paused ? t("Play motion", "गति चलाएँ") : t("Pause motion", "गति रोकें")}</span>

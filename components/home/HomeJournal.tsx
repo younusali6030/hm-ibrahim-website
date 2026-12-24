@@ -1,53 +1,68 @@
-"use client";
-
-import Link from "@/components/LocaleLink";
 import Image from "next/image";
+import Link from "@/components/LocaleLink";
 import type { BlogPost } from "@/content/blog/posts";
-import { T, useT, useLang } from "@/lib/i18n";
+import { tt, type Lang } from "@/lib/locale";
 
-/** Latest buyer's guides, so the home page leads straight into the blog. */
-export function HomeJournal({ posts }: { posts: BlogPost[] }) {
-  const t = useT();
-  const { lang } = useLang();
-  if (posts.length === 0) return null;
+/** Counter names buyers search for, each linked to the page that owns the term (docs/seo/keyword-map.md). */
+const OFTEN_ASKED: { href: string; en: string; hi: string }[] = [
+  { href: "/products/mosquito-net", en: "Mosquito net (machhar jali)", hi: "मच्छर जाली" },
+  { href: "/products/ss-fine-mesh", en: "SS fine mesh", hi: "एसएस फाइन मेश" },
+  { href: "/indore/perforated-sheets", en: "Perforated sheet (chaddar jali)", hi: "चादर जाली (परफोरेटेड शीट)" },
+  { href: "/products/ms-perforated-sheet", en: "MS perforated sheet", hi: "एमएस परफोरेटेड शीट" },
+  { href: "/products/gi-perforated-sheet", en: "GI perforated sheet", hi: "जीआई परफोरेटेड शीट" },
+  { href: "/products/sr-crowbar", en: "Crowbar (sabbal)", hi: "सब्बल" },
+  { href: "/products/sr-pickaxe-geti", en: "Pickaxe (geti)", hi: "गेंती" },
+  { href: "/products/sr-hoe-faurdha-with-handle", en: "Shovel (faurdha, phawda) with handle", hi: "दस्ते सहित फौड़ा" },
+  { href: "/products/sr-sledge-hammer", en: "Sledge hammer", hi: "घन (स्लेज हैमर)" },
+  { href: "/indore/construction-hardware", en: "Construction hardware in Indore", hi: "इंदौर में निर्माण हार्डवेयर" },
+  // "wire mesh indore" showed the homepage at #8 instead of /indore/wire-mesh (live SERP 21 Dec 2026, TASK-035).
+  { href: "/indore/wire-mesh", en: "Wire mesh in Indore", hi: "इंदौर में वायर मेश (जाली)" },
+  { href: "/indore/tmt-bars", en: "Sariya rate in Indore today", hi: "इंदौर में आज सरिया का भाव" },
+];
+
+/** Buyer's guides beside the things the counter is asked for most. */
+export function HomeJournal({ posts, lang }: { posts: BlogPost[]; lang: Lang }) {
+  const t = tt(lang);
   return (
-    <section className="border-t border-border py-9 md:py-20" aria-labelledby="journal-heading">
+    <section className="surface-light hm-sec" aria-labelledby="journal-heading">
       <div className="page-container">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono-brand text-xs uppercase tracking-[0.16em] text-muted-foreground"><T en="The buyer's guide" hi="खरीदार की गाइड" /></p>
-            <h2 id="journal-heading" data-reveal className="mt-2 text-foreground"><T en="Know it before you buy it" hi="खरीदने से पहले जान लीजिए" /></h2>
-          </div>
-          <Link href="/blog" className="glass-pill px-5 py-2.5 text-sm font-bold">
-            <T en="All guides" hi="सभी गाइड" /> →
-          </Link>
-        </div>
-        <ul className="mt-5 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
-          {posts.map((p, i) => (
-            <li key={p.slug} data-reveal style={{ ["--rd" as string]: `${i * 90}ms` }}>
-              <Link href={`/blog/${p.slug}`} className="group lift flex overflow-hidden rounded-[16px] border border-border bg-card md:block md:rounded-[22px]">
-                <span className="relative block aspect-square w-28 shrink-0 overflow-hidden bg-secondary md:aspect-[4/3] md:w-auto">
-                  {p.image && (
-                    <Image
-                      src={p.image}
-                      alt={p.imageAlt || p.title}
-                      fill
-                      sizes="(max-width:768px) 112px, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      style={{ objectPosition: p.imagePosition || "center" }}
-                    />
-                  )}
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
-                  {p.category && <span className="glass-pill absolute left-3 top-3 hidden px-3 py-1 md:block text-[11px] font-bold uppercase tracking-wider">{p.category}</span>}
-                </span>
-                <span className="flex min-w-0 flex-col justify-center p-3 md:block md:p-5">
-                  <span lang={p.lang && p.lang !== lang ? p.lang : undefined} className="block font-display text-xl font-extrabold uppercase leading-[1.05] text-foreground md:text-2xl md:leading-[1.02]">{p.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground md:mt-2">{t(`${p.readingMinutes} min read`, `${p.readingMinutes} मिनट में पढ़ें`)}</span>
-                </span>
+        {posts.length > 0 && (
+          <>
+            <div className="hm-head">
+              <h2 id="journal-heading">{t("Know it before you buy it", "खरीदने से पहले जान लीजिए")}</h2>
+              <Link href="/blog" className="link">
+                {t("All guides", "सभी गाइड")}
               </Link>
-            </li>
-          ))}
-        </ul>
+            </div>
+            <ul className="guides">
+              {posts.map((p) => (
+                <li key={p.slug} className="settle">
+                  <Link href={`/blog/${p.slug}`}>
+                    <span className="guides-pic">
+                      {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 900px) 410px, 112px" style={{ objectPosition: p.imagePosition || "center" }} />}
+                    </span>
+                    <span>
+                      <b lang={p.lang && p.lang !== lang ? p.lang : undefined}>{p.title}</b>
+                      <small>{t(`${p.readingMinutes} min read`, `${p.readingMinutes} मिनट में पढ़ें`)}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <nav className="often" aria-label={t("Often asked for", "अक्सर माँगे जाने वाले")}>
+          <h3>{t("Often asked for at the counter", "काउंटर पर अक्सर माँगे जाने वाले")}</h3>
+          <ul>
+            {OFTEN_ASKED.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="link">
+                  {t(l.en, l.hi)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );

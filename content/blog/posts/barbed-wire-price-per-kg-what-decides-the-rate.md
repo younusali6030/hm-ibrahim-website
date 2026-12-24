@@ -4,12 +4,12 @@ description: "What moves the rate of barbed wire: gauge, single or double strand
 date: "2026-10-19"
 updated: "2026-10-19"
 category: "Fencing"
-image: "/blog/barbed-concertina-1.webp"
-imageAlt: "Coils of barbed wire stacked for boundary fencing"
-image2: "/blog/barbed-concertina-2.webp"
-image2Alt: "Close view of barbed wire barbs on a galvanised strand"
-image3: "/blog/barbed-concertina-3.webp"
-image3Alt: "Barbed wire coils beside a roll of chain link"
+image: "/blog/guide-barbed-brands.webp"
+imageAlt: "CM, Tata and Border barbed wire rolls stacked together"
+image2: "/blog/guide-barbed-cm.webp"
+image2Alt: "CM barbed wire roll with its label, close up"
+image3: "/blog/guide-barbed-stack.webp"
+image3Alt: "Galvanised barbed wire coils stacked in rows"
 ---
 **Quick answer:** Barbed wire is usually sold by the coil or by weight, and the rate depends on the gauge, single or double strand, the barb pattern, the coil size and the brand. We do not print a rate on this page. Send the gauge, strand type and number of coils and we will call back with the rate.
 

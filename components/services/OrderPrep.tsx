@@ -60,8 +60,8 @@ export function OrderJourney({ children }: { children: ReactNode }) {
 }
 
 const paper =
-  "pointer-events-auto absolute z-10 w-[min(14.5rem,62%)] rounded-[5px] bg-[#f3efe6] px-3 py-2.5 text-[#1a222b] shadow-[0_14px_30px_-12px_rgba(0,0,0,0.75)] motion-safe:animate-[scene-fade_0.3s_ease-out] max-sm:py-2 sm:px-3.5 sm:py-3";
-const paperHead = "flex items-baseline justify-between gap-3 font-mono-brand text-[10.5px] uppercase tracking-[0.14em] text-[#1a222b]/70";
+  "pointer-events-auto absolute z-10 w-[min(14.5rem,62%)] rounded-[5px] bg-[#f4f7f8] px-3 py-2.5 text-[#1a222b] shadow-[0_14px_30px_-12px_rgba(0,0,0,0.75)] motion-safe:animate-[scene-fade_0.3s_ease-out] max-sm:py-2 sm:px-3.5 sm:py-3";
+const paperHead = "flex items-baseline justify-between gap-3 text-[0.86rem] font-bold text-[#1a222b]";
 const reveal = "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none";
 /** A hairline from the card down to the thing it describes, ending in a dot on the object. */
 const leader = "pointer-events-none absolute w-px bg-white/45 after:absolute after:-left-[3px] after:h-[7px] after:w-[7px] after:rounded-full after:bg-primary";
@@ -92,7 +92,7 @@ export function OrderScene({ copy }: { copy: OrderSceneCopy }) {
   const [sx, sy] = at[shade.on];
 
   return (
-    <div ref={box} className="relative -mb-7 -mt-3 aspect-[10/9] w-full lg:-mb-12 lg:-ml-10 lg:-mt-4 lg:aspect-[3/2] lg:w-[calc(100%+4.5rem)] lg:max-w-none">
+    <div ref={box} className="relative aspect-[10/9] w-full lg:-mb-8 lg:-ml-10 lg:aspect-[3/2] lg:w-[calc(100%+4.5rem)] lg:max-w-none">
       <SceneHost
         load={loadScene}
         poster={POSTERS.list}
@@ -105,7 +105,7 @@ export function OrderScene({ copy }: { copy: OrderSceneCopy }) {
       >
         {/* Everything but the subject of the step falls back into the page colour. */}
         <span
-          className="pointer-events-none absolute -left-full -top-full h-[200%] w-[200%] bg-[radial-gradient(closest-side,transparent_0%,transparent_22%,rgba(14,22,30,0.82)_52%)] transition-transform duration-500 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute -left-full -top-full h-[200%] w-[200%] bg-[radial-gradient(closest-side,transparent_0%,transparent_22%,rgba(16,23,28,0.82)_52%)] transition-transform duration-500 ease-out motion-reduce:transition-none"
           style={{ transform: `translate(${sx / 2}%, ${sy / 2}%) scale(${shade.size})` }}
           aria-hidden="true"
         />
@@ -122,12 +122,12 @@ export function OrderScene({ copy }: { copy: OrderSceneCopy }) {
             <div key="sheet" className={paper + " left-0 top-0"}>
               <p className={paperHead}>
                 <span>{copy.listTitle}</span>
-                <span className="normal-case tracking-normal text-[#1a222b]/55">{copy.example}</span>
+                <span className="font-normal text-[#1a222b]/75">{copy.example}</span>
               </p>
               <ol className="mt-1.5 space-y-0.5 text-[0.86rem] font-semibold leading-snug sm:text-[0.94rem]">
                 {copy.items.map((item, i) => (
                   <li key={item} className="flex gap-2">
-                    <span className="font-mono-brand text-[0.72rem] font-normal leading-[1.7] text-[#1a222b]/55" aria-hidden="true">
+                    <span className="font-normal text-[#1a222b]/75" aria-hidden="true">
                       {i + 1}
                     </span>
                     {item}
@@ -167,7 +167,7 @@ export function OrderScene({ copy }: { copy: OrderSceneCopy }) {
                   <dl className="mt-2 space-y-0.5 border-t border-[#1a222b]/15 pt-1.5 text-[0.8rem] leading-snug sm:mt-2.5 sm:space-y-1 sm:pt-2 sm:text-[0.86rem]">
                     {copy.handover.map((h) => (
                       <div key={h.term} className="flex gap-2">
-                        <dt className="w-[4.4rem] shrink-0 font-mono-brand text-[10.5px] uppercase leading-[1.9] tracking-[0.12em] text-[#1a222b]/70">{h.term}</dt>
+                        <dt className="w-[4.4rem] shrink-0 text-[#1a222b]/75">{h.term}</dt>
                         <dd className="font-semibold">{h.detail}</dd>
                       </div>
                     ))}
@@ -204,9 +204,8 @@ export function OrderRail({ steps, heading }: { steps: PrepStep[]; heading: stri
 
   return (
     <div className="page-container relative pb-6 md:pb-7">
-      <p id={`${id}-heading`} className="flex items-center gap-3 font-mono-brand text-xs uppercase tracking-[0.16em] text-white/60">
+      <p id={`${id}-heading`} className="font-semibold text-white">
         {heading}
-        <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
       </p>
       <div role="tablist" aria-labelledby={`${id}-heading`} onKeyDown={onKey} className="relative mt-4 grid grid-cols-4">
         {/* The track runs from the first marker to the last; the orange part reaches the chosen step. */}
@@ -236,7 +235,7 @@ export function OrderRail({ steps, heading }: { steps: PrepStep[]; heading: stri
             >
               <span
                 className={
-                  "flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 font-mono-brand text-[12px] font-semibold transition-colors duration-300 " +
+                  "flex h-[30px] w-[30px] items-center justify-center rounded-full border-2 text-[0.9rem] font-bold transition-colors duration-300 " +
                   (on
                     ? "border-primary bg-primary text-primary-foreground shadow-[0_0_0_5px_hsl(var(--primary)/0.2)]"
                     : done
@@ -256,7 +255,7 @@ export function OrderRail({ steps, heading }: { steps: PrepStep[]; heading: stri
                 {s.label}
               </span>
               <span
-                className={"mt-1.5 hidden text-[0.9rem] leading-snug transition-colors duration-300 lg:block " + (on ? "text-white/85" : "text-white/45")}
+                className={"mt-1.5 hidden text-[0.9rem] leading-snug transition-colors duration-300 lg:block " + (on ? "text-white/90" : "text-white/65")}
               >
                 {s.line}
               </span>

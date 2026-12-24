@@ -3,7 +3,8 @@
  * came from. Owner decision D-018 (8 Nov 2026): publish the researched midpoint. These are market estimates, not the
  * shop's quote, and the page says so. Product pages keep the owner's own indicativeRate (content/products.ts).
  *
- * Update monthly: change asOf, low and high; mid is (low + high) / 2 (tests/marketRates.test.mjs checks it).
+ * Update monthly in the owner's price sheet, tab "Indore market rates" (docs/price-sheet/README.md); the figures land in
+ * content/prices.json. mid is (low + high) / 2.
  * Sources checked 2 Dec 2026 (TMT, chain link); perforated sheet last checked 8 Nov 2026:
  * - TMT: Tata nexarc Indore TMT price page (updated 9 Nov 2026; branded Fe 500D Tata Tiscon ₹64–70, JSW ₹65–72,
  *   Kamdhenu ₹64–72/kg retail; trade ₹57.7–58.1/kg); IndiaMART Indore TMT directory (updated 30 Nov 2026; JSW Fe 500D
@@ -16,6 +17,7 @@
  *   cross-checked with an MS perforated sheet listing at ₹120/kg: ₹90–130/kg.
  */
 import type { IndorePageSlug } from "@/content/indorePages";
+import prices from "./prices.json" with { type: "json" };
 
 export type MarketRate = {
   /** YYYY-MM-DD, India time. */
@@ -30,30 +32,26 @@ export type MarketRate = {
   topic: { en: string; hi: string };
 };
 
+function dated(slug: keyof typeof prices.market): Pick<MarketRate, "asOf" | "low" | "high" | "mid"> {
+  const { asOf, low, high } = prices.market[slug];
+  return { asOf, low, high, mid: (low + high) / 2 };
+}
+
 export const marketRates: Partial<Record<IndorePageSlug, MarketRate>> = {
   "tmt-bars": {
-    asOf: "2026-12-02",
-    low: 55,
-    high: 72,
-    mid: 63.5,
+    ...dated("tmt-bars"),
     unit: "kg",
     basis: { en: "branded Fe 500D TMT bars, by brand and diameter", hi: "ब्रांडेड Fe 500D टीएमटी सरिया, ब्रांड और डायमीटर के हिसाब से" },
     topic: { en: "TMT bars (sariya)", hi: "सरिया" },
   },
   "chain-link-fencing-jaali": {
-    asOf: "2026-12-02",
-    low: 60,
-    high: 85,
-    mid: 72.5,
+    ...dated("chain-link-fencing-jaali"),
     unit: "kg",
     basis: { en: "GI chain link jali, by wire gauge and mesh opening", hi: "जीआई चेन लिंक जाली, तार की मोटाई और जाली के छेद के हिसाब से" },
     topic: { en: "chain link fencing (taar fencing jali)", hi: "चेन लिंक जाली (तार फेंसिंग)" },
   },
   "perforated-sheets": {
-    asOf: "2026-11-09",
-    low: 90,
-    high: 130,
-    mid: 110,
+    ...dated("perforated-sheets"),
     unit: "kg",
     basis: { en: "MS perforated sheet, by thickness and hole pattern", hi: "एमएस परफोरेटेड शीट, मोटाई और छेद के पैटर्न के हिसाब से" },
     topic: { en: "perforated sheet (chaddar jali)", hi: "चादर जाली (परफोरेटेड शीट)" },

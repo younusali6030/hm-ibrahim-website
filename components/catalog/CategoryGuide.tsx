@@ -1,7 +1,6 @@
 import Link from "@/components/LocaleLink";
 import type { Category } from "@/content/products";
 import { categoryGuides, deliveryFacts, quoteUnit } from "@/content/categoryGuides";
-import { GaugeRule } from "@/components/motif/Motif";
 import type { Lang } from "@/lib/locale";
 
 type Guide = { slug: string; title: string; lang?: Lang };
@@ -53,91 +52,78 @@ export function CategoryGuide({ categoryEn, category, lang, guides }: Props) {
   const showTypes = rows.some((r) => r.types);
   const showUnit = rows.some((r) => r.unit);
   const showUse = rows.some((r) => r.use);
-  const th = "px-3 py-2 text-left font-mono-brand text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground";
-  const td = "px-3 py-3 align-top text-sm text-foreground/90";
 
   return (
-    <section className="border-t border-border py-10 md:py-14" aria-labelledby="choose-heading">
-      <div className="page-container grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="min-w-0">
-          <GaugeRule tone="primary" label={hi ? "चुनाव" : "Choosing"} />
-          <h2 id="choose-heading" className="mt-2 text-foreground">
-            {hi ? `${category.name}: कैसे चुनें` : `How to choose: ${category.name}`}
-          </h2>
-          <p className="mt-3 max-w-prose text-base leading-relaxed text-muted-foreground">{pick(g.decision)}</p>
-
-          {rows.length > 1 && (showMaterial || showTypes || showUnit || showUse) && (
-            <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label={hi ? "तुलना तालिका" : "Comparison table"}>
-              <table className="w-full min-w-[34rem] border-collapse border-t border-border">
-                <caption className="sr-only">{hi ? `${category.name} की तुलना` : `${category.name} compared`}</caption>
-                <thead>
-                  <tr className="border-b border-border">
-                    <th scope="col" className={th}>{hi ? "उत्पाद" : "Product"}</th>
-                    {showMaterial && <th scope="col" className={th}>{hi ? "मटेरियल" : "Material"}</th>}
-                    {showTypes && <th scope="col" className={th}>{hi ? "किस्में" : "Types"}</th>}
-                    {showUnit && <th scope="col" className={th}>{hi ? "आम तौर पर भाव प्रति" : "Usually quoted per"}</th>}
-                    {showUse && <th scope="col" className={th}>{hi ? "किस काम में" : "Used for"}</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.slug} className="border-b border-border">
-                      <th scope="row" className={`${td} font-semibold`}>
-                        <Link href={`/products/${r.slug}`} className="inline-flex min-h-[24px] items-center underline-offset-4 hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                          {r.name}
-                        </Link>
-                      </th>
-                      {showMaterial && <td className={td}>{r.material || "–"}</td>}
-                      {showTypes && <td className={td}>{r.types || "–"}</td>}
-                      {showUnit && <td className={td}>{r.unit ?? "–"}</td>}
-                      {showUse && <td className={td}>{r.use || "–"}</td>}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+    <section className="surface-dark hm-sec" aria-labelledby="choose-heading">
+      <div className="page-container">
+        <div className="two two-flip">
+          <div>
+            <h2 id="choose-heading" className="h-md">
+              {hi ? `${category.name}: कैसे चुनें` : `How to choose: ${category.name}`}
+            </h2>
+            <p className="say mt-5 text-[#dbe2e5]">{pick(g.decision)}</p>
+          </div>
+          <div className="oslip">
+            <h3>{hi ? "रेट पूछते समय बताइए" : "Send with your enquiry"}</h3>
+            <ul>
+              {g.send.map((s, i) => (
+                <li key={i}>{pick(s)}</li>
+              ))}
+            </ul>
+            <Link href={`/contact?category=${category.slug}`} className="btn">
+              {hi ? "रेट पूछें" : "Ask for the rate"}
+            </Link>
+          </div>
         </div>
 
-        <div className="min-w-0 space-y-8">
-          <div>
-            <h3 className="font-display text-xl font-extrabold uppercase leading-none text-foreground">
-              {hi ? "रेट पूछते समय बताइए" : "Send with your enquiry"}
-            </h3>
-            <ol className="mt-3 border-t border-border">
-              {g.send.map((s, i) => (
-                <li key={i} className="flex gap-3 border-b border-border py-2.5 text-sm text-foreground/90">
-                  <span className="font-mono-brand text-xs text-muted-foreground" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{pick(s)}</span>
-                </li>
-              ))}
-            </ol>
+        {rows.length > 1 && (showMaterial || showTypes || showUnit || showUse) && (
+          <div className="cmp surface-light mt-10 md:mt-14" tabIndex={0} role="region" aria-label={hi ? "तुलना तालिका" : "Comparison table"}>
+            <table>
+              <caption className="sr-only">{hi ? `${category.name} की तुलना` : `${category.name} compared`}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{hi ? "उत्पाद" : "Product"}</th>
+                  {showMaterial && <th scope="col">{hi ? "मटेरियल" : "Material"}</th>}
+                  {showTypes && <th scope="col">{hi ? "किस्में" : "Types"}</th>}
+                  {showUnit && <th scope="col">{hi ? "आम तौर पर भाव प्रति" : "Usually quoted per"}</th>}
+                  {showUse && <th scope="col">{hi ? "किस काम में" : "Used for"}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.slug}>
+                    <th scope="row">
+                      <Link href={`/products/${r.slug}`} className="inline-flex min-h-[44px] items-center underline decoration-primary decoration-2 underline-offset-4">
+                        {r.name}
+                      </Link>
+                    </th>
+                    {showMaterial && <td>{r.material || "–"}</td>}
+                    {showTypes && <td>{r.types || "–"}</td>}
+                    {showUnit && <td>{r.unit ?? "–"}</td>}
+                    {showUse && <td>{r.use || "–"}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+        )}
 
+        <div className="two mt-10 md:mt-14">
           <div>
-            <h3 className="font-display text-xl font-extrabold uppercase leading-none text-foreground">
-              {hi ? "पिकअप और डिलीवरी" : "Pickup and delivery"}
-            </h3>
-            <ul className="mt-3 space-y-2 border-t border-border pt-3 text-sm leading-relaxed text-foreground/90">
+            <h3 className="h-sm">{hi ? "पिकअप और डिलीवरी" : "Pickup and delivery"}</h3>
+            <ul className="mt-3 space-y-3 text-[#c3ced4]">
               <li>{pick(deliveryFacts.pickup)}</li>
               <li>{pick(deliveryFacts.nearby)}</li>
               <li>{pick(deliveryFacts.india)}</li>
             </ul>
           </div>
-
           {guides.length > 0 && (
             <div>
-              <h3 className="font-display text-xl font-extrabold uppercase leading-none text-foreground">
-                {hi ? "गाइड पढ़ें" : "Read before you buy"}
-              </h3>
-              <ul className="mt-3 border-t border-border">
+              <h3 className="h-sm">{hi ? "खरीदने से पहले पढ़ें" : "Read before you buy"}</h3>
+              <ul className="rows mt-3">
                 {guides.map((p) => (
-                  <li key={p.slug} className="border-b border-border">
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      lang={p.lang && p.lang !== lang ? p.lang : undefined}
-                      className="flex min-h-[44px] items-center py-2 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
+                  <li key={p.slug} className="rows-a">
+                    <Link href={`/blog/${p.slug}`} lang={p.lang && p.lang !== lang ? p.lang : undefined}>
                       {p.title}
                     </Link>
                   </li>

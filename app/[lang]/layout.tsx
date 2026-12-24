@@ -1,9 +1,13 @@
+import { EARLY_TAP_SCRIPT } from "@/lib/earlyTap";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import "@/components/site/site.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { FindHost } from "@/components/find/FindHost";
+import { PointerFx } from "@/components/site/PointerFx";
 import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import { buildRootMeta } from "@/lib/seo";
 import { isLang, htmlLang, LANGS, type Lang } from "@/lib/locale";
@@ -89,16 +93,21 @@ export default async function RootLayout(
   return (
     <html
       lang={htmlLang[lang]}
+      // Smooth scrolling is for links inside a page. With this, Next.js opens a new page already at the top.
+      data-scroll-behavior="smooth"
       className={`dark ${sourceSans.variable} ${plusJakarta.variable} ${bigShoulders.variable} ${plexMono.variable} ${notoDeva.variable}`}
     >
       <body className={`min-h-screen flex flex-col min-w-0 antialiased`}>
         <LangProvider lang={lang}>
           <GoogleAnalytics />
+          <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
           <Navbar />
           <main className="flex-1 w-full min-w-0">{children}</main>
           <Footer />
           <PageCredits />
           <MobileStickyCTA />
+          <FindHost />
+          <PointerFx />
           <ConsentBanner />
           <JsonLd lang={lang} />
         </LangProvider>

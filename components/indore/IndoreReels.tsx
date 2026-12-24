@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { tracksFor } from "@/content/captions";
+import { reelPoster } from "@/lib/reelPoster";
 
 const REELS = [
   { id: "shop-par-bharosa", title: "Shop par bharosa", note: "Walk in. See the stock. Decide." },
@@ -42,14 +43,14 @@ function Reel({ id, title: titleEn, note: noteEn }: (typeof REELS)[number]) {
         type="button"
         onClick={toggle}
         aria-label={hi ? `रील ${playing ? "रोकें" : "चलाएँ"}: ${title}` : `${playing ? "Pause" : "Play"} reel: ${title}`}
-        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[18px] bg-[#0b121a] ring-1 ring-white/10"
+        className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[5px] bg-[#1b252c]"
       >
         <video
           ref={ref}
           data-reel
           className="h-full w-full object-cover"
           preload="none"
-          poster={`/reels/${id}.jpg`}
+          poster={reelPoster(id)}
           playsInline
           loop
           onPlay={() => setPlaying(true)}
@@ -67,14 +68,14 @@ function Reel({ id, title: titleEn, note: noteEn }: (typeof REELS)[number]) {
           }
           aria-hidden="true"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 ring-1 ring-white/30">
-            <Play className="ml-0.5 h-6 w-6 text-white" />
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Play className="ml-1 h-7 w-7" />
           </span>
         </span>
       </button>
       <figcaption className="mt-3">
-        <span className="block font-display text-xl font-extrabold uppercase leading-none text-foreground">{title}</span>
-        <span className="mt-1 block text-sm text-muted-foreground">{note}</span>
+        <span className="block font-display text-2xl font-extrabold uppercase leading-none">{title}</span>
+        <span className="mt-1 block text-[#c3ced4]">{note}</span>
       </figcaption>
     </figure>
   );

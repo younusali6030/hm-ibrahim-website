@@ -4,12 +4,12 @@ description: "Wire mesh types in Indore (MS, GI, welded and crimp), what each is
 date: "2025-02-01"
 updated: "2026-10-13"
 category: "Mesh and nets"
-image: "/blog/mesh-supplier-1.webp"
-imageAlt: "Close view of woven wire mesh"
-image2: "/blog/mesh-supplier-2.webp"
-image2Alt: "Hexagonal wire netting rolls stacked in stock"
-image3: "/blog/mesh-supplier-3.webp"
-image3Alt: "Different mesh types racked together at the counter"
+image: "/blog/guide-wiremesh.webp"
+imageAlt: "Woven and crimped wire mesh in rolls"
+image2: "/blog/guide-weld-range.webp"
+image2Alt: "Welded mesh rolls, galvanised, black and green"
+image3: "/blog/guide-chicken.webp"
+image3Alt: "Hexagonal chicken mesh rolls"
 ---
 **Quick answer:** Wire mesh in Indore is sold as MS, GI, welded (weldmesh) and crimp mesh. The rate depends on four things: the opening, the wire gauge, MS or GI, and the quantity. Many buyers call it jali or jaali; the type you want depends on the job, not the name.
 

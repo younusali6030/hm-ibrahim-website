@@ -4,14 +4,14 @@ description: "Nail length, gauge and type for wood, tin sheets, brick and concre
 date: "2026-09-27"
 updated: "2026-09-27"
 category: "Fasteners"
+image: "/blog/guide-nails.webp"
+imageAlt: "Wire nails in trays, with the sizes laid out below"
+image2: "/blog/guide-nails-pile.webp"
+image2Alt: "A pile of wire nails, close up"
+image3: "/blog/guide-nails-roofing.webp"
+image3Alt: "Wide-head roofing nails in different lengths"
 video: "/videos/wire-nails-sorting.mp4"
 videoCaption: "Nails picked by hand and weighed at our counter."
-image: "/blog/nails-1.webp"
-imageAlt: "Hand sorting wire nails from a bin"
-image2: "/blog/nails-2.webp"
-image2Alt: "Nail bins filled with different lengths"
-image3: "/blog/nails-3.webp"
-image3Alt: "Nails scooped into an orange bowl for weighing"
 ---
 
 A nail looks like the simplest thing in the shop. Then a tin roof lifts in the first storm because someone used a wire nail where a roofing nail belonged.

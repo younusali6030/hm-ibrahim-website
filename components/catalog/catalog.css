@@ -1,0 +1,358 @@
+/* Product tiles, and the products page around them (TASK-036). ------------------------------------ */
+.pts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 0.75rem;
+}
+.pt {
+  position: relative;
+  scroll-margin-top: 6rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pt-pic {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.7rem;
+}
+.pt :is(h3, h4) {
+  font-family: var(--font-sans), var(--font-deva), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+/* The whole tile is the target; the name is the link. */
+.pt :is(h3, h4) a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.pt a:focus-visible {
+  outline: none;
+}
+.pt:has(a:focus-visible) {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+.pt > p:not(.rate, .pt-ask) {
+  margin-top: 0.1rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.35;
+}
+.pt-ask {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .pt:hover .tile::after {
+    opacity: 1;
+  }
+  .pt:hover .tile img {
+    scale: 1.05;
+  }
+  .pt:hover :is(h3, h4) a {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--primary));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+@media (min-width: 640px) {
+  .pts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.1rem;
+  }
+}
+@media (min-width: 1200px) {
+  .pts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Header: the search is the first thing under the name of the page. */
+.pl-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1.75rem 0 1.5rem;
+}
+.pl-hero-pic {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 88% 50%;
+}
+.pl-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(16, 23, 28, 0.8), rgba(16, 23, 28, 0.35));
+}
+.pl-hero h1 {
+  font-size: clamp(3rem, 14vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  max-width: 8ch;
+  text-wrap: balance;
+}
+.pl-hero p {
+  margin-top: 0.8rem;
+  max-width: 36ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #d3dbdf;
+}
+.pl-find {
+  position: relative;
+  display: flex;
+  margin-top: 1.2rem;
+  max-width: 38rem;
+  padding: 6px;
+  border-radius: 5px;
+  background: #fff;
+  color: #10171c;
+}
+.pl-find:focus-within {
+  box-shadow: 0 0 0 3px hsl(var(--primary));
+}
+.pl-find input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 0.6rem 0 0.9rem;
+  background: none;
+  font-size: 1.125rem;
+  outline: none;
+}
+.pl-find input::placeholder {
+  color: #46545d;
+}
+.pl-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.pl-clear {
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+.pl-go {
+  padding: 0 1.4rem;
+  border-radius: 3px;
+  background: hsl(var(--primary));
+  font-weight: 700;
+}
+.pl-find button:focus-visible {
+  outline: 3px solid #10171c;
+  outline-offset: -4px;
+}
+
+/* Ranges: a scrolling row on phones, a standing list beside the products on wider screens. */
+.pl-side {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-inline: -1rem;
+  background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  transition: top 0.5s ease-out;
+}
+/* The header slides back in when you scroll up; the row makes room for it. */
+html:has(body header.translate-y-0) .pl-side {
+  top: 64px;
+}
+.pl-side nav {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  scrollbar-width: none;
+}
+.pl-side nav::-webkit-scrollbar {
+  display: none;
+}
+.pl-side button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  flex: none;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid hsl(var(--border));
+  border-radius: 5px;
+  background: hsl(var(--card));
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pl-side button span {
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+.pl-side button:hover {
+  border-color: hsl(var(--foreground));
+}
+.pl-side button:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 1px;
+}
+.pl-side button[aria-pressed="true"],
+.pl-side button[aria-pressed="true"] span {
+  background: hsl(var(--foreground));
+  border-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.pl-side i {
+  flex: none;
+  width: 1px;
+  margin: 4px 6px;
+  background: hsl(var(--border));
+}
+.pl {
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+.pl-list {
+  scroll-margin-top: 72px;
+}
+.pl-count {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 60px;
+  color: hsl(var(--muted-foreground));
+}
+.pl-count .link {
+  color: hsl(var(--foreground));
+}
+.pl-group + .pl-group {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+.pl-group-h {
+  margin-bottom: 1.1rem;
+}
+.pl-group-h h2,
+.pl-none h2 {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.pl-group-h p {
+  margin-top: 0.45rem;
+  max-width: 60ch;
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+.pl-none {
+  max-width: 42rem;
+  padding: 1.5rem 0 3rem;
+}
+.pl-none p {
+  margin-top: 0.8rem;
+  font-size: 1.125rem;
+}
+@media (min-width: 640px) {
+  .pl-side {
+    margin-inline: -1.5rem;
+  }
+  .pl-side nav {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .pl-hero {
+    padding: 3.5rem 0 3.25rem;
+  }
+  .pl-hero-pic {
+    object-position: 100% 50%;
+  }
+  .pl-hero::before {
+    background: linear-gradient(90deg, rgba(16, 23, 28, 0.9) 30%, rgba(16, 23, 28, 0) 75%);
+  }
+  .pl-hero h1 {
+    max-width: none;
+    font-size: clamp(4.5rem, 7.6vw, 6.75rem);
+  }
+  .pl-hero p {
+    font-size: 1.25rem;
+  }
+  .pl-in {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 2.75rem;
+    align-items: start;
+    padding-top: 2.25rem;
+  }
+  .pl-side {
+    margin: 0;
+    border: 0;
+    background: none;
+    top: 24px;
+  }
+  html:has(body header.translate-y-0) .pl-side {
+    top: 96px;
+  }
+  .pl-side nav {
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    overflow: visible;
+  }
+  .pl-side button {
+    justify-content: space-between;
+    min-height: 42px;
+    padding-inline: 0.8rem;
+    border-color: transparent;
+    background: none;
+  }
+  .pl-side button:hover {
+    border-color: transparent;
+    background: hsl(var(--card));
+  }
+  .pl-side button[aria-pressed="true"]:hover {
+    background: hsl(var(--foreground));
+  }
+  .pl-side i {
+    width: auto;
+    height: 1px;
+    margin: 10px 0.8rem;
+  }
+  .pl-count {
+    min-height: 42px;
+    margin-bottom: 0.75rem;
+  }
+  .pl-list {
+    scroll-margin-top: 96px;
+  }
+  .pl-group-h {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: end;
+  }
+  .pl-group-h p {
+    grid-row: 2;
+  }
+  .pl-group-h .link {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+/* Devanagari needs room above and below the line. */
+html[lang="hi-IN"] .pl-hero h1 {
+  max-width: none;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+}

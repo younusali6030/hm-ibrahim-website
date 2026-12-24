@@ -1,0 +1,102 @@
+{
+"barbed-wire-price-per-kg-what-decides-the-rate":[
+ ["guide-barbed-brands","p","CM Border and Tata barbed wire rolls","CM, Tata and Border barbed wire rolls stacked together","सीएम, टाटा और बॉर्डर कंटीला तार के रोल एक साथ"],
+ ["guide-barbed-cm","c","@brands/page-cm-barbed.jpg","CM barbed wire roll with its label, close up","लेबल के साथ सीएम कंटीला तार का रोल, नज़दीक से"],
+ ["guide-barbed-stack","c","Barbed wire coils stacked","Galvanised barbed wire coils stacked in rows","कतार में रखे जीआई कंटीला तार के कॉइल"]],
+"barbed-wire-vs-concertina-wire":[
+ ["guide-barbed-concertina","p","Border barbed wire and concertina","Barbed wire rolls on the left, concertina coils on the right","बाईं ओर कंटीला तार के रोल, दाईं ओर कंसर्टिना कॉइल"],
+ ["guide-concertina-field","c","Concertina wire on field","Concertina wire opened out along a field boundary","खेत की सीमा पर खोला हुआ कंसर्टिना तार"],
+ ["guide-concertina-shoeb","c","@services/service-warehouse-shoeb.jpg","Shoeb with concertina coils in the godown","गोदाम में कंसर्टिना कॉइल के साथ शोएब",[0.6,0.5,1]]],
+"best-practices-storing-steel-wire-warehouse":[
+ ["guide-store-coated","c","black-PVC-coated-mesh-store-room-1","Black coated mesh sorted and stacked in the store room","स्टोर रूम में छाँटकर रखी काली कोटेड जाली",[0.5,0.55,1]],
+ ["guide-store-mesh","p","Welded mesh rolls stacked cutout","Welded mesh rolls standing upright, sorted by height","ऊँचाई के हिसाब से छाँटकर खड़े रखे वेल्ड मेश के रोल"],
+ ["guide-store-hexa","c","hexagonal-netting-chicken-mesh-rolls","Chicken mesh rolls stacked by type in the godown","गोदाम में किस्म के हिसाब से रखे मुर्गा जाली के रोल",[0.5,0.62,1]]],
+"common-mistakes-buying-steel-sections":[
+ ["guide-angles","c","MS angles stacked close-up","MS angles stacked, with the cut ends showing","एमएस एंगल का ढेर, कटे सिरे सामने"],
+ ["guide-flats","p","Stacked MS flat bars","MS flat bars in different widths and thicknesses","अलग-अलग चौड़ाई और मोटाई की एमएस पट्टी"],
+ ["guide-rounds","c","MS round bar bundles","Strapped bundles of MS round bar","पट्टे से बँधे एमएस राउंड बार के बंडल"]],
+"concrete-cover-blocks-why-cover-matters-slab-beam-column":[
+ ["guide-cover-bulk","p","Concrete cover blocks bulk","Concrete cover blocks stacked, three shown in front","कंक्रीट कवर ब्लॉक का ढेर, आगे तीन ब्लॉक"],
+ ["guide-cover-rebar","c","Cover blocks under rebar","Cover blocks holding the steel off the shuttering","शटरिंग से सरिया को ऊपर रखते कवर ब्लॉक",[0.5,0.45,1]],
+ ["guide-cover-grid","p","Cement cover blocks grid","Cement cover blocks laid out in rows","कतारों में रखे सीमेंट कवर ब्लॉक"]],
+"expanded-metal-mesh-uses-types-indore":[
+ ["guide-expanded","p","Expanded metal mesh rolls and sheets","Expanded metal mesh in rolls and flat sheets","रोल और सीधी शीट में एक्सपैंडेड मेटल जाली"],
+ ["expanded-2","keep","","Diamond pattern of expanded metal mesh up close","एक्सपैंडेड मेटल जाली का डायमंड पैटर्न, नज़दीक से"],
+ ["expanded-1","keep","","Shoeb showing rolls of expanded metal mesh","एक्सपैंडेड मेटल जाली के रोल दिखाते शोएब"]],
+"farm-fencing-madhya-pradesh-posts-wire-angle-plan":[
+ ["guide-chainlink-brands","p","Border Tata and CM chain link","Border, Tata and CM chain link rolls for farm fencing","खेत की फेंसिंग के लिए बॉर्डर, टाटा और सीएम चेन लिंक रोल"],
+ ["guide-chainlink-cm","c","@brands/page-cm-chain-link.jpg","CM chain link rolls standing in stock","स्टॉक में खड़े सीएम चेन लिंक के रोल"],
+ ["guide-angle-posts","c","MS angle bars stacked 2","MS angle, used for fence posts","फेंसिंग के खंभों के लिए एमएस एंगल"]],
+"fibre-mesh-plaster-cracks-guide":[
+ ["guide-fibre-sizes","p","Five-size white fiberglass mesh","Fibre mesh rolls in five widths","पाँच चौड़ाई में फाइबर मेश के रोल"],
+ ["guide-fibre-plaster","c","Fiberglass mesh in wall plaster","Fibre mesh set into wall plaster","दीवार के प्लास्टर में लगी फाइबर मेश"],
+ ["guide-fibre-roll","c","Fiberglass mesh roll black background","White fibre mesh roll, close up","सफ़ेद फाइबर मेश का रोल, नज़दीक से"]],
+"frp-bars-vs-tmt-bars-where-each-belongs":[
+ ["guide-frp","p","FRP rod bundles stacked","Green FRP bars stacked in bundles","बंडल में रखे हरे FRP बार"],
+ ["guide-frp-floor","c","FRP bar bundles on floor","FRP bar bundles ready for dispatch","भेजने के लिए तैयार FRP बार के बंडल"],
+ ["guide-tmt-ribs","c","TMT bars close-up.jpg","TMT steel bars with the ribs showing","उभरी पसलियों वाला टीएमटी सरिया"]],
+"gi-wire-vs-ms-wire-binding-fencing":[
+ ["guide-wires","p","Wires - GI, binding","GI wire, black binding wire, Tata Wiron coils and wire rope","जीआई तार, काला बाइंडिंग तार, टाटा वायरॉन कॉइल और वायर रोप"],
+ ["guide-giwire","p","GI wire coils bulk","GI wire coils with a bright zinc finish","चमकदार ज़िंक कोटिंग वाले जीआई तार के कॉइल"],
+ ["guide-binding","p","Binding wire coils with Tata Wiron","Black MS binding wire coils and Tata Wiron coils in yellow packing","काला एमएस बाइंडिंग तार और पीली पैकिंग में टाटा वायरॉन के कॉइल"]],
+"how-bulk-buyers-save-cost-loha-mandi-indore":[
+ ["guide-bulk-loading","c","@services/service-delivery-loading.jpg","Mesh rolls being tied onto an auto for delivery","डिलीवरी के लिए ऑटो पर बाँधे जा रहे जाली के रोल",[0.47,0.5,1]],
+ ["guide-bulk-weldmesh","p","Welded mesh rolls stacked cutout","Welded mesh rolls stacked in quantity","बड़ी मात्रा में रखे वेल्ड मेश के रोल"],
+ ["guide-bulk-counter","c","@services/service-retail-customers.jpg","Customers at the HM Ibrahim counter in Siyaganj","सियागंज में एचएम इब्राहिम के काउंटर पर ग्राहक",[0.5,0.4,1]]],
+"how-to-choose-tmt-bars-indore":[
+ ["guide-tmt-goel","c","Goel TMT bars bundle on gravel","Goel TMT bars with the maker's tag on the bundle","बंडल पर कंपनी के टैग के साथ गोयल टीएमटी सरिया",[0.5,0.38,1]],
+ ["guide-tmt-standing","c","TMT bars standing","Rib pattern on TMT bars, side by side","पास-पास रखे टीएमटी सरिया की पसलियों का पैटर्न"]],
+"how-to-estimate-material-quantity-fencing":[
+ ["guide-chainlink-border","c","@brands/page-border-chain-link.jpg","Border chain link rolls in stock","स्टॉक में बॉर्डर चेन लिंक के रोल"],
+ ["fence-estimate-3","keep","","Welded mesh being rolled up on a Siyaganj street","सियागंज की सड़क पर रोल की जा रही वेल्ड मेश"],
+ ["guide-mesh-cutting","c","@services/service-cutting-weldmesh.jpg","Cutting welded mesh with a bolt cutter","बोल्ट कटर से वेल्ड मेश की कटिंग"]],
+"mosquito-net-types-fibreglass-ss-aluminium-indore":[
+ ["guide-mosquito","c","Mosquito net rolls in coloured","Mosquito net rolls in different widths and colours","अलग-अलग चौड़ाई और रंग में मच्छर जाली के रोल"],
+ ["guide-mosquito-dark","c","Mosquito net rolls black background","Metal mosquito net rolls, close up","धातु की मच्छर जाली के रोल, नज़दीक से",[0.5,0.42,1]],
+ ["guide-ss-net","c","Stainless steel fine mesh roll.","Stainless steel fine mesh roll opened out","खुला हुआ स्टेनलेस स्टील की बारीक जाली का रोल"]],
+"nails-guide-wire-nails-roofing-nails-concrete-nails":[
+ ["guide-nails","p","Wire nails bulk with size","Wire nails in trays, with the sizes laid out below","ट्रे में तार की कीलें, नीचे अलग-अलग साइज़"],
+ ["guide-nails-pile","c","Wire nails pile close-up","A pile of wire nails, close up","तार की कीलों का ढेर, नज़दीक से"],
+ ["guide-nails-roofing","p","Wide-head roofing nails","Wide-head roofing nails in different lengths","चौड़े सिर वाली रूफिंग कीलें, अलग-अलग लंबाई में"]],
+"perforated-sheet-hole-patterns-open-area-guide":[
+ ["guide-perf-patterns","c","Perforated sheets.jpg","Perforated sheets with slotted and round holes","लंबे और गोल छेद वाली परफोरेटेड शीट"],
+ ["guide-perf-rolls","c","Perforated sheet rolls.jpg","Perforated sheet rolls with fine holes","बारीक छेद वाली परफोरेटेड शीट के रोल"],
+ ["perf-holes-1","keep","","Round holes in a rolled perforated sheet","रोल की हुई परफोरेटेड शीट में गोल छेद"]],
+"perforated-sheets-ms-vs-ss-applications":[
+ ["guide-perf-range","p","Perforated sheets - rolls and sheets","Perforated sheets in rolls and flat panels","रोल और सीधे पैनल में परफोरेटेड शीट"],
+ ["guide-perf-godown","c","perforated-sheet-rolls-stock-2","Perforated sheet rolls in the godown","गोदाम में परफोरेटेड शीट के रोल",[0.5,0.55,1]],
+ ["perf-ms-ss-1","keep","","Slotted and round hole sheet rolls standing in stock","स्टॉक में खड़े लंबे और गोल छेद वाली शीट के रोल"]],
+"pigeon-net-balcony-indore-mesh-size-fixing-guide":[
+ ["guide-pigeon-net","c","White knotted bird netting","White pigeon net folded and opened out","तह की हुई और खुली सफ़ेद कबूतर जाली",[0.5,0.4,1]],
+ ["guide-pigeon-hand","c","White pigeon net in hand","Hole size of a pigeon net shown against a hand","हाथ पर रखकर दिखाया कबूतर जाली के छेद का साइज़",[0.5,0.55,1]]],
+"pigeon-spikes-netting-installation-guide":[
+ ["guide-spikes","p","Three-colour bird spike","Clear, white and black bird spike strips","पारदर्शी, सफ़ेद और काली बर्ड स्पाइक पट्टियाँ"],
+ ["guide-spikes-white","p","White bird spikes on white","White bird spike strip, close up","सफ़ेद बर्ड स्पाइक पट्टी, नज़दीक से"],
+ ["guide-nets-spikes","c","Safety nets and bird spikes.png","Nets and bird spikes shown together","जाल और बर्ड स्पाइक एक साथ"]],
+"siyaganj-market-guide-buying-iron-hardware-indore":[
+ ["guide-shopfront","c","@about/storefront-hero.jpg","The HM Ibrahim & Co shop front in Siyaganj","सियागंज में एचएम इब्राहिम एंड कंपनी की दुकान",[0.5,0,1]],
+ ["siyaganj-2","keep","","A Siyaganj street early in the morning","सुबह-सुबह सियागंज की एक सड़क"],
+ ["guide-bulk-counter","keep","","Customers at the HM Ibrahim counter","एचएम इब्राहिम के काउंटर पर ग्राहक"]],
+"tmt-bar-rate-what-decides-sariya-price-indore":[
+ ["guide-tmt-tag","c","Goel TMT bars bundle on gravel","TMT bars bent for transport, with ribs along the length","ढुलाई के लिए मोड़ा गया पसलीदार टीएमटी सरिया",[0.65,0.6,1.35]],
+ ["guide-tmt-ribs","keep","","TMT bars with the rib detail visible","उभरी पसलियों के साथ टीएमटी सरिया"]],
+"tmt-bar-weight-chart-size-guide-indore":[
+ ["guide-tmt-ribs","keep","","TMT bars with the rib detail visible","उभरी पसलियों के साथ टीएमटी सरिया"],
+ ["guide-tmt-standing","keep","","Rib pattern on TMT bars, side by side","पास-पास रखे टीएमटी सरिया की पसलियों का पैटर्न"]],
+"top-hardware-contractors-buy-siyaganj":[
+ ["guide-tools","p","Construction tools - all tools","Hoes, shovels, crowbars, pickaxes and hammers","फावड़े, बेलचे, सब्बल, गैंती और हथौड़े"],
+ ["guide-structural","p","Structural - flat, angle","Flats, angles, TMT bars, FRP bars and cover blocks","पट्टी, एंगल, टीएमटी सरिया, FRP बार और कवर ब्लॉक"],
+ ["guide-ropes","p","Steel wire rope drums and clamps","Wire rope drums, coils and clamps","वायर रोप के ड्रम, कॉइल और क्लैंप"]],
+"welded-wire-mesh-vs-chain-link":[
+ ["guide-weldmesh","p","Stepped display of welded mesh","Welded wire mesh rolls in different heights","अलग-अलग ऊँचाई में वेल्ड मेश के रोल"],
+ ["guide-chainlink-cm","keep","","Chain link rolls, for comparison","तुलना के लिए चेन लिंक के रोल"],
+ ["guide-weld-panels","c","Welded mesh panels.jpg","Square openings of welded mesh, close up","वेल्ड मेश के चौकोर खाने, नज़दीक से"]],
+"wire-gauge-chart-swg-bwg-mm-guide":[
+ ["gauge-counter","keep","","Shoeb with binding wire coils stacked at the shop","दुकान में बाइंडिंग तार के कॉइल के साथ शोएब"],
+ ["guide-gauge-4mm","c","GI wire 4mm coils","GI wire coils, 4 mm","4 एमएम जीआई तार के कॉइल",[0.5,0.55,1]],
+ ["guide-gauge-close","c","Tata GI wire close-up","Tata GI wire strands, close up","टाटा जीआई तार, नज़दीक से"]],
+"wire-mesh-supplier-indore-types-uses-prices":[
+ ["guide-wiremesh","p","Wiremesh - woven and crimped rolls.","Woven and crimped wire mesh in rolls","रोल में बुनी हुई और क्रिम्प्ड वायर मेश"],
+ ["guide-weld-range","c","Welded mesh - bulk rolls (wide)","Welded mesh rolls, galvanised, black and green","जीआई, काली और हरी वेल्ड मेश के रोल"],
+ ["guide-chicken","p","Three silver hexagonal mesh","Hexagonal chicken mesh rolls","षट्कोण मुर्गा जाली के रोल"]]
+}

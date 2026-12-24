@@ -4,7 +4,7 @@ import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { site } from "@/content/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,8 @@ import { trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 import { LangToggle, T, useT, useLang } from "@/lib/i18n";
 import { useEnquiryLinks } from "@/lib/enquiryStore";
 import { stripLocale } from "@/lib/locale";
+import { openFind, warmFind } from "@/components/find/open";
+import { clearEarlyTap, takeEarlyTap } from "@/lib/earlyTap";
 
 // One contact path: the primary "Get a quote" button leads to /contact (quote form + visit info).
 const navLinks = [
@@ -53,6 +55,16 @@ export function Navbar() {
 
   // A new page always starts with the menu closed.
   useEffect(() => setOpen(false), [pathname]);
+
+  // Act on a tap made before the header had started up. The short wait lets a tap React did catch clear itself first.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      const tap = takeEarlyTap();
+      if (tap === "find") openFind();
+      if (tap === "menu") setOpen(true);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // While the menu is open: lock page scroll and tuck the sticky quote bar away.
   useEffect(() => {
@@ -96,10 +108,10 @@ export function Navbar() {
           "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,backdrop-filter,border-color] duration-500 ease-out print:hidden",
           hidden ? "-translate-y-full" : "translate-y-0",
           open
-            ? "border-b border-white/10 bg-[#070d14]/95 backdrop-blur-xl"
+            ? "border-b border-white/10 bg-[#10171c] backdrop-blur-xl"
             : scrolled || !isHome
-            ? "border-b border-white/10 bg-[#070d14]/70 backdrop-blur-xl backdrop-saturate-150"
-            : "border-b border-transparent bg-gradient-to-b from-black/55 to-transparent"
+            ? "border-b border-white/10 bg-[#10171c]/85 backdrop-blur-xl backdrop-saturate-150"
+            : "border-b border-transparent bg-gradient-to-b from-[#10171c]/80 to-transparent"
         )}
       >
         <div className="relative mx-auto max-w-[1280px]">
@@ -124,7 +136,7 @@ export function Navbar() {
               />
             </Link>
 
-            <ul className="hidden md:flex md:items-center md:gap-6">
+            <ul className="hidden lg:flex lg:items-center lg:gap-7">
               {navLinks.map((link) => {
                 const on = pathname === link.href || pathname.startsWith(link.href + "/");
                 return (
@@ -132,14 +144,14 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       className={cn(
-                        "group relative py-2 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors",
-                        on ? "text-white" : "text-white/75 hover:text-white"
+                        "group relative py-2 text-[1.0625rem] font-semibold transition-colors",
+                        on ? "text-white" : "text-white/85 hover:text-white"
                       )}
                     >
                       <T en={link.en} hi={link.hi} />
                       <span
                         className={cn(
-                          "absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-primary transition-transform duration-300",
+                          "absolute inset-x-0 -bottom-0.5 h-[3px] origin-left bg-primary transition-transform duration-300",
                           on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         )}
                       />
@@ -149,36 +161,48 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="hidden md:flex md:items-center md:gap-2">
-              <LangToggle className="mr-1" />
+            <div className="flex items-center gap-1 lg:gap-2">
+              <button
+                type="button"
+                onPointerDown={warmFind}
+                data-early="find"
+                onClick={() => {
+                  clearEarlyTap();
+                  openFind();
+                }}
+                aria-label={t("Search products", "प्रोडक्ट खोजिए")}
+                aria-keyshortcuts="Meta+K Control+K"
+                title={t("Search products (Ctrl or Cmd + K)", "प्रोडक्ट खोजिए (Ctrl या Cmd + K)")}
+                className="flex h-11 w-11 items-center justify-center rounded-[5px] text-white transition-colors hover:bg-white/10"
+              >
+                <Search className="h-[22px] w-[22px]" aria-hidden />
+              </button>
+              <LangToggle />
               <a
                 href={telHref(site.phone)}
                 onClick={() => trackCallClick("navbar")}
                 aria-label={t("Call us", "कॉल करें")}
-                className="inline-flex h-10 items-center rounded-full px-3 text-sm font-semibold text-white/90 lg:px-4 transition hover:bg-white/10"
+                className="hidden h-11 items-center rounded-[5px] px-3 font-semibold text-white transition-colors hover:bg-white/10 xl:inline-flex"
               >
                 <T en="Call" hi="कॉल करें" />
               </a>
-              <Link
-                href={enq.quoteHref}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-primary px-4 text-sm font-bold lg:px-5 text-primary-foreground transition hover:brightness-110"
-              >
+              <Link href={enq.quoteHref} className="btn btn-main ml-1 !hidden !min-h-[44px] !px-4 !py-1 whitespace-nowrap md:!inline-flex">
                 <T en="Get a quote" hi="कोटेशन पाएँ" />
               </Link>
-            </div>
-
-            <div className="flex items-center gap-1 md:hidden">
-            <LangToggle />
-            <button
-              type="button"
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/10"
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="mobile-nav-menu"
-              aria-label={open ? t("Close menu", "मेन्यू बंद करें") : t("Open menu", "मेन्यू खोलें")}
-            >
-              {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
-            </button>
+              <button
+                type="button"
+                className="flex h-11 w-11 items-center justify-center rounded-[5px] text-white transition-colors hover:bg-white/10 lg:hidden"
+                data-early="menu"
+                onClick={() => {
+                  clearEarlyTap();
+                  setOpen(!open);
+                }}
+                aria-expanded={open}
+                aria-controls="mobile-nav-menu"
+                aria-label={open ? t("Close menu", "मेन्यू बंद करें") : t("Open menu", "मेन्यू खोलें")}
+              >
+                {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+              </button>
             </div>
           </nav>
           <span
@@ -191,55 +215,35 @@ export function Navbar() {
           />
 
           {open && (
-            <div id="mobile-nav-menu" className="mobile-menu px-2 pb-3 md:hidden">
-              <ul className="flex flex-col px-2 pb-1 pt-1">
+            <div id="mobile-nav-menu" className="mobile-menu flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto px-4 pb-6 md:h-[calc(100dvh-72px)] md:px-6 lg:hidden">
+              <ul className="flex flex-1 flex-col justify-center py-4">
                 {navLinks.map((link) => {
                   const on = pathname === link.href || pathname.startsWith(link.href + "/");
                   return (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className={cn(
-                          "flex h-12 items-center justify-between border-b border-white/[0.07] px-2 text-[15px] font-semibold uppercase tracking-[0.1em] text-white/85 transition hover:text-white",
-                          on && "text-primary"
-                        )}
+                        className={cn("flex min-h-[56px] items-center font-display text-[2.6rem] font-extrabold uppercase leading-none", on ? "text-primary" : "text-white")}
                         onClick={() => setOpen(false)}
                         aria-current={on ? "page" : undefined}
                       >
                         <T en={link.en} hi={link.hi} />
-                        <span aria-hidden="true" className="text-white/30">›</span>
                       </Link>
                     </li>
                   );
                 })}
-                <li className="mt-3 grid grid-cols-2 gap-2">
-                  <a
-                    href={telHref(site.phone)}
-                    onClick={() => trackCallClick("navbar_mobile")}
-                    className="flex h-11 items-center justify-center rounded-full border border-white/15 text-sm font-semibold"
-                  >
-                    <T en="Call" hi="कॉल करें" />
-                  </a>
-                  <a
-                    href={getWhatsAppLink(site.whatsapp, enq.waText)}
-                    onClick={() => trackWhatsAppClick("navbar_mobile")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-11 items-center justify-center rounded-full border border-white/15 text-sm font-semibold"
-                  >
-                    <T en="WhatsApp" hi="व्हाट्सएप" />
-                  </a>
-                </li>
-                <li className="mt-2">
-                  <Link
-                    href={enq.quoteHref}
-                    onClick={() => setOpen(false)}
-                    className="flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
-                  >
-                    <T en="Get a quote" hi="कोटेशन पाएँ" />
-                  </Link>
-                </li>
               </ul>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Link href={enq.quoteHref} onClick={() => setOpen(false)} className="btn btn-main col-span-2">
+                  <T en="Get a quote" hi="कोटेशन पाएँ" />
+                </Link>
+                <a href={telHref(site.phone)} onClick={() => trackCallClick("navbar_mobile")} className="btn text-white">
+                  <T en="Call" hi="कॉल करें" />
+                </a>
+                <a href={getWhatsAppLink(site.whatsapp, enq.waText)} onClick={() => trackWhatsAppClick("navbar_mobile")} target="_blank" rel="noopener noreferrer" className="btn text-white">
+                  <T en="WhatsApp" hi="व्हाट्सएप" />
+                </a>
+              </div>
             </div>
           )}
         </div>

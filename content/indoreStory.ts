@@ -1,7 +1,7 @@
 /**
  * Copy and photo credits for the /indore story page.
  * Facts here come from the owner (who we have supplied) and from site.ts / the about page.
- * Landmark captions only describe the landmark; the only place we claim to have supplied is Daly College.
+ * Landmark captions only describe the landmark. No customer is named anywhere on the site (owner, 23 Dec 2026): say the kind of customer.
  * Photos are from Wikimedia Commons under CC BY-SA. Credits render at the very end of the page.
  */
 
@@ -19,7 +19,7 @@ export type IndorePhoto = {
   sourceUrl: string;
 };
 
-export const indorePhotos: Record<"rajwadaNight" | "rajwadaDay" | "daly" | "chhatri" | "choral", IndorePhoto> = {
+export const indorePhotos: Record<"rajwadaNight" | "rajwadaDay" | "chhatri" | "choral", IndorePhoto> = {
   rajwadaNight: {
     id: "rajwada-night",
     src: "/indore/rajwada-night.webp",
@@ -43,18 +43,6 @@ export const indorePhotos: Record<"rajwadaNight" | "rajwadaDay" | "daly" | "chha
     license: "CC BY-SA 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Rajwada_Palace,_Indore.jpg",
-  },
-  daly: {
-    id: "daly-college",
-    src: "/indore/daly-college.webp",
-    width: 1920,
-    height: 1176,
-    alt: "The front of Daly College, Indore, with its clock tower, domes and flowering bougainvillea",
-    subject: "Daly College",
-    author: "Adarsh Bindal",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Daly_College.jpg",
   },
   chhatri: {
     id: "krishnapura-chhatri",
@@ -84,23 +72,23 @@ export const indorePhotos: Record<"rajwadaNight" | "rajwadaDay" | "daly" | "chha
 
 export type SuppliedRow = { name: string; kind: string; line: string; nameHi: string; kindHi: string; lineHi: string };
 
-/** Who we have supplied, as the owner told us. Lines say what each buys; nothing about contract size or value. */
+/** Who buys from us, by kind of customer, never by name. Nothing about contract size or value. */
 export const supplied: SuppliedRow[] = [
   {
-    name: "Daly College",
-    kind: "School",
-    line: "One of Indore's oldest schools. We have supplied the campus.",
-    nameHi: "डैली कॉलेज",
-    kindHi: "स्कूल",
-    lineHi: "इंदौर के सबसे पुराने स्कूलों में से एक। इस कैंपस को हमने माल सप्लाई किया है।",
+    name: "Schools and campuses",
+    kind: "Institutions",
+    line: "Fencing, mesh and hardware for campus work, big or small.",
+    nameHi: "स्कूल और कैंपस",
+    kindHi: "संस्थान",
+    lineHi: "कैंपस के छोटे-बड़े काम के लिए फेंसिंग, जाली और हार्डवेयर।",
   },
   {
-    name: "Apna Sweets",
+    name: "Shops, hotels, restaurants",
     kind: "Food and retail",
-    line: "A name every Indori knows. We have supplied them too.",
-    nameHi: "अपना स्वीट्स",
+    line: "Iron, wire and hardware for new work and repairs.",
+    nameHi: "दुकानें, होटल, रेस्टोरेंट",
     kindHi: "खान-पान और रिटेल",
-    lineHi: "हर इंदौरी जिस नाम को जानता है। उन्हें भी हमने सप्लाई किया है।",
+    lineHi: "नए काम और मरम्मत के लिए लोहा, तार और हार्डवेयर।",
   },
   {
     name: "Factories in Pithampur",

@@ -4,12 +4,12 @@ description: "Six mistakes buyers make when ordering MS angles, flats and channe
 date: "2025-02-09"
 updated: "2026-10-11"
 category: "Structural steel"
-image: "/blog/steel-sections-1.webp"
-imageAlt: "Bundles of MS rods and angles with painted ends at the counter"
-image2: "/blog/steel-sections-2.webp"
-image2Alt: "Steel rods stacked in an open yard before loading"
-image3: "/blog/steel-sections-3.webp"
-image3Alt: "Bundled steel sections laid out on the ground for counting"
+image: "/blog/guide-angles.webp"
+imageAlt: "MS angles stacked, with the cut ends showing"
+image2: "/blog/guide-flats.webp"
+image2Alt: "MS flat bars in different widths and thicknesses"
+image3: "/blog/guide-rounds.webp"
+image3Alt: "Strapped bundles of MS round bar"
 ---
 **Quick answer:** Check the section size and thickness against the drawing, buy by weight and check the weight, and ask for straight lengths. Do not swap a section for a cheaper one without your engineer's approval.
 

@@ -6,7 +6,7 @@ import { categories, getProductImages, getCategoryBySlug } from "@/content/produ
 import { baseUrl, site } from "@/lib/site";
 import { getWhatsAppLink } from "@/lib/utils";
 import { PrintCatalogButton } from "@/components/catalog/PrintCatalogButton";
-import { PageHero, btnGhostDark } from "@/components/site/PageHero";
+import { PageHero } from "@/components/site/PageHero";
 import { T } from "@/lib/i18n";
 import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
@@ -35,13 +35,11 @@ export default async function CatalogPage(props: { params: Promise<{ lang: strin
     <div className="catalog-page">
       <div className="no-print">
         <PageHero
-          eyebrow={<T en="Catalog · Print or save" hi="कैटलॉग · प्रिंट या सेव करें" />}
           title={<T en="Product catalog" hi="प्रोडक्ट कैटलॉग" />}
           lede={t("Print this sheet or save it as a PDF for reference. Prices are not listed: ask for the rate and we will quote on the day.", "इस शीट को प्रिंट कीजिए या हवाले के लिए पीडीएफ़ सेव कर लीजिए। भाव नहीं लिखे हैं: रेट पूछिए, हम उसी दिन का भाव बताएँगे।")}
-          compact
         >
           <span className="contents [&>button]:min-h-[52px] [&>button]:rounded-sm [&>button]:px-7 [&>button]:text-base [&>button]:font-bold"><PrintCatalogButton /></span>
-          <Link href="/contact" className={btnGhostDark}><T en="Get a quote" hi="कोटेशन पाएँ" /></Link>
+          <Link href="/contact" className={"btn"}><T en="Get a quote" hi="कोटेशन पाएँ" /></Link>
         </PageHero>
       </div>
 
@@ -158,18 +156,18 @@ export default async function CatalogPage(props: { params: Promise<{ lang: strin
       </div>
 
       {/* Print button for screen view - inside printable area as duplicate for visibility */}
-      <div className="no-print page-container pb-28 md:pb-16">
-        <div className="flex flex-wrap gap-4">
-          <span className="contents [&>button]:min-h-[52px] [&>button]:rounded-sm [&>button]:px-7 [&>button]:text-base [&>button]:font-bold"><PrintCatalogButton /></span>
+      <div className="no-print surface-light pb-28 pt-8 md:pb-16">
+        <div className="page-container flex flex-wrap gap-3">
+          <PrintCatalogButton />
           <a
             href={getWhatsAppLink(site.whatsapp, t("Hi, I would like a quote. I have gone through your catalog.", "नमस्ते, मैं कोटेशन माँगना चाहता हूँ। मैंने आपका कैटलॉग देख लिया है।"))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center rounded-sm border border-input px-5 font-semibold text-foreground hover:border-foreground/50"
+            className="btn"
           >
             {t("WhatsApp for a quote", "कोटेशन के लिए व्हाट्सएप")}
           </a>
-          <Link href="/contact" className="inline-flex min-h-[48px] items-center rounded-sm border border-input px-5 font-semibold text-foreground hover:border-foreground/50">
+          <Link href="/contact" className="btn">
             {t("Request a Quote", "कोटेशन माँगें")}
           </Link>
         </div>

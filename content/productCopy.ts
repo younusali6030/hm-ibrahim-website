@@ -227,19 +227,19 @@ export const productCopy: Record<string, ProductCopy> = {
     ["plastic-hexagonal-poultry-mesh", "gi-wiremesh", "square-mesh"]
   ),
   "plastic-hexagonal-poultry-mesh": c(
-    "Hexa mesh is a plastic hexagonal net. It is light, it does not rust and it is cheap, so it suits garden, poultry and light barrier work. It comes in green, white and other colours.",
+    "Hexa mesh is a plastic hexagonal net. It is light, it does not rust and it is cheap, so it suits garden, poultry and light barrier work. It comes in blue, white, green, black and orange.",
     "It is used for garden fencing, plant supports, poultry runs, pet enclosures and as a temporary barrier on farms.",
     "Plastic net is for light duty. It will not stop a large animal or a determined thief. For a permanent fence choose GI chicken mesh or chain link. Tell us the height of the roll you need.",
     "The rate depends on the width, the mesh size and the length. Ask us with the width and metres.",
     [
       ["Will plastic hexa mesh last in the sun?", "Good UV-stabilised plastic lasts several seasons. Cheaper nets fade and go brittle sooner."],
-      ["What colours are available?", "Green and white are common. Other colours as per stock."],
+      ["What colours are available?", "Blue, white, green, black and orange. Tell us the colour and the quantity when you ask for the rate."],
     ],
     ["farm-fencing-madhya-pradesh-posts-wire-angle-plan", "wire-mesh-supplier-indore-types-uses-prices"],
     ["chicken-net", "square-mesh", "pvc-coated-weldmesh"]
   ),
   "square-mesh": c(
-    "Square mesh is plastic net with square holes, in different hole sizes and colours such as blue and green. It is light and does not rust.",
+    "Square mesh is plastic net with square holes, in different hole sizes and in blue, white, green, black and orange. It is light and does not rust.",
     "It is used for garden fencing, plant climbers, poultry, screening and light barriers.",
     "Say the hole size and the width. Plastic net is for light duty. For strength outdoors use GI wiremesh or PVC-coated weldmesh.",
     "The rate depends on the hole size, the width, the colour and the length. Ask us with the details.",
@@ -462,6 +462,15 @@ export const productCopy: Record<string, ProductCopy> = {
     [["Is faurdha the same as phawda?", "Yes. Faurdha and phawda are two names for the shovel."], ["Is the handle included?", "This listing is for the blade. A shovel with a fitted handle is listed separately."], ["Which brand?", "SR brand."]],
     ["top-hardware-contractors-buy-siyaganj"],
     ["sr-hoe-faurdha-with-handle", "sr-pickaxe-geti", "sr-crowbar"]
+  ),
+  "shovel-d-handle": c(
+    "This is the square-mouth shovel with a long shaft and a D-shaped grip at the top. It lifts and throws loose material. We keep it in Tata (black) and SR (blue), as a complete tool.",
+    "Sites use it to load sand and gravel, turn concrete and mortar mix, and clear soil and debris. It also suits yards, farms and gardens.",
+    "Pick this shovel for loose material you lift and throw. For digging and pulling soil, take the faurdha (phawda) instead. Say which brand you want, Tata or SR.",
+    "The rate depends on the brand and the number of pieces. Ask us for the current rate.",
+    [["Is this the same as a faurdha?", "No. The faurdha (phawda) has its blade set across the handle, for digging and pulling. This shovel has its blade in line with the shaft, for lifting and throwing."], ["Is the handle included?", "Yes. It is a complete tool with the D handle fitted."], ["Which brands?", "Tata and SR."]],
+    ["top-hardware-contractors-buy-siyaganj"],
+    ["sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "sr-pickaxe-geti"]
   ),
   "sr-pickaxe-geti": c(
     "The pickaxe, called geti, has a pointed head for breaking hard ground and rock. We stock SR brand heads for site and trench work.",

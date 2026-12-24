@@ -2,6 +2,7 @@
 
 import { useLang } from "@/lib/i18n";
 import { tracksFor } from "@/content/captions";
+import { reelPoster } from "@/lib/reelPoster";
 
 /**
  * The main video on a /videos/<id> watch page. Native controls give play, pause, seek, volume and
@@ -12,8 +13,8 @@ export function WatchPlayer({ id, title }: { id: string; title: string }) {
   const { lang } = useLang();
   return (
     <video
-      className="aspect-[9/16] w-full rounded-[18px] bg-[#0b121a] object-cover ring-1 ring-white/15"
-      poster={`/reels/${id}.jpg`}
+      className="aspect-[9/16] w-full rounded-[5px] bg-[#1b252c] object-cover"
+      poster={reelPoster(id)}
       controls
       playsInline
       preload="metadata"

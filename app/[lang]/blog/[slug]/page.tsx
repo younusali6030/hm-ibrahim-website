@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { blogBlur } from "@/lib/media-blog";
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone } from "lucide-react";
 import { getPostBySlug, getAllPostSlugs, getAllPosts } from "@/content/blog/posts";
 import { extractToc, extractProductSlugs } from "@/content/blog/toc";
 import { getProductBySlug, getRelatedProducts } from "@/content/products";
@@ -12,16 +12,17 @@ import { site } from "@/content/site";
 import { telHref } from "@/lib/utils";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
-import { localize } from "@/lib/localize";
 import { siteHi } from "@/content/hi/site";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { ContactStrip } from "@/components/story/ContactStrip";
-import { GaugeRule } from "@/components/motif/Motif";
-import "@/components/story/story.css";
+import { Seam } from "@/components/site/Seam";
+import { ClosingBand } from "@/components/site/ClosingBand";
+import { ProductTile } from "@/components/catalog/ProductTile";
+import { tileFor } from "@/components/catalog/tile";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { GUIDE_CALCULATORS } from "@/components/calc";
 import { PostCard, formatDate } from "@/components/blog/PostCard";
 import { splitGuideTail } from "@/content/blog/tail";
 import { indorePageSlugs, indoreSlugsForProducts, type IndorePageSlug } from "@/content/indorePages";
@@ -105,12 +106,11 @@ export default async function BlogPostPage(props: Props) {
   const tail = splitGuideTail(post.content);
   const body = tail.body;
 
-  const toc = extractToc(body).filter((t) => !/^(faqs?|frequently asked)/i.test(t.text) || true);
+  const toc = extractToc(body);
   // Products the guide links to, in order; topped up from the catalog's related mapping when the guide names fewer than three.
   const linked = extractProductSlugs(post.content, 6)
     .map((s) => getProductBySlug(s))
     .filter((p): p is NonNullable<typeof p> => !!p);
-  void localize;
   const productCardsEn = [...linked];
   if (linked[0] && productCardsEn.length < 3) {
     for (const r of getRelatedProducts(linked[0].slug, 4)) {
@@ -118,7 +118,6 @@ export default async function BlogPostPage(props: Props) {
       if (!productCardsEn.some((p) => p.slug === r.slug)) productCardsEn.push(r);
     }
   }
-  const productCards = localize(productCardsEn, lang);
   // Indore landing pages for the guide: any the body already links to, then the best match for its products (TASK-032).
   const bodyIndore = [...post.content.matchAll(/\]\(\/indore\/([a-z0-9-]+)\)/g)]
     .map((m) => m[1])
@@ -181,6 +180,15 @@ export default async function BlogPostPage(props: Props) {
     .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category));
   const related = [...curated, ...filler].slice(0, 3);
 
+  // Two extra pictures sit between the guide's sections when it has enough of them, otherwise after the text.
+  const sections = body.split(/\n(?=## )/);
+  const figs = [
+    { src: post.image2, alt: post.image2Alt, at: post.image2At ?? 1 },
+    { src: post.image3, alt: post.image3Alt, at: post.image3At ?? 3 },
+  ].filter((f): f is { src: string; alt: string | undefined; at: number } => !!f.src);
+  const inline = sections.length >= 4 && figs.length > 0;
+  const chunks = inline ? sections : [body];
+
   const waShare = `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`;
 
   return (
@@ -192,196 +200,144 @@ export default async function BlogPostPage(props: Props) {
       <ReadingProgress targetId="post-body" />
 
       <PageHero
-        compact
-        eyebrow={
-          <>
-            <Link href="/blog" className="inline-flex min-h-[24px] items-center hover:text-white">{t("Buyer's guide", "खरीदार की गाइड")}</Link>
-            {post.category ? <> / {post.category}</> : null}
-          </>
-        }
-        title={post.title}
-        lede={post.description || undefined}
-        image={post.image ? { src: post.image, alt: post.imageAlt || post.title } : undefined}
+        long
+        crumbs={breadcrumbItems}
+        lang={lang}
+        title={<span lang={bodyLang !== lang ? bodyLang : undefined}>{post.title}</span>}
+        lede={post.description ? <span lang={bodyLang !== lang ? bodyLang : undefined}>{post.description}</span> : undefined}
+        photo={post.image ? { src: post.image, alt: post.imageAlt || post.title, position: post.imagePosition } : undefined}
       />
 
-      <div className="page-container st-sec !pt-8 md:!pt-12">
-        <p className="font-mono-brand text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          {post.date && (
-            <>
-              {t("Published", "प्रकाशित")} <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
-              {post.updated && post.updated !== post.date && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  {t("Updated", "अपडेट")} <time dateTime={post.updated}>{formatDate(post.updated, lang)}</time>
-                </>
-              )}
-              <span aria-hidden="true"> · </span>
-            </>
-          )}
-          {hi ? `${post.readingMinutes} मिनट में पढ़ें` : `${post.readingMinutes} min read`}
-          <span aria-hidden="true"> · </span>
-          {hi ? `${siteHi.name}, सियागंज, इंदौर, 1939 से` : `${siteLib.name}, Siyaganj, Indore, since 1939`}
-        </p>
-
-        {hi && bodyLang !== "hi" && (
-          <p role="note" className="mt-6 rounded-[10px] border border-border bg-secondary/60 px-4 py-3 text-sm text-foreground">
-            यह गाइड अभी सिर्फ़ अंग्रेज़ी में उपलब्ध है।{" "}
-            <a href={`/blog/${slug}`} lang="en" hrefLang="en" className="font-semibold underline underline-offset-4 hover:text-primary">
-              Read the English guide
-            </a>
-          </p>
-        )}
-
-        <div className="mt-8 grid gap-10 lg:grid-cols-[13rem_minmax(0,42rem)] lg:justify-center lg:gap-16">
-          <aside className="min-w-0 lg:order-first lg:sticky lg:top-28 lg:self-start" aria-label={t("Guide tools", "गाइड के औज़ार")}>
-            {toc.length > 1 && (
+      <div className="surface-light hm-sec !pt-8 md:!pt-14">
+        <div className="page-container">
+          <p className="art-meta">
+            {hi ? `${siteHi.name}, सियागंज, इंदौर।` : `By ${siteLib.name}, Siyaganj, Indore.`}{" "}
+            {post.date && (
               <>
-                <details className="rounded-[10px] border border-border bg-card px-4 py-3 lg:hidden">
-                  <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-bold uppercase tracking-[0.12em]">{t("In this guide", "इस गाइड में")}</summary>
-                  <ol className="mt-2 space-y-1">
-                    {toc.map((t) => (
-                      <li key={t.id}>
-                        <a href={`#${t.id}`} className="flex min-h-[44px] items-center text-[0.95rem] text-foreground/85 hover:text-primary">
-                          {t.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </details>
-                <nav className="hidden lg:block" aria-label={t("Table of contents", "विषय-सूची")}>
-                  <p className="st-eyebrow">{t("In this guide", "इस गाइड में")}</p>
-                  <ol className="mt-3 border-t border-foreground/40">
-                    {toc.map((t) => (
-                      <li key={t.id} className="border-b border-border">
-                        <a href={`#${t.id}`} className="block py-2 text-sm leading-snug text-foreground/80 hover:text-primary">
-                          {t.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
+                {t("Published", "प्रकाशित")} <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+                {post.updated && post.updated !== post.date && (
+                  <>
+                    , {t("updated", "अपडेट")} <time dateTime={post.updated}>{formatDate(post.updated, lang)}</time>
+                  </>
+                )}
+                {hi ? "। " : ". "}
               </>
             )}
-            <div className="mt-6 hidden gap-2 lg:flex lg:flex-col">
-              <a href={waShare} target="_blank" rel="noopener noreferrer" className="st-link text-sm">
-                {t("Share on WhatsApp", "व्हाट्सएप पर शेयर करें")}<span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>
+            {hi ? `${post.readingMinutes} मिनट में पढ़ें।` : `${post.readingMinutes} min read.`}
+          </p>
+
+          {hi && bodyLang !== "hi" && (
+            <p role="note" className="mt-6 max-w-[42rem] rounded-[5px] bg-card px-4 py-3">
+              यह गाइड अभी सिर्फ़ अंग्रेज़ी में उपलब्ध है।{" "}
+              <a href={`/blog/${slug}`} lang="en" hrefLang="en" className="link">
+                Read the English guide
               </a>
-              <a href={telHref(site.phone)} className="st-link text-sm">
-                <Phone className="h-4 w-4" aria-hidden /> {t("Call the counter", "काउंटर पर कॉल करें")}
-              </a>
-            </div>
-          </aside>
+            </p>
+          )}
 
-          <div id="post-body" className="min-w-0">
-            {post.video && (
-              <figure className="mx-auto mb-10 max-w-sm">
-                <video
-                  className="aspect-[9/16] w-full rounded-[14px] bg-black object-cover"
-                  poster={post.video.replace(/\.mp4$/, ".jpg")}
-                  controls
-                  muted
-                  playsInline
-                  preload="none"
-                >
-                  <source src={post.video} type="video/mp4" />
-                </video>
-                {post.videoCaption && <figcaption className="mt-2 text-center text-sm text-muted-foreground">{post.videoCaption}</figcaption>}
-              </figure>
-            )}
-
-            {(() => {
-              const chunks = body.split(/\n(?=## )/);
-              const figs = [
-                { src: post.image2, alt: post.image2Alt, at: post.image2At ?? 1 },
-                { src: post.image3, alt: post.image3Alt, at: post.image3At ?? 3 },
-              ].filter((f) => f.src) as { src: string; alt?: string; at: number }[];
-              const inline = chunks.length >= 4 && figs.length > 0;
-              return (
-                <div lang={bodyLang === "hi" ? "hi" : "en"}>
-                  {(inline ? chunks : [body]).map((c, ci) => (
-                    <div key={ci}>
-                      <MarkdownContent content={c} className="blog-prose" lang={bodyLang} />
-                      {inline &&
-                        figs
-                          .filter((f) => f.at === ci)
-                          .map((f) => (
-                            <figure key={f.src} className="my-10 md:-mx-8">
-                              <div className="relative aspect-[21/9] overflow-hidden rounded-[14px] bg-secondary ring-1 ring-white/10">
-                                <Image
-                                  src={f.src}
-                                  alt={f.alt || post.title}
-                                  fill
-                                  sizes="(max-width:1024px) 100vw, 900px"
-                                  className="object-cover"
-                                  {...(blogBlur(f.src) ? { placeholder: "blur" as const, blurDataURL: blogBlur(f.src) } : {})}
-                                />
-                              </div>
-                              {f.alt && <figcaption className="mt-2 font-mono-brand text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{f.alt}</figcaption>}
-                            </figure>
-                          ))}
-                    </div>
-                  ))}
-                </div>
-              );
-            })()}
-
-            {(post.image2 || post.image3) && body.split(/\n(?=## )/).length < 4 && (
-              <div className="mt-12 grid gap-3 sm:grid-cols-2">
-                {[
-                  { src: post.image2, alt: post.image2Alt },
-                  { src: post.image3, alt: post.image3Alt },
-                ]
-                  .filter((i) => i.src)
-                  .map((i) => (
-                    <figure key={i.src} className="m-0">
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-secondary">
-                        <Image src={i.src as string} alt={i.alt || post.title} fill sizes="(max-width:640px) 100vw, 400px" className="object-cover" {...(blogBlur(i.src as string) ? { placeholder: "blur" as const, blurDataURL: blogBlur(i.src as string) } : {})} />
-                      </div>
-                      {i.alt && <figcaption className="mt-2 text-sm text-muted-foreground">{i.alt}</figcaption>}
-                    </figure>
-                  ))}
+          <div className="art-in mt-6 md:mt-10">
+            <aside className="art-side" aria-label={t("Guide tools", "गाइड के औज़ार")}>
+              {toc.length > 1 && (
+                <>
+                  <details className="acc min-[1000px]:hidden">
+                    <summary className="font-bold">{t("In this guide", "इस गाइड में")}</summary>
+                    <ol className="art-toc pb-3">
+                      {toc.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`}>{h.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                  <nav className="max-[999px]:hidden" aria-label={t("Table of contents", "विषय-सूची")}>
+                    <p className="font-bold">{t("In this guide", "इस गाइड में")}</p>
+                    <ol className="art-toc mt-1">
+                      {toc.map((h) => (
+                        <li key={h.id}>
+                          <a href={`#${h.id}`}>{h.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </>
+              )}
+              <div className="mt-5 flex flex-col items-start max-[999px]:hidden">
+                <a href={waShare} target="_blank" rel="noopener noreferrer" className="link">
+                  {t("Share on WhatsApp", "व्हाट्सएप पर शेयर करें")}<span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>
+                </a>
+                <a href={telHref(site.phone)} className="link gap-2">
+                  <Phone className="h-4 w-4" aria-hidden /> {t("Call the counter", "काउंटर पर कॉल करें")}
+                </a>
               </div>
-            )}
+            </aside>
 
-            <IndoreBuyLinks slugs={indoreSlugs} lang={lang} className="mt-14" />
+            <div id="post-body">
+              {post.video && (
+                <figure className="mb-10 max-w-xs">
+                  <video className="aspect-[9/16] w-full rounded-[5px] bg-[#1b252c] object-cover" poster={post.video.replace(/\.mp4$/, ".jpg")} controls muted playsInline preload="none">
+                    <source src={post.video} type="video/mp4" />
+                  </video>
+                  {post.videoCaption && <figcaption className="quiet mt-2">{post.videoCaption}</figcaption>}
+                </figure>
+              )}
 
-            {productCards.length > 0 && (
-              <section className="mt-14" aria-labelledby="related-products-heading">
-                <GaugeRule label={t("Related products", "संबंधित उत्पाद")} />
-                <h2 id="related-products-heading" className="mt-6 text-foreground">{t("From the shelf", "शेल्फ से")}</h2>
-                <ul className="st-ledger mt-5">
-                  {productCards.map((p) => {
-                    const img = p.images?.[0] ?? p.image;
-                    return (
-                      <li key={p.slug} className="border-b border-border">
-                        <Link href={`/products/${p.slug}`} className="group flex min-h-[64px] items-center gap-4 py-3">
-                          <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-secondary">
-                            {img && <Image src={img} alt="" fill sizes="56px" className="object-cover" />}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-semibold text-foreground group-hover:text-primary">{p.name}</span>
-                            <span className="block truncate text-sm text-muted-foreground">{p.shortDesc}</span>
-                          </span>
-                          <span className="shrink-0 text-sm font-semibold text-foreground">
-                            {t("Ask for rate", "रेट पूछें")} <ArrowRight className="inline h-4 w-4" aria-hidden />
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
+              <div lang={bodyLang === "hi" ? "hi" : "en"}>
+                {chunks.map((c, ci) => {
+                  const calc = Object.keys(GUIDE_CALCULATORS).find((k) => c.includes(k));
+                  return (
+                  <div key={ci} className="blog-part">
+                    <MarkdownContent content={calc ? c.replace(calc, "") : c} className="blog-prose" lang={bodyLang} />
+                    {calc && GUIDE_CALCULATORS[calc]}
+                    {figs
+                      .filter((f) => (inline ? f.at === ci : ci === chunks.length - 1))
+                      .map((f) => (
+                        <figure key={f.src} className="art-pic">
+                          <div>
+                            <Image
+                              src={f.src}
+                              alt={f.alt || post.title}
+                              fill
+                              sizes="(min-width: 1000px) 740px, 100vw"
+                              className="object-cover"
+                              {...(blogBlur(f.src) ? { placeholder: "blur" as const, blurDataURL: blogBlur(f.src) } : {})}
+                            />
+                          </div>
+                          {f.alt && <figcaption>{f.alt}</figcaption>}
+                        </figure>
+                      ))}
+                  </div>
+                  );
+                })}
+              </div>
 
+              <IndoreBuyLinks slugs={indoreSlugs} lang={lang} className="mt-14" />
+            </div>
           </div>
         </div>
       </div>
 
+      {productCardsEn.length > 0 && (
+        <>
+          <Seam to="dark" />
+          <section className="surface-dark hm-sec" aria-labelledby="related-products-heading">
+            <div className="page-container">
+              <h2 id="related-products-heading" className="h-md mb-7 md:mb-9">{t("In this guide, on our shelf", "इस गाइड का माल, हमारी शेल्फ पर")}</h2>
+              <ul className="pts">
+                {productCardsEn.map((p) => (
+                  <ProductTile key={p.slug} item={tileFor(p, lang)} />
+                ))}
+              </ul>
+            </div>
+          </section>
+          <Seam to="light" />
+        </>
+      )}
+
       {related.length > 0 && (
-        <section className="st-sec st-sec-tint" aria-labelledby="related-heading">
+        <section className="surface-light hm-sec" aria-labelledby="related-heading">
           <div className="page-container">
-            <h2 id="related-heading" className="text-foreground">{t("Keep reading", "और पढ़िए")}</h2>
-            <ul className="mt-6 grid gap-5 md:grid-cols-3">
+            <h2 id="related-heading" className="h-md mb-7 md:mb-9">{t("Keep reading", "और पढ़िए")}</h2>
+            <ul className="gcards">
               {related.map((p) => (
                 <li key={p.slug}>
                   <PostCard post={p} lang={lang} />
@@ -392,7 +348,7 @@ export default async function BlogPostPage(props: Props) {
         </section>
       )}
 
-      <ContactStrip heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={`/contact${productCards[0] ? `?product=${productCards[0].slug}` : ""}`} waMessage={hi ? `नमस्ते, मैंने "${post.title}" पढ़ा। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ` : `Hi, I read "${post.title}". Product, size and quantity I need: `} />
+      <ClosingBand heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={`/contact${productCardsEn[0] ? `?product=${productCardsEn[0].slug}` : ""}`} waMessage={hi ? `नमस्ते, मैंने "${post.title}" पढ़ा। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ` : `Hi, I read "${post.title}". Product, size and quantity I need: `} />
     </article>
   );
 }

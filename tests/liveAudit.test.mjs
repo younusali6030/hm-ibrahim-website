@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { allProducts } from "../content/products.ts";
 import { compareBrands } from "../components/product/specSheet.ts";
 import { telHref } from "../lib/utils.ts";
-import { enquiryFields, enquiryText, quoteHrefFor } from "../lib/enquiry.ts";
+import { enquiryMessage, quoteHrefFor } from "../lib/enquiry.ts";
 import { splitGuideTail } from "../content/blog/tail.ts";
 
 const bySlug = (s) => allProducts.find((p) => p.slug === s);
@@ -47,8 +47,8 @@ test("every tel: link is the international +91 form", () => {
 });
 
 test("enquiry text names the product and the chosen brand and never fills in a size", () => {
-  const t = enquiryText({ productSlug: "chain-link-fencing", productName: "Chain Link Fencing", categorySlug: "fencing-material", brandId: "tata", brandName: "Tata Wiron", fields: enquiryFields("mesh") });
-  assert.equal(t, "Product: Chain Link Fencing; Brand: Tata Wiron; Required opening: ; Wire diameter: ; Height: ; Quantity: ");
+  const t = enquiryMessage({ productName: "Chain Link Fencing", brandName: "Tata Wiron" }, "en");
+  assert.equal(t, "Hi, I need Chain Link Fencing (Tata Wiron). What is today's rate?");
   assert.equal(quoteHrefFor({ productSlug: "chain-link-fencing", categorySlug: "fencing-material", brandId: "tata" }), "/contact?product=chain-link-fencing&category=fencing-material&brand=tata");
   assert.ok(!/brand=/.test(quoteHrefFor({ productSlug: "gi-wire", categorySlug: "wires", brandId: null })));
 });

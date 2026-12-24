@@ -1,9 +1,6 @@
-import type { SheetKind } from "../components/product/specSheet";
-
 /**
- * One description of "what the visitor is asking about", used by every quote and WhatsApp link so the
- * product page, the sticky bar and the contact form never disagree. Only values the visitor actually chose
- * are filled; everything else is left blank for them to fill in, never pre-selected from a list of sizes.
+ * One description of "what the visitor is asking about", used by every quote and WhatsApp link so the product page,
+ * the phone bar and the quote form never disagree. Only what the visitor actually chose is filled in.
  */
 export type EnquiryContext = {
   productSlug: string;
@@ -11,44 +8,29 @@ export type EnquiryContext = {
   categorySlug: string;
   brandId?: string | null;
   brandName?: string | null;
-  /** Field labels to leave blank in the message (from enquiryFields). Defaults to Size and Quantity. */
-  fields?: string[];
-  /** Spec choices the visitor explicitly made, keyed by field label (none exist yet; the form is open text). */
-  selected?: Record<string, string>;
+  /** The size the visitor picked or typed, already in words (lib/askChoices.ts). */
+  size?: string;
+  /** "500 kg" */
+  quantity?: string;
 };
 
-/** Fields the customer is asked to supply, by kind of item (see sheetKind). Blank unless chosen. */
-export function enquiryFields(kind: SheetKind): string[] {
-  switch (kind) {
-    case "mesh":
-      return ["Required opening", "Wire diameter", "Height", "Quantity"];
-    case "wire":
-    case "rope":
-      return ["Gauge / diameter", "Pack", "Quantity"];
-    case "sheet":
-      return ["Thickness", "Hole size", "Sheet size", "Quantity"];
-    default:
-      return ["Size", "Quantity"];
-  }
+/** "TMT Bars (Tata), 12 mm, 500 kg" */
+export function enquiryItem(c: Pick<EnquiryContext, "productName" | "brandName" | "size" | "quantity">): string {
+  return [c.brandName ? `${c.productName} (${c.brandName})` : c.productName, c.size, c.quantity].filter(Boolean).join(", ");
 }
 
-export function enquiryText(c: EnquiryContext): string {
-  const parts = [`Product: ${c.productName}`];
-  if (c.brandName) parts.push(`Brand: ${c.brandName}`);
-  for (const f of c.fields ?? ["Size", "Quantity"]) parts.push(`${f}: ${c.selected?.[f] ?? ""}`);
-  return parts.join("; ");
+/** The WhatsApp message, written the way a buyer would. */
+export function enquiryMessage(c: Pick<EnquiryContext, "productName" | "brandName" | "size" | "quantity">, lang: "en" | "hi"): string {
+  return lang === "hi"
+    ? `नमस्ते, मुझे ${enquiryItem(c)} चाहिए। आज का रेट बताइए।`
+    : `Hi, I need ${enquiryItem(c)}. What is today's rate?`;
 }
 
-export function enquiryTextHi(c: EnquiryContext): string {
-  const parts = [`उत्पाद: ${c.productName}`];
-  if (c.brandName) parts.push(`ब्रांड: ${c.brandName}`);
-  parts.push("साइज़: ", "मात्रा: ");
-  return parts.join("; ");
-}
-
-/** /contact link carrying the product, category and the brand the visitor picked (nothing else). */
-export function quoteHrefFor(c: Pick<EnquiryContext, "productSlug" | "categorySlug" | "brandId">): string {
+/** /contact link carrying the product, category and whatever the visitor picked (nothing else). */
+export function quoteHrefFor(c: Pick<EnquiryContext, "productSlug" | "categorySlug" | "brandId" | "size" | "quantity">): string {
   const q = new URLSearchParams({ product: c.productSlug, category: c.categorySlug });
   if (c.brandId) q.set("brand", c.brandId);
+  if (c.size) q.set("size", c.size);
+  if (c.quantity) q.set("qty", c.quantity);
   return `/contact?${q.toString()}`;
 }

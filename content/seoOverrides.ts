@@ -125,12 +125,12 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "products/plastic-hexagonal-poultry-mesh": {
     title: "Plastic Hexa Mesh (PVC Hexa Net) in Indore, 25 mm",
     description:
-      "Green and white plastic hexagonal mesh, 25 mm opening, 1.2 m x 25 m rolls for poultry runs and garden fencing at Siyaganj, Indore. Ask for the rate.",
+      "Plastic hexagonal mesh in five colours, 25 mm opening, 1.2 m x 25 m rolls for poultry runs and garden fencing at Siyaganj, Indore. Ask for the rate.",
   },
   "products/square-mesh": {
-    title: "Plastic Square Mesh in Indore: 10 mm, Blue, Green",
+    title: "Plastic Square Mesh in Indore: 10 mm, Five Colours",
     description:
-      "Plastic square mesh, 10 x 10 mm holes, 1 m x 25 m rolls in blue and green for gardens and light barriers at Siyaganj, Indore. Ask for the rate.",
+      "Plastic square mesh, 10 x 10 mm holes, 1 m x 25 m rolls in five colours for gardens and light barriers at Siyaganj, Indore. Ask for the rate.",
   },
   "products/ms-angles": {
     title: "MS Angle in Indore: 20 to 100 mm, 3 to 10 mm | HM Ibrahim",
@@ -322,6 +322,11 @@ export const seoOverrides: Record<string, SeoOverride> = {
     description:
       "SR carbon steel shovel (faurdha, phawda) with fitted handle, ready to use for farm, garden and site work. Green and black as per stock. Siyaganj, Indore.",
   },
+  "products/shovel-d-handle": {
+    title: "Shovel with D Handle in Indore: Tata, SR | HM Ibrahim",
+    description:
+      "Square-mouth shovel with D handle, Tata and SR, for loading sand, gravel and concrete mix. From the Siyaganj counter, Indore. Ask for the rate.",
+  },
   "products/sr-pickaxe-geti": {
     // Search Console (Nov 2026): "geti price" and "geti tool" land here at ~position 9. Lead with "geti", the word
     // people type; the page shows an indicative price per piece.
@@ -412,7 +417,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "Indore Hardware Wholesale Market: Siyaganj Buyer's Guide",
   },
   "blog/tmt-bar-weight-chart-size-guide-indore": {
-    title: "TMT Bar Weight Chart: 6–32 mm per Metre, Bar and Tonne",
+    title: "TMT Bar Weight Chart: 6–32 mm, 40 ft Bars and Calculator",
   },
   "blog/top-hardware-contractors-buy-siyaganj": {
     title: "Hardware Contractors Buy in Siyaganj: Checklist",

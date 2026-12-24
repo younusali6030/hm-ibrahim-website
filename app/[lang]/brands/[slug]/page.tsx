@@ -4,7 +4,7 @@ import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { inHouseBrands, getBrandById } from "@/content/brands";
 import type { BrandId } from "@/content/brands";
-import { brandPageVisuals } from "@/content/brandPages";
+import { brandPageVisuals, CHAIN_LINK_HEIGHTS } from "@/content/brandPages";
 import { getProductBySlug } from "@/content/products";
 import { baseUrl, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
@@ -13,12 +13,9 @@ import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { BrandVideo } from "../BrandVideo";
-import { PageHero, btnMain, btnGhostDark, btnGhost } from "@/components/site/PageHero";
-import { GaugeRule, StencilTag } from "@/components/motif/Motif";
-import { SectionHead } from "@/components/story/SectionHead";
-import { ContactStrip } from "@/components/story/ContactStrip";
-import { T } from "@/lib/i18n";
-import "@/components/story/story.css";
+import { PageHero } from "@/components/site/PageHero";
+import { Seam } from "@/components/site/Seam";
+import { ClosingBand } from "@/components/site/ClosingBand";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -70,13 +67,26 @@ export default async function BrandPage(props: Props) {
   if (!brand?.pageContent || !visuals) notFound();
 
   const isTata = brand.id === "tata";
-  const RANGE = [
+  const RANGE: { slug: string; label: string; blurb: string; askBrand?: string; specs?: { label: string; value: string }[] }[] = [
     ...(isTata
       ? [{ slug: "gi-wire", label: t("GI wire", "जीआई तार"), blurb: t("Galvanised wire in coils, 8 to 18 SWG, for binding, light fencing and general use.", "बाँधने, हल्की फेंसिंग और सामान्य उपयोग के लिए कॉइल में गैल्वनाइज़्ड तार, 8 से 18 SWG।") }]
       : []),
     { slug: "barbed-wire", label: t("Barbed wire", "कांटेदार तार"), blurb: isTata ? t("Coils for farms, boundaries and security fencing, with Tata's coating.", "खेत, बाउंड्री और सुरक्षा फेंसिंग के लिए टाटा की कोटिंग वाले कॉइल।") : t("Single and double strand coils for farms, boundaries and security.", "खेत, बाउंड्री और सुरक्षा के लिए सिंगल और डबल स्ट्रैंड कॉइल।") },
     { slug: "chain-link-fencing", label: t("Chain link fencing (jali)", "चेन लिंक फेंसिंग (जाली)"), blurb: t("Rolls in a range of mesh sizes and heights for compounds, grounds and industry.", "कंपाउंड, मैदान और उद्योग के लिए अलग-अलग खानों और ऊँचाइयों के रोल।") },
-  ] as const;
+    // Tata's own tool, not part of the Wiron wire line, so the enquiry carries the stocked brand "Tata".
+    ...(isTata
+      ? [{
+          slug: "shovel-d-handle",
+          label: t("Tata shovels", "टाटा बेलचे"),
+          blurb: t("Square-mouth shovel with the D handle fitted, for lifting sand, gravel, soil and concrete mix. A Tata tool, separate from the Wiron wire line.", "D हैंडल लगा चौकोर मुँह का बेलचा, रेत, गिट्टी, मिट्टी और कंक्रीट उठाने के लिए। यह टाटा का औज़ार है, वायरॉन तार की लाइन से अलग।"),
+          askBrand: "Tata",
+          specs: [
+            { label: t("Type", "प्रकार"), value: t("Square blade with D handle (complete tool)", "चौकोर फाल, D हैंडल सहित (पूरा औज़ार)") },
+            { label: t("Finish", "फ़िनिश"), value: t("Black", "काला") },
+          ],
+        }]
+      : []),
+  ];
 
   const { title, subtitle, body, prominentTagline } = brand.pageContent;
   const others = inHouseBrands.filter((b) => b.id !== brand.id).map((b) => localize(b, lang));
@@ -99,94 +109,99 @@ export default async function BrandPage(props: Props) {
         lang={lang}
       />
       <PageHero
-        eyebrow={
-          <>
-            <Link href="/brands" className="hover:text-white">{t("Brands", "ब्रांड")}</Link> / {brand.name} / {isTata ? t("Authorised partner", "अधिकृत पार्टनर") : t("Our own brand", "हमारा अपना ब्रांड")}
-          </>
-        }
+        crumbs={[
+          { name: t("Home", "होम"), url: "/" },
+          { name: t("Brands", "ब्रांड"), url: "/brands" },
+          { name: brand.name, url: `/brands/${brand.id}` },
+        ]}
+        lang={lang}
+        tone={brand.id}
         title={title}
         lede={subtitle}
-        image={{ src: visuals.hero.src, alt: visuals.hero.alt }}
+        photo={{ src: visuals.hero.src, alt: visuals.hero.alt }}
+        after={
+          <p className="mt-5 font-semibold">
+            {isTata
+              ? t("Authorised partner. Sold from our shop at Siyaganj, Indore.", "अधिकृत पार्टनर। हमारी सियागंज, इंदौर की दुकान से।")
+              : t("Our own brand. Sold from our shop at Siyaganj, Indore.", "हमारा अपना ब्रांड। हमारी सियागंज, इंदौर की दुकान से।")}
+          </p>
+        }
       >
-        <Link href={`/contact?brand=${brand.id}`} className={btnMain}>
+        <Link href={`/contact?brand=${brand.id}`} className="btn btn-main">
           {hi ? `${brand.name} का कोटेशन पाएँ` : `Get a ${brand.name} quote`}
         </Link>
-        <a href="#range" className={btnGhostDark}><T en="See the range" hi="रेंज देखें" /></a>
+        <a href="#range" className="btn">
+          {t("See the range", "रेंज देखिए")}
+        </a>
       </PageHero>
 
-      {/* Brand tag and voice line */}
-      <section className="border-b border-border" aria-label={hi ? `${brand.name} एक नज़र में` : `${brand.name} at a glance`}>
-        <div className="page-container grid items-center gap-8 py-10 md:grid-cols-[auto_1fr] md:gap-14 md:py-14">
-          <div className="flex items-center gap-5">
+      <section className="surface-light hm-sec" aria-label={hi ? `${brand.name} एक नज़र में` : `${brand.name} at a glance`}>
+        <div className="page-container">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
             <span className="relative block h-16 w-28 shrink-0">
               <Image src={visuals.logoClear} alt={hi ? `${brand.name} लोगो` : `${brand.name} logo`} fill className="object-contain object-left" sizes="112px" />
             </span>
-            <StencilTag>{brand.name} · {isTata ? t("Authorised partner", "अधिकृत पार्टनर") : t("Own brand", "अपना ब्रांड")}</StencilTag>
+            {prominentTagline && <p className="say-lead">{prominentTagline}</p>}
           </div>
-          {prominentTagline ? (
-            <p className="border-l-2 border-primary pl-5 font-display text-3xl font-extrabold uppercase leading-[1.05] text-foreground md:text-5xl">
-              {prominentTagline}
-            </p>
-          ) : (
-            <p className="max-w-2xl text-lg text-muted-foreground">
-              {isTata
-                ? t("GI wire, barbed wire and chain link fencing (jali), sold from our shop at Siyaganj, Indore.", "जीआई तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली), हमारी सियागंज, इंदौर की दुकान से।")
-                : t("Barbed wire and chain link fencing (jali), sold from our shop at Siyaganj, Indore.", "कांटेदार तार और चेन लिंक फेंसिंग (जाली), हमारी सियागंज, इंदौर की दुकान से।")}
-            </p>
-          )}
-        </div>
-        <div className="page-container pb-10">
-          <GaugeRule label={t("Catalog range", "कैटलॉग रेंज")} />
-          <dl className="st-spec mt-6 !border-t-0 sm:grid sm:grid-cols-3 sm:gap-x-8">
+          <dl className="facts mt-8">
             {visuals.facts.map((f) => (
-              <div key={f.small} className="!block">
-                <dt className="text-sm">{f.small}</dt>
-                <dd className="!text-left font-display text-3xl font-extrabold uppercase leading-none">{f.big}</dd>
+              <div key={f.small}>
+                <dt>{f.small}</dt>
+                <dd>{f.big}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* Range */}
-      <section id="range" className="st-sec scroll-mt-24" aria-labelledby="range-heading">
+      <section id="range" className="surface-light hm-sec scroll-mt-24" aria-labelledby="range-heading">
         <div className="page-container">
-          <SectionHead eyebrow={t("The range", "रेंज")} id="range-heading" title={isTata ? t("What we stock from Tata Wiron", "टाटा वायरॉन से हम क्या रखते हैं") : hi ? `${brand.name} क्या बनाता है` : `What ${brand.name} makes`} />
-          <ul className="st-ledger mt-10" style={{ ["--st-cols" as string]: "minmax(0,0.9fr) minmax(0,1.3fr)" }}>
+          <div className="hm-head">
+            <h2 id="range-heading">{isTata ? t("What we stock from Tata", "टाटा का हम क्या-क्या रखते हैं") : hi ? `${brand.name} क्या बनाता है` : `What ${brand.name} makes`}</h2>
+          </div>
+          <ul className="brange">
             {RANGE.map((r) => {
               const product = localize(getProductBySlug(r.slug), lang);
               const variant = product?.brandVariants?.find((v) => v.brandId === brand.id);
-              if (!product || !variant) return null;
+              const pic = visuals.range?.[r.slug];
+              const src = pic?.src ?? variant?.images[0];
+              if (!product || !src) return null;
+              const specs = r.specs ?? variant?.specs;
+              const useCases = variant?.useCases ?? product.useCases;
+              const askBrand = r.askBrand ?? brand.id;
+              const spoken = r.askBrand ? r.label : `${brand.name} ${r.label}`;
               return (
-                <li key={r.slug} className="st-row">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-secondary ring-1 ring-border">
-                    <Image src={variant.images[0]} alt={`${brand.name} ${r.label}`} fill sizes="(max-width:768px) 100vw, 40vw" className="object-contain p-4" />
+                <li key={r.slug}>
+                  <div className="brange-pic">
+                    <Image src={src} alt={pic?.alt ?? spoken} fill sizes="(min-width: 900px) 620px, 100vw" className={pic ? "rounded-[5px] object-cover" : "object-contain p-4"} />
                   </div>
                   <div>
-                    <h3 className="st-title">{r.label}</h3>
-                    <p className="st-body mt-2">{r.blurb}</p>
-                    {variant.specs && (
-                      <dl className="st-spec mt-5 text-sm">
-                        {variant.specs.map((s) => (
+                    <h3 className="h-md">{r.label}</h3>
+                    <p className="say quiet mt-3">{r.blurb}</p>
+                    {specs && (
+                      <dl className="sheet">
+                        {specs.map((s) => (
                           <div key={s.label}>
                             <dt>{s.label}</dt>
                             <dd>{s.value}</dd>
                           </div>
                         ))}
+                        {useCases && (
+                          <div>
+                            <dt>{t("Used for", "उपयोग")}</dt>
+                            <dd>{useCases.join(", ")}</dd>
+                          </div>
+                        )}
                       </dl>
                     )}
-                    {variant.useCases && (
-                      <p className="st-body mt-4 text-sm">
-                        <span className="font-semibold text-foreground">{t("Used for: ", "उपयोग: ")}</span>
-                        {variant.useCases.join(", ")}
-                      </p>
-                    )}
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      <Link href={`/contact?product=${product.slug}&category=${product.categorySlug}&brand=${brand.id}`} className={btnMain}>
-                        {t("Quote this", "इसका कोटेशन लें")}
+                    <div className="ph-acts">
+                      <Link href={`/contact?product=${product.slug}&category=${product.categorySlug}&brand=${askBrand}`} className="btn btn-main">
+                        {t("Ask for the rate", "रेट पूछें")}
+                        <span className="sr-only">: {spoken}</span>
                       </Link>
-                      <Link href={`/products/${product.slug}`} className={btnGhost}>
+                      <Link href={`/products/${product.slug}`} className="btn">
                         {t("Full details", "पूरी जानकारी")}
+                        <span className="sr-only">: {r.label}</span>
                       </Link>
                     </div>
                   </div>
@@ -197,53 +212,81 @@ export default async function BrandPage(props: Props) {
         </div>
       </section>
 
-      {/* Story + video */}
-      <section className="st-sec st-sec-tint" aria-labelledby="story-heading">
-        <div className={"page-container grid items-center gap-10 lg:gap-16 " + (isTata ? "" : "lg:grid-cols-[1.2fr_0.8fr]")}>
+      <Seam to="dark" />
+      <section className="surface-dark hm-sec" aria-labelledby="story-heading">
+        <div className={"page-container" + (isTata ? "" : " two two-flip")}>
           <div>
-            <SectionHead eyebrow={isTata ? t("The brand", "ब्रांड") : t("The name", "नाम")} id="story-heading" title={hi ? `खरीदार ${brand.name} क्यों माँगते हैं` : `Why buyers ask for ${brand.name}`} />
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted-foreground">
+            <h2 id="story-heading" className="h-md">{hi ? `खरीदार ${brand.name} क्यों माँगते हैं` : `Why buyers ask for ${brand.name}`}</h2>
+            <div className="say mt-6 text-[#dbe2e5]">
               {body.split(/\n\n+/).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              <p>
+                {hi
+                  ? `हमारी दुकान ${addr.line1}, ${addr.line2}, ${addr.city} से बिकता है। रिटेल और थोक।`
+                  : `Sold from our shop at ${addr.line1}, ${addr.line2}, ${addr.city}. Retail and wholesale.`}
+              </p>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">
-              {hi
-                ? `हमारी दुकान ${addr.line1}, ${addr.line2}, ${addr.city} से बिकता है। रिटेल और थोक।`
-                : `Sold from our shop at ${addr.line1}, ${addr.line2}, ${addr.city}. Retail and wholesale.`}
-            </p>
           </div>
           {!isTata && <BrandVideo />}
         </div>
       </section>
+      <Seam to="light" />
 
-      {/* Gallery */}
-      <section className="st-sec" aria-labelledby="gallery-heading">
+      <section className="surface-light hm-sec" aria-labelledby="gallery-heading">
         <div className="page-container">
-          <SectionHead eyebrow={t("In stock", "स्टॉक में")} id="gallery-heading" title={hi ? `हमारी शेल्फ पर ${brand.name}` : `${brand.name} on our shelves`} />
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {visuals.gallery.map((g, i) => (
-              <li key={g.src} className={"relative overflow-hidden rounded-[14px] bg-secondary " + (i === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-square")}>
-                <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(max-width:768px) 100vw, 50vw" : "(max-width:768px) 50vw, 25vw"} className={isTata ? "object-contain p-3" : "object-cover"} />
-              </li>
-            ))}
-          </ul>
+          <div className="hm-head">
+            <h2 id="gallery-heading">
+              {visuals.heights
+                ? hi ? `${brand.name} चेन लिंक, हर ऊँचाई में` : `${brand.name} chain link, by height`
+                : hi ? `हमारी शेल्फ पर ${brand.name}` : `${brand.name} on our shelves`}
+            </h2>
+          </div>
+          {visuals.heights && (
+            <div className="hts">
+              <div className="hts-pics">
+                {visuals.heights.map((h) => (
+                  <div key={h.src} style={{ flexGrow: h.ratio, aspectRatio: h.ratio }}>
+                    <Image src={h.src} alt={h.alt} fill sizes="(min-width: 900px) 440px, 55vw" />
+                  </div>
+                ))}
+              </div>
+              <div className="hts-list">
+                <ul aria-label={t("Roll heights", "रोल की ऊँचाई")}>
+                  {CHAIN_LINK_HEIGHTS.map((h) => (
+                    <li key={h}>
+                      <b>{h}</b> {t("ft", "फीट")}
+                    </li>
+                  ))}
+                </ul>
+                <p className="say">{t("Tell us the height you need when you order.", "ऑर्डर देते समय बताइए कि कितनी ऊँचाई चाहिए।")}</p>
+              </div>
+            </div>
+          )}
+          {visuals.gallery && (
+            <ul className="pics" tabIndex={0} aria-label={hi ? `${brand.name} की तस्वीरें` : `Photos of ${brand.name} stock`}>
+              {visuals.gallery.map((g) => (
+                <li key={g.src}>
+                  <div className={"tile" + (isTata ? " tile-white" : "")}>
+                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 900px) 50vw, 78vw" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           {others.length > 0 && (
-            <p className="mt-8 flex flex-wrap items-center gap-x-3">
-              {others.map((o, i) => o && (
-                <span key={o.id} className="inline-flex items-center gap-3">
-                  {i > 0 && <span className="text-muted-foreground" aria-hidden="true">/</span>}
-                  <Link href={`/brands/${o.id}`} className="st-link">
-                    {o.id === "tata" ? t("Tata Wiron, our authorised line", "टाटा वायरॉन, हमारी अधिकृत लाइन") : hi ? `${o.name} देखें` : `See ${o.name}`}
-                  </Link>
-                </span>
+            <p className="mt-6 flex flex-wrap items-center gap-x-7">
+              {others.map((o) => o && (
+                <Link key={o.id} href={`/brands/${o.id}`} className="link">
+                  {o.id === "tata" ? t("Tata Wiron, our authorised line", "टाटा वायरॉन, हमारी अधिकृत लाइन") : hi ? `${o.name} देखें` : `See ${o.name}`}
+                </Link>
               ))}
             </p>
           )}
         </div>
       </section>
 
-      <ContactStrip
+      <ClosingBand
         heading={hi ? `अपनी साइट के लिए ${brand.name} चाहिए?` : `Need ${brand.name} for your site?`}
         headingId="close-heading"
         quoteHref={`/contact?brand=${brand.id}`}

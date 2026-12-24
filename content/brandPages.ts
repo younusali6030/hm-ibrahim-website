@@ -8,21 +8,36 @@ export type BrandPageVisuals = {
   accent: string;
   logoClear: string;
   hero: { src: string; alt: string };
-  gallery: { src: string; alt: string }[];
+  /** Barbed wire and chain link for the CM / Border panels. All CM and Border photos here were supplied by the owner. */
+  panel?: { src: string; alt: string }[];
+  /** Photos for the range list. Falls back to the catalogue photo. */
+  range?: Record<string, { src: string; alt: string }>;
+  /** Rolls of different heights beside the list we keep. ratio = width / height of the photo. */
+  heights?: { src: string; alt: string; ratio: number }[];
+  gallery?: { src: string; alt: string }[];
   /** Facts below the hero. Only values that already appear in the product catalog. */
   facts: { big: string; small: string }[];
 };
+
+/** Feet. Same heights as the CM and Border sizes in content/products.ts. */
+export const CHAIN_LINK_HEIGHTS = [3, 4, 5, 6, 8, 10] as const;
 
 export const brandPageVisuals: Partial<Record<BrandId, BrandPageVisuals>> = {
   cm: {
     accent: "#d4202c",
     logoClear: "/brands/cm-logo-clear.png",
-    hero: { src: "/brands/cm-chainlink.jpg", alt: "CM brand chain link fencing rolls stacked at the HM Ibrahim & Co shop" },
-    gallery: [
-      { src: "/brands/cm-barbed.jpg", alt: "CM barbed wire and chain link label on a coil" },
-      { src: "/brands/cm-chainlink-wide.jpg", alt: "Rolls of CM chain link fencing in rows" },
-      { src: "/brands/stack-barbed.jpg", alt: "Stacked CM barbed wire coils in stock" },
-      { src: "/brands/stack-barbed-2.jpg", alt: "CM barbed wire coils ready for dispatch" },
+    panel: [
+      { src: "/brands/panel-cm-barbed.jpg", alt: "CM barbed wire coils with the CM label, stacked" },
+      { src: "/brands/panel-cm-chain-link.jpg", alt: "A roll of CM chain link fencing with the CM label" },
+    ],
+    hero: { src: "/brands/page-cm-header.jpg", alt: "Stacks of CM barbed wire coils with CM chain link rolls behind" },
+    range: {
+      "barbed-wire": { src: "/brands/page-cm-barbed.jpg", alt: "Close view of a wrapped CM barbed wire coil with the CM label" },
+      "chain-link-fencing": { src: "/brands/page-cm-chain-link.jpg", alt: "CM chain link rolls standing side by side, with the CM label" },
+    },
+    heights: [
+      { src: "/brands/page-cm-heights.jpg", alt: "Four CM chain link rolls in a row, from tall to short", ratio: 0.83 },
+      { src: "/brands/page-cm-height-short.jpg", alt: "A single short roll of CM chain link", ratio: 0.8 },
     ],
     facts: [
       { big: "1 to 4 in", small: "Chain link mesh opening" },
@@ -33,11 +48,18 @@ export const brandPageVisuals: Partial<Record<BrandId, BrandPageVisuals>> = {
   border: {
     accent: "#f26a21",
     logoClear: "/brands/border-logo-clear.png",
-    hero: { src: "/brands/border-chainlink-barbed.jpg", alt: "Border brand chain link and barbed wire rolls with the Border label" },
-    gallery: [
-      { src: "/brands/border-barbed.jpg", alt: "Border brand barbed wire coils with the Border wrapper" },
-      { src: "/brands/border-chainlink.jpg", alt: "A full roll of Border chain link fencing" },
-      { src: "/products/brands/boarder/barbed-chainlink-stack.png", alt: "Border barbed wire and chain link stacked together" },
+    panel: [
+      { src: "/brands/panel-border-barbed.jpg", alt: "Border barbed wire coils with the Border label, stacked" },
+      { src: "/brands/panel-border-chain-link.jpg", alt: "Rolls of Border chain link fencing in a row, with the Border label" },
+    ],
+    hero: { src: "/brands/page-border-header.jpg", alt: "Rows of Border barbed wire coils with Border chain link rolls behind" },
+    range: {
+      "barbed-wire": { src: "/brands/page-border-barbed.jpg", alt: "A Border barbed wire coil with the Border label and a carry handle" },
+      "chain-link-fencing": { src: "/brands/page-border-chain-link.jpg", alt: "Border chain link rolls in a line, the Border label on the front roll" },
+    },
+    heights: [
+      { src: "/brands/page-border-height-short.jpg", alt: "A short roll of Border chain link fencing", ratio: 0.86 },
+      { src: "/brands/page-border-height-tall.jpg", alt: "A tall roll of Border chain link fencing", ratio: 0.45 },
     ],
     facts: [
       { big: "1 to 4 in", small: "Chain link mesh opening" },
@@ -49,6 +71,9 @@ export const brandPageVisuals: Partial<Record<BrandId, BrandPageVisuals>> = {
     accent: "#1b4f9c",
     logoClear: "/brands/tata-wiron.png",
     hero: { src: "/products/tata-chainlink-1.png", alt: "Tata Wiron chain link fencing roll at the HM Ibrahim & Co shop" },
+    range: {
+      "shovel-d-handle": { src: "/brands/page-tata-shovels.jpg", alt: "Black Tata shovels with D handles, standing in a row" },
+    },
     gallery: [
       { src: "/products/tata-barbed-wire.png", alt: "Tata Wiron barbed wire coil" },
       { src: "/products/tata-gi-wire-1.png", alt: "Tata Wiron GI wire coils" },

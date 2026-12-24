@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { telHref } from "@/lib/utils";
 import { baseUrl, entityIds, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
@@ -9,10 +10,9 @@ import { categories } from "@/content/products";
 import { stockedBrands } from "@/content/stockedBrands";
 import { inHouseBrands } from "@/content/brands";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
-import { PageHero } from "@/components/site/PageHero";
-import { VisitUs } from "@/components/visit/VisitUs";
-import { T } from "@/lib/i18n";
+import { ShopStatus, VisitUs } from "@/components/visit/VisitUs";
 import { QuoteFormWrapper } from "./QuoteFormWrapper";
+import "./quote.css";
 
 // Quote submissions email the business and the customer; allow time on serverless hosts.
 export const maxDuration = 30;
@@ -60,66 +60,55 @@ export default async function ContactPage(props: { params: Promise<{ lang: strin
   const params = await props.params;
   const lang = params.lang as Lang;
   const hi = lang === "hi";
-  const tel = (n: string) => telHref(n);
+  const t = tt(lang);
   return (
     <>
       <SeoJsonLd data={contactPageSchema(lang)} lang={lang} />
-      <PageHero
-        eyebrow={<T en="HM Ibrahim & Co, Siyaganj, Indore" hi="एच एम इब्राहिम एंड कंपनी, सियागंज, इंदौर" />}
-        title={<T en="Get a quote" hi="कोटेशन पाएँ" />}
-        lede={
-          <T
-            en="Send your list, or just your name and number. We check stock and call you back with rates during shop hours. Prefer to talk? Call or WhatsApp, or walk in."
-            hi="अपनी लिस्ट भेजिए, या सिर्फ़ नाम और नंबर। हम स्टॉक देखकर दुकान के समय में रेट के साथ कॉल करते हैं। सीधे बात करनी हो तो कॉल या व्हाट्सएप कीजिए, या दुकान पर आइए।"
-          />
-        }
-        compact
-      />
-
-      <div className="page-container section-padding pb-9 md:pb-20" id="quote" data-track="contact_page">
-        <QuoteFormWrapper tx={collectStrings([categories.map((c) => ({ n: c.name, p: c.products.map((x) => x.name) })), stockedBrands.map((b) => b.name), inHouseBrands.map((b) => b.name)], lang)} />
+      <div className="q surface-light" id="quote" data-track="contact_page">
+        <div className="q-shop surface-dark">
+          <div className="q-shop-in">
+            <Image src="/home/hero-shoeb.jpg" alt="" fill sizes="(min-width: 900px) 46vw, 100vw" priority />
+            <div>
+              <h1>{t("Get your quote", "अपना कोटेशन पाएँ")}</h1>
+              <p>
+                {t(
+                  "We check stock and call you back with the rate during shop hours. In a hurry? Call us.",
+                  "हम स्टॉक देखकर दुकान के समय में रेट के साथ कॉल करते हैं। जल्दी हो तो सीधे कॉल कीजिए।"
+                )}
+              </p>
+              <ul>
+                <li>
+                  {hi ? siteHi.phoneLabel : site.phoneLabel} <a href={telHref(site.phone)}>{site.phone.replace("+91 ", "")}</a>
+                </li>
+                <li>
+                  {hi ? siteHi.phoneAltLabel : site.phoneAltLabel} <a href={telHref(site.phoneAlt)}>{site.phoneAlt.replace("+91 ", "")}</a>
+                </li>
+              </ul>
+              <ShopStatus tone="dark" />
+            </div>
+          </div>
+        </div>
+        <div className="q-side">
+          <QuoteFormWrapper tx={collectStrings([categories.map((c) => ({ n: c.name, p: c.products.map((x) => x.name) })), stockedBrands.map((b) => b.name), inHouseBrands.map((b) => b.name)], lang)} />
+        </div>
       </div>
 
-      <section className="border-t border-border bg-card py-9 md:py-20">
-        <div className="page-container grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
-          <VisitUs variant="full" source="contact_visit" embed />
-          <div>
-            <h2 className="text-foreground">
-              <T en="Call, WhatsApp or write" hi="कॉल, व्हाट्सएप या ईमेल" />
-            </h2>
-            <dl className="mt-6 space-y-5 text-base" data-track="contact_details">
-              <div>
-                <dt className="text-sm font-semibold text-foreground">
-                  <T en="Phone" hi="फ़ोन" />
-                </dt>
-                <dd className="mt-1 text-muted-foreground">
-                  <a href={tel(site.phone)} className="inline-block min-h-[44px] py-2.5 font-semibold text-foreground underline underline-offset-4">
-                    {site.phone}
-                  </a>{" "}
-                  ({hi ? siteHi.phoneLabel : site.phoneLabel})
-                  <br />
-                  <a href={tel(site.phoneAlt)} className="inline-block min-h-[44px] py-2.5 font-semibold text-foreground underline underline-offset-4">
-                    {site.phoneAlt}
-                  </a>{" "}
-                  ({hi ? siteHi.phoneAltLabel : site.phoneAltLabel})
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-semibold text-foreground">
-                  <T en="Email" hi="ईमेल" />
-                </dt>
-                <dd className="mt-1 break-words text-muted-foreground">
-                  <a href={`mailto:${site.email}`} className="inline-block min-h-[44px] py-2.5 underline underline-offset-4">
-                    {site.email}
-                  </a>
-                  <br />
-                  <a href={`mailto:${site.emailAlt}`} className="inline-block min-h-[44px] py-2.5 underline underline-offset-4">
-                    {site.emailAlt}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+      <section className="surface-light q-visit">
+        <div className="page-container">
+          <VisitUs source="contact_visit" embed />
+          <dl className="q-mail" data-track="contact_details">
+            <div>
+              <dt>{t("Email", "ईमेल")}</dt>
+              <dd>
+                <a href={`mailto:${site.email}`} className="link">
+                  {site.email}
+                </a>
+                <a href={`mailto:${site.emailAlt}`} className="link">
+                  {site.emailAlt}
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
     </>

@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { baseUrl } from "@/lib/site";
 import Link from "@/components/LocaleLink";
 import { PageHero } from "@/components/site/PageHero";
+import "@/components/blog/article.css";
 import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 
@@ -26,13 +27,12 @@ export default async function PrivacyPage(props: { params: Promise<{ lang: strin
   return (
     <>
       <PageHero
-        eyebrow={t("Legal", "कानूनी")}
         title={t("Privacy Policy", "गोपनीयता नीति")}
         lede={t("What we collect when you write to us through this site, and what we do with it.", "इस साइट के ज़रिए आप हमें लिखते हैं तो हम क्या जानकारी लेते हैं, और उसका क्या करते हैं।")}
-        compact
       />
-      <div className="page-container pb-28 pt-12 md:pb-20 md:pt-16">
-      <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-muted-foreground [&_h2]:mt-12 [&_h2]:border-t [&_h2]:border-foreground/30 [&_h2]:pt-5 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-extrabold [&_h2]:uppercase [&_h2]:leading-none [&_h2]:text-foreground [&_strong]:text-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
+      <div className="surface-light hm-sec">
+      <div className="page-container">
+      <div className="blog-prose">
         <p>
           {hi ? (
             <>
@@ -75,10 +75,11 @@ export default async function PrivacyPage(props: { params: Promise<{ lang: strin
         </p>
 
         <p className="mt-8">
-          <Link href="/" className="inline-flex min-h-[44px] items-center">
+          <Link href="/" className="link">
             {t("Back to home", "होम पर वापस जाएँ")}
           </Link>
         </p>
+      </div>
       </div>
       </div>
     </>

@@ -1,4 +1,5 @@
 import { reels } from "@/content/reels";
+import { reelPoster } from "@/lib/reelPoster";
 import { baseUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -18,7 +19,7 @@ export async function GET() {
       const text = lang === "hi" ? r.hi : r.en;
       const loc = `${baseUrl}${lang === "hi" ? "/hi" : ""}/videos/${r.id}`;
       rows.push(
-        `<url><loc>${esc(loc)}</loc><video:video><video:thumbnail_loc>${esc(`${baseUrl}/reels/${r.id}.jpg`)}</video:thumbnail_loc><video:title>${esc(
+        `<url><loc>${esc(loc)}</loc><video:video><video:thumbnail_loc>${esc(`${baseUrl}${reelPoster(r.id)}`)}</video:thumbnail_loc><video:title>${esc(
           text.title.slice(0, 100)
         )}</video:title><video:description>${esc(text.summary.slice(0, 2000))}</video:description><video:content_loc>${esc(
           `${baseUrl}/reels/${r.id}.mp4`

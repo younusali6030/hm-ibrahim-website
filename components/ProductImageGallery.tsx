@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
 import type { ProductMediaItem } from "@/content/products";
 import { useLang } from "@/lib/i18n";
-import { blurFor, creditFor, isIllustration } from "@/lib/media";
+import { blurFor, creditFor, isCutout, isIllustration, isTall } from "@/lib/media";
 
 type Props = {
   /** When provided, gallery shows both images and videos (images first). */
@@ -15,8 +15,6 @@ type Props = {
   alt: string;
   productName: string;
   productSlug?: string;
-  /** Rendered under the thumbnails. When present the column scrolls with the page instead of sticking. */
-  footer?: ReactNode;
 };
 
 function isVideoSrc(src: string): boolean {
@@ -24,11 +22,12 @@ function isVideoSrc(src: string): boolean {
 }
 
 /** Swipeable on phones (scroll-snap, native momentum), arrows and thumbnails on larger screens. Only the visible video plays. */
-export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt, productName, productSlug, footer }: Props) {
+export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt, productName, productSlug }: Props) {
   const { lang } = useLang();
   const hi = lang === "hi";
   const [active, setActive] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
 
   const media: ProductMediaItem[] =
@@ -45,6 +44,13 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
     setActive(0);
     scroller.current?.scrollTo({ left: 0 });
   }, [productSlug, media.length]);
+
+  // Keep the thumbnail of the current slide in sight when the row is longer than the screen.
+  useEffect(() => {
+    const row = thumbs.current;
+    const b = row?.children[active] as HTMLElement | undefined;
+    if (row && b && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
 
   // Only the slide on screen plays.
   useEffect(() => {
@@ -64,19 +70,19 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
 
   if (media.length === 0) {
     return (
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-[hsl(210_30%_10%)]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] bg-[#1b252c]">
         <ImageWithFallback src="/placeholder-product.svg" alt={alt || productName} fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 50vw" />
       </div>
     );
   }
 
   return (
-    <div className={"min-w-0 lg:sticky lg:top-28 lg:self-start"}>
+    <div className="min-w-0">
       <div className="relative">
         <div
           ref={scroller}
           onScroll={onScroll}
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[14px] bg-[hsl(210_30%_10%)] ring-1 ring-white/10 [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[5px] bg-[#1b252c] [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-scrollbar]:hidden"
           role="group"
           aria-roledescription="carousel"
           aria-label={hi ? `${productName} की फ़ोटो और वीडियो` : `${productName} photos and videos`}
@@ -94,7 +100,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
           }}
         >
           {media.map((item, i) => (
-            <div key={`${item.src}-${i}`} className="relative aspect-[2/1] w-full sm:aspect-[4/3] shrink-0 snap-center snap-always">
+            <div key={`${item.src}-${i}`} className="relative aspect-[3/2] w-full sm:aspect-[4/3] shrink-0 snap-center snap-always">
               {item.type === "video" ? (
                 <video
                   ref={(el) => {
@@ -114,7 +120,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                 />
               ) : (
                 <div
-                  className="group/zoom absolute inset-0 overflow-hidden motion-safe:lg:cursor-zoom-in"
+                  className={`group/zoom absolute inset-0 overflow-hidden motion-safe:lg:cursor-zoom-in ${isCutout(item.src) ? "bg-white" : ""}`}
                   onMouseMove={(e) => {
                     const r = e.currentTarget.getBoundingClientRect();
                     e.currentTarget.style.setProperty("--zx", `${((e.clientX - r.left) / r.width) * 100}%`);
@@ -125,7 +131,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                     src={item.src}
                     alt={i === 0 ? alt || productName : hi ? `${alt || productName}, दृश्य ${i + 1}` : `${alt || productName}, view ${i + 1}`}
                     fill
-                    className={`${isIllustration(item.src) ? "object-contain p-6" : "object-cover"} [transform-origin:var(--zx,50%)_var(--zy,50%)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:lg:group-hover/zoom:scale-[1.9]`}
+                    className={`${isIllustration(item.src) ? "object-contain p-6" : isCutout(item.src) ? "object-contain p-[4%]" : isTall(item.src) ? "object-contain" : "object-cover"} [transform-origin:var(--zx,50%)_var(--zy,50%)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:lg:group-hover/zoom:scale-[1.9]`}
                     priority={i === 0}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     {...(blurFor(item.src) ? { placeholder: "blur" as const, blurDataURL: blurFor(item.src) } : {})}
@@ -141,7 +147,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
             <button
               type="button"
               onClick={() => goTo((active - 1 + media.length) % media.length)}
-              className="border border-white/20 bg-background/80 absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex"
+              className="bg-[#10171c]/80 text-white hover:bg-[#10171c] absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex"
               aria-label={hi ? "पिछला" : "Previous"}
             >
               <ChevronLeft className="h-5 w-5" />
@@ -149,19 +155,11 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
             <button
               type="button"
               onClick={() => goTo((active + 1) % media.length)}
-              className="border border-white/20 bg-background/80 absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex"
+              className="bg-[#10171c]/80 text-white hover:bg-[#10171c] absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex"
               aria-label={hi ? "अगला" : "Next"}
             >
               <ChevronRight className="h-5 w-5" />
             </button>
-            <div className="absolute bottom-3 left-1/2 flex rounded-full bg-background/70 -translate-x-1/2 items-center gap-1.5 px-3 py-2" aria-hidden="true">
-              {media.map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-5 bg-primary" : "w-1.5 bg-white/60"}`}
-                />
-              ))}
-            </div>
           </>
         )}
       </div>
@@ -172,20 +170,26 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
         const drawing = cur && cur.type === "image" && isIllustration(cur.src);
         if (!credit && !drawing) return null;
         return (
-          <p className="mt-2 font-mono-brand text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="mt-2 text-sm text-[#b4c0c7]">
             {drawing ? (hi ? "चित्र: सेक्शन प्रोफ़ाइल (फ़ोटो नहीं)" : "Drawing: section profile, not a photograph") : `${hi ? "फ़ोटो" : "Photo"}: ${credit}`}
           </p>
         );
       })()}
 
       {media.length > 1 && (
-        <div className="mt-3 hidden gap-2 sm:grid sm:grid-cols-5 [&>button]:aspect-[4/3]">
+        // One row: up to five fit, more than five scroll sideways with the next one peeking in.
+        <div
+          ref={thumbs}
+          className={`relative mt-2.5 grid grid-flow-col gap-2 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:aspect-square sm:[&>button]:aspect-[4/3] ${
+            media.length > 5 ? "auto-cols-[calc((100%-2.5rem)/5.5)]" : "auto-cols-[calc((100%-2rem)/5)]"
+          }`}
+        >
           {media.slice(0, 10).map((item, idx) => (
             <button
               key={`${item.src}-${idx}`}
               type="button"
               onClick={() => goTo(idx)}
-              className={`relative overflow-hidden rounded-[6px] border-2 bg-[hsl(210_30%_10%)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+              className={`relative overflow-hidden rounded-[5px] border-2 bg-[#1b252c] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
                 active === idx ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
               }`}
               aria-label={hi ? (item.type === "video" ? `वीडियो ${idx + 1} दिखाएँ` : `फ़ोटो ${idx + 1} दिखाएँ`) : item.type === "video" ? `Show video ${idx + 1}` : `Show image ${idx + 1}`}
@@ -199,13 +203,12 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                   </span>
                 </>
               ) : (
-                <ImageWithFallback src={item.src} alt="" fill className="object-cover" sizes="96px" />
+                <ImageWithFallback src={item.src} alt="" fill className={isCutout(item.src) ? "bg-white object-contain p-1" : isTall(item.src) ? "object-contain" : "object-cover"} sizes="120px" />
               )}
             </button>
           ))}
         </div>
       )}
-      {footer}
     </div>
   );
 }

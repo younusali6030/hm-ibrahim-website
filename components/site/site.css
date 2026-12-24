@@ -1,0 +1,373 @@
+/* Section, tile and closing styles shared by the home, products, product and quote pages (TASK-036). */
+
+.hm-sec {
+  padding-block: clamp(2.75rem, 8vw, 7rem);
+}
+
+.surface-light + .surface-light.hm-sec {
+  padding-top: 0;
+}
+
+.hm-head h2,
+.send h2 {
+  font-family: var(--font-display), var(--font-deva), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.hm-head {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.hm-head p {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+.hm-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+@media (min-width: 900px) {
+  .hm-head {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+  }
+  .hm-head .link {
+    justify-self: end;
+  }
+}
+
+.rate {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-display), var(--font-deva), sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.rate small {
+  display: inline-block;
+  font-family: var(--font-sans), var(--font-deva), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+
+.tile {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #1b252c;
+  isolation: isolate;
+}
+.tile img,
+.tile video {
+  object-fit: cover;
+  transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.tile video[data-seen="true"] {
+  opacity: 1;
+}
+
+/* An orange edge lights up nearest the pointer (--mx/--my set by PointerFx). */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 3px;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 100%), #ff9a3d, transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tile:focus-within::after {
+  opacity: 1;
+  background: #ff9a3d;
+}
+.tile a:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .tile:hover::after {
+    opacity: 1;
+  }
+  .tile:hover img,
+  .tile:hover video {
+    scale: 1.05;
+  }
+}
+
+.send-in {
+  display: grid;
+  gap: 2.5rem;
+}
+.send-in > div > p {
+  margin-top: 0.9rem;
+  font-size: 1.25rem;
+  color: #c3ced4;
+}
+.send ol {
+  counter-reset: step;
+}
+.send li {
+  position: relative;
+  padding: 0 0 1.75rem 4.25rem;
+  counter-increment: step;
+}
+.send li:last-child {
+  padding-bottom: 0;
+}
+.send li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: hsl(var(--primary));
+}
+.send li b,
+.send li span {
+  display: block;
+}
+.send li b {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.send li span {
+  margin-top: 0.2rem;
+  max-width: 46ch;
+  color: #b4c0c7;
+}
+@media (min-width: 900px) {
+  .send-in {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .send h2 {
+    font-size: clamp(4rem, 7.4vw, 6.5rem);
+  }
+}
+
+/* Form fields on light surfaces. */
+.fld {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid hsl(var(--input));
+  border-radius: 5px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  scroll-margin-bottom: 8rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.fld::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+.fld:hover {
+  border-color: hsl(var(--foreground));
+}
+.fld:focus-visible {
+  outline: none;
+  border-color: hsl(var(--foreground));
+  box-shadow: 0 0 0 3px hsl(var(--primary));
+}
+.fld[aria-invalid="true"] {
+  border-color: hsl(var(--destructive));
+}
+select.fld {
+  appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2310171c' stroke-width='2.4'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+}
+/* A choice: one tap picks it, a second tap lets it go. */
+.pick {
+  min-height: 46px;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid hsl(var(--input));
+  border-radius: 5px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pick:hover {
+  border-color: hsl(var(--foreground));
+}
+.pick:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.pick[aria-pressed="true"] {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* A row that opens. */
+.acc {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.acc:first-child {
+  border-top: 2px solid hsl(var(--foreground));
+}
+.acc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.7rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+.acc summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor 0 0) center / 18px 3px no-repeat,
+    linear-gradient(currentColor 0 0) center / 3px 18px no-repeat;
+  transition: rotate 0.25s ease;
+}
+.acc[open] summary::after {
+  rotate: 45deg;
+}
+.acc summary:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+@supports (interpolate-size: allow-keywords) {
+  .acc {
+    interpolate-size: allow-keywords;
+  }
+  .acc::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+  .acc[open]::details-content {
+    height: auto;
+  }
+}
+
+/* Specification sheet. */
+.sheet {
+  margin-top: 1.1rem;
+  border-top: 2px solid hsl(var(--foreground));
+}
+.sheet > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 10.5rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+  line-height: 1.45;
+}
+.sheet dt {
+  color: hsl(var(--muted-foreground));
+}
+.sheet dd {
+  font-weight: 600;
+}
+.acc h3,
+.pd-read h3 {
+  font-family: var(--font-sans), var(--font-deva), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.acc p {
+  max-width: 68ch;
+  padding-bottom: 1.4rem;
+  white-space: pre-line;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Reviews: a swipe row on phones, three across on wider screens. */
+.pd-reviews {
+  position: relative; /* keeps screen-reader text of off-screen cards inside the scroller */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 84%;
+  gap: 1.5rem;
+  margin-inline: -1rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1rem;
+}
+.pd-reviews li {
+  scroll-snap-align: start;
+}
+.pd-reviews blockquote {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.pd-reviews li > p {
+  margin-top: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+.pd-reviews li > p b {
+  display: block;
+  color: hsl(var(--foreground));
+}
+.pd-stars {
+  letter-spacing: 0.06em;
+  color: #b95300;
+}
+@media (min-width: 900px) {
+  .pd-reviews {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    gap: 3rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .pd-reviews {
+    grid-auto-columns: 46%;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}

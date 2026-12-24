@@ -1,17 +1,39 @@
 ---
-title: "TMT Bar Weight Chart: 6–32 mm per Metre, Bar and Tonne"
-description: "6 mm = 0.222 kg/m, 12 mm = 0.889, 32 mm = 6.321 kg/m. Weight of a 12 m or 40 ft bar and bars per tonne for every size. From Siyaganj, Indore."
+title: "TMT Bar Weight Chart: 6–32 mm, 40 ft Bars and Calculator"
+description: "How many kg is a 6 to 32 mm sariya? Chart per metre, 12 m bar, 40 ft bar and tonne, plus a calculator that adds up your whole order. From an Indore shop."
 date: "2026-10-11"
-updated: "2026-11-09"
+updated: "2026-12-21"
 category: "Structural steel"
-image: "/blog/tmt-weight-3.webp"
+image: "/blog/guide-tmt-ribs.webp"
 imageAlt: "TMT bars with the rib detail visible"
-image2: "/blog/tmt-weight-2.webp"
-image2Alt: "Gloved hand checking a bundle of steel bars"
-image3: "/blog/tmt-weight-1.webp"
-image3Alt: "A bundle of steel bars tied and laid out on the counter table for weighing"
+image2: "/blog/guide-tmt-standing.webp"
+image2Alt: "Rib pattern on TMT bars, side by side"
+image2At: 3
 ---
 **Quick answer:** A TMT bar weighs diameter squared divided by 162, in kg per metre. A 12 mm bar is 0.889 kg per metre, so a 12 m bar is about 10.7 kg. A 32 mm bar is 6.321 kg per metre, about 75.9 kg for 12 m. A 6 mm bar is 0.222 kg per metre, about 2.7 kg for a 40 ft (12.19 m) bar. Use the chart to estimate what a delivery should weigh, then check it against the weighing records.
+
+## TMT bar weight chart
+
+| Size | 1 metre (kg) | 12 m bar (kg) | 40 ft bar (kg) | Bars in 1 tonne | Sut |
+|---|---|---|---|---|---|
+| 6 mm | 0.222 | 2.7 | 2.7 | 375 | 2 |
+| 8 mm | 0.395 | 4.7 | 4.8 | 211 | 2.5 |
+| 10 mm | 0.617 | 7.4 | 7.5 | 135 | 3 |
+| 12 mm | 0.889 | 10.7 | 10.8 | 94 | 4 |
+| 16 mm | 1.580 | 19.0 | 19.3 | 53 | 5 |
+| 20 mm | 2.469 | 29.6 | 30.1 | 34 | 6 |
+| 25 mm | 3.858 | 46.3 | 47.0 | 22 | 8 |
+| 32 mm | 6.321 | 75.9 | 77.1 | 13 | 10 |
+
+40 ft is 12.19 m. Bars per tonne are counted in 12 m bars. The count and the sut size are approximate. IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over these numbers. A bar that is clearly lighter on every piece is not within tolerance.
+
+## Sariya weight calculator
+
+Type how many bars you need of each size. The weights and the total come from the same rule as the chart. They are theoretical, so the weighed quantity on your bill can differ a little.
+
+<!-- bar-calculator -->
+
+## What the chart is for
 
 Every contractor in Indore has had the argument. The invoice says 2 tonnes. The truck feels light. Nobody wants to say it out loud.
 
@@ -26,21 +48,6 @@ A TMT bar is a solid steel cylinder. Steel weighs about 7,850 kg per cubic metre
 So a 12 mm bar weighs 12 × 12 ÷ 162 = 0.889 kg per metre. A standard 12 metre length weighs about 10.7 kg.
 
 Some charts print 0.888 kg per metre because they cut the decimals instead of rounding; the exact figure is 0.8889. Bars are often called "40 feet" in the market. That is 12.19 m, so a 12 mm bar of that length weighs about 10.8 kg.
-
-## TMT bar weight chart
-
-| Diameter | Weight per metre | Weight of a 12 m bar | Bars in 1 tonne (approx.) |
-|---|---|---|---|
-| 6 mm | 0.222 kg | 2.7 kg | 375 |
-| 8 mm | 0.395 kg | 4.7 kg | 211 |
-| 10 mm | 0.617 kg | 7.4 kg | 135 |
-| 12 mm | 0.889 kg | 10.7 kg | 94 |
-| 16 mm | 1.580 kg | 19.0 kg | 53 |
-| 20 mm | 2.469 kg | 29.6 kg | 34 |
-| 25 mm | 3.858 kg | 46.3 kg | 22 |
-| 32 mm | 6.321 kg | 75.9 kg | 13 |
-
-IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over these numbers. A bar that is clearly lighter on every piece is not within tolerance.
 
 ## How to check a delivery
 
@@ -97,6 +104,9 @@ It depends on the size. Counting 12 m bars: about 211 of 8 mm, 94 of 12 mm, 53 o
 **What is 4 sut sariya in mm?**  
 One sut is 1/8 inch, so 4 sut is half an inch, sold in the market as 12 mm. In the same way 3 sut is close to 10 mm, 5 sut to 16 mm and 6 sut to 20 mm.
 
+**What length and sizes does sariya come in?**  
+Bars usually come 12 m long, about 40 ft. The sizes are 6, 8, 10, 12, 16, 20, 25 and 32 mm.
+
 **What does the D in Fe 500D mean?**  
 The D stands for ductile. These bars stretch more before breaking and have better bending properties, which matters in seismic zones.
 
@@ -113,4 +123,4 @@ Look for the maker's name, grade and size rolled into the bar, ask for the bundl
 - [Concrete cover blocks](/blog/concrete-cover-blocks-why-cover-matters-slab-beam-column)
 - [Wire gauge chart](/blog/wire-gauge-chart-swg-bwg-mm-guide)
 
-*The table and the formula were recalculated and compared with our product list on 12 October 2026. This is a catalogue check, not an independent technical review.*
+*The table and the formula were recalculated and compared with our product list on 21 December 2026. This is a catalogue check, not an independent technical review.*

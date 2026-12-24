@@ -4,13 +4,13 @@ description: "Barbed wire or concertina wire for your boundary? How they differ 
 date: "2025-02-02"
 updated: "2026-10-11"
 category: "Fencing"
-image: "/blog/barbed-concertina-1.webp"
-imageAlt: "Razor concertina wire coils stacked in the HM Ibrahim godown, Siyaganj"
+image: "/blog/guide-barbed-concertina.webp"
+imageAlt: "Barbed wire rolls on the left, concertina coils on the right"
+image2: "/blog/guide-concertina-field.webp"
+image2Alt: "Concertina wire opened out along a field boundary"
+image3: "/blog/guide-concertina-shoeb.webp"
+image3Alt: "Shoeb with concertina coils in the godown"
 image2At: 2
-image2: "/blog/barbed-concertina-2.webp"
-image2Alt: "Close view of galvanised razor blades on a concertina coil"
-image3: "/blog/barbed-concertina-3.webp"
-image3Alt: "Concertina coils with the shop owner at the Siyaganj godown"
 ---
 **Quick answer:** Use barbed wire (kata taar) for farm boundaries and the top of a compound wall. Use concertina wire where you need a stronger deterrent, such as an industrial or warehouse perimeter. Barbed wire costs less per metre. Concertina is a coil and costs more.
 

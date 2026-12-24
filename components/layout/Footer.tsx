@@ -108,8 +108,8 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="col-span-2 flex items-start gap-3 sm:col-span-1">
-                <MessageCircle className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <li className="col-span-2 flex items-center gap-3 sm:col-span-1">
+                <MessageCircle className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <a href={getWhatsAppLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-white hover:text-primary lg:min-h-[24px]">
                   <T en="WhatsApp us" hi="व्हाट्सएप करें" />
                 </a>

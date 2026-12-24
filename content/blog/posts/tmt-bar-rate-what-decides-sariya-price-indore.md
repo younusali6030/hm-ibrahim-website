@@ -4,12 +4,10 @@ description: "What moves the rate of TMT bars (sariya): diameter, grade, length,
 date: "2026-10-19"
 updated: "2026-10-19"
 category: "Structural steel"
-image: "/blog/tmt-choose-2.webp"
-imageAlt: "Bundles of TMT bars stacked at a steel yard"
-image2: "/blog/tmt-weight-3.webp"
+image: "/blog/guide-tmt-tag.webp"
+imageAlt: "TMT bars bent for transport, with ribs along the length"
+image2: "/blog/guide-tmt-ribs.webp"
 image2Alt: "TMT bars with the rib detail visible"
-image3: "/blog/tmt-choose-3.webp"
-image3Alt: "Bundles of TMT bars tied and laid out beside a coil of wire"
 ---
 **Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand and the quantity. A rate quoted last week may not hold today. To get a usable quote, send the diameter, the grade, the weight or number of bars and your delivery town.
 

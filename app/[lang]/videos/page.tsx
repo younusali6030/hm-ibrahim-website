@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "@/components/LocaleLink";
-import { reels, reelText, clock } from "@/content/reels";
+import { reels, reelText } from "@/content/reels";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
 import { itemList } from "@/lib/schema";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { PageHero } from "@/components/site/PageHero";
-import { ContactStrip } from "@/components/story/ContactStrip";
-import "@/components/story/story.css";
+import { ClosingBand } from "@/components/site/ClosingBand";
+import { ReelGrid } from "@/components/video/ReelGrid";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -40,43 +38,18 @@ export default async function VideosPage(props: Props) {
         lang={lang}
       />
       <PageHero
-        compact
-        eyebrow={t("Videos", "वीडियो")}
         title={t("See it before you buy it", "खरीदने से पहले देख लीजिए")}
         lede={t(
           "Real stock and real customers, filmed at our counter on Siyaganj Main Road, Indore. Each video has its own page with the product it shows.",
           "असली माल और असली ग्राहक, सियागंज मेन रोड, इंदौर के हमारे काउंटर पर फ़िल्माए गए। हर वीडियो का अपना पेज है, उसमें दिखे उत्पाद के साथ।"
         )}
       />
-      <section className="st-sec" aria-label={t("All videos", "सभी वीडियो")}>
+      <section className="surface-dark pb-6 pt-4 md:pt-0" aria-label={t("All videos", "सभी वीडियो")}>
         <div className="page-container">
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-            {reels.map((r, i) => {
-              const rt = reelText(r, lang);
-              return (
-                <li key={r.id}>
-                  <Link href={`/videos/${r.id}`} className="group block rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <span className="relative block aspect-[9/16] overflow-hidden rounded-[14px] bg-secondary ring-1 ring-border">
-                      <Image
-                        src={`/reels/${r.id}.jpg`}
-                        alt=""
-                        fill
-                        priority={i < 2}
-                        sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw"
-                        className="object-cover transition-transform group-hover:scale-[1.03]"
-                      />
-                      <span className="absolute bottom-2 right-2 rounded-sm bg-black/70 px-1.5 py-0.5 font-mono-brand text-xs text-white">{clock(r.duration)}</span>
-                    </span>
-                    <span className="mt-3 block font-display text-xl font-extrabold uppercase leading-none text-foreground group-hover:text-primary">{rt.short}</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">{rt.note}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <ReelGrid reels={reels} lang={lang} eager={2} />
         </div>
       </section>
-      <ContactStrip headingId="close-heading" />
+      <ClosingBand headingId="close-heading" heading={t("Come to the counter", "काउंटर पर आइए")} seam={false} />
     </>
   );
 }

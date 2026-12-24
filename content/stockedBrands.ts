@@ -35,21 +35,6 @@ export const stockedBrands: StockedBrand[] = [
     categoryTags: ["wiremesh", "wires"],
   },
   {
-    name: "Shree Shyam Perforators",
-    specialty: "Perforated sheets and perforated wire mesh",
-    categoryTags: ["perforated-sheets", "construction-tools"],
-  },
-  {
-    name: "Hamrahi Wiremesh Industries",
-    specialty: "GI barbed wire, aluminium mesh, and concertina wire",
-    categoryTags: ["fencing-material", "barbed-wire", "wires"],
-  },
-  {
-    name: "Bhansali Wire Industries",
-    specialty: "SS wire mesh (SS 304 & 316) and industrial meshes",
-    categoryTags: ["wiremesh", "wires"],
-  },
-  {
     name: "STALCO",
     specialty: "Steel wire mesh",
     note: "Est. 1963. Polo Ground industrial area.",

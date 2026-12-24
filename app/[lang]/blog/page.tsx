@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
-import Link from "@/components/LocaleLink";
-import Image from "next/image";
 import { getAllPosts } from "@/content/blog/posts";
 import { baseUrl, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 import { PageHero } from "@/components/site/PageHero";
-import { BlogTopicProvider } from "./BlogTopics";
-import { BlogHeroArt } from "./BlogHeroArt";
+import { ClosingBand } from "@/components/site/ClosingBand";
 import { BlogLibrary } from "./BlogLibrary";
-import { topicCounts } from "./topicCounts";
-import { BlogTopicChips } from "./BlogTopicChips";
-import { GaugeRule } from "@/components/motif/Motif";
-import { ContactStrip } from "@/components/story/ContactStrip";
 import { T } from "@/lib/i18n";
-import "@/components/story/story.css";
 import type { PostCardData } from "@/components/blog/PostCard";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
-import { slugifyHeading } from "@/content/blog/toc";
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const params = await props.params;
@@ -42,17 +33,10 @@ export default async function BlogIndexPage(props: { params: Promise<{ lang: str
   // Hindi editions first: the lead and the top of each group should read in Hindi. English-only guides follow (lang="en").
   const posts = hi ? [...everyPost.filter((p) => p.lang === "hi"), ...everyPost.filter((p) => p.lang !== "hi")] : everyPost;
   const lead = posts[0];
-  // Counts come from the posts themselves: every guide counted once under its topic, the featured one included.
-  const topics = topicCounts(posts, t("Guides", "गाइड")).map(([name, count]) => ({ name, count }));
   const cards: PostCardData[] = posts.map((p) => ({
     slug: p.slug, title: p.title, description: p.description, date: p.date, image: p.image, imageAlt: p.imageAlt,
     imagePosition: p.imagePosition, category: p.category, readingMinutes: p.readingMinutes, lang: p.lang,
   }));
-  // One existing article image per topic, for the topics the desk has no sample for.
-  const topicArt = topics.flatMap(({ name }) => {
-    const post = posts.find((x) => (x.category || t("Guides", "गाइड")) === name && x.image);
-    return post?.image ? [{ topic: name, image: post.image, alt: post.imageAlt || post.title }] : [];
-  });
 
   const schema = {
     "@context": "https://schema.org",
@@ -76,26 +60,23 @@ export default async function BlogIndexPage(props: { params: Promise<{ lang: str
       <SeoJsonLd data={schema} lang={lang} />
       <JsonLdBreadcrumb lang={lang} items={[{ name: t("Home", "होम"), url: "/" }, { name: t("Blog", "ब्लॉग"), url: "/blog" }]} />
 
-      <BlogTopicProvider>
-        <PageHero
-          eyebrow={<T en="The buyer's guide" hi="खरीदार की गाइड" />}
-          title={<T en="Know the material before you buy it" hi="माल खरीदने से पहले उसे जान लीजिए" />}
-          dense
-          titleSize="clamp(1.9rem, 4vw, 3.6rem)"
-          lede={t("Plain guides from the counter, written for people buying in Indore.", "काउंटर से सीधी-सादी गाइड, इंदौर में खरीदने वालों के लिए।")}
-          art={<BlogHeroArt art={topicArt} />}
-          artSize={{ aspect: "1.14", mobileAspect: "3 / 1" }}
-          footer={<BlogTopicChips topics={topics} total={posts.length} />}
-        />
+      <PageHero
+        title={<T en="Know the material before you buy it" hi="माल खरीदने से पहले उसे जान लीजिए" />}
+        long
+        lede={t("Plain guides from the counter, written for people buying in Indore.", "काउंटर से सीधी-सादी गाइड, इंदौर में खरीदने वालों के लिए।")}
+        photo={{
+          src: "/blog/product-range.webp",
+          alt: t("The range we stock: wire mesh, chain link, TMT bars, angles, nets, nails and Tata wire", "हमारे यहाँ मिलने वाला माल: तार जाली, चेन लिंक, सरिया, एंगल, नेट, कीलें और टाटा तार"),
+          whole: true,
+        }}
+      />
+      <section className="surface-light hm-sec" aria-label={t("Guides", "गाइड")}>
+        <div className="page-container">
+          <BlogLibrary posts={cards} leadSlug={lead?.slug ?? ""} />
+        </div>
+      </section>
 
-        <section className="pb-10 pt-6 md:pb-16 md:pt-8">
-          <div className="page-container">
-            <BlogLibrary posts={cards} leadSlug={lead?.slug ?? ""} />
-          </div>
-        </section>
-      </BlogTopicProvider>
-
-      <ContactStrip heading={t("Still unsure what to buy?", "अब भी तय नहीं कि क्या खरीदें?")} headingId="ask-heading" waMessage={t("Hi, I read your buying guides. The job and material I need: ", "नमस्ते, मैंने आपकी खरीदारी गाइड पढ़ी। मेरा काम और ज़रूरत का माल: ")} />
+      <ClosingBand heading={t("Still unsure what to buy?", "अब भी तय नहीं कि क्या खरीदें?")} headingId="ask-heading" waMessage={t("Hi, I read your buying guides. The job and material I need: ", "नमस्ते, मैंने आपकी खरीदारी गाइड पढ़ी। मेरा काम और ज़रूरत का माल: ")} />
     </>
   );
 }
