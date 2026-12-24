@@ -132,7 +132,9 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                     alt={i === 0 ? alt || productName : hi ? `${alt || productName}, दृश्य ${i + 1}` : `${alt || productName}, view ${i + 1}`}
                     fill
                     className={`${isIllustration(item.src) ? "object-contain p-6" : isCutout(item.src) ? "object-contain p-[4%]" : isTall(item.src) ? "object-contain" : "object-cover"} [transform-origin:var(--zx,50%)_var(--zy,50%)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:lg:group-hover/zoom:scale-[1.9]`}
-                    priority={i === 0}
+                    // The first photo is what a visitor waits for: ahead of the scripts and the thumbnails.
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     {...(blurFor(item.src) ? { placeholder: "blur" as const, blurDataURL: blurFor(item.src) } : {})}
                   />
@@ -196,8 +198,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
             >
               {item.type === "video" ? (
                 <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.src.replace(/\.mp4$/, ".jpg")} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                  <ImageWithFallback src={item.src.replace(/\.mp4$/, ".jpg")} alt="" fill className="object-cover" sizes="120px" />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/35">
                     <Play className="h-6 w-6 text-white" fill="currentColor" />
                   </span>

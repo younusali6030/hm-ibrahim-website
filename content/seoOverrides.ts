@@ -160,7 +160,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "products/ms-channels": {
     title: "MS Channels in Indore: 75 to 300 mm, ISMC | HM Ibrahim",
     description:
-      "MS channels, 75 to 300 mm (ISA and ISMC sections), 6 m and 12 m lengths, retail and wholesale at Siyaganj, Indore. Send the size and quantity for the rate.",
+      "MS channels, 75 to 300 mm (ISMC sections), 6 m and 12 m lengths, retail and wholesale at Siyaganj, Indore. Send the size and quantity for the rate.",
   },
   "products/ms-i-beams-joists": {
     title: "MS I-Beams and Joists in Indore: 75 to 300 mm | HM Ibrahim",

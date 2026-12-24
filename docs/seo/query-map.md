@@ -15,7 +15,7 @@ Legend. Intent: **M** manufacturer, **B** buy/rate, **S** specification, **L** l
 | 1 | wire mesh manufacturer Indore | en | M, L | weldmesh, wiremesh, crimp | `/indore/wire-mesh` | N ('wire mesh supplier Indore', Y) | Page rewritten |
 | 1 | barbed wire Indore; kata taar Indore | en | B, L | barbed-wire | `/indore/barbed-wire` | Y | Not seen in organic; not in pack |
 | 1 | chain link fencing Indore; jali Indore | en | B, L | chain-link-fencing | `/indore/chain-link-fencing-jaali` | Y | Pack 2 of 3 |
-| 1 | कांटेदार तार इंदौर; कटा तार इंदौर | hi | B, L | barbed-wire | `/hi/indore/barbed-wire` | Y (first) | Not seen |
+| 1 | कांटेदार तार इंदौर; कांटा तार इंदौर | hi | B, L | barbed-wire | `/hi/indore/barbed-wire` | Y (first) | Not seen |
 | 1 | चेन लिंक जाली इंदौर; चेन लिंक फेंसिंग इंदौर | hi | B, L | chain-link-fencing | `/hi/indore/chain-link-fencing-jaali` | Y | Organic 13; pack 1 of 3 |
 | 1 | barbed wire manufacturer in India; barbed wire supplier India | en | M, N | barbed-wire | `/products/barbed-wire` | Y | Not seen; national SERP led by other cities' makers |
 | 1 | chain link fencing manufacturer India | en | M, N | chain-link-fencing | `/products/chain-link-fencing` | Y | Not seen |

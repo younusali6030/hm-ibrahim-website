@@ -26,11 +26,31 @@ export function enquiryMessage(c: Pick<EnquiryContext, "productName" | "brandNam
     : `Hi, I need ${enquiryItem(c)}. What is today's rate?`;
 }
 
+/** What a quote link can tell the form, in the order it is written. */
+const DETAIL_KEYS = ["product", "category", "brand", "size", "qty", "location"] as const;
+export type QuoteDetails = Partial<Record<(typeof DETAIL_KEYS)[number], string | null>>;
+
+/**
+ * "/contact#product=tmt-bars&size=12+mm". The details sit after "#", the part search engines ignore. After "?" every
+ * quote button was a page of its own to Google: 218 copies beside 262 real pages (TASK-037, Dec 2026).
+ */
+export function quoteLink(d: QuoteDetails = {}): string {
+  const q = new URLSearchParams();
+  for (const key of DETAIL_KEYS) {
+    const value = d[key];
+    if (value) q.set(key, value);
+  }
+  const s = q.toString();
+  return s ? `/contact#${s}` : "/contact";
+}
+
+/** What an address asks for: the details after "#", or an old "?product=…" link someone saved or shared. */
+export function readQuoteDetails(search: string, hash: string): URLSearchParams {
+  const after = new URLSearchParams(hash.replace(/^#/, ""));
+  return DETAIL_KEYS.some((key) => after.has(key)) ? after : new URLSearchParams(search);
+}
+
 /** /contact link carrying the product, category and whatever the visitor picked (nothing else). */
 export function quoteHrefFor(c: Pick<EnquiryContext, "productSlug" | "categorySlug" | "brandId" | "size" | "quantity">): string {
-  const q = new URLSearchParams({ product: c.productSlug, category: c.categorySlug });
-  if (c.brandId) q.set("brand", c.brandId);
-  if (c.size) q.set("size", c.size);
-  if (c.quantity) q.set("qty", c.quantity);
-  return `/contact?${q.toString()}`;
+  return quoteLink({ product: c.productSlug, category: c.categorySlug, brand: c.brandId, size: c.size, qty: c.quantity });
 }

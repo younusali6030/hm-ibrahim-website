@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Prices } from "@/components/ui/Prices";
 import "./site.css";
 import "./page.css";
 
@@ -28,7 +29,9 @@ export function Faqs({ heading, lede, faqs, headingId = "faq-heading" }: Props) 
               <summary>
                 <h3>{f.question}</h3>
               </summary>
-              <p>{f.answer}</p>
+              <p>
+                <Prices text={f.answer} />
+              </p>
             </details>
           ))}
         </div>

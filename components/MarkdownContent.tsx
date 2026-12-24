@@ -18,10 +18,25 @@ type HastNode = { type?: string; tagName?: string; value?: string; children?: Ha
 const hastText = (n: HastNode): string => n.value ?? (n.children ?? []).map(hastText).join("");
 const hastFind = (n: HastNode, tag: string): HastNode[] => (n.children ?? []).flatMap((c) => (c.tagName === tag ? [c] : hastFind(c, tag)));
 
-/** Six short figures a row fit a phone without scrolling, once the headings may wrap. */
+/** Letters as the eye counts them: a Hindi vowel sign sits on its letter and takes no width of its own. */
+const letters = (s: string) => s.replace(/\p{M}/gu, "").length;
+/** A short cell with a number in it ("160–185 m") stays on one line; words may wrap. */
+const isFigure = (s: string) => /\d/.test(s) && letters(s) <= 9;
+
+/** True when every column still has room on a phone for its longest word or figure, so the table needs no scrolling. */
 function fitsPhone(table?: HastNode): boolean {
   if (!table) return false;
-  return hastFind(table, "th").length <= 6 && hastFind(table, "td").every((c) => hastText(c).trim().length <= 5);
+  const rows = hastFind(table, "tr").map((r) => (r.children ?? []).filter((c) => c.tagName === "th" || c.tagName === "td"));
+  const columns = rows[0]?.length ?? 0;
+  if (!columns || columns > 6) return false;
+  let width = 0;
+  for (let i = 0; i < columns; i++) {
+    width += Math.max(...rows.map((r) => {
+      const text = r[i] ? hastText(r[i]).trim() : "";
+      return isFigure(text) ? letters(text) : Math.max(0, ...text.split(/[\s/]+/).map(letters));
+    }));
+  }
+  return width + columns * 1.5 <= 42;
 }
 
 /** Server-rendered Markdown with anchored headings, scrollable tables and callouts. */
@@ -65,6 +80,10 @@ export function MarkdownContent({ content, className = "", lang = "en" }: Props)
                 <p className="blog-table-hint" aria-hidden="true">{hi ? "तालिका बगल में खिसकती है" : "Table scrolls sideways"}</p>
               </>
             );
+          },
+          td: ({ children, node }) => {
+            const text = node ? hastText(node as HastNode).trim() : "";
+            return <td className={isFigure(text) ? "fig" : undefined}>{children}</td>;
           },
           img: ({ src, alt }) => (
             <figure className="my-8">

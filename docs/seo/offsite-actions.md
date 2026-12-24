@@ -1,5 +1,8 @@
 # Off-site actions (prepared, not executed)
 
+> **Replaced on 24 Dec 2026 by `offsite-pack-2026-12/`.** Done since: A1, A2 and A4 (domain, hours, Search Console); A3
+> no longer matters because the bare domain now redirects. No longer possible: B4, Google has switched off Questions and answers on Indian profiles. Kept as a record.
+
 Prepared 12 Oct 2026. Nothing here was published, edited or sent. Each item needs the owner (or someone with the login) to act.
 Evidence references are rows in `query-evidence-log.csv` (Q-number is the `id` column) or live checks made on 12 Oct 2026.
 

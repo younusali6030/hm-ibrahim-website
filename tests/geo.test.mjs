@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { site } from "../content/site.ts";
 import { ALLOW_TRAINING_CRAWLERS, SEARCH_CRAWLERS, TRAINING_CRAWLERS, NOT_SEPARABLE, DISALLOWED_PATHS, robotsRules } from "../lib/crawlerPolicy.ts";
 
@@ -19,6 +20,20 @@ test("llms.txt repeats the same business facts as content/site.ts", () => {
   assert.ok(llms.includes(site.social.instagram), "Instagram");
   assert.match(llms, /Monday to Saturday, 10 am to 8 pm/);
   assert.match(site.hours.weekdays, /10 am to 8 pm/);
+});
+
+test("llms.txt is what the build script writes, with the shop's own rates and rating", () => {
+  const { status, stderr } = spawnSync(process.execPath, ["--no-warnings", "scripts/build-llms.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  assert.equal(status, 0, stderr);
+  assert.ok(llms.includes(`${site.googleReview.rating} out of 5 from ${site.googleReview.reviewCount} reviews`), "Google rating");
+  assert.ok(llms.includes("https://www.hmibrahim.net/indore/rate-list"), "price list");
+  assert.doesNotMatch(llms, /prices are not|does not publish prices|do not state a price/i);
+});
+
+test("structured data names the shop as its other listings do, and says it serves Indore and India", () => {
+  const schema = fs.readFileSync(path.join(root, "lib/schema.ts"), "utf8");
+  assert.match(schema, /alternateName = \[site\.legalName, site\.googleListingName, \.\.\.site\.listedAs, siteHi\.name\]/);
+  assert.match(schema, /"@type": "City", name: "Indore" \}, \{ "@type": "Country", name: "India"/);
 });
 
 test("social profile URLs are real https profile URLs on the right host", () => {

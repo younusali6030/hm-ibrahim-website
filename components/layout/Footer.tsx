@@ -15,6 +15,7 @@ import { indoreLinkLabels, indoreLinkOrder } from "@/content/indoreLinks";
 
 const usefulLinks = [
   { href: "/products", en: "All products", hi: "सभी उत्पाद" },
+  { href: "/indore/rate-list", en: "Price list", hi: "रेट लिस्ट" },
   { href: "/brands", en: "Brands", hi: "ब्रांड" },
   { href: "/contact", en: "Get a quote", hi: "कोटेशन पाएँ" },
   { href: "/catalog", en: "Catalog", hi: "कैटलॉग" },

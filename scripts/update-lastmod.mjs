@@ -26,6 +26,10 @@ const { indorePages } = await imp("content/indorePages.ts");
 const { indorePagesHi } = await imp("content/hi/indore.ts");
 const { categoryGuides } = await imp("content/categoryGuides.ts");
 const { productReference } = await imp("content/productReference.ts");
+const { productAnswers } = await imp("content/productAnswers.ts");
+const { sizeTable, indoreTable, workedCost } = await imp("lib/sizeTables.ts");
+const { rateList, rateListFaqs } = await imp("content/rateList.ts");
+const prices = JSON.parse(fs.readFileSync(path.join(root, "content", "prices.json"), "utf8"));
 
 const seoSource = fs.readFileSync(path.join(root, "content", "productSeoContent.ts"), "utf8");
 const reviewLines = fs.readFileSync(path.join(root, "content", "productReviews.ts"), "utf8").split("\n");
@@ -46,7 +50,7 @@ const today = process.env.LASTMOD_DATE || now.toISOString().slice(0, 10);
 const current = {};
 for (const p of allProducts) {
   const taggedBy = reviewLines.filter((l) => l.includes(`"${p.slug}"`));
-  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : [])]);
+  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : []), productAnswers[p.slug] ?? null, sizeTable(p.slug), prices.products[p.slug] ?? null]);
 }
 for (const c of categories) {
   current[`categories/${c.slug}`] = sha([
@@ -55,8 +59,11 @@ for (const c of categories) {
   ]);
 }
 for (const [slug, page] of Object.entries(indorePages)) {
-  current[`indore/${slug}`] = sha([page, indorePagesHi[slug] ?? null]);
+  current[`indore/${slug}`] = sha([page, indorePagesHi[slug] ?? null, indoreTable(slug), prices.market[slug] ?? null, page.productSlugs.map((s) => prices.products[s] ?? null)]);
 }
+const blank = { rate: "", date: "" };
+const faqs = [false, true].map((hi) => rateListFaqs({ sariya: blank, jali: blank, sheet: blank }, "", hi));
+current["indore/rate-list"] = sha([rateList, faqs, prices.market, prices.products, allProducts.map((p) => [p.slug, p.name, workedCost(p.slug)])]);
 
 const previous = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, "utf8")) : {};
 const next = {};

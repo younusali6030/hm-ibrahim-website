@@ -52,7 +52,7 @@ export function PageHero({ title, lede, children, crumbs, lang = "en", photo, ar
       </div>
       {photo && (
         <div className={"ph-pic" + (photo.whole ? " ph-whole" : "")}>
-          <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 900px) 48vw, 100vw" style={{ objectPosition: photo.position }} />
+          <Image src={photo.src} alt={photo.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 900px) 48vw, 100vw" style={{ objectPosition: photo.position }} />
         </div>
       )}
       {footer && <div className="ph-foot">{footer}</div>}

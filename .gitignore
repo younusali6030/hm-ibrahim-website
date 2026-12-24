@@ -42,3 +42,6 @@ Thumbs.db
 
 # Verification build output
 .next-*
+
+# Product photos for Google Business Profile and IndiaMART (copies of public/products, for the owner's phone)
+docs/seo/offsite-pack-*/photos/

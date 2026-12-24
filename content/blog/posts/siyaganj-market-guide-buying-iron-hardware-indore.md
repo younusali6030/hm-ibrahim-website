@@ -1,8 +1,8 @@
 ---
-title: "A Buyer's Guide to Siyaganj: How to Buy Iron and Hardware in Indore's Wholesale Market"
-description: "Siyaganj and Loha Mandi are Indore's hardware and iron wholesale market. When to go, what to carry, how to compare rates. From a Siyaganj shop since 1939."
+title: "Siyaganj Market, Indore: Timings, Rates and What to Buy"
+description: "Siyaganj is Indore's hardware wholesale market: timings, Sunday closing, what is sold there, how rates are quoted, and one shop's own price list. From a shop there since 1939."
 date: "2026-09-20"
-updated: "2026-11-09"
+updated: "2026-12-24"
 category: "Buying guide"
 image: "/blog/guide-shopfront.webp"
 imageAlt: "The HM Ibrahim & Co shop front in Siyaganj"
@@ -11,6 +11,8 @@ image2Alt: "A Siyaganj street early in the morning"
 image3: "/blog/guide-bulk-counter.webp"
 image3Alt: "Customers at the HM Ibrahim counter"
 ---
+
+**Quick answer:** Siyaganj is Indore's wholesale market for hardware, wire, mesh, pipes, nails and tools, in the old city, with Loha Mandi close by for structural steel. Most shops are closed on Sunday. Ours is open Monday to Saturday, 10 am to 8 pm. Go on a weekday morning with a written list. To check rates before you come, see our [price list](/indore/rate-list).
 
 If you buy iron and hardware in Indore, sooner or later you end up in Siyaganj. It is crowded, loud and the lanes are narrow. It is also where you find the range, the wholesale rate and the person who can tell you what you actually need.
 
@@ -21,6 +23,8 @@ This guide is the one we wish every first-time buyer had.
 Siyaganj is Indore's old wholesale trading quarter and the city's main hardware wholesale market. Wire, mesh, pipes, tools, nails, fasteners, sheets and construction hardware are sold from shops that line the lanes, many of them run by the same families for generations. Loha Mandi, the iron market, is close by for structural steel.
 
 Our shop, HM Ibrahim & Co, has been at 60 Siyaganj Main Road, opposite Tijori Gali, Indore 452007, since 1939. [Open it in Google Maps](https://www.google.com/maps?cid=13885147699571790648).
+
+What we keep ourselves: [wire](/categories/wires), [mesh](/categories/wiremesh), [fencing](/categories/fencing-material), [perforated sheet](/categories/perforated-sheets), [steel sections and pipes](/categories/structural-items), [nails](/categories/nails) and [tools](/categories/construction-tools).
 
 ## When to go
 
@@ -47,6 +51,8 @@ Rates are quoted per kilo, per piece, per metre or per roll. Before you compare:
 - **Same terms.** Is GST included? Is cutting free? Is delivery included?
 
 Ask for a written quote. Any serious shop will give one on WhatsApp.
+
+We know of no price list for the whole market: each shop quotes its own rate. Ours is online. The [Indore price list](/indore/rate-list) has the dated bhav for sariya, chain link and perforated sheet, and an approximate rate for almost everything else we sell. For sariya alone, see [this month's rate and the cost of one bar](/indore/tmt-bars).
 
 ## Wholesale and retail
 
@@ -78,6 +84,15 @@ In Siyaganj, in the old city, with Loha Mandi close by for structural steel. Wir
 
 **What are your shop timings in Siyaganj?**  
 Monday to Saturday, 10 AM to 8 PM. Sunday closed. Most of the market keeps Sunday closed too.
+
+**Is Siyaganj open on Sunday?**  
+Most shops are closed on Sunday, and so are we. Come Monday to Saturday, 10 AM to 8 PM.
+
+**Is there a Siyaganj wholesale market price list?**  
+Not for the whole market, as far as we know. Our own [price list](/indore/rate-list) covers sariya, wire, mesh, sheet, pipes, nails and tools, with a date on each market rate.
+
+**What is the difference between Siyaganj and Loha Mandi?**  
+Siyaganj is the hardware side: wire, mesh, sheet, tools, nails and fasteners. Loha Mandi is the iron market for structural steel such as sariya, angles and channels. Our shop is in Siyaganj, and our warehouses are in Loha Mandi and New Loha Mandi.
 
 **Where is Siyaganj in Indore?**  
 In Indore's old city. HM Ibrahim & Co is at 60 Siyaganj Main Road, opposite Tijori Gali.

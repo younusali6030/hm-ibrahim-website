@@ -398,6 +398,107 @@ html[lang="hi-IN"] .ph h1.ph-long {
   position: sticky;
   left: 0;
 }
+/* The page's own answer, straight under a heading. */
+.answer {
+  margin-top: 0.9rem;
+  max-width: 56ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+/* A size table beside its heading and answer, which stay in view while a long table scrolls. */
+.sizes {
+  display: grid;
+  gap: 0.5rem 4rem;
+}
+.sizes > div {
+  min-width: 0;
+}
+.sizes .cmp {
+  margin-top: 1rem;
+}
+.sizes .cmp ~ p {
+  margin-top: 0.9rem;
+  max-width: 68ch;
+}
+@media (min-width: 900px) {
+  .sizes {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+  .sizes > :first-child {
+    position: sticky;
+    top: 104px;
+  }
+}
+/* As narrow as its figures, so three or four columns fit a phone without scrolling. */
+.cmp-fit table {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 399px) {
+  .cmp-fit table {
+    font-size: 0.94rem;
+  }
+}
+.cmp-fit caption {
+  padding: 0.85rem 0.75rem;
+  text-align: left;
+  font-weight: 700;
+}
+.cmp-fit :is(th, td) {
+  padding: 0.6rem clamp(0.25rem, 6vw - 0.95rem, 0.5rem);
+}
+.cmp-fit :is(th, td):first-child {
+  padding-left: 0.75rem;
+}
+.cmp-fit .fig {
+  white-space: nowrap;
+}
+/* On the same line as the figures beside it. */
+.cmp-fit .link {
+  display: inline;
+}
+@media (min-width: 640px) {
+  .cmp-fit :is(caption, th, td) {
+    padding-inline: 1rem;
+  }
+}
+/* The rate list: the item, what a common size comes to under it, and its rate at the right. */
+.rates {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+.rates .cmp {
+  margin-top: 0;
+}
+.rates tbody th span,
+.rates small {
+  font-weight: 400;
+}
+.rates small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: hsl(var(--muted-foreground));
+}
+.rates :is(th, td):last-child {
+  width: 1%;
+}
+.rates td :is(b, span),
+.rates thead th {
+  white-space: nowrap;
+}
+.rates td span {
+  display: block;
+}
+@media (min-width: 640px) {
+  .rates td span {
+    display: inline;
+  }
+  .rates td p {
+    white-space: nowrap;
+  }
+}
 
 /* Photographs in an uneven grid; a swipe row on phones. */
 .pics {

@@ -224,7 +224,7 @@ const ownCategories: Category[] = [
         image: "/products/v2/ms-channels-1.webp",
         imageAlt: "Structural steel sections stacked in long lengths",
         specs: [
-          { label: "Sizes", value: "75 mm to 300 mm (ISA / ISMC)" },
+          { label: "Sizes", value: "75 mm to 300 mm (ISMC)" },
           { label: "Thickness", value: "As per standard section" },
           { label: "Lengths", value: "6m / 12m" },
         ],
@@ -1518,11 +1518,11 @@ export function getBrandVariant(product: Product, brandId: BrandId): BrandVarian
   return product.brandVariants?.find((v) => v.brandId === brandId);
 }
 
-/** Get related products (same category, excluding current), for internal linking and SEO */
+/** Others in the same range, from the one after this product and round again, so every product is linked about equally. */
 export function getRelatedProducts(productSlug: string, limit = 4): ProductWithCategory[] {
   const product = getProductBySlug(productSlug);
   if (!product) return [];
-  return allProducts
-    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== productSlug)
-    .slice(0, limit);
+  const range = allProducts.filter((p) => p.categorySlug === product.categorySlug);
+  const at = range.findIndex((p) => p.slug === productSlug);
+  return [...range.slice(at + 1), ...range.slice(0, at)].slice(0, limit);
 }

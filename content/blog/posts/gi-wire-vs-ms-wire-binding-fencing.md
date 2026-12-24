@@ -2,7 +2,7 @@
 title: "GI Wire vs MS Wire: Which One for Binding and Fencing?"
 description: "GI wire or MS wire? Which to use for rebar binding and which for fencing in Indore, how they differ in durability and price, and what we stock in Siyaganj."
 date: "2025-02-06"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Wire"
 image: "/blog/guide-wires.webp"
 imageAlt: "GI wire, black binding wire, Tata Wiron coils and wire rope"
@@ -14,6 +14,19 @@ image3Alt: "Black MS binding wire coils and Tata Wiron coils in yellow packing"
 **Quick answer:** Use GI (galvanised) wire outdoors and for fencing. Use black annealed binding wire (kala taar) to tie rebar. MS wire costs less, but it rusts if it stays wet.
 
 In Indore, Siyaganj, and Loha Mandi, both **GI (galvanised iron) wire** and **MS (mild steel) wire** are used for binding, tying, and fencing. Choosing the right type saves cost and improves durability. This guide compares them and points you to what we stock at Siyaganj. Black annealed binding wire is called kala taar at the counter.
+
+## GI wire and binding wire side by side
+
+| | GI wire | Binding wire (kala taar) |
+|---|---|---|
+| Surface | Zinc coat, silver grey | Black, no coat |
+| Feel in the hand | Springy | Soft, twists by hand |
+| Gauges we keep | 8 to 18 SWG | 16 to 18 SWG |
+| Use it for | Fencing, tying outdoors | Tying rebar |
+| Left in the rain | Resists rust | Rusts |
+| 1 kg runs about | 23 m in 12 SWG | 61 m in 16 SWG, 109 m in 18 SWG |
+
+Hard, uncoated MS wire is a third thing: cheap, stiff, and only for indoor or temporary work.
 
 ## What is GI Wire?
 
@@ -39,7 +52,7 @@ GI wire costs more per kg than MS but lasts longer outdoors. For fencing and ext
 
 ## Where to Buy in Indore
 
-We stock GI wire and binding wire in various gauges and pack sizes. Ask for the rate with the gauge and the quantity. See [Wires](/categories/wires) for the full range including [Concertina Wire](/products/concertina-wire) and wire ropes.
+We stock GI wire and binding wire in various gauges and pack sizes. Approximate rates for both are in the [Indore price list](/indore/rate-list); for a firm rate, send the gauge and the quantity. Any gauge can be turned into mm, or into metres per kg, on the [wire gauge chart](/blog/wire-gauge-chart-swg-bwg-mm-guide). See [Wires](/categories/wires) for the full range including [Concertina Wire](/products/concertina-wire) and wire ropes.
 
 ## FAQs
 

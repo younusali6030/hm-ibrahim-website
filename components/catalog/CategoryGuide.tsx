@@ -1,4 +1,5 @@
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import type { Category } from "@/content/products";
 import { categoryGuides, deliveryFacts, quoteUnit } from "@/content/categoryGuides";
 import type { Lang } from "@/lib/locale";
@@ -70,7 +71,7 @@ export function CategoryGuide({ categoryEn, category, lang, guides }: Props) {
                 <li key={i}>{pick(s)}</li>
               ))}
             </ul>
-            <Link href={`/contact?category=${category.slug}`} className="btn">
+            <Link href={quoteLink({ category: category.slug })} className="btn">
               {hi ? "रेट पूछें" : "Ask for the rate"}
             </Link>
           </div>

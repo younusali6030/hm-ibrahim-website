@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { getProductBySlug, getCategoryBySlug, allProducts, getProductImages, getRelatedProducts, type ProductWithCategory } from "@/content/products";
-import { getProductSeoContent, getRelatedBlogSlugsForProduct } from "@/content/productSeoContent";
+import { getProductAnswer, getProductSeoContent, getRelatedBlogSlugsForProduct } from "@/content/productSeoContent";
 import { getPostBySlug } from "@/content/blog/posts";
 import { baseUrl } from "@/lib/site";
 import { buildProductMeta, pageUrl } from "@/lib/seo";
@@ -13,6 +13,8 @@ import { ProductCalculator } from "@/components/calc";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 import { ProductSeoContent } from "@/components/ProductSeoContent";
 import { ProductReference } from "@/components/product/ProductReference";
+import { SizeTable } from "@/components/catalog/SizeTable";
+import { sizeTable } from "@/lib/sizeTables";
 import { ContextQuoteLinks } from "@/components/product/ContextQuoteLinks";
 import { Seam } from "@/components/site/Seam";
 import { tileFor } from "@/components/catalog/tile";
@@ -191,8 +193,10 @@ export default async function ProductDetailPage(props: Props) {
         say={localNameFor(slug, product.name, lang)}
         crumbs={<Breadcrumbs items={breadcrumbItems} className="pd-crumbs" lang={lang} />}
         localNote={localNote}
-        afterSpecs={<ProductReference slug={product.slug} lang={lang} />}
+        answer={getProductAnswer(slug, lang)}
+        sizes={<SizeTable table={sizeTable(product.slug)} lang={lang} />}
         calculator={<ProductCalculator slug={product.slug} lang={lang} />}
+        afterSpecs={<ProductReference slug={product.slug} lang={lang} />}
       />
 
       {seoContent && (

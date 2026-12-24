@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { inHouseBrands, getBrandById } from "@/content/brands";
 import type { BrandId } from "@/content/brands";
@@ -127,7 +128,7 @@ export default async function BrandPage(props: Props) {
           </p>
         }
       >
-        <Link href={`/contact?brand=${brand.id}`} className="btn btn-main">
+        <Link href={quoteLink({ brand: brand.id })} className="btn btn-main">
           {hi ? `${brand.name} का कोटेशन पाएँ` : `Get a ${brand.name} quote`}
         </Link>
         <a href="#range" className="btn">
@@ -195,7 +196,7 @@ export default async function BrandPage(props: Props) {
                       </dl>
                     )}
                     <div className="ph-acts">
-                      <Link href={`/contact?product=${product.slug}&category=${product.categorySlug}&brand=${askBrand}`} className="btn btn-main">
+                      <Link href={quoteLink({ product: product.slug, category: product.categorySlug, brand: askBrand })} className="btn btn-main">
                         {t("Ask for the rate", "रेट पूछें")}
                         <span className="sr-only">: {spoken}</span>
                       </Link>
@@ -289,7 +290,7 @@ export default async function BrandPage(props: Props) {
       <ClosingBand
         heading={hi ? `अपनी साइट के लिए ${brand.name} चाहिए?` : `Need ${brand.name} for your site?`}
         headingId="close-heading"
-        quoteHref={`/contact?brand=${brand.id}`}
+        quoteHref={quoteLink({ brand: brand.id })}
         waMessage={hi ? `नमस्ते, मुझे ${brand.name} ब्रांड का तार चाहिए। उत्पाद, साइज़ और मात्रा: ` : `Hi, I need ${brand.name} brand wire. Product, size and quantity: `}
       />
     </>

@@ -2,7 +2,7 @@
 title: "Pigeon Spikes and Netting: Installation Guide and Use Cases"
 description: "When to use pigeon spikes and when to use netting, how to fix each, and what affects the price. From our counter in Siyaganj, Indore."
 date: "2025-02-10"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Safety and nets"
 image: "/blog/guide-spikes.webp"
 imageAlt: "Clear, white and black bird spike strips"
@@ -33,6 +33,20 @@ Pigeon netting is a mesh (nylon or HDPE) that blocks birds from entering balconi
 
 [Pigeon Net](/products/pigeon-nets) is available in different sizes; custom cut to fit is common.
 
+## How many spikes, how much net
+
+| Ledge length | Strips (30 cm) | Packs of 10 |
+|---|---|---|
+| 1 m | 4 | 1 |
+| 3 m | 10 | 1 |
+| 5 m | 17 | 2 |
+| 10 m | 34 | 4 |
+| 20 m | 67 | 7 |
+
+That is for one row. A pigeon can still land behind the strip on a deep ledge, so measure the depth as well and ask us whether it needs a second row.
+
+For net, measure the width and the height of the opening and add 6 inches on every side, so it can be pulled tight. The [pigeon net](/products/pigeon-nets) page has a calculator that does this for you.
+
 ## Use Cases in Indore
 
 In Indore, spikes and netting are used on residential and commercial buildings:
@@ -59,7 +73,7 @@ We supply the spikes and nets; we do not install them. For large or high areas u
 - **Spikes:** Price per metre; plastic is cheaper than SS. Length and quantity matter.
 - **Netting:** Price per sq m; depends on size, material, and custom cutting.
 
-Request a quote with dimensions and type (spikes vs netting, plastic vs SS) for current Indore rates.
+Approximate rates for net and for both kinds of spikes are in the [Indore price list](/indore/rate-list). To compare nets, see [pigeon net in Indore](/indore/pigeon-net).
 
 ## Related Products
 

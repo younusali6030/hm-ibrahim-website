@@ -40,7 +40,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
   const params = await props.params;
   return buildPageMeta({
     lang: params.lang as Lang,
-    title: `About Us | ${site.name}, Iron & Hardware Since 1939, Siyaganj, Indore`,
+    title: `About ${site.name}: Iron & Hardware in Indore Since 1939`,
     description: `The story of ${site.name}: founded in 1939, now run by the third generation, one counter on Siyaganj Main Road, Indore.`,
     path: "about",
   });

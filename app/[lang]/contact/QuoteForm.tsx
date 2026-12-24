@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Paperclip, Phone, X } from "lucide-react";
 import Link from "@/components/LocaleLink";
@@ -27,7 +27,7 @@ const DRAFT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 type FieldKey = "name" | "phone" | "email" | "items";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 
-/** Resolve ?brand= to a display name: our own brands by id (old "boarder" id included), or a stocked brand by name. */
+/** Resolve brand= to a display name: our own brands by id (old "boarder" id included), or a stocked brand by name. */
 function resolveBrand(raw: string): { key: string; name: string; id?: BrandId } | null {
   const clean = raw.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60);
   if (!clean) return null;
@@ -77,27 +77,28 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function QuoteForm({ tx = {} }: { tx?: Record<string, string> }) {
+/** details: "product=tmt-bars&size=12+mm", read from the address by QuoteFormWrapper. */
+export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<string, string> }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const asked = new URLSearchParams(details);
   const t = useT();
   const { lang } = useLang();
   const hi = lang === "hi";
   const L = (s: string) => tx[s] ?? s;
 
-  const prefilledCategory = searchParams.get("category") ?? "";
-  const productParam = (searchParams.get("product") ?? "").slice(0, 120);
-  const clean = (key: string) => (searchParams.get(key) ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60);
+  const prefilledCategory = asked.get("category") ?? "";
+  const productParam = (asked.get("product") ?? "").slice(0, 120);
+  const clean = (key: string) => (asked.get(key) ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60);
   // Product links carry the slug; the customer should see the name ("GI Wire", not "gi-wire").
   const product = getProductBySlug(productParam);
   const prefilledProduct = L(product?.name ?? productParam);
   // What was picked on the product page: "12 mm" and "500 kg".
   const prefilledSize = clean("size");
   const prefilledQty = clean("qty") || clean("quantity");
-  // ?location=Dewas (from the Indore regional map) pre-fills the delivery town; the customer can still change it.
+  // location=Dewas (from the Indore regional map) pre-fills the delivery town; the customer can still change it.
   const prefilledLocation = clean("location");
   // Resolves our own brand ids (old "boarder" links included) and stocked-brand names.
-  const brand = resolveBrand(searchParams.get("brand") ?? "");
+  const brand = resolveBrand(asked.get("brand") ?? "");
   const prefilledBrand = brand?.key ?? "";
   const selectedBrand = brand?.id ? getBrandById(brand.id) : null;
   const categoryName = L(categories.find((c) => c.slug === prefilledCategory)?.name ?? "");

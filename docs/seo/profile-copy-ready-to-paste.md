@@ -1,5 +1,7 @@
 # Profile copy, ready to paste (prepared 19 Oct 2026, nothing posted)
 
+> **Replaced on 24 Dec 2026 by `offsite-pack-2026-12/3-profile-texts.md`.** Kept as a record.
+
 Facts used (all from `content/site.ts` and `offsite-actions.md`): HM Ibrahim & Co, 60 Siyaganj Main Road, Opp. Tijori Gali, Siyaganj, Indore 452007. Phone +91 98260 53563 (alt +91 99930 78654). Hours Mon to Sat, 10 am to 8 pm, Sunday closed (owner-confirmed 19 Oct 2026: same as other listings). Manufactured in-house: barbed wire, chain link fencing, wire mesh (MS and GI). Everything else stocked. Authorised Tata Wiron dealer. Orders accepted across India. Website `https://www.hmibrahim.net`.
 Use ONE display name everywhere: **HM Ibrahim & Co**.
 

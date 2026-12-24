@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/LocaleLink";
-import { allProducts, getCategoryBySlug, getProductBySlug, getProductImages } from "@/content/products";
+import { getCategoryBySlug, getProductBySlug, getProductImages } from "@/content/products";
 import frontPhotos from "@/content/media/front-photos.json";
 import { localNames } from "@/content/localNames";
 import { rateText } from "@/lib/rateText";
@@ -22,7 +22,7 @@ export function RateBoard({ lang }: { lang: Lang }) {
         <div className="board-t">
           <h2>{t("Going rates", "चलते रेट")}</h2>
           <p>{t("Approximate. Size and quantity decide the final rate.", "अनुमानित। पक्का रेट साइज़ और मात्रा से तय होता है।")}</p>
-          <Link href="/products">{t(`See all ${allProducts.length} products`, `सभी ${allProducts.length} प्रोडक्ट देखें`)}</Link>
+          <Link href="/indore/rate-list">{t("See the full price list", "पूरी रेट लिस्ट देखें")}</Link>
         </div>
         {ROWS.map((slug) => {
           const p = getProductBySlug(slug);

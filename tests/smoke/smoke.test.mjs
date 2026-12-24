@@ -25,6 +25,15 @@ async function page(width = 1440, height = 900) {
   return { p, close: () => ctx.close() };
 }
 
+/** The site's security policy blocks waitForFunction, so read the field until it shows the words. */
+async function fieldShows(p, selector, words) {
+  for (let i = 0; i < 50; i++) {
+    if ((await p.locator(selector).inputValue()) === words) return;
+    await p.waitForTimeout(100);
+  }
+  assert.fail(`${selector} never showed "${words}"`);
+}
+
 test("home: one H1 and the quote CTA leads to /contact", async () => {
   const { p, close } = await page();
   try {
@@ -42,12 +51,37 @@ test("product page: quote link carries the product to the form", async () => {
   const { p, close } = await page();
   try {
     await p.goto(BASE + "/products/binding-wire", { waitUntil: "load" });
-    const href = await p.locator('a[href*="/contact?product=binding-wire"]').first().getAttribute("href");
-    assert.match(href, /product=binding-wire/);
-    await p.goto(BASE + href, { waitUntil: "load" });
-    await p.waitForSelector('textarea[name="items"]');
-    const items = await p.locator('textarea[name="items"]').inputValue();
-    assert.match(items.toLowerCase(), /binding wire/);
+    const href = await p.locator('a[href*="/contact#product=binding-wire"]').first().getAttribute("href");
+    // Tapped on the page, opened as a fresh address, and in the old "?" form people may have saved.
+    for (const open of [
+      () => p.locator('main a[href*="/contact#product=binding-wire"]').last().click(),
+      () => p.goto("about:blank").then(() => p.goto(BASE + href, { waitUntil: "load" })),
+      () => p.goto(BASE + href.replace("#", "?"), { waitUntil: "load" }),
+    ]) {
+      await open();
+      await p.waitForURL(/\/contact#product=binding-wire/);
+      const items = await p.locator('textarea[name="items"]').inputValue();
+      assert.match(items.toLowerCase(), /binding wire/);
+      assert.equal(await p.evaluate(() => window.scrollY), 0, "the form page opens at the top");
+    }
+  } finally {
+    await close();
+  }
+});
+
+test("product list: a search survives a reload and the language switch without a page of its own", async () => {
+  const { p, close } = await page();
+  try {
+    await p.goto(BASE + "/products?q=sabbal", { waitUntil: "load" });
+    await p.waitForURL(/\/products#q=sabbal$/);
+    await fieldShows(p, "#product-search", "sabbal");
+    await p.locator("#product-search").fill("kala taar");
+    await p.waitForURL(/\/products#q=kala\+taar$/);
+    await p.reload({ waitUntil: "load" });
+    await fieldShows(p, "#product-search", "kala taar");
+    await p.locator('header a[href="/hi/products"]').first().click();
+    await p.waitForURL(/\/hi\/products#q=kala\+taar$/);
+    await fieldShows(p, "#product-search", "kala taar");
   } finally {
     await close();
   }
@@ -111,6 +145,23 @@ test("no horizontal overflow on key pages at 360 px", async () => {
       const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert.ok(o <= 0, `${path} overflows by ${o}px`);
     }
+  } finally {
+    await close();
+  }
+});
+
+test("the main photo loads first, and no thumbnail fetches a full-size video cover", async () => {
+  const { p, close } = await page(390, 844);
+  const covers = [];
+  p.on("request", (r) => /^\/reels\/.+\.jpg$/.test(new URL(r.url()).pathname) && covers.push(r.url()));
+  try {
+    for (const path of ["/", "/products/chain-link-fencing", "/hi/indore/tmt-bars"]) {
+      await p.goto(BASE + path, { waitUntil: "load" });
+      const main = p.locator('main img[fetchpriority="high"]');
+      assert.equal(await main.count(), 1, `${path}: one main photo`);
+      assert.ok((await main.boundingBox()).y < 844, `${path}: it is on the first screen`);
+    }
+    assert.deepEqual(covers, []);
   } finally {
     await close();
   }

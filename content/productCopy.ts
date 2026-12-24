@@ -1,7 +1,8 @@
 /**
  * Product-page copy for the products without a hand-written entry in productSeoContent.ts.
  * Shop-counter voice. Facts come from content/products.ts or from standard practice (formulae, IS codes).
- * No prices: every pricing paragraph names what moves the rate and tells the reader to ask.
+ * No prices: the pricing paragraph names what moves the rate and what to send. content/productSeoContent.ts puts it in
+ * the answer to the price question, after the rate from content/prices.json.
  * Compact tuple: [overview, uses, buying, pricing, faqs, blogSlugs, relatedProductSlugs?]
  */
 export type FaqPair = [question: string, answer: string];
@@ -85,7 +86,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["What size MS pipes do you keep?", "From 15 mm up to 300 mm nominal bore. Common sizes are 25, 40, 50 and 80 mm. Ask us for current stock."],
     ],
     ["common-mistakes-buying-steel-sections", "how-to-estimate-material-quantity-fencing"],
-    ["gi-pipes", "ms-angles", "ms-channels"]
+    ["gi-pipes", "ms-holepass", "ms-angles"]
   ),
   "ms-holepass": c(
     "Holepass is a galvanised MS L-bracket with a large central hole and smaller fixing holes. It holds a pipe or cable at a wall or a frame and lets it pass through.",
@@ -122,7 +123,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["Is it the same as chicken mesh?", "No. Fibermesh is a light glass-fibre mesh for plaster. Chicken mesh is a galvanised wire net."],
     ],
     ["fibre-mesh-plaster-cracks-guide"],
-    ["expanded-metal-mesh", "gi-wiremesh", "binding-wire"]
+    ["expanded-metal-mesh", "chicken-net", "gi-wiremesh", "sponge"]
   ),
 
   // ---------------------------------------------------------------- Wiremesh
@@ -224,7 +225,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["Do you sell it by the metre?", "Yes, we can cut from the roll. Tell us the width and the length."],
     ],
     ["wire-mesh-supplier-indore-types-uses-prices"],
-    ["plastic-hexagonal-poultry-mesh", "gi-wiremesh", "square-mesh"]
+    ["plastic-hexagonal-poultry-mesh", "gi-wiremesh", "square-mesh", "fiber-mesh"]
   ),
   "plastic-hexagonal-poultry-mesh": c(
     "Hexa mesh is a plastic hexagonal net. It is light, it does not rust and it is cheap, so it suits garden, poultry and light barrier work. It comes in blue, white, green, black and orange.",
@@ -264,7 +265,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["What roll and panel sizes does GI weldmesh come in?", "Rolls are 1.5 m wide x 15 m long in a 25 x 25 mm opening with 2.5 mm wire. Panels are 1.2 x 2.4 m in a 50 x 50 mm opening with 3 mm wire. For other openings, the wire diameter and the roll or panel size are confirmed with the rate."],
     ],
     ["welded-wire-mesh-vs-chain-link", "wire-mesh-supplier-indore-types-uses-prices"],
-    ["ms-weldmesh", "pvc-coated-weldmesh", "chain-link-fencing"]
+    ["ms-weldmesh", "pvc-coated-weldmesh", "chain-link-fencing", "gi-wiremesh"]
   ),
   "ms-weldmesh": c(
     "MS weldmesh is welded mild steel wire mesh in a square grid. It is rigid and cheaper than GI. We stock grids from 15 x 15 mm to 150 x 150 mm in rolls and panels.",
@@ -306,7 +307,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["Do you cut the sheet to size?", "Yes. Send us the size and the pattern."],
     ],
     ["perforated-sheet-hole-patterns-open-area-guide", "perforated-sheets-ms-vs-ss-applications"],
-    ["ms-perforated-sheet", "expanded-metal-mesh", "gi-weldmesh"]
+    ["ms-perforated-sheet", "expanded-metal-mesh", "gi-weldmesh", "aluminium-wiremesh"]
   ),
   "ms-perforated-sheet": c(
     "MS perforated sheet, called chaddar jali in the market, is mild steel sheet punched in round, square or slot patterns, in thicknesses from 0.5 mm to 3 mm. It is the cheaper option and is meant for indoor use or for painting.",
@@ -319,7 +320,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["Do you have stainless steel or aluminium perforated sheet?", "Yes, on request. Tell us the thickness, the hole pattern and the sheet size."],
     ],
     ["perforated-sheets-ms-vs-ss-applications", "perforated-sheet-hole-patterns-open-area-guide"],
-    ["gi-perforated-sheet", "expanded-metal-mesh", "ms-weldmesh"]
+    ["gi-perforated-sheet", "expanded-metal-mesh", "ms-weldmesh", "crimp-wiremesh"]
   ),
 
   // ---------------------------------------------------------------- Wires
@@ -441,8 +442,8 @@ export const productCopy: Record<string, ProductCopy> = {
     "It is used for demolition, lifting slabs and kerbs, prying shuttering, digging in hard ground and moving heavy objects.",
     "Pick the length and weight for the job. A long bar gives more leverage; a short one is easier to carry. Check that the ends are not chipped.",
     "The rate depends on the length, the weight and the number of pieces. Ask us with the size.",
-    [["Is sabbal the same as a crowbar?", "Yes. Sabbal is the Hindi market name for the crowbar."], ["Which brand of crowbar do you sell?", "SR brand."], ["Do you keep different lengths?", "Yes. Tell us the length or the job and we will show you what is in stock."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    [["What is a sabbal called in English?", "A crowbar. Sabbal is the Hindi name for the same tool: a heavy steel bar with a flat or pointed end, for lifting, prying and breaking."], ["Which brand of crowbar do you sell?", "SR brand."], ["Do you keep different lengths?", "Yes. Tell us the length or the job and we will show you what is in stock."]],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-sledge-hammer", "sr-pickaxe-geti", "sr-hoe-faurdha"]
   ),
   "sr-sledge-hammer": c(
@@ -450,8 +451,8 @@ export const productCopy: Record<string, ProductCopy> = {
     "Labour crews use it for breaking concrete and masonry, driving fence posts and stakes, and in smithy work.",
     "Choose the head size by the work: the lighter head is for stakes and long days; the heavy one is for breaking. Handles are fitted from the market on request. Check the head is tight on the handle before use.",
     "The rate depends on the head size and the number of pieces. Ask us with the size.",
-    [["What sizes do you stock?", "5M, 10M and 15M heads, SR brand."], ["Do you supply the handle?", "Ask when you request the rate; handle options depend on stock."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    [["What is a ghan called in English?", "A sledge hammer. Ghan is the heavy two-handed hammer that breaks concrete and masonry and drives in posts and stakes."], ["What sizes do you stock?", "5M, 10M and 15M heads, SR brand."], ["Do you supply the handle?", "Ask when you request the rate; handle options depend on stock."]],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-crowbar", "sr-pickaxe-geti", "santing-shikanja"]
   ),
   "sr-hoe-faurdha": c(
@@ -459,17 +460,17 @@ export const productCopy: Record<string, ProductCopy> = {
     "It is used in farms and gardens for digging, weeding and levelling, and on sites for light digging and mixing.",
     "Choose the blade size by the soil: a heavier blade for hard ground. If you want a ready tool, ask for the faurdha with handle.",
     "The rate depends on the blade size and the number of pieces. Ask us with the size.",
-    [["Is faurdha the same as phawda?", "Yes. Faurdha and phawda are two names for the shovel."], ["Is the handle included?", "This listing is for the blade. A shovel with a fitted handle is listed separately."], ["Which brand?", "SR brand."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    [["What is a phawda called in English?", "A digging hoe, though many people call it a shovel or a spade. Phawda and faurdha are two Hindi names for the same tool: the blade sits across the handle, for digging and pulling soil."], ["Is the handle included?", "This listing is for the blade. A shovel with a fitted handle is listed separately."], ["Which brand?", "SR brand."]],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-hoe-faurdha-with-handle", "sr-pickaxe-geti", "sr-crowbar"]
   ),
   "shovel-d-handle": c(
     "This is the square-mouth shovel with a long shaft and a D-shaped grip at the top. It lifts and throws loose material. We keep it in Tata (black) and SR (blue), as a complete tool.",
     "Sites use it to load sand and gravel, turn concrete and mortar mix, and clear soil and debris. It also suits yards, farms and gardens.",
     "Pick this shovel for loose material you lift and throw. For digging and pulling soil, take the faurdha (phawda) instead. Say which brand you want, Tata or SR.",
-    "The rate depends on the brand and the number of pieces. Ask us for the current rate.",
+    "The rate depends on the brand and the number of pieces.",
     [["Is this the same as a faurdha?", "No. The faurdha (phawda) has its blade set across the handle, for digging and pulling. This shovel has its blade in line with the shaft, for lifting and throwing."], ["Is the handle included?", "Yes. It is a complete tool with the D handle fitted."], ["Which brands?", "Tata and SR."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "sr-pickaxe-geti"]
   ),
   "sr-pickaxe-geti": c(
@@ -477,8 +478,8 @@ export const productCopy: Record<string, ProductCopy> = {
     "It is used for trench digging, breaking soil and soft rock, and breaking old concrete and masonry.",
     "Choose by weight: a heavier head breaks harder ground but tires the user faster. Handles are fitted after purchase. Check that the head is well wedged before use.",
     "The rate depends on the head weight and the number of pieces. Ask us with the size.",
-    [["What is a geti?", "Geti is the market name for a pickaxe head."], ["Which brand do you sell?", "SR brand."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    [["What is a geti called in English?", "A pickaxe. Geti, also said gaiti, has a pointed head that breaks hard ground, soft rock and old masonry."], ["Which brand do you sell?", "SR brand."]],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-crowbar", "sr-sledge-hammer", "sr-hoe-faurdha"]
   ),
   "santing-shikanja": c(
@@ -487,7 +488,7 @@ export const productCopy: Record<string, ProductCopy> = {
     "Buy by the count you need per pour. Check that the thread and the hooks are not bent. Oil them after use so they open easily on the next job.",
     "The rate depends on the size and the number of pieces. Ask us with the quantity.",
     [["What is shikanja used for?", "It clamps shuttering and centering when a slab or beam is cast."], ["Is it reusable?", "Yes, with care. Clean and oil it after each pour."]],
-    ["concrete-cover-blocks-why-cover-matters-slab-beam-column", "top-hardware-contractors-buy-siyaganj"],
+    ["concrete-cover-blocks-why-cover-matters-slab-beam-column", "hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["concrete-cover-block", "binding-wire", "tmt-bars"]
   ),
   "concrete-cover-block": c(
@@ -500,7 +501,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["How are cover blocks fixed?", "Tied to the rebar with binding wire before the concrete goes in."],
     ],
     ["concrete-cover-blocks-why-cover-matters-slab-beam-column", "tmt-bar-weight-chart-size-guide-indore"],
-    ["binding-wire", "tmt-bars", "santing-shikanja"]
+    ["binding-wire", "tmt-bars", "santing-shikanja", "ms-round-bars"]
   ),
   "welding-rods": c(
     "Welding rods, or electrodes, are coated rods for arc welding. We stock the common types, E6013 and E7018, in 2.5, 3.15 and 4.0 mm sizes in 1 kg and 5 kg boxes.",
@@ -539,9 +540,9 @@ export const productCopy: Record<string, ProductCopy> = {
     "This is the SR shovel (faurdha or phawda) with the handle already fitted, with a carbon steel blade and a green, black or other finish as per stock. It is ready to use from the shop.",
     "It is used for digging, weeding and levelling in farms and gardens, and for light site work.",
     "Choose a handle length that suits the user's height. Carbon steel holds an edge but should be wiped dry to stop rust.",
-    "The rate depends on the blade size and the handle. Ask us for the current rate.",
+    "The rate depends on the blade size and the handle.",
     [["Is this the complete tool?", "Yes. It comes with the handle fitted."], ["What colours?", "Green and black as per stock."]],
-    ["top-hardware-contractors-buy-siyaganj"],
+    ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-hoe-faurdha", "sr-pickaxe-geti", "sr-crowbar"]
   ),
 
@@ -552,11 +553,12 @@ export const productCopy: Record<string, ProductCopy> = {
     "Pick the length at 2.5 to 3 times the thickness of the piece you are fixing. Thinner nails split less in wood. For roofing sheet, use roofing nails.",
     "Nails are sold by weight. The rate depends on the length, the gauge, the finish and the quantity. Ask us with the length and the kg.",
     [
+      ["What is keel (kil) in English?", "A nail. The plain steel kind sold by the kilo is a wire nail."],
       ["What length wire nail for shuttering?", "Usually 2 to 3 inch, depending on the plank thickness."],
       ["Are nails sold by weight?", "Yes, by the kg."],
     ],
     ["nails-guide-wire-nails-roofing-nails-concrete-nails"],
-    ["roofing-nail", "binding-wire", "gi-wire"]
+    ["roofing-nail", "binding-wire", "gi-wire", "santing-shikanja"]
   ),
   "roofing-nail": c(
     "Roofing nails have a wide flat head that grips sheet and felt without tearing it. We stock lengths from 1.5 inch to 6 inch, in mild steel and galvanised.",
@@ -568,7 +570,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["What length for a sheet roof?", "Long enough to go at least 25 mm into the batten."],
     ],
     ["nails-guide-wire-nails-roofing-nails-concrete-nails"],
-    ["fasteners-nails", "gi-wire", "pigeon-nets"]
+    ["fasteners-nails", "gi-wire", "pigeon-nets", "binding-wire"]
   ),
 
   // ---------------------------------------------------------------- Safety nets

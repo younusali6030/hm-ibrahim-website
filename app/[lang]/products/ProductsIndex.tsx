@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { ProductTile, type TileItem } from "@/components/catalog/ProductTile";
 import { T, useT } from "@/lib/i18n";
 import { searchProducts, type SearchEntry } from "@/lib/productSearch";
@@ -17,9 +18,15 @@ export type IndexCategory = { slug: string; name: string; description: string; p
 
 type TataFilter = "off" | "wiron" | "any";
 
-/** ?q=, ?category= and ?tata= (wiron | 1) from the address bar. Same parameters the old links used. */
+const FILTER_KEYS = ["q", "tata", "category"];
+
+/**
+ * q, category and tata (wiron | 1) from the address bar. They sit after "#", which search engines ignore, so a search
+ * is never a page of its own to Google (TASK-037). The old "?q=…" form is still read.
+ */
 function readUrlState(): { q: string; tata: TataFilter; category: string | null } {
-  const sp = new URLSearchParams(window.location.search);
+  const after = new URLSearchParams(window.location.hash.slice(1));
+  const sp = FILTER_KEYS.some((k) => after.has(k)) ? after : new URLSearchParams(window.location.search);
   const tata = sp.get("tata");
   return {
     q: (sp.get("q") ?? "").slice(0, 80),
@@ -53,7 +60,7 @@ export function ProductsIndex({ categories }: { categories: IndexCategory[] }) {
 
   const entries = useMemo(() => categories.flatMap((c) => c.products.map((p) => ({ id: p.slug, ...p.search }))), [categories]);
 
-  // Old links (?category=slug, ?tata=1, ?q=word) and back/forward restore the same state.
+  // Shared links (#q=word), old ones (?tata=1, ?q=word) and back/forward restore the same state.
   useEffect(() => {
     const apply = () => {
       const s = readUrlState();
@@ -72,11 +79,15 @@ export function ProductsIndex({ categories }: { categories: IndexCategory[] }) {
   useEffect(() => {
     if (!hydrated) return;
     const url = new URL(window.location.href);
-    const put = (key: string, value: string | null) => (value ? url.searchParams.set(key, value) : url.searchParams.delete(key));
-    put("q", q.trim() || null);
-    put("tata", tata === "wiron" ? "wiron" : tata === "any" ? "1" : null);
-    put("category", selected);
-    if (url.search !== window.location.search) window.history.replaceState(window.history.state, "", url);
+    for (const k of FILTER_KEYS) url.searchParams.delete(k);
+    const on = new URLSearchParams();
+    if (q.trim()) on.set("q", q.trim());
+    if (tata !== "off") on.set("tata", tata === "wiron" ? "wiron" : "1");
+    if (selected) on.set("category", selected);
+    const filters = on.toString();
+    // "#c-wires" and other places on the page stay as they are while nothing is filtered.
+    if (filters || url.hash.includes("=")) url.hash = filters;
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
   }, [q, tata, selected, hydrated]);
 
   const matched = useMemo(() => new Set(searchProducts(entries, q)), [entries, q]);
@@ -108,12 +119,12 @@ export function ProductsIndex({ categories }: { categories: IndexCategory[] }) {
   };
 
   const askText = q.trim();
-  const askHref = askText ? `/contact?product=${encodeURIComponent(askText)}` : "/contact";
+  const askHref = quoteLink({ product: askText });
 
   return (
     <>
       <section className="pl-hero surface-dark" aria-labelledby="products-heading">
-        <Image src="/fx/wire-wide.jpg" alt="" fill sizes="(min-width: 900px) 62vw, 100vw" priority className="pl-hero-pic" />
+        <Image src="/fx/wire-wide.jpg" alt="" fill sizes="(min-width: 900px) 62vw, 100vw" loading="eager" fetchPriority="high" className="pl-hero-pic" />
         <div className="page-container">
           <h1 id="products-heading">{t("Products and rates", "प्रोडक्ट और रेट")}</h1>
           <p>

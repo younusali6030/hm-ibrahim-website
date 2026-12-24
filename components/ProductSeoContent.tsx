@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import NextLink from "next/link";
 import Link from "@/components/LocaleLink";
 import { ProductTile, type TileItem } from "@/components/catalog/ProductTile";
+import { Prices } from "@/components/ui/Prices";
 import type { ProductSeoContent as ProductSeoContentType } from "@/content/productSeoContent";
 import { tt, type Lang } from "@/lib/locale";
 
@@ -22,9 +23,7 @@ export function ProductSeoContent({ content, category, similar, posts, reviews, 
     [t("Overview", "संक्षिप्त परिचय"), content.overview],
     [t("Uses in Indore", "इंदौर में उपयोग"), content.usesInIndore],
     [t("Buying guide", "खरीदने की गाइड"), content.buyingGuide],
-    [t("Pricing factors", "रेट किन बातों पर निर्भर करता है"), content.pricingFactors],
-    [t("Why buy from HM Ibrahim & Co", "एच एम इब्राहिम एंड कंपनी से क्यों खरीदें"), content.whyUs],
-    [t("Service area", "सेवा क्षेत्र"), content.serviceArea],
+    [t("Buying from HM Ibrahim & Co", "एच एम इब्राहिम एंड कंपनी से खरीदना"), content.buying],
   ];
   return (
     <>
@@ -101,7 +100,9 @@ export function ProductSeoContent({ content, category, similar, posts, reviews, 
                   <summary>
                     <h3>{f.question}</h3>
                   </summary>
-                  <p>{f.answer}</p>
+                  <p>
+                    <Prices text={f.answer} />
+                  </p>
                 </details>
               ))}
             </div>

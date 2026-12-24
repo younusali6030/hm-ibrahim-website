@@ -84,7 +84,7 @@
   text-decoration-thickness: 4px;
 }
 .blog-table-scroll {
-  margin: 1.8rem 0 0.4rem;
+  margin: 1.8rem 0 1.25rem;
   overflow-x: auto;
   border-radius: 5px;
   background: hsl(var(--card));
@@ -103,22 +103,23 @@
 .blog-table-scroll :is(th, td) {
   padding: 0.7rem 0.95rem;
   text-align: left;
-  white-space: nowrap;
+  vertical-align: top;
+  line-height: 1.4;
 }
 .blog-table-scroll th {
   background: #10171c;
   color: #fff;
   font-weight: 600;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.blog-table-scroll .fig {
+  white-space: nowrap;
 }
 .blog-table-scroll td {
   border-top: 1px solid hsl(var(--border));
 }
-/* Short number tables: whole on a phone, headings wrap. */
-.blog-table-fit th {
-  white-space: normal;
-  vertical-align: bottom;
-  line-height: 1.25;
-}
+/* Whole on a phone: the words wrap, the figures stay on one line. */
 @media (max-width: 639px) {
   .blog-table-fit table {
     min-width: 0;
@@ -134,6 +135,7 @@
   }
 }
 .blog-table-hint {
+  margin-top: -0.85rem !important;
   font-size: 0.95rem !important;
   color: hsl(var(--muted-foreground));
 }

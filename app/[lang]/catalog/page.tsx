@@ -36,7 +36,13 @@ export default async function CatalogPage(props: { params: Promise<{ lang: strin
       <div className="no-print">
         <PageHero
           title={<T en="Product catalog" hi="प्रोडक्ट कैटलॉग" />}
-          lede={t("Print this sheet or save it as a PDF for reference. Prices are not listed: ask for the rate and we will quote on the day.", "इस शीट को प्रिंट कीजिए या हवाले के लिए पीडीएफ़ सेव कर लीजिए। भाव नहीं लिखे हैं: रेट पूछिए, हम उसी दिन का भाव बताएँगे।")}
+          lede={
+            <>
+              {t("Print this sheet or save it as a PDF for reference. It shows sizes, not prices: approximate rates are in the ", "इस शीट को प्रिंट कीजिए या हवाले के लिए पीडीएफ़ सेव कर लीजिए। इसमें साइज़ हैं, भाव नहीं: लगभग रेट हमारी ")}
+              <Link href="/indore/rate-list" className="underline underline-offset-4">{t("Indore price list", "इंदौर रेट लिस्ट")}</Link>
+              {t(".", " में हैं।")}
+            </>
+          }
         >
           <span className="contents [&>button]:min-h-[52px] [&>button]:rounded-sm [&>button]:px-7 [&>button]:text-base [&>button]:font-bold"><PrintCatalogButton /></span>
           <Link href="/contact" className={"btn"}><T en="Get a quote" hi="कोटेशन पाएँ" /></Link>

@@ -2,7 +2,7 @@
 title: "Wire Gauge to mm Chart: SWG and BWG (8 SWG = 4.06 mm)"
 description: "8 SWG = 4.06 mm, 10 SWG = 3.25 mm, 12 SWG = 2.64 mm, 12 BWG = 2.77 mm. SWG and BWG to mm for GI, binding and fencing wire, from an Indore stockist."
 date: "2026-10-03"
-updated: "2026-12-23"
+updated: "2026-12-24"
 category: "Wire"
 image: "/blog/gauge-counter.webp"
 imageAlt: "Shoeb with binding wire coils stacked at the shop"
@@ -71,6 +71,17 @@ Annealing is the heat treatment that makes the wire soft. A coil that feels stif
 
 Steel wire is a solid cylinder, so the same rule as for rebar applies: weight per metre is about d² ÷ 162 kg, where d is in millimetres. For 2.64 mm (12 SWG) that is about 0.043 kg per metre, so one kg is roughly 23 metres.
 
+| SWG | mm | Grams per metre | 1 kg runs (m) |
+|---|---|---|---|
+| 8 | 4.06 | 102 | 9.8 |
+| 10 | 3.25 | 65 | 15.3 |
+| 12 | 2.64 | 43 | 23.2 |
+| 14 | 2.03 | 25 | 39.3 |
+| 16 | 1.63 | 16 | 61.0 |
+| 18 | 1.22 | 9.2 | 109 |
+| 20 | 0.91 | 5.1 | 196 |
+| 22 | 0.71 | 3.1 | 321 |
+
 That means a 25 kg coil of 12 SWG wire holds about 580 metres. Use that when you compare coils from different suppliers. A galvanised coat adds a little.
 
 ## Wire weight calculator
@@ -96,6 +107,12 @@ See [wires](/categories/wires) for the full range.
 **What is GI wire gauge in mm?**  
 GI wire follows the same SWG table: 8 SWG 4.06 mm, 10 SWG 3.25 mm, 12 SWG 2.64 mm, 14 SWG 2.03 mm, 16 SWG 1.63 mm and 18 SWG 1.22 mm.
 
+**What is binding wire gauge in mm?**  
+Binding wire is usually 16 to 18 SWG: 16 SWG is 1.63 mm and 18 SWG is 1.22 mm.
+
+**How many metres are in 1 kg of GI wire?**  
+About 9.8 m in 8 SWG, 15.3 m in 10 SWG, 23.2 m in 12 SWG, 39.3 m in 14 SWG, 61 m in 16 SWG and 109 m in 18 SWG.
+
 **What is the full form of SWG?**  
 Standard Wire Gauge, also called Imperial Wire Gauge. BWG is Birmingham Wire Gauge.
 
@@ -118,4 +135,4 @@ Sites commonly budget about 8 to 10 kg per tonne of rebar. Your engineer's bar s
 - [GI wire in Indore](/indore/gi-wire)
 - [TMT bar weight chart](/blog/tmt-bar-weight-chart-size-guide-indore)
 
-*The table and the formula were recalculated and compared with our product list on 12 October 2026. This is a catalogue check, not an independent technical review.*
+*The tables and the formula were recalculated and compared with our product list on 24 December 2026. This is a catalogue check, not an independent technical review.*

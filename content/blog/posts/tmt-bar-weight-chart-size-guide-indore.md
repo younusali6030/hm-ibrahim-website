@@ -2,7 +2,7 @@
 title: "TMT Bar Weight Chart: 6–32 mm, 40 ft Bars and Calculator"
 description: "How many kg is a 6 to 32 mm sariya? Chart per metre, 12 m bar, 40 ft bar and tonne, plus a calculator that adds up your whole order. From an Indore shop."
 date: "2026-10-11"
-updated: "2026-12-21"
+updated: "2026-12-24"
 category: "Structural steel"
 image: "/blog/guide-tmt-ribs.webp"
 imageAlt: "TMT bars with the rib detail visible"
@@ -25,7 +25,24 @@ image2At: 3
 | 25 mm | 3.858 | 46.3 | 47.0 | 22 | 8 |
 | 32 mm | 6.321 | 75.9 | 77.1 | 13 | 10 |
 
-40 ft is 12.19 m. Bars per tonne are counted in 12 m bars. The count and the sut size are approximate. IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over these numbers. A bar that is clearly lighter on every piece is not within tolerance.
+40 ft is 12.19 m. Bars per tonne are counted in 12 m bars. The count and the sut size are approximate. IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over these numbers. The next table shows how light a single bar may be.
+
+## Weight per foot, bars in a quintal and the lightest bar allowed
+
+| Size and sut | 1 foot (kg) | Bars in 100 kg | Lightest 12 m bar (kg) |
+|---|---|---|---|
+| 6 mm, 2 sut | 0.068 | 37.5 | 2.5 |
+| 8 mm, 2.5 sut | 0.120 | 21.1 | 4.4 |
+| 10 mm, 3 sut | 0.188 | 13.5 | 6.8 |
+| 12 mm, 4 sut | 0.271 | 9.4 | 10.0 |
+| 16 mm, 5 sut | 0.482 | 5.3 | 17.8 |
+| 20 mm, 6 sut | 0.753 | 3.4 | 28.4 |
+| 25 mm, 8 sut | 1.176 | 2.2 | 44.4 |
+| 32 mm, 10 sut | 1.927 | 1.3 | 72.8 |
+
+Bars are counted in 12 m lengths. The last column is from IS 1786:2008: a single bar may be up to 8% under the chart in 6 to 10 mm, 6% in 12 and 16 mm, and 4% in 20 mm and thicker. The average of a whole lot has less room: 7%, 5% and 3%. So if a 12 m bar of 12 mm weighs less than about 10 kg, ask before you accept the lot. Measure the length too, because a short bar is also a light one.
+
+Mills tie the thin sizes in small bundles: often 10 bars of 8 mm, 7 of 10 mm, 5 of 12 mm, 3 of 16 mm and 2 of 20 mm, which is roughly 50 to 60 kg a bundle. The count differs from mill to mill, so read the tag or count the bars.
 
 ## Sariya weight calculator
 
@@ -78,7 +95,7 @@ The grade goes on the structural drawing. Do not swap it at the shop because it 
 
 For a rough RCC house estimate, builders in Indore often work from about 3.5 to 4.5 kg of steel per square foot of built-up area. That is only a starting point for a quote. Your structural engineer's bar bending schedule is the real number.
 
-When you place the order, give us the diameters and the lengths from the schedule. We can then tell you how many bars and what tonnage that is. See [TMT bars](/products/tmt-bars) for what we stock and ask for a rate.
+When you place the order, give us the diameters and the lengths from the schedule. We can then tell you how many bars and what tonnage that is. See [TMT bars](/products/tmt-bars) for what we stock, and the [sariya rate in Indore](/indore/tmt-bars) for what one bar of each size costs this month.
 
 ## Buy binding wire with it
 
@@ -104,6 +121,15 @@ It depends on the size. Counting 12 m bars: about 211 of 8 mm, 94 of 12 mm, 53 o
 **What is 4 sut sariya in mm?**  
 One sut is 1/8 inch, so 4 sut is half an inch, sold in the market as 12 mm. In the same way 3 sut is close to 10 mm, 5 sut to 16 mm and 6 sut to 20 mm.
 
+**What does 6 sut sariya weigh?**  
+6 sut is sold as 20 mm: 2.469 kg per metre. A 12 m bar is about 29.6 kg and a 40 ft bar about 30.1 kg.
+
+**How much lighter than the chart can a TMT bar be?**  
+Under IS 1786:2008 one bar may be up to 8% light in 6 to 10 mm, 6% in 12 and 16 mm, and 4% in 20 mm and thicker. A 12 m bar of 12 mm should not weigh less than about 10 kg.
+
+**What does one bar of sariya cost?**  
+Its weight times the day's rate per kg. The [TMT bars in Indore](/indore/tmt-bars) page works it out for each size at this month's rate.
+
 **What length and sizes does sariya come in?**  
 Bars usually come 12 m long, about 40 ft. The sizes are 6, 8, 10, 12, 16, 20, 25 and 32 mm.
 
@@ -123,4 +149,4 @@ Look for the maker's name, grade and size rolled into the bar, ask for the bundl
 - [Concrete cover blocks](/blog/concrete-cover-blocks-why-cover-matters-slab-beam-column)
 - [Wire gauge chart](/blog/wire-gauge-chart-swg-bwg-mm-guide)
 
-*The table and the formula were recalculated and compared with our product list on 21 December 2026. This is a catalogue check, not an independent technical review.*
+*The tables were recalculated on 24 December 2026, and the limits on light bars were read from Table 2 of IS 1786:2008. This is our own check, not an independent technical review.*

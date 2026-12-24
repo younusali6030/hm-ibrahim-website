@@ -18,6 +18,7 @@ import { enquiryMessage, quoteHrefFor, type EnquiryContext } from "@/lib/enquiry
 import { setBarYields, setEnquiryContext } from "@/lib/enquiryStore";
 import { parseIndicativeRate } from "@/lib/indicativeRate";
 import { rateText } from "@/lib/rateText";
+import { Prices } from "@/components/ui/Prices";
 import { quantityUnits, quantityWords, sizeGroups, sizeWords, SIZE_QUESTION, UNIT_WORDS, type QtyUnit, type SizeKey } from "@/lib/askChoices";
 import "./product.css";
 
@@ -31,13 +32,17 @@ type Props = {
   crumbs: ReactNode;
   /** Server-rendered pointer to the local-supply page that owns "<product> Indore". */
   localNote?: ReactNode;
-  /** Server-rendered trade reference, shown under the spec sheet. */
-  afterSpecs?: ReactNode;
-  /** Quantity calculator, first under the spec sheet. */
+  /** What the shop keeps, in which sizes and at about what rate: one sentence above the spec sheet. */
+  answer?: string | null;
+  /** Weights, coverage and costs per size, first under the spec sheet. */
+  sizes?: ReactNode;
+  /** Quantity calculator, under the size table. */
   calculator?: ReactNode;
+  /** Server-rendered trade reference, last in the section. */
+  afterSpecs?: ReactNode;
 };
 
-export function ProductDetailClient({ product, category, tx = {}, say, crumbs, localNote, afterSpecs, calculator }: Props) {
+export function ProductDetailClient({ product, category, tx = {}, say, crumbs, localNote, answer, sizes: sizeTable, calculator, afterSpecs }: Props) {
   const t = useT();
   const { lang } = useLang();
   const hi = lang === "hi";
@@ -313,6 +318,11 @@ export function ProductDetailClient({ product, category, tx = {}, say, crumbs, l
             <h2 id="spec-heading">
               <T en="Specifications" hi="स्पेसिफ़िकेशन" />
             </h2>
+            {answer && (
+              <p className="answer">
+                <Prices text={answer} />
+              </p>
+            )}
             {brandName && <p className="pd-for">{brandName}</p>}
             {rows.length > 0 && (
               <dl className="sheet">
@@ -360,6 +370,7 @@ export function ProductDetailClient({ product, category, tx = {}, say, crumbs, l
           </div>
         </div>
 
+        {sizeTable && <div className="page-container pd-more empty:hidden">{sizeTable}</div>}
         {calculator && <div className="page-container pd-more empty:hidden">{calculator}</div>}
         {(product.brandVariants?.length ?? 0) > 1 && (
           <div className="page-container pd-more">

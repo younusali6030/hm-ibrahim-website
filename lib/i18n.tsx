@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { localePath, stripLocale, type Lang } from "@/lib/locale";
+import { noteQuoteLink } from "@/lib/enquiryStore";
 
 export type { Lang } from "@/lib/locale";
 
@@ -56,6 +57,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
     const extra = window.location.search + window.location.hash;
     if (!extra) return;
     e.preventDefault();
+    noteQuoteLink(href + extra);
     router.push(href + extra);
   };
 

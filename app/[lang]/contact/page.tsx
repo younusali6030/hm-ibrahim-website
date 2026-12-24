@@ -67,7 +67,7 @@ export default async function ContactPage(props: { params: Promise<{ lang: strin
       <div className="q surface-light" id="quote" data-track="contact_page">
         <div className="q-shop surface-dark">
           <div className="q-shop-in">
-            <Image src="/home/hero-shoeb.jpg" alt="" fill sizes="(min-width: 900px) 46vw, 100vw" priority />
+            <Image src="/home/hero-shoeb.jpg" alt="" fill sizes="(min-width: 900px) 46vw, 100vw" loading="eager" fetchPriority="high" />
             <div>
               <h1>{t("Get your quote", "अपना कोटेशन पाएँ")}</h1>
               <p>

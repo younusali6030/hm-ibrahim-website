@@ -35,7 +35,7 @@ const SPECIFIC: Record<string, string[]> = {
   // Binding wire: "kala taar" is the market name (productCopy FAQ, reel title).
   // "biranji" is how buyers write binding wire in their Google reviews (g011, g111, g125).
   "binding-wire": ["kala taar", "kala tar", "black wire", "annealed wire", "biranji", "बिरंजी", "काला तार", "बाइंडिंग तार"],
-  "barbed-wire": ["kata taar", "kanta taar", "कांटेदार तार", "काँटेदार तार", "कांटा तार"],
+  "barbed-wire": ["kata taar", "kanta taar", "katila taar", "kantila taar", "कांटेदार तार", "काँटेदार तार", "कांटा तार", "काँटा तार", "कटीला तार", "कंटीला तार", "कँटीला तार"],
   "concertina-wire": ["razor wire", "razor coil", "concertina coil", "रेज़र तार", "कंसर्टिना"],
   "gi-wire": ["galvanised wire", "galvanized wire", "gi taar", "जीआई तार", "गैल्वनाइज़्ड तार"],
   "jhatka-machine-fencing-wire": ["jhatka machine wire", "jhatka taar", "झटका तार", "झटका मशीन"],

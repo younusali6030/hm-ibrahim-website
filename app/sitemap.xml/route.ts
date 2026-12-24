@@ -72,7 +72,7 @@ export async function GET() {
 
   for (const c of categories) entries.push(...both(`categories/${c.slug}`, pageDate(`categories/${c.slug}`, CONTENT_DATES.categories)));
   for (const p of allProducts) entries.push(...both(`products/${p.slug}`, pageDate(`products/${p.slug}`, CONTENT_DATES.product)));
-  for (const slug of indorePageSlugs) entries.push(...both(`indore/${slug}`, pageDate(`indore/${slug}`, CONTENT_DATES.indore)));
+  for (const slug of [...indorePageSlugs, "rate-list"]) entries.push(...both(`indore/${slug}`, pageDate(`indore/${slug}`, CONTENT_DATES.indore)));
   for (const post of posts) {
     const d = new Date(post.updated || post.date);
     if (hiSlugs.has(post.slug)) entries.push(...both(`blog/${post.slug}`, d));

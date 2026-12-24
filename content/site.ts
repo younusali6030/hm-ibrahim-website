@@ -83,6 +83,8 @@ export const site = {
   googlePlaceId: "ChIJ____Dw79YjkROBPPHkT0scA",
   /** The listing's name on Google Maps, used with the address as the readable routing destination. */
   googleListingName: "H Mohammed Husain HM Ibrahim & Co (CM)",
+  /** How Justdial and older listings write the name. Structured data only, so search engines tie them to this shop. */
+  listedAs: ["H Mohd Husain H M Ibrahim & Co", "H M Ibrahim and Company"],
 
   /** Areas served for schema: orders are accepted across India. */
   areasServed: ["India"],

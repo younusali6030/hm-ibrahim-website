@@ -1,8 +1,8 @@
 ---
-title: "How to Choose TMT Bars in Indore: Grades, Brands, Use"
-description: "How to choose TMT bars in Indore: Fe 500, Fe 550 and Fe 500D grades, common sizes, what to check, and where to buy in Siyaganj."
+title: "How to Choose Sariya (TMT Bars) for a House: Size, Grade"
+description: "Which sariya size goes in a slab, beam, column and ring, the limits IS 456 sets, and when to take Fe 500, Fe 500D or Fe 550. From a Siyaganj, Indore counter."
 date: "2025-02-04"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Structural steel"
 image: "/blog/guide-tmt-goel.webp"
 imageAlt: "Goel TMT bars with the maker's tag on the bundle"
@@ -31,6 +31,20 @@ Your structural engineer will specify the grade. For most buildings in Indore an
 
 TMT bars are supplied in diameters such as 6 mm, 8 mm, 10 mm, 12 mm, 16 mm, 20 mm, 25 mm, and 32 mm, typically in 12 m length. The most used sizes for columns, beams, and slabs are 8 mm, 10 mm, 12 mm, 16 mm, and 20 mm. [TMT Bars](/products/tmt-bars) in these sizes are at our counter.
 
+## Which Size Goes Where in a House
+
+| Part | Usual sizes | Limit in IS 456:2000 |
+|---|---|---|
+| Slab | 8 and 10 mm | No thicker than 1/8 of the slab |
+| Beam, main bars | 12, 16 and 20 mm | Set by the design |
+| Column, main bars | 12, 16 and 20 mm | At least 12 mm; 4 bars in a square column, 6 in a round one |
+| Column rings (ties) | 8 mm | At least 6 mm, and 1/4 of the thickest main bar |
+| Footing | 10 and 12 mm | Set by the design |
+
+The middle column is what most house drawings call for. The drawing decides, not this table. The last column is a quick check you can do yourself: a 125 mm (5 inch) slab should not have bars thicker than 125 ÷ 8 = 15.6 mm, so 12 mm is the most it can take. If a contractor offers 10 mm bars for the corners of a column, that is below the code.
+
+To turn a bar list into kilos, use the [weight chart and calculator](/blog/tmt-bar-weight-chart-size-guide-indore). Keep the steel off the shuttering with [cover blocks](/products/concrete-cover-block), or the bars will rust inside the slab.
+
 ## How to Choose
 
 1. **Follow the design:** Use the grade and sizes specified in your structural drawing.
@@ -38,9 +52,9 @@ TMT bars are supplied in diameters such as 6 mm, 8 mm, 10 mm, 12 mm, 16 mm, 20 m
 3. **Source from a known supplier:** Buy from established dealers in Siyaganj or Loha Mandi who stock quality bars.
 4. **Quantity:** Order in bulk where possible for better rates; confirm delivery to site.
 
-## Price Factors (No Fixed Prices)
+## What It Costs
 
-TMT bar rates in Indore depend on diameter, grade, quantity, and market. Larger diameters and higher grades cost more per kg. We do not publish fixed prices; request a quote with diameter, grade, and quantity for current rates.
+The rate per kg depends on the diameter, the grade, the brand, the quantity and the steel market that week. Thin bars usually cost more per kg than 12 and 16 mm. The [sariya rate in Indore](/indore/tmt-bars) page has a dated market range and the cost of one bar in each size. Read [what decides the rate](/blog/tmt-bar-rate-what-decides-sariya-price-indore) before you compare two quotes.
 
 ## Where to Buy TMT Bars in Indore
 
@@ -52,6 +66,12 @@ See [Structural Items](/categories/structural-items) for TMT bars and related pr
 
 **What grade of TMT bar do I need for a house?**  
 Usually Fe 500 unless your engineer specifies Fe 550 or Fe 500D. Confirm with your structural drawing.
+
+**Which sariya is used in a house slab?**  
+Usually 8 mm and 10 mm. IS 456:2000 says a slab bar must be no thicker than one-eighth of the slab, so a 125 mm slab takes 12 mm at most. Follow the drawing.
+
+**What is the minimum size of sariya for a column?**  
+12 mm for the main bars, with at least four of them in a square or rectangular column and six in a round one. That is the minimum in IS 456:2000, and your engineer may ask for more.
 
 **Do you deliver TMT bars to the site?**  
 Orders accepted across India; delivery arrangements confirmed with each quotation. Mention your site location when requesting a quote.
@@ -71,4 +91,4 @@ For TMT bars in Indore, Siyaganj, or Loha Mandi, request a quote with diameter, 
 - [Concrete cover blocks](/blog/concrete-cover-blocks-why-cover-matters-slab-beam-column)
 - [Binding wire (kala taar)](/products/binding-wire)
 
-*Sizes, gauges and ranges on this page were compared with our product list on 12 October 2026. This is a catalogue check, not an independent technical review.*
+*Sizes were compared with our product list, and the limits read from clause 26.5 of IS 456:2000 with Amendment 1, on 24 December 2026. This is our own check, not an independent technical review.*

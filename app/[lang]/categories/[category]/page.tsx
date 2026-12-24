@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { categories, getCategoryBySlug, type Category } from "@/content/products";
 import { baseUrl, site, localSeo } from "@/lib/site";
 import { buildPageMeta } from "@/lib/seo";
@@ -207,7 +208,7 @@ export default async function CategoryPage(props: Props) {
         }
         photo={heroImg ? { src: heroImg, alt: hi ? `${category.name}, एच एम इब्राहिम एंड कंपनी, सियागंज, इंदौर` : `${category.name} at HM Ibrahim & Co, Siyaganj, Indore` } : undefined}
       >
-        <Link href={`/contact?category=${category.slug}`} className="btn btn-main">
+        <Link href={quoteLink({ category: category.slug })} className="btn btn-main">
           <T en="Ask for the rate" hi="रेट पूछें" />
           <span className="sr-only">: {category.name}</span>
         </Link>
@@ -258,7 +259,7 @@ export default async function CategoryPage(props: Props) {
 
       <ClosingBand
         heading={hi ? `${category.name} चाहिए?` : `Need ${category.name.toLowerCase()}?`}
-        quoteHref={`/contact?category=${category.slug}`}
+        quoteHref={quoteLink({ category: category.slug })}
         quoteLabel={<T en="Ask for the rate" hi="रेट पूछें" />}
       />
     </>

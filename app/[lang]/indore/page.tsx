@@ -4,6 +4,7 @@ import { tt, type Lang } from "@/lib/locale";
 import { indorePagesHi, indoreFaqsHi, indorePhotosHi, placesHi } from "@/content/hi/indore";
 import { localize } from "@/lib/localize";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { indorePageSlugs, getIndorePage, type IndorePage } from "@/content/indorePages";
 import { getProductBySlug, getProductImages, getCategoryBySlug } from "@/content/products";
@@ -292,7 +293,7 @@ export default async function IndoreIndexPage(props: { params: Promise<{ lang: s
             <ul className="rows reach">
               {reach.map((r) => (
                 <li key={r.id} className="!py-0">
-                  <Link href={`/contact?location=${encodeURIComponent(r.name)}`} className="link">
+                  <Link href={quoteLink({ location: r.name })} className="link">
                     {r.name}
                   </Link>
                   <i aria-hidden="true" style={{ ["--w" as string]: `${Math.round((r.km / reachMax) * 100)}%` }} />
@@ -393,6 +394,11 @@ export default async function IndoreIndexPage(props: { params: Promise<{ lang: s
               );
             })}
           </ul>
+          <p className="hm-links">
+            <Link href="/indore/rate-list" className="link">
+              {t("See every rate on one page", "सारे रेट एक पेज पर देखें")}
+            </Link>
+          </p>
         </div>
       </section>
 

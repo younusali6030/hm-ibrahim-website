@@ -31,6 +31,21 @@ export function useBarYields(): boolean {
   return useSyncExternalStore(subscribeEnquiry, () => barYields, () => false);
 }
 
+/*
+ * Next.js leaves the scroll where it was when "#…" names nothing on the new page, so a quote link tapped far down a page
+ * would open the form half-way. The link notes that it was followed; the form then starts at the top. Back and Forward
+ * leave no note, so they keep their place.
+ */
+let followed = false;
+export function noteQuoteLink(href: string): void {
+  if (/\/contact#/.test(href)) followed = true;
+}
+export function takeQuoteLinkNote(): boolean {
+  const was = followed;
+  followed = false;
+  return was;
+}
+
 /** Client hook: the quote link and WhatsApp text for the current page (generic when no product is open). */
 export function useEnquiryLinks(lang: "en" | "hi", fallbackWa: string): { quoteHref: string; waText: string; hasContext: boolean } {
   const ctx = useSyncExternalStore(subscribeEnquiry, getEnquiryContext, () => null);

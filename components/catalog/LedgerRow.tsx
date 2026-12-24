@@ -1,4 +1,5 @@
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { PhotoPlate } from "@/components/ui/PhotoPlate";
 import { ArrowUpRight } from "lucide-react";
 import { StencilTag } from "@/components/motif/Motif";
@@ -30,7 +31,7 @@ export type LedgerItem = {
 
 /** One line of the counter ledger: photo, name and size tag, and an "Ask for rate" action. */
 export function LedgerRow({ item, index, anchor }: { item: LedgerItem; index: number; anchor?: boolean }) {
-  const ask = `/contact?product=${item.slug}${item.categorySlug ? `&category=${item.categorySlug}` : ""}`;
+  const ask = quoteLink({ product: item.slug, category: item.categorySlug });
   return (
     <li id={anchor ? `p-${item.slug}` : undefined} className="group relative scroll-mt-24 grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 gap-y-0 border-b border-border py-3 transition-colors hover:bg-secondary/40 sm:grid-cols-[11rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-6 sm:py-4">
       <div className="relative row-span-2 aspect-[4/3] self-start overflow-hidden rounded-[6px] bg-[hsl(210_30%_10%)] ring-1 ring-white/10 sm:row-span-1 sm:self-center">

@@ -12,6 +12,7 @@ test("lastmod ledger covers every product, category and Indore page with a real 
     ...allProducts.map((p) => `products/${p.slug}`),
     ...categories.map((c) => `categories/${c.slug}`),
     ...indorePageSlugs.map((s) => `indore/${s}`),
+    "indore/rate-list",
   ];
   for (const k of keys) {
     assert.ok(ledger[k], `${k} missing: run node scripts/update-lastmod.mjs`);

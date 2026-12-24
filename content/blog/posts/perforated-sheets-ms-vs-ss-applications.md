@@ -1,8 +1,8 @@
 ---
-title: "Perforated Sheets: MS vs GI, Hole Patterns, Applications"
-description: "MS or GI perforated sheet? Material choice, hole patterns, thickness and typical uses, from a perforated sheet stockist in Siyaganj, Indore."
+title: "MS or GI Perforated Sheet: Which One for Your Job"
+description: "MS or GI perforated sheet (jali sheet): which to take indoors, outdoors and for welding, how punching changes the weight, and how to order the right one."
 date: "2025-02-05"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Sheets"
 image: "/blog/guide-perf-range.webp"
 imageAlt: "Perforated sheets in rolls and flat panels"
@@ -21,6 +21,17 @@ Perforated sheets are metal sheets with a regular pattern of holes. In Indore, S
 - **GI (galvanised iron) perforated sheets:** Zinc-coated; better for outdoor and humid conditions. Common for external screens, ducts, and industrial applications in Siyaganj and Loha Mandi.
 
 [GI Perforated Sheet](/products/gi-perforated-sheet) and [MS Perforated Sheet](/products/ms-perforated-sheet) are available in various thicknesses and patterns.
+
+### Which one for which place
+
+| Where it goes | Take | Why |
+|---|---|---|
+| Indoors, and it will be painted | MS | Costs less, and the paint keeps rust off |
+| Outdoors, on a roof, in a duct | GI | The zinc coat resists rust without paint |
+| Welded into a frame | MS | Welding burns the zinc off GI, so the joint needs paint anyway |
+| Screwed or riveted to a frame | GI | Nothing burns the coat, so it stays whole |
+
+If you must weld GI, work in the open air because zinc fumes are harmful, and paint the joint afterwards.
 
 ## Hole Patterns
 
@@ -46,7 +57,9 @@ We stock MS and GI perforated sheets at Siyaganj in standard and cut sizes.
 
 ## What Affects Price?
 
-Price depends on material (MS vs GI), thickness, hole pattern, open area, and quantity. Custom patterns or small orders may cost more per sq m. Request a quote with material, thickness, pattern, and dimensions for current Indore rates.
+Price depends on material (MS vs GI), thickness, hole pattern, open area, and quantity. Custom patterns or small orders may cost more per sq m.
+
+Sheet is sold by weight, so ask one more question: is the rate on the plain weight or the punched weight? A 4 x 8 ft sheet of 1 mm steel weighs 23.4 kg plain, and about 15.7 kg once 3 mm holes at 5 mm pitch are punched out. That is a third of the bill. This month's range is on [perforated sheets in Indore](/indore/perforated-sheets), and the weight of each thickness is on the [MS perforated sheet](/products/ms-perforated-sheet) page.
 
 ## How to Choose
 

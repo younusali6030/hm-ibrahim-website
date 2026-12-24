@@ -7,8 +7,8 @@ import { trackCallClick, trackDirectionsClick, trackQuoteCtaClick, trackWhatsApp
 function classify(href: string): "call" | "whatsapp" | "directions" | "quote" | null {
   const h = href.trim().toLowerCase();
   if (h.startsWith("tel:")) return "call";
-  // Any internal link to the quote form (/contact or /hi/contact, with or without ?product=...).
-  if (/^\/(hi\/)?contact(\?|$)/.test(h)) return "quote";
+  // Any internal link to the quote form (/contact or /hi/contact, with or without #product=...).
+  if (/^\/(hi\/)?contact([?#]|$)/.test(h)) return "quote";
   try {
     const u = new URL(h, "https://x.invalid");
     if (u.hostname === "wa.me") return /^\/\d{8,}/.test(u.pathname) ? "whatsapp" : null;

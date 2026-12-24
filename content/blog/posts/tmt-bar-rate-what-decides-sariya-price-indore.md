@@ -1,27 +1,41 @@
 ---
-title: "TMT Bar Rate in Indore: What Decides the Price of Sariya"
-description: "What moves the rate of TMT bars (sariya): diameter, grade, length, brand and quantity, and what to send so a dealer can quote you properly. From the counter at Siyaganj, Indore."
+title: "What Decides the TMT Bar Rate: Compare Two Sariya Quotes"
+description: "Why two sariya quotes differ on the same day: steel market, grade, brand, size, quantity and transport. What ₹1 a kg means per bar and per tonne."
 date: "2026-10-19"
-updated: "2026-10-19"
+updated: "2026-12-24"
 category: "Structural steel"
 image: "/blog/guide-tmt-tag.webp"
 imageAlt: "TMT bars bent for transport, with ribs along the length"
 image2: "/blog/guide-tmt-ribs.webp"
 image2Alt: "TMT bars with the rib detail visible"
 ---
-**Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand and the quantity. A rate quoted last week may not hold today. To get a usable quote, send the diameter, the grade, the weight or number of bars and your delivery town.
+**Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand, the size and the quantity. Compare two quotes on the same grade and brand, per kg, and with or without transport on both. A gap of ₹1 a kg is about ₹11 on a 12 m bar of 12 mm and ₹1,000 on a tonne. For the figure itself, see [this month's sariya rate in Indore](/indore/tmt-bars).
 
-Everyone asks "sariya ka rate kya hai?" first. We do not print a rate on this page, because steel moves with the market and a number here would be wrong by the time you read it. For a dated figure, our [TMT bars in Indore page shows this month's sariya rate in Indore](/indore/tmt-bars), a market range checked monthly. What we can tell you here is what decides the rate, so you can compare two quotes fairly.
+Everyone asks "sariya ka rate kya hai?" first. The figure is on our [TMT bars in Indore](/indore/tmt-bars) page: a market range with its date, checked monthly, and what one bar of each size costs at it. This page is about the other half of the question: why two shops quote different rates on the same day, and how to compare them fairly.
 
 ## What changes the rate
 
 1. **The steel market that week.** TMT bar follows the market for steel. The rate can change within days, so ask for a fresh quote on the day you order.
 2. **Grade.** Fe 500D and Fe 550 are made to tighter requirements than plain Fe 500, and the rate can differ. The grade is on your structural drawing. Do not downgrade it to save money.
 3. **Brand.** Different makers price differently. A known maker with rolled-in markings and bundle tags costs more than an unmarked bar, and gives you a paper trail.
-4. **Diameter.** The rate per kg is not always the same across sizes. Thin bars (6 and 8 mm) and the largest sizes can price differently from the common 10, 12 and 16 mm.
+4. **Diameter.** Thin bars usually cost more per kg. 8 mm is often listed ₹1 to ₹4 a kg above 12 mm, so ask for the rate size by size when your list has more than one.
 5. **Quantity.** A truckload is priced differently from a few bars. Say whether you want retail or wholesale.
 6. **Length and cutting.** Bars are typically 12 m. If you need a different length or cut pieces, say so in the first message.
 7. **Delivery.** Transport is separate from the bar rate and depends on the town and the vehicle. Delivery arrangements are confirmed with each quotation.
+
+## What ₹1 a kg means on a bar and on a tonne
+
+| 12 m bar | ₹1 a kg | ₹2 a kg | ₹5 a kg |
+|---|---|---|---|
+| 8 mm | ₹5 | ₹9 | ₹24 |
+| 10 mm | ₹7 | ₹15 | ₹37 |
+| 12 mm | ₹11 | ₹21 | ₹53 |
+| 16 mm | ₹19 | ₹38 | ₹95 |
+| 20 mm | ₹30 | ₹59 | ₹148 |
+| 25 mm | ₹46 | ₹93 | ₹231 |
+| 1 tonne | ₹1,000 | ₹2,000 | ₹5,000 |
+
+Read it as the gap between two quotes. If one shop is ₹2 a kg lower, that is ₹2,000 on a tonne. Set that against the transport charge, the brand and the grade before you switch.
 
 ## How to compare two quotes
 
@@ -44,8 +58,11 @@ If you do not know the quantity, the weight chart and a rough bar schedule from 
 
 ## FAQs
 
-**Can I get the TMT bar rate from this page?**  
-No. We do not print rates, because they change with the market. Message us the diameter, grade and quantity and we will check stock and call back with the rate.
+**Where can I see the sariya rate in Indore?**  
+On our [TMT bars in Indore](/indore/tmt-bars) page: a market range with its date, and the cost of one bar in each size. The rate for your order is fixed when we quote, so message us the diameter, grade and quantity.
+
+**Why does 8 mm sariya cost more per kg than 12 mm?**  
+Dealers price thin bars a little higher. In the price lists we compared in December 2026, 8 mm was ₹1 to ₹4 a kg above 12 mm. Per bar it is still far cheaper, because an 8 mm bar weighs less than half as much.
 
 **Is Fe 550 always costlier than Fe 500?**  
 Not always, and the grade is set by the structural design, not by price. Follow the drawing.

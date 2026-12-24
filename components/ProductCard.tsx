@@ -1,4 +1,5 @@
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { PhotoPlate } from "@/components/ui/PhotoPlate";
 import type { Product, ProductWithCategory } from "@/content/products";
 import { getCategoryBySlug, getProductImages } from "@/content/products";
@@ -44,7 +45,7 @@ export function ProductCard({ product, lang = "en" }: Props) {
       {tag && <StencilTag className="mt-2 !text-[0.8rem] text-foreground">{tag}</StencilTag>}
       <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted-foreground">{product.shortDesc}</p>
       <Link
-        href={`/contact?product=${product.slug}&category=${product.categorySlug}`}
+        href={quoteLink({ product: product.slug, category: product.categorySlug })}
         className="relative z-10 mt-3 inline-flex min-h-[44px] items-center font-mono-brand text-xs font-semibold uppercase tracking-[0.12em] text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <T en="Ask for rate" hi="रेट पूछें" />

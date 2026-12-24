@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { indorePageSlugs, getIndorePage } from "@/content/indorePages";
 import { getProductBySlug, getProductImages, getCategoryBySlug } from "@/content/products";
 import { site, baseUrl } from "@/lib/site";
@@ -16,11 +17,14 @@ import { Faqs } from "@/components/site/Faqs";
 import { ReviewsList } from "@/components/trust/ReviewsList";
 import { ClosingBand } from "@/components/site/ClosingBand";
 import { ProductTile } from "@/components/catalog/ProductTile";
+import { SizeTable } from "@/components/catalog/SizeTable";
 import { tileFor } from "@/components/catalog/tile";
 import { MessageCircle } from "lucide-react";
 import { indorePagesHi } from "@/content/hi/indore";
 import { siteHi } from "@/content/hi/site";
 import { marketRates, marketRateFaq, formatAsOf, rupees, withRate } from "@/content/marketRates";
+import { indoreRateFaq } from "@/content/indoreRates";
+import { indoreTable, type Bi } from "@/lib/sizeTables";
 import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 
@@ -63,8 +67,12 @@ export default async function IndoreLandingPage(props: Props) {
   const topic = page.topic ?? (hi ? page.h1.replace(/^इंदौर में /, "") : page.h1.replace(/ in Indore$/, ""));
   const rate = marketRates[base.slug];
   // The rate question goes first: it is what "<product> rate today Indore" searches ask.
-  const pageFaqs = [...(rate ? [marketRateFaq(rate, hi)] : []), ...(page.faqs ?? [])];
+  const rateFaq = rate ? marketRateFaq(rate, hi) : indoreRateFaq(base, topic, lang);
+  const pageFaqs = [...(rateFaq ? [rateFaq] : []), ...(page.faqs ?? [])];
   const faqSchema = faqPage(pageFaqs);
+  const sizes = indoreTable(base.slug);
+  /** "{date}" in the table's text is the day of the market rate shown on the page. */
+  const dated = (x: Bi): Bi => (rate ? { en: x.en.replace("{date}", formatAsOf(rate.asOf, false)), hi: x.hi.replace("{date}", formatAsOf(rate.asOf, true)) } : x);
   const waMessage = hi
     ? `नमस्ते, मुझे ${topic} में रुचि है। कृपया भाव और उपलब्धता बताइए।`
     : `Hi, I'm interested in ${topic}. Please share price and availability.`;
@@ -99,7 +107,7 @@ export default async function IndoreLandingPage(props: Props) {
         lede={page.intro}
         photo={hero ? { src: hero, alt: hi ? `${page.h1}: एच एम इब्राहिम एंड कंपनी, सियागंज` : `${page.h1} from HM Ibrahim & Co, Siyaganj` } : undefined}
       >
-        <Link href={`/contact?product=${page.productSlugs[0] ?? ""}`} className="btn btn-main">
+        <Link href={quoteLink({ product: page.productSlugs[0] })} className="btn btn-main">
           {t("Get a quote", "कोटेशन पाएँ")}
         </Link>
         <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="btn">
@@ -107,6 +115,14 @@ export default async function IndoreLandingPage(props: Props) {
           {t("WhatsApp for a rate", "रेट के लिए व्हाट्सएप")}
         </a>
       </PageHero>
+
+      {sizes && (
+        <section className="surface-light hm-sec">
+          <div className="page-container">
+            <SizeTable table={{ ...sizes, lead: dated(sizes.lead), note: dated(sizes.note) }} lang={lang} />
+          </div>
+        </section>
+      )}
 
       <section className="surface-light hm-sec">
         <div className="page-container two two-flip">
@@ -205,6 +221,11 @@ export default async function IndoreLandingPage(props: Props) {
                   return <ProductTile key={p.slug} item={clash ? { ...item, rate: null } : item} />;
                 })}
               </ul>
+              <p className="hm-links">
+                <Link href="/indore/rate-list" className="link">
+                  {t("Rates of everything else we sell", "बाकी सारे सामान के रेट")}
+                </Link>
+              </p>
             </div>
           </section>
           <Seam to="light" />
@@ -216,7 +237,7 @@ export default async function IndoreLandingPage(props: Props) {
 
       <ClosingBand
         heading={hi ? `${topic} चाहिए?` : `Need ${topic}?`}
-        quoteHref={`/contact?product=${page.productSlugs[0] ?? ""}`}
+        quoteHref={quoteLink({ product: page.productSlugs[0] })}
         waMessage={waMessage}
       />
     </>

@@ -69,8 +69,9 @@ export function postalAddress(): Json {
 /** Global @graph: Organization, HardwareStore (LocalBusiness) and WebSite. Rendered once, in the root layout. */
 export function globalGraph(lang: Lang = "en"): Json {
   const hi = lang === "hi";
-  // Orders are accepted across India (owner-confirmed); the shop itself is in Indore (see address).
-  const areaServed: Json[] = [{ "@type": "Country", name: "India" }];
+  // Counter sales are in Indore; orders are accepted across India (owner-confirmed).
+  const areaServed: Json[] = [{ "@type": "City", name: "Indore" }, { "@type": "Country", name: "India" }];
+  const alternateName = [site.legalName, site.googleListingName, ...site.listedAs, siteHi.name];
   const sameAs = sameAsUrls();
   const phone = nap.phone;
   const phoneAlt = site.phoneAlt.replace(/\s/g, "");
@@ -87,7 +88,7 @@ export function globalGraph(lang: Lang = "en"): Json {
         logo: { "@type": "ImageObject", url: `${baseUrl}/logo-dark.png` },
         foundingDate: "1939",
         description: hi ? siteHi.description : site.description,
-        ...(hi ? { alternateName: [siteHi.name, siteHi.legalName] } : {}),
+        alternateName: hi ? [...alternateName, siteHi.legalName] : alternateName,
         brand: [
           { "@type": "Brand", name: "CM", url: `${baseUrl}${localePath(lang, "/brands/cm")}` },
           { "@type": "Brand", name: "Border", url: `${baseUrl}${localePath(lang, "/brands/border")}` },
@@ -102,7 +103,8 @@ export function globalGraph(lang: Lang = "en"): Json {
         "@type": ["HardwareStore", "LocalBusiness"],
         "@id": ids.localBusiness,
         name: site.name,
-        alternateName: hi ? [site.legalName, siteHi.name] : site.legalName,
+        alternateName,
+        foundingDate: "1939",
         description: hi ? siteHi.description : site.description,
         url: baseUrl,
         image: [`${baseUrl}/about-storefront.png`, `${baseUrl}/logo-dark.png`],

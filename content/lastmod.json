@@ -36,275 +36,279 @@
     "date": "2026-10-12"
   },
   "indore/barbed-wire": {
-    "hash": "4877a4d386a1",
-    "date": "2026-10-12"
+    "hash": "e5d462d5dc26",
+    "date": "2026-12-24"
   },
   "indore/chain-link-fencing-jaali": {
-    "hash": "cc359124db0b",
-    "date": "2026-12-22"
+    "hash": "65eec135078b",
+    "date": "2026-12-24"
   },
   "indore/construction-hardware": {
-    "hash": "d06fad3ea868",
+    "hash": "1005e25acdf4",
     "date": "2026-12-24"
   },
   "indore/fencing": {
-    "hash": "d99ccae8f68b",
-    "date": "2026-11-09"
+    "hash": "90f737f017e1",
+    "date": "2026-12-24"
   },
   "indore/gi-wire": {
-    "hash": "75e9fe821706",
-    "date": "2026-10-12"
+    "hash": "cfeac7d91c64",
+    "date": "2026-12-24"
   },
   "indore/mosquito-net": {
-    "hash": "a02ea136ec89",
-    "date": "2026-10-19"
+    "hash": "2a727cf4da0f",
+    "date": "2026-12-24"
   },
   "indore/ms-angles-channels": {
-    "hash": "49ebd2c37df3",
-    "date": "2026-10-19"
+    "hash": "6897c26e84f1",
+    "date": "2026-12-24"
   },
   "indore/ms-gi-pipes": {
-    "hash": "6bde5b7fb52d",
-    "date": "2026-10-19"
+    "hash": "fcc2a0fb6eaf",
+    "date": "2026-12-24"
   },
   "indore/perforated-sheets": {
-    "hash": "41b2447a0c15",
-    "date": "2026-12-22"
+    "hash": "663b24c720c9",
+    "date": "2026-12-24"
   },
   "indore/pigeon-net": {
-    "hash": "e4e823b11dd2",
-    "date": "2026-11-09"
+    "hash": "80e7c1b9898b",
+    "date": "2026-12-24"
+  },
+  "indore/rate-list": {
+    "hash": "ba7d4ede78d4",
+    "date": "2026-12-24"
   },
   "indore/tmt-bars": {
-    "hash": "d9cc72afa485",
-    "date": "2026-12-22"
+    "hash": "c4d7d38af6cc",
+    "date": "2026-12-24"
   },
   "indore/weld-mesh": {
-    "hash": "7acfd7fa876d",
-    "date": "2026-10-19"
+    "hash": "08a0d8d05bf9",
+    "date": "2026-12-24"
   },
   "indore/wire-mesh": {
-    "hash": "dd99e3187144",
-    "date": "2026-10-14"
+    "hash": "ab6e1d20d10b",
+    "date": "2026-12-24"
   },
   "indore/wire-rope": {
-    "hash": "a7f03ac1531c",
-    "date": "2026-10-19"
+    "hash": "57b5ea4ee91e",
+    "date": "2026-12-24"
   },
   "products/aluminium-wiremesh": {
-    "hash": "55f1406fa2c6",
+    "hash": "5d8991a915d9",
     "date": "2026-12-24"
   },
   "products/barbed-wire": {
-    "hash": "ca7b19027e66",
+    "hash": "be689d6d6eb8",
     "date": "2026-12-24"
   },
   "products/binding-wire": {
-    "hash": "35bb1a195918",
+    "hash": "34cc1512cf54",
     "date": "2026-12-24"
   },
   "products/bright-bars": {
-    "hash": "06d5f036321e",
-    "date": "2026-11-09"
+    "hash": "cda2f39a9112",
+    "date": "2026-12-24"
   },
   "products/chain-link-fencing": {
-    "hash": "bd57a8143401",
+    "hash": "41f1b311ba99",
     "date": "2026-12-24"
   },
   "products/chicken-net": {
-    "hash": "57d88f7dd0e7",
+    "hash": "cda023e710a6",
     "date": "2026-12-24"
   },
   "products/clutch-wire": {
-    "hash": "639202ce1873",
-    "date": "2026-10-14"
+    "hash": "3d8265141710",
+    "date": "2026-12-24"
   },
   "products/concertina-wire": {
-    "hash": "6bf844de381b",
+    "hash": "f1d4a26f293b",
     "date": "2026-12-24"
   },
   "products/concrete-cover-block": {
-    "hash": "630077e447c9",
+    "hash": "aa98567d055b",
     "date": "2026-12-24"
   },
   "products/crimp-wiremesh": {
-    "hash": "2acb5141b894",
+    "hash": "8d23c3c749e8",
     "date": "2026-12-24"
   },
   "products/cutting-discs-grinding-wheels": {
-    "hash": "14de55e710ef",
+    "hash": "dd7b20cd8fc0",
     "date": "2026-12-24"
   },
   "products/expanded-metal-mesh": {
-    "hash": "60ebcab1e49c",
+    "hash": "208b84b51e13",
     "date": "2026-12-24"
   },
   "products/fasteners-nails": {
-    "hash": "725a8f20a256",
+    "hash": "eb7037fa45bd",
     "date": "2026-12-24"
   },
   "products/fiber-mesh": {
-    "hash": "eaba4ce5baec",
+    "hash": "e468bc8071d2",
     "date": "2026-12-24"
   },
   "products/frp-bars": {
-    "hash": "e25b00518d7d",
+    "hash": "cebadad430ef",
     "date": "2026-12-24"
   },
   "products/gi-perforated-sheet": {
-    "hash": "8a2ed7a986fd",
+    "hash": "afa2271d917b",
     "date": "2026-12-24"
   },
   "products/gi-pipes": {
-    "hash": "02c33b4f06fc",
-    "date": "2026-10-14"
+    "hash": "bbcbdfd77304",
+    "date": "2026-12-24"
   },
   "products/gi-weldmesh": {
-    "hash": "767fb1ab523d",
+    "hash": "f2d72fc77a01",
     "date": "2026-12-24"
   },
   "products/gi-wire": {
-    "hash": "deb015b51f05",
+    "hash": "d6afb96cec03",
     "date": "2026-12-24"
   },
   "products/gi-wire-rope": {
-    "hash": "ce4af2a6dc15",
+    "hash": "33a6acb602b1",
     "date": "2026-12-24"
   },
   "products/gi-wiremesh": {
-    "hash": "e4436e180015",
-    "date": "2026-10-14"
+    "hash": "9343e65597a3",
+    "date": "2026-12-24"
   },
   "products/jhatka-machine-fencing-wire": {
-    "hash": "fe7da0898918",
+    "hash": "17f32b737c0c",
     "date": "2026-12-24"
   },
   "products/mosquito-net": {
-    "hash": "369540ffa302",
+    "hash": "d973303a4ce2",
     "date": "2026-12-24"
   },
   "products/ms-angles": {
-    "hash": "c5b5cff88de6",
+    "hash": "1e71dc07dd83",
     "date": "2026-12-24"
   },
   "products/ms-channels": {
-    "hash": "b428df01941b",
-    "date": "2026-11-09"
+    "hash": "44354c181f5d",
+    "date": "2026-12-24"
   },
   "products/ms-flats": {
-    "hash": "314e405a746a",
+    "hash": "46cd3b07a48e",
     "date": "2026-12-24"
   },
   "products/ms-holepass": {
-    "hash": "ef44e30a7d3c",
+    "hash": "cabe500e5752",
     "date": "2026-12-24"
   },
   "products/ms-i-beams-joists": {
-    "hash": "14f6b6407657",
-    "date": "2026-10-12"
+    "hash": "b05eb17ccdab",
+    "date": "2026-12-24"
   },
   "products/ms-perforated-sheet": {
-    "hash": "b1fb532c5b53",
+    "hash": "9d611a5233fa",
     "date": "2026-12-24"
   },
   "products/ms-pipes": {
-    "hash": "85e60acf9e68",
-    "date": "2026-11-09"
+    "hash": "0734319be6b3",
+    "date": "2026-12-24"
   },
   "products/ms-round-bars": {
-    "hash": "3a6730808e0e",
-    "date": "2026-10-12"
+    "hash": "3e1507a322d0",
+    "date": "2026-12-24"
   },
   "products/ms-weldmesh": {
-    "hash": "112d39ae3be2",
+    "hash": "97e4b4e14fe2",
     "date": "2026-12-24"
   },
   "products/ms-wire-rope": {
-    "hash": "d22153fd99d7",
+    "hash": "cabe2e9c6e1e",
     "date": "2026-12-24"
   },
   "products/ms-wiremesh": {
-    "hash": "41f4b5e45220",
-    "date": "2026-10-14"
+    "hash": "df57b8e85ed3",
+    "date": "2026-12-24"
   },
   "products/pigeon-nets": {
-    "hash": "f7608b19e218",
+    "hash": "846aef0805e6",
     "date": "2026-12-24"
   },
   "products/pigeon-spikes": {
-    "hash": "59b417008f12",
+    "hash": "ff4a280d3eaa",
     "date": "2026-12-24"
   },
   "products/plastic-hexagonal-poultry-mesh": {
-    "hash": "9a9b243cbc65",
+    "hash": "266b4893b560",
     "date": "2026-12-24"
   },
   "products/pvc-coated-weldmesh": {
-    "hash": "bc825fa2978e",
+    "hash": "f0bb11a6ccd1",
     "date": "2026-12-24"
   },
   "products/roofing-nail": {
-    "hash": "f9c62c7af20e",
+    "hash": "a476b8b37239",
     "date": "2026-12-24"
   },
   "products/safety-net": {
-    "hash": "a55c9899c13d",
+    "hash": "a43e2e783543",
     "date": "2026-12-24"
   },
   "products/santing-shikanja": {
-    "hash": "1387fe67eb95",
+    "hash": "59669b536f6b",
     "date": "2026-12-24"
   },
   "products/shovel-d-handle": {
-    "hash": "519ec5472abe",
+    "hash": "51df4f3a72c4",
     "date": "2026-12-24"
   },
   "products/sponge": {
-    "hash": "36a7f60f1b39",
+    "hash": "9dfa65106e40",
     "date": "2026-12-24"
   },
   "products/square-mesh": {
-    "hash": "8998b6e9dc00",
+    "hash": "b36dc15fff64",
     "date": "2026-12-24"
   },
   "products/sr-crowbar": {
-    "hash": "b352e3b38082",
+    "hash": "d7b004d56003",
     "date": "2026-12-24"
   },
   "products/sr-hoe-faurdha": {
-    "hash": "5110afb4f4c4",
+    "hash": "fc3a62f96b5d",
     "date": "2026-12-24"
   },
   "products/sr-hoe-faurdha-with-handle": {
-    "hash": "cdb107fe8369",
+    "hash": "c9fcb23eee36",
     "date": "2026-12-24"
   },
   "products/sr-pickaxe-geti": {
-    "hash": "53e5edcca3ed",
+    "hash": "b6c9668e8bde",
     "date": "2026-12-24"
   },
   "products/sr-sledge-hammer": {
-    "hash": "e22cfc8811dc",
+    "hash": "eacf565267b2",
     "date": "2026-12-24"
   },
   "products/ss-fine-mesh": {
-    "hash": "6a8114e6f1cd",
+    "hash": "a66a9608931b",
     "date": "2026-12-24"
   },
   "products/ss-wire-rope": {
-    "hash": "590a2c4ca00f",
+    "hash": "5ad1f02ba2d9",
     "date": "2026-12-24"
   },
   "products/tmt-bars": {
-    "hash": "db1e7ee450c2",
+    "hash": "85bf69cbc8fe",
     "date": "2026-12-24"
   },
   "products/welding-rods": {
-    "hash": "39fc0fce77c3",
+    "hash": "2b1a38d71525",
     "date": "2026-12-24"
   },
   "products/wire-rope-clamp": {
-    "hash": "810a4e383f87",
+    "hash": "6380a77ffca1",
     "date": "2026-12-24"
   }
 }

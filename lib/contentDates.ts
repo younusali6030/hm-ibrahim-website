@@ -12,7 +12,7 @@ export const CONTENT_DATES = {
   contact: "2026-12-24",
   brands: "2026-12-24",
   brandPages: "2026-12-24",
-  catalog: "2026-10-12",
+  catalog: "2026-12-24",
   indore: "2026-12-24",
   blogIndex: "2026-12-24",
   categories: "2026-12-24",

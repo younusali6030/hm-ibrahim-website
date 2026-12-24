@@ -49,7 +49,7 @@ test("every tel: link is the international +91 form", () => {
 test("enquiry text names the product and the chosen brand and never fills in a size", () => {
   const t = enquiryMessage({ productName: "Chain Link Fencing", brandName: "Tata Wiron" }, "en");
   assert.equal(t, "Hi, I need Chain Link Fencing (Tata Wiron). What is today's rate?");
-  assert.equal(quoteHrefFor({ productSlug: "chain-link-fencing", categorySlug: "fencing-material", brandId: "tata" }), "/contact?product=chain-link-fencing&category=fencing-material&brand=tata");
+  assert.equal(quoteHrefFor({ productSlug: "chain-link-fencing", categorySlug: "fencing-material", brandId: "tata" }), "/contact#product=chain-link-fencing&category=fencing-material&brand=tata");
   assert.ok(!/brand=/.test(quoteHrefFor({ productSlug: "gi-wire", categorySlug: "wires", brandId: null })));
 });
 

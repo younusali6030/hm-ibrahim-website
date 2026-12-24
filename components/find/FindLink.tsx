@@ -8,7 +8,7 @@ import { openFind, warmFind } from "./open";
 export function FindLink({ query = "", label, className, children }: { query?: string; label?: string; className?: string; children: ReactNode }) {
   return (
     <Link
-      href={query ? `/products?q=${encodeURIComponent(query)}` : "/products"}
+      href={query ? `/products#${new URLSearchParams({ q: query })}` : "/products"}
       prefetch={false}
       className={className}
       aria-label={label}

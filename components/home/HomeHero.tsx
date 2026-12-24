@@ -22,7 +22,8 @@ export function HomeHero({ lang }: { lang: Lang }) {
             alt={t("The HM Ibrahim & Co shop in Siyaganj, Indore: blue signboard above, rolls of mesh and coils of wire stacked outside", "सियागंज, इंदौर में एचएम इब्राहिम एंड कंपनी की दुकान: ऊपर नीला बोर्ड, बाहर जाली के रोल और तार के बंडल")}
             width={2476}
             height={1603}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 900px) 74vw, 122vw"
           />
           <div className="hh-shutters" aria-hidden>

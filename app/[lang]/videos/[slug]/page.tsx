@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import { reels, getReel, reelText, clock, isoDuration } from "@/content/reels";
 import { reelPoster } from "@/lib/reelPoster";
 import { getProductBySlug, getCategoryBySlug } from "@/content/products";
@@ -62,7 +63,7 @@ export default async function WatchPage(props: Props) {
   const categories = (reel.categories ?? []).map((s) => localize(getCategoryBySlug(s), lang)).filter((c) => c !== null);
   const brands = (reel.brands ?? []).map((b) => localize(getBrandById(b), lang)).filter((b) => b !== undefined && b !== null);
   const first = products[0];
-  const quoteHref = first ? `/contact?product=${first.slug}&category=${first.categorySlug}` : categories[0] ? `/contact?category=${categories[0].slug}` : "/contact";
+  const quoteHref = quoteLink(first ? { product: first.slug, category: first.categorySlug } : { category: categories[0]?.slug });
   // Indore landing pages for what the clip shows: its products first, then its categories' products (TASK-032).
   const indoreSlugs = indoreSlugsForProducts(
     [...(reel.products ?? []), ...categories.flatMap((c) => c.products.map((p) => p.slug))],

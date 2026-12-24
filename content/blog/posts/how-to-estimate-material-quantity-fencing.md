@@ -1,8 +1,8 @@
 ---
-title: "How to Estimate Material Quantity for Fencing Projects"
-description: "How to work out the chain link, barbed wire, posts and binding wire a fence needs, with a calculator and a worked example for a 100 m x 100 m plot."
+title: "Fencing Material Calculator: Posts, Jali and Wire per Acre"
+description: "Posts, chain link rolls and barbed wire coils for a 100 x 100 ft plot, 1, 2 and 5 acres and 1 hectare, with a calculator for your own size. From an Indore shop."
 date: "2025-02-08"
-updated: "2026-12-23"
+updated: "2026-12-24"
 category: "Fencing"
 image: "/blog/guide-chainlink-border.webp"
 imageAlt: "Border chain link rolls in stock"
@@ -13,7 +13,7 @@ image2Alt: "Welded mesh being rolled up on a Siyaganj street"
 image3: "/blog/guide-mesh-cutting.webp"
 image3Alt: "Cutting welded mesh with a bolt cutter"
 ---
-**Quick answer:** Measure the perimeter. Mesh length is the perimeter plus 5 to 10 per cent. Posts go about every 2.5 to 3 m, plus extras at corners and gates. Barbed wire length is the perimeter times the number of strands. Budget 1 to 2 kg of binding wire per 10 m of fence.
+**Quick answer:** Measure the perimeter. Mesh length is the perimeter plus 5 to 10 per cent. Posts go about every 2.5 to 3 m, plus extras at corners and gates. Barbed wire length is the perimeter times the number of strands. Keep about 0.5 kg of binding wire per 10 m for the ties. A square one-acre plot has a boundary of about 255 m: 106 posts, 18 rolls of chain link, or five to six 25 kg coils for four lines of barbed wire.
 
 Estimating fencing material correctly helps you budget and order the right quantity from the shop. This guide covers chain link, barbed wire, posts, and GI pipe so you can plan your fencing project in Indore, Dewas, Pithampur, or Ujjain.
 
@@ -22,6 +22,18 @@ Estimating fencing material correctly helps you budget and order the right quant
 Type the length and width of your plot. The calculator uses the same steps as this guide and gives the chain link rolls, barbed wire and posts to ask for.
 
 <!-- fence-calculator -->
+
+## Posts, rolls and coils for common plot sizes
+
+| Square plot | Boundary (m) | Posts | Chain link rolls, 15 m | Coils for 4 lines, 25 kg |
+|---|---|---|---|---|
+| 100 x 100 ft | 122 | 53 | 9 | 3 |
+| 1 acre | 255 | 106 | 18 | 5–6 |
+| 2 acres | 360 | 148 | 26 | 7–8 |
+| 1 hectare | 400 | 164 | 28 | 7–8 |
+| 5 acres | 569 | 232 | 40 | 10–12 |
+
+You need the rolls or the coils, not both, unless you top the jali with barbed wire. Posts are at 2.5 m, plus 4 for corners and gates. Rolls include 5% for joints. The coils are 12 x 14 gauge barbed wire with a barb every 75 mm, which runs about 200 to 230 m to a coil. A long, narrow plot has a longer boundary than a square one of the same area, so measure yours before you order.
 
 ## Step 1: Measure the Perimeter
 
@@ -54,7 +66,8 @@ See [Barbed Wire](/products/barbed-wire) for types and packing.
 
 ## Step 5: Fixings and Binding
 
-- **Binding wire:** For tying mesh to posts and tying barbed wire. Rough estimate: 1–2 kg per 10 m of fence, depending on design.
+- **Binding wire:** For tying mesh to posts and tying barbed wire. About 0.5 kg per 10 m of fence, or 5 kg for 100 m.
+- **Line wire:** Chain link hangs on two or three runs of GI wire. Three runs of 12 gauge weigh about 1.3 kg for every 10 m of fence.
 - **Clamps or clips:** If using wire rope or tensioning; count per post or per run.
 
 [Binding Wire](/products/binding-wire) and [GI Wire](/products/gi-wire) are at our Siyaganj counter.
@@ -64,7 +77,8 @@ See [Barbed Wire](/products/barbed-wire) for types and packing.
 - Perimeter = 400 m.
 - Chain link: 400 m × 1.05 = 420 m length, height 6 ft → order by sq m or roll length as per supplier.
 - Posts: 400 ÷ 2.5 ≈ 160, plus 4 for corners = 164 posts.
-- Barbed wire (2 strands on top): 400 × 2 = 800 m length (or equivalent weight in coils).
+- Barbed wire (2 strands on top): 400 × 2 = 800 m length, about four 25 kg coils of 12 x 14 gauge.
+- Binding wire: 400 ÷ 10 × 0.5 = 20 kg.
 
 Adjust for gates and uneven ground. Request a quote with your dimensions; we can double-check quantities for you.
 

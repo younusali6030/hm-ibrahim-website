@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { site } from "@/content/site";
 import { buildPageMeta } from "@/lib/seo";
@@ -79,7 +80,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
         title={<T en="Wire & fencing brands in Indore" hi="इंदौर में तार और जाली के ब्रांड" />}
         lede={t("CM and Border are our own barbed wire and chain link fencing brands. Alongside them we stock Tata Wiron and wire and mesh from other makers.", "सीएम और बॉर्डर हमारे अपने कांटेदार तार और चेन लिंक फेंसिंग ब्रांड हैं। इनके साथ हम टाटा वायरॉन और दूसरे निर्माताओं के तार व जाली भी रखते हैं।")}
       >
-        <Link href="/contact?category=fencing-material" className="btn btn-main">
+        <Link href={quoteLink({ category: "fencing-material" })} className="btn btn-main">
           <T en="Check price and availability" hi="रेट और स्टॉक पूछें" />
         </Link>
       </PageHero>
@@ -159,7 +160,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
               <p className="say quiet mt-4">{tata.pageContent?.body}</p>
               <div className="ph-acts">
                 <Link href="/brands/tata" className="btn btn-main">{t("Tata Wiron range and details", "टाटा वायरॉन रेंज और जानकारी")}</Link>
-                <Link href="/contact?brand=tata&category=wires" className="btn">{t("Check availability", "उपलब्धता पूछें")}</Link>
+                <Link href={quoteLink({ brand: "tata", category: "wires" })} className="btn">{t("Check availability", "उपलब्धता पूछें")}</Link>
               </div>
             </div>
             <div>
@@ -200,7 +201,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
                         {tagName}
                       </Link>
                     )}
-                    <Link href={`/contact?brand=${encodeURIComponent(stockedBrands[bi].name)}${firstTag ? `&category=${firstTag}` : ""}`} className="link">
+                    <Link href={quoteLink({ brand: stockedBrands[bi].name, category: firstTag })} className="link">
                       {t("Check availability", "उपलब्धता पूछें")}
                       <span className="sr-only">: {b.name}</span>
                     </Link>
@@ -215,7 +216,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
       <ClosingBand
         heading={t("Not sure which brand fits?", "पक्का नहीं कि कौन-सा ब्रांड ठीक रहेगा?")}
         headingId="enquire-heading"
-        quoteHref="/contact?category=fencing-material"
+        quoteHref={quoteLink({ category: "fencing-material" })}
         waMessage={t("Hi, I'm not sure which brand to choose. Product, size and quantity I need: ", "नमस्ते, मुझे पक्का नहीं कि कौन-सा ब्रांड लूँ। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ")}
       />
     </>

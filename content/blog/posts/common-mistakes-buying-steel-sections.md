@@ -2,7 +2,7 @@
 title: "Common Mistakes When Buying Steel Sections (Angles, Flats)"
 description: "Six mistakes buyers make when ordering MS angles, flats and channels in Indore, and how to avoid each one at the Siyaganj counter."
 date: "2025-02-09"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Structural steel"
 image: "/blog/guide-angles.webp"
 imageAlt: "MS angles stacked, with the cut ends showing"
@@ -20,6 +20,17 @@ Buying MS angles, flats, channels, and other sections in Indore, Siyaganj, or Lo
 Angles and flats come in many sizes. "Angle" could mean 25 x 25 mm or 75 x 75 mm; thickness can be 3 mm or 6 mm. If you don't specify, you may get the wrong size or a size the supplier assumes.
 
 **Fix:** Always specify exact size and thickness, e.g. "MS angle 50 x 50 mm, 5 mm thick, 6 m length." Same for [MS Flats](/products/ms-flats) and [MS Channels](/products/ms-channels).
+
+One or two millimetres is hard to see and easy to weigh. This is how much steel goes missing:
+
+| You asked for | You were given | 6 m length (kg) | Less steel |
+|---|---|---|---|
+| Angle 50 x 50 x 6 mm | 50 x 50 x 5 mm | 27.0, now 22.8 | 16% |
+| Angle 40 x 40 x 5 mm | 40 x 40 x 4 mm | 18.0, now 14.4 | 20% |
+| Angle 25 x 25 x 5 mm | 25 x 25 x 3 mm | 10.8, now 6.6 | 39% |
+| Flat 50 x 6 mm | 50 x 5 mm | 14.1, now 11.8 | 17% |
+
+If you are quoted per piece, weigh one piece. A cheaper piece may only be a thinner one. The [MS angle](/products/ms-angles) and [MS flat](/products/ms-flats) pages have the weight of every size.
 
 ## 2. Ordering by "pieces" Without Length
 
@@ -53,7 +64,7 @@ Rates change. Verbal "approximate" prices can differ from final bill.
 
 ## Where to Buy in Indore
 
-We stock [MS Angles](/products/ms-angles), [MS Flats](/products/ms-flats), [MS Round Bars](/products/ms-round-bars), [Bright Bars](/products/bright-bars), and [MS Channels](/products/ms-channels). See [Structural Items](/categories/structural-items) for the full range. Request a quote with clear specifications for current rates.
+We stock [MS Angles](/products/ms-angles), [MS Flats](/products/ms-flats), [MS Round Bars](/products/ms-round-bars), [Bright Bars](/products/bright-bars), [MS Channels](/products/ms-channels), [MS Beams](/products/ms-i-beams-joists) and [MS Pipes](/products/ms-pipes). See [steel sections in Indore](/indore/ms-angles-channels) for weights and rates together, or the [price list](/indore/rate-list) for everything.
 
 ## Request a Quote in Indore / Siyaganj
 

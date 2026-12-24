@@ -2,7 +2,7 @@
 title: "Wire Nails, Roofing Nails, Concrete Nails: Which Nail for Which Job?"
 description: "Nail length, gauge and type for wood, tin sheets, brick and concrete. A simple chart for carpenters, contractors and house owners buying nails in Indore."
 date: "2026-09-27"
-updated: "2026-09-27"
+updated: "2026-12-24"
 category: "Fasteners"
 image: "/blog/guide-nails.webp"
 imageAlt: "Wire nails in trays, with the sizes laid out below"
@@ -84,12 +84,14 @@ Nails are sold by the kilo. Heavier nails mean fewer per kilo. So before you com
 
 | Size | Nails per kg (approx.) |
 |---|---|
-| 1 inch | 700 to 1,000 |
-| 2 inch | 250 to 450 |
-| 3 inch | 100 to 200 |
-| 4 inch | 50 to 100 |
+| 1 inch | 1,450 to 2,300 |
+| 2 inch | 290 to 430 |
+| 3 inch | 120 to 190 |
+| 4 inch | 64 to 92 |
+| 5 inch | 42 to 51 |
+| 6 inch | 29 to 42 |
 
-Counts vary with gauge. Ask us when you order.
+The first figure is for a thicker nail, the second for a thinner one of the same length. The [wire nails page](/products/fasteners-nails) gives the count for each gauge.
 
 ## Buying from the counter
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { blogBlur } from "@/lib/media-blog";
 import { Phone } from "lucide-react";
@@ -348,7 +349,7 @@ export default async function BlogPostPage(props: Props) {
         </section>
       )}
 
-      <ClosingBand heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={`/contact${productCardsEn[0] ? `?product=${productCardsEn[0].slug}` : ""}`} waMessage={hi ? `नमस्ते, मैंने "${post.title}" पढ़ा। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ` : `Hi, I read "${post.title}". Product, size and quantity I need: `} />
+      <ClosingBand heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={quoteLink({ product: productCardsEn[0]?.slug })} waMessage={hi ? `नमस्ते, मैंने "${post.title}" पढ़ा। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ` : `Hi, I read "${post.title}". Product, size and quantity I need: `} />
     </article>
   );
 }

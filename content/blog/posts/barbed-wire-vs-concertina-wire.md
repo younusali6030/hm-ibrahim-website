@@ -2,7 +2,7 @@
 title: "Barbed Wire vs Concertina Wire: Which Is Better for Fencing?"
 description: "Barbed wire or concertina wire for your boundary? How they differ in security, cost and installation, and where to buy both in Siyaganj, Indore."
 date: "2025-02-02"
-updated: "2026-10-11"
+updated: "2026-12-24"
 category: "Fencing"
 image: "/blog/guide-barbed-concertina.webp"
 imageAlt: "Barbed wire rolls on the left, concertina coils on the right"
@@ -32,8 +32,9 @@ Concertina wire is coiled barbed or razor wire that is stretched along a perimet
 | **Cost** | Lower per kg/metre | Higher per metre |
 | **Installation** | Simpler; strands on posts | Coils; may need frames |
 | **Typical use** | Farms, compound tops, boundaries | High-security perimeters |
+| **For 100 m of wall** | 3 lines: 300 m, two 25 kg coils | One row: 13 coils of 450 mm, or 12 of 600 mm |
 
-For [Barbed Wire](/products/barbed-wire) and [Concertina Wire](/products/concertina-wire) in Indore, ask us at the Siyaganj counter for types and the current rate.
+The last row is worked out from a 25 kg coil of 12 x 14 gauge barbed wire running about 180 to 230 m, and from concertina coils that open to 8 m (450 mm) and 9 m (600 mm). Approximate rates for both are in the [Indore price list](/indore/rate-list). See [barbed wire](/products/barbed-wire) and [concertina wire](/products/concertina-wire) for sizes, or ask at the Siyaganj counter.
 
 ## Where They Are Used in Indore
 
@@ -55,7 +56,10 @@ Yes. Some sites use barbed wire on the main boundary and concertina on critical 
 Yes. We stock both barbed and concertina wire at Siyaganj. Send us the length and the type.
 
 **What affects concertina wire price?**  
-Coil type (single/double), wire gauge, and quantity. We do not print prices; ask for the rate with the length and type.
+Coil type (single or double), coil diameter, wire gauge and quantity. The approximate rate is on the [concertina wire](/products/concertina-wire) page. Send the length of the wall and the coil size for a quote.
+
+**How many concertina coils do I need for 100 metres of wall?**  
+13 coils of 450 mm, which open to 8 m each, or 12 coils of 600 mm, which open to 9 m. That is for one row. Do not stretch a coil past its length to save one: the loops open up and leave gaps.
 
 ## Request a Quote in Indore / Siyaganj
 

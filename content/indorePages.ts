@@ -242,6 +242,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     description:
       "GI wire in Indore from Siyaganj: 8 to 18 SWG in coils, with Tata Wiron GI wire in stock. Binding wire (kala taar) also at the counter. Ask for the rate.",
     h1: "GI Wire in Indore",
+    topic: "GI wire",
     intro:
       "GI wire is zinc-coated steel wire. It is used for tying, fencing, hanging and general work outdoors, where plain wire would rust. We stock it in coils at our shop in Siyaganj, Indore, including Tata Wiron.",
     intro2:
@@ -254,13 +255,35 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     ],
     useCases: ["Tying and binding", "Fencing and tension lines", "Hanging and tie-downs", "Farm use", "RCC binding (annealed binding wire)"],
     productSlugs: ["gi-wire", "binding-wire", "jhatka-machine-fencing-wire", "gi-wire-rope", "barbed-wire"],
+    faqs: [
+      {
+        question: "Which gauge of GI wire should I buy?",
+        answer:
+          "10 gauge (3.25 mm) for the tension wire of a chain link fence, 12 to 14 gauge for tying a fence to its posts, and 16 gauge for hanging and light tying. A bigger gauge number is a thinner wire. If you are not sure, bring a piece and we will match it.",
+      },
+      {
+        question: "Is GI wire the same as binding wire?",
+        answer:
+          "No. GI wire has a zinc coat for work outdoors. Binding wire, called kala taar, is black annealed wire, soft enough to twist by hand, and is meant for tying sariya before the concrete is poured.",
+      },
+      {
+        question: "How is GI wire sold?",
+        answer:
+          "By weight, in 5, 10 and 25 kg packs weighed from bulk coils. Tell us the gauge and the metres and we will work out the kilos: 100 m of 12 gauge wire is about 4.3 kg.",
+      },
+      {
+        question: "Do you supply GI wire outside Indore?",
+        answer: "Orders accepted across India; delivery arrangements confirmed with each quotation. Send the gauge, the weight and the delivery town with your request.",
+      },
+    ],
   },
   "construction-hardware": {
     slug: "construction-hardware",
-    title: "Construction Hardware in Indore",
+    title: "Construction Hardware in Indore: Tools, Nails, Welding Rods",
     description:
       "Construction hardware in Indore: crowbar (sabbal), pickaxe (geti), shovel (faurdha, phawda), sledge hammer, shikanja, welding rods, nails, cutting discs. Siyaganj.",
     h1: "Construction Hardware in Indore",
+    topic: "construction hardware",
     intro:
       "Site tools and consumables from our shop in Siyaganj, Indore: crowbar (sabbal), pickaxe (geti), shovel (faurdha or phawda), sledge hammer (ghan), shikanja for shuttering, cover blocks, welding rods, cutting discs and nails.",
     intro2:
@@ -274,6 +297,26 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     ],
     useCases: ["Site work and digging", "Demolition", "Slab and beam shuttering", "Welding and fabrication", "General construction"],
     productSlugs: ["sr-crowbar", "sr-pickaxe-geti", "sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "shovel-d-handle", "sr-sledge-hammer", "santing-shikanja", "concrete-cover-block", "welding-rods", "cutting-discs-grinding-wheels", "fasteners-nails"],
+    faqs: [
+      {
+        question: "What is the difference between a phawda and a shovel?",
+        answer:
+          "A phawda (faurdha) has its blade across the handle: it digs and pulls soil towards you. A shovel has its blade in line with the shaft: it lifts and throws loose sand, gravel and mix. We stock both, and the phawda comes as a blade alone or with the handle fitted.",
+      },
+      {
+        question: "What do I need to shutter and cast a slab?",
+        answer:
+          "Shikanja clamps to hold the shuttering, wire nails for the planks, cover blocks to keep the sariya off the plates, and binding wire to tie it. A 1,000 sq ft slab takes about 110 cover blocks of 20 mm at one block per square metre. Your engineer's drawing decides the cover.",
+      },
+      {
+        question: "Can I buy one piece?",
+        answer: "Yes. Buy one piece at the counter or a carton for the site. Nails and welding rods are sold by weight.",
+      },
+      {
+        question: "Do you supply tools and hardware outside Indore?",
+        answer: "Orders accepted across India; delivery arrangements confirmed with each quotation. Send the list with quantities and the delivery town.",
+      },
+    ],
   },
   "wire-rope": {
     slug: "wire-rope",
