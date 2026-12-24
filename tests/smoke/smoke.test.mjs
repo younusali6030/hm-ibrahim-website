@@ -166,3 +166,23 @@ test("the main photo loads first, and no thumbnail fetches a full-size video cov
     await close();
   }
 });
+
+test("photos load: none is refused, missing or replaced by the placeholder", async () => {
+  const bad = [];
+  await Promise.all(
+    ["/", "/products", "/products/gi-wire", "/indore/wire-mesh", "/brands", "/blog"].map(async (path) => {
+      const { p, close } = await page(390, 844);
+      p.on("response", (r) => r.request().resourceType() === "image" && r.status() >= 400 && bad.push(`${r.status()} ${r.url()}`));
+      try {
+        await p.goto(BASE + path, { waitUntil: "load" });
+        const height = await p.evaluate(() => document.body.scrollHeight);
+        for (let y = 0; y < height; y += 1600) await p.evaluate((to) => window.scrollTo(0, to), y);
+        await p.waitForTimeout(1000);
+        if (await p.locator('main img[src*="placeholder"]').count()) bad.push(`${path}: a placeholder instead of a photo`);
+      } finally {
+        await close();
+      }
+    }),
+  );
+  assert.deepEqual(bad, []);
+});

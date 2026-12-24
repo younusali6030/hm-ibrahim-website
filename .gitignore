@@ -45,3 +45,6 @@ Thumbs.db
 
 # Product photos for Google Business Profile and IndiaMART (copies of public/products, for the owner's phone)
 docs/seo/offsite-pack-*/photos/
+
+# Picture sizes, made at every build by scripts/build-images.mjs
+/public/img/

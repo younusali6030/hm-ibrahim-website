@@ -35,17 +35,11 @@ const nextConfig = {
   // Lets a verification build run beside a dev server without sharing .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
-    formats: ['image/avif', 'image/webp'],
-    // Next 16 only serves the qualities listed here (default [75]); these are the ones used in components.
-    qualities: [60, 70, 72, 75, 78],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        pathname: '/**',
-      },
-    ],
+    // The site makes its own picture sizes, one file for each width below (scripts/build-images.mjs).
+    loader: 'custom',
+    loaderFile: './lib/imageLoader.ts',
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [128, 256, 384],
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
@@ -58,7 +52,7 @@ const nextConfig = {
     // so browsers and the CDN kept stale pages for 7 days (+30 days stale-while-revalidate). Match by file extension.
     const media = "public, max-age=604800, stale-while-revalidate=2592000";
     const ext = "(jpg|jpeg|png|webp|avif|gif|svg|mp4|webm|vtt)";
-    const mediaRules = ["hero", "reels", "stock", "videos", "blog", "products", "brands"].map((dir) => ({
+    const mediaRules = ["img", "hero", "reels", "stock", "videos", "blog", "products", "brands"].map((dir) => ({
       source: `/${dir}/:path*.${ext}`,
       headers: [{ key: "Cache-Control", value: media }],
     }));

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "prebuild": "node --no-warnings scripts/pull-prices.mjs && node --no-warnings scripts/update-lastmod.mjs && node --no-warnings scripts/build-llms.mjs",
+    "prebuild": "node --no-warnings scripts/pull-prices.mjs && node --no-warnings scripts/update-lastmod.mjs && node --no-warnings scripts/build-llms.mjs && node --no-warnings scripts/build-images.mjs",
     "build": "next build",
     "lastmod:check": "node --no-warnings scripts/update-lastmod.mjs --check",
     "start": "next start",

@@ -59,9 +59,10 @@ Measured on the live site (`fedf0c2`) on 24 Dec 2026.
 | TASK-040 | Guides extended for the exact questions people type; a new guide to hardware names in Hindi and English | Cause 3 | website |
 | TASK-041 | AI-readable summary (`llms.txt`) with real rates and facts, shop names Google and directories use, city in the business data; outdated crawler notes corrected | Cause 5 | website |
 | TASK-043 | Main photo loads before the scripts; small video thumbnails | Speed on a phone | website |
+| TASK-044 | The site makes its own photo sizes instead of using Vercel's, which has a monthly limit | Found after the release: photos were missing on phones | website |
 | TASK-042 | Ready-to-paste product list and texts for Google Business Profile, IndiaMART and Justdial; list of pages to request in Search Console; IndexNow script prepared but not run | Causes 1 and 5 | owner |
 
-**Status, 24 Dec 2026:** all seven tasks are built, checked and released. Nothing has been sent to a search engine or posted on
+**Status, 24 Dec 2026:** all tasks are built, checked and released. Nothing has been sent to a search engine or posted on
 Google, IndiaMART or Justdial yet: that needs the owner's logins.
 
 | Measured | Before | This release |
