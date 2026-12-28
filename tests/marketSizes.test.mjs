@@ -64,7 +64,7 @@ test("a page that also sells a Tata line says whose rate it shows, and claims no
     const tata = p.specs?.some((s) => s.label === "Brand" && /Tata/.test(s.value));
     if (tata && indicativeRate(p.slug)) assert.ok(RATE_FOR[p.slug], `${p.slug}: whose rate is it?`);
   }
-  for (const slug of Object.keys(RATE_FOR)) assert.match(ratePhrase(slug).en, /\((SR|regular)\)$/, slug);
+  for (const slug of Object.keys(RATE_FOR)) assert.match(ratePhrase(slug).en, /\((SR|regular|7 to 8 ft)\)$/, slug);
   const agrico = [...Object.values(brandGuides.tata.faqs), ...Object.values(marketSizes).flatMap((m) => m.faqs ?? [])].map((f) => f.a.en).filter((x) => x.includes("Agrico"));
   assert.ok(agrico.length > 0);
   for (const x of agrico) assert.doesNotMatch(x, /(authorised|appointed)[^.]*Agrico|Agrico[^.]*(authorised|appointed) dealer/i);

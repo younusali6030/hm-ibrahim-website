@@ -87,11 +87,11 @@ Steel wire is a solid cylinder, so the same rule as for rebar applies: weight pe
 | 20 | 0.91 | 5.1 | 196 |
 | 22 | 0.71 | 3.1 | 321 |
 
-That means a 25 kg coil of 12 SWG wire holds about 580 metres. Use that when you compare coils from different suppliers. A galvanised coat adds a little.
+That means a 25 kg coil of 12 SWG wire holds about 580 metres. Use that when you compare coils from different suppliers. A galvanised coat adds a little. How much zinc a wire should carry is in the [zinc coating guide](/blog/zinc-coating-fencing-wire-quality-check).
 
 ## Wire weight calculator
 
-Pick the gauge, then type the metres or the kilos you have in mind. It uses the same rule as above.
+Pick the gauge, or type the thickness in mm, then the metres or the kilos you have in mind. It uses the same rule as above.
 
 <!-- wire-calculator -->
 
@@ -137,7 +137,7 @@ Typically 12 to 14 gauge, in two strands twisted together with barbs.
 They are two different measuring systems with slightly different diameters at each number. SWG is more common in India for wire.
 
 **How much binding wire do I need per tonne of steel?**  
-Sites commonly budget about 8 to 10 kg per tonne of rebar. Your engineer's bar schedule decides the real number.
+Sites commonly budget about 8 to 10 kg per tonne of rebar. Your engineer's bar schedule decides the real number. The [binding wire guide](/blog/binding-wire-per-ton-steel-quantity) has a table by tonnes.
 
 ## Related reading
 

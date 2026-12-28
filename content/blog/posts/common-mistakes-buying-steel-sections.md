@@ -72,6 +72,7 @@ For MS angles, flats, or channels in Indore, Siyaganj, or Loha Mandi, request a 
 
 ## Related reading
 
+- [Angle, channel and flat weight chart](/blog/ms-angle-channel-flat-weight-chart)
 - [TMT bar weight chart](/blog/tmt-bar-weight-chart-size-guide-indore)
 - [How bulk buyers save cost in Loha Mandi](/blog/how-bulk-buyers-save-cost-loha-mandi-indore)
 - [Contractor checklist for Siyaganj](/blog/top-hardware-contractors-buy-siyaganj)

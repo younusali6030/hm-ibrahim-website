@@ -2,7 +2,7 @@
 title: "Wire Mesh Supplier in Indore: Types, Uses, Price Factors"
 description: "Wire mesh types in Indore (MS, GI, welded and crimp), what each is used for and what moves the price. From a Siyaganj stockist."
 date: "2025-02-01"
-updated: "2026-10-13"
+updated: "2026-12-28"
 category: "Mesh and nets"
 image: "/blog/guide-wiremesh.webp"
 imageAlt: "Woven and crimped wire mesh in rolls"
@@ -50,7 +50,7 @@ Always request a quote with your specification (mesh size, wire gauge, material,
 
 ## GI wiremesh or MS wiremesh: which one?
 
-We manufacture both at our shop in Siyaganj, so the choice is about where the mesh will sit, not about availability.
+We stock and supply both; we do not make them. The choice is about where the mesh will sit.
 
 | | [GI wiremesh](/products/gi-wiremesh) | [MS wiremesh](/products/ms-wiremesh) |
 |---|---|---|

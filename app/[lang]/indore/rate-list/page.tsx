@@ -15,7 +15,7 @@ import { quoteLink } from "@/lib/enquiry";
 import { localize } from "@/lib/localize";
 import { localePath, tt, type Lang } from "@/lib/locale";
 import { faqPage, itemList } from "@/lib/schema";
-import { formatDay } from "@/lib/prices";
+import { formatDay, RATE_FOR } from "@/lib/prices";
 import { buildPageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { rateLines, workedCost } from "@/lib/sizeTables";
@@ -204,6 +204,11 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
                                 <b>{l.amount}</b> <span>{l.unit[lang]}</span>
                               </p>
                             ))}
+                            {lines.length > 0 && RATE_FOR[p.slug] && (
+                              <p>
+                                <span>{RATE_FOR[p.slug][hi ? 1 : 0]}</span>
+                              </p>
+                            )}
                             {!lines.length && (
                               <Link href={quoteLink({ product: p.slug, category: p.categorySlug })} className="link">
                                 {t("Ask for the rate", "रेट पूछें")}

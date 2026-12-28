@@ -22,13 +22,14 @@ export const MESH_EXTRA = 0.05;
 /** Corner and gate posts. */
 export const EXTRA_POSTS = 4;
 
-export function fence(o: { perimeter: number; gates: number; spacing: number; lines: number; mesh: boolean }) {
+/** `extra` is the allowance for joints and tying, on the jali. `wireExtra` is the same on the barbed wire: none unless it is asked for. */
+export function fence(o: { perimeter: number; gates: number; spacing: number; lines: number; mesh: boolean; extra?: number; wireExtra?: number }) {
   const run = Math.max(0, o.perimeter - o.gates);
   if (!run) return null;
   return {
     run,
-    rolls: o.mesh ? up((run * (1 + MESH_EXTRA)) / ROLL_METRES) : 0,
-    barbed: up(run * o.lines),
+    rolls: o.mesh ? up((run * (1 + (o.extra ?? MESH_EXTRA))) / ROLL_METRES) : 0,
+    barbed: up(run * o.lines * (1 + (o.wireExtra ?? 0))),
     posts: up(run / o.spacing) + EXTRA_POSTS,
   };
 }
@@ -58,3 +59,20 @@ export const BINDING_GAUGES: Swg[] = [16, 18];
 
 /** Steel wire weighs d² ÷ 162 kg per metre, like a bar. */
 export const wireKgPerMetre = (swg: Swg) => (SWG_MM[swg] * SWG_MM[swg]) / 162;
+
+/** Boundary in metres of a square of this many square metres. Only an assumption: every other shape has a longer one. */
+export const squareSide = (squareMetres: number) => 4 * Math.sqrt(squareMetres);
+
+/** Barbed wire: kilos and coils for a length, from the least and most grams a metre may weigh (IS 278:2009). */
+export function barbedNeed(metres: number, grams: readonly [number, number], coilKg: number) {
+  const kg: [number, number] = [(metres * grams[0]) / 1000, (metres * grams[1]) / 1000];
+  return { kg, coils: [up(kg[0] / coilKg), up(kg[1] / coilKg)] as [number, number] };
+}
+
+/** Chain link: rolls to buy, the area they cover and what they weigh. */
+export function chainLink(o: { run: number; heightM: number; kgPerSqM: number; extra: number; roll: number }) {
+  if (!(o.run > 0)) return null;
+  const rolls = up((o.run * (1 + o.extra)) / o.roll);
+  const area = rolls * o.roll * o.heightM;
+  return { rolls, area, kg: area * o.kgPerSqM };
+}

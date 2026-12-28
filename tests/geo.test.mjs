@@ -93,10 +93,10 @@ test("no page copy still limits delivery to nearby areas or promises free or uni
   }
 });
 
-test("manufacturer claim names only barbed wire, chain link fencing and wire mesh", () => {
-  assert.match(site.manufacturerTagline, /^We manufacture barbed wire, chain link fencing and wire mesh\./);
-  assert.doesNotMatch(site.manufacturerTagline, /SS|welded|hardware|steel|TMT|pipe/i);
-  assert.match(llms, /manufactures barbed wire, chain link fencing and wire mesh/);
+test("manufacturer claim names only barbed wire and chain link fencing", () => {
+  assert.match(site.manufacturerTagline, /^We manufacture barbed wire and chain link fencing\./);
+  assert.doesNotMatch(site.manufacturerTagline, /SS|mesh|welded|hardware|steel|TMT|pipe/i);
+  assert.match(llms, /manufactures barbed wire and chain link fencing\./);
 });
 
 const en = path.join(root, "content/blog/posts");

@@ -38,7 +38,7 @@ Google Sheet → "Update website" button → Vercel builds the site → `scripts
 
 ## Upkeep
 
-- New product: add it in `content/products.ts`, a line in `content/prices.json`, and a row in the sheet with its code. The build stops while either side is missing, so publish both together.
+- New product: add it in `content/products.ts`, a line in `content/prices.json`, and a row in the sheet with its code. The build stops while either side is missing, so publish both together. To put a price on the website first, give its line in `prices.json` `"new": true`: the build then goes on with that figure until the sheet has the row. Release the website before adding the row: a code the live website does not know also stops the build.
 - Dates: with the current `update-website-button.gs` in the sheet, choose Website > Add date columns (one time). After that, select the rows you checked and choose Website > I checked these prices today. Rows you did not check stay empty. Website > Which prices need checking? lists the rest.
 - `npm run prices:review` prints the same list from git; `npm run prices:review -- --csv private/prices.csv` writes all of it. Keep it in `private/`, which git ignores.
 - Now and then copy the sheet's prices into git (`PRICE_SHEET_ID=... node scripts/pull-prices.mjs`, then commit `prices.json` and `lastmod.json`). Until then each build dates the changed product pages to the day of that build, and the 4-times check compares with older prices.

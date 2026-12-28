@@ -2,7 +2,7 @@
 title: "GI Wire vs MS Wire: Which One for Binding and Fencing?"
 description: "GI wire or MS wire? Which to use for rebar binding and which for fencing in Indore, how they differ in durability and price, and what we stock in Siyaganj."
 date: "2025-02-06"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Wire"
 image: "/blog/guide-wires.webp"
 imageAlt: "GI wire, black binding wire, Tata Wiron coils and wire rope"
@@ -45,6 +45,12 @@ MS wire is uncoated or lightly coated mild steel wire. It is cheaper than GI but
 
 - **Fencing:** GI wire is better for boundary and farm fencing in Indore's climate because it resists corrosion. MS wire will rust if used outdoors unless painted.
 - **Jhatka / agricultural:** [Jhatka Wire](/products/jhatka-machine-fencing-wire) and fencing wire in GI are common for farm and boundary use in Dewas, Pithampur, and Ujjain.
+
+## Where stainless steel wire fits
+
+Stainless (SS) wire has no coat to wear off, so a cut end does not rust the way GI does. It costs much more than GI. It makes sense where wire is washed often, touches food, or sits near salt or chemicals. For a fence or for tying, GI is the usual choice. We list SS as [fine mesh](/products/ss-fine-mesh) and [wire rope](/products/ss-wire-rope); ask us before you plan on plain SS wire.
+
+How much zinc GI wire should carry is in the [zinc coating guide](/blog/zinc-coating-fencing-wire-quality-check). How many kilos of binding wire a tonne of steel needs is in the [binding wire guide](/blog/binding-wire-per-ton-steel-quantity).
 
 ## Price and Durability
 

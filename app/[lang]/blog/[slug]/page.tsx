@@ -295,7 +295,7 @@ export default async function BlogPostPage(props: Props) {
                   return (
                   <div key={ci} className="blog-part">
                     <MarkdownContent content={calc ? c.replace(calc, "") : c} className="blog-prose" lang={bodyLang} />
-                    {calc && GUIDE_CALCULATORS[calc]}
+                    {calc && GUIDE_CALCULATORS[calc]()}
                     {figs
                       .filter((f) => (inline ? f.at === ci : ci === chunks.length - 1))
                       .map((f) => (

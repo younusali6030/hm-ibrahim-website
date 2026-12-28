@@ -25,7 +25,9 @@ test("every product has its choices, and its name in both languages", () => {
   const slugs = allProducts.map((p) => p.slug);
   assert.deepEqual(Object.keys(enquirySpecs).sort(), [...slugs].sort());
   assert.deepEqual(Object.keys(productNames).sort(), [...slugs].sort());
-  for (const p of allProducts) assert.deepEqual([...productNames[p.slug]], [p.name, hindi(p.name), quantityUnits(sheetKind(p), soldBy(p.slug))], p.slug);
+  // GI pipe is rated by the kilo and also bought by the metre.
+  const units = (p) => (p.slug === "gi-pipes" ? ["metre", ...quantityUnits(sheetKind(p), "kg")] : quantityUnits(sheetKind(p), soldBy(p.slug)));
+  for (const p of allProducts) assert.deepEqual([...productNames[p.slug]], [p.name, hindi(p.name), units(p)], p.slug);
   for (const slug of Object.keys(SIZE_MEANS)) assert.ok(slugs.includes(slug), slug);
 });
 

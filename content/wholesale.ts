@@ -81,6 +81,7 @@ export const wholesale = {
     ["/brands/tata", b("Tata Wiron range", "टाटा वायरॉन की रेंज")],
     ["/indore/tmt-bars", b("TMT bars (sariya) in Indore", "इंदौर में टीएमटी सरिया")],
     ["/indore/rate-list", b("Approximate rates, item by item", "हर आइटम के अनुमानित रेट")],
+    ["/calculators", b("Work out metres and kilos first", "पहले मीटर और किलो का हिसाब लगाइए")],
     ["/blog/how-bulk-buyers-save-cost-loha-mandi-indore", b("How bulk buyers save at Loha Mandi", "लोहा मंडी में थोक खरीदार कैसे बचाते हैं")],
   ] as [string, Bi][],
   faqs: [

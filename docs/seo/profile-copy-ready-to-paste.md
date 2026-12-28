@@ -11,13 +11,13 @@ Website field: `https://www.hmibrahim.net/` (use `www` until the apex DNS record
 Hours: Mon to Sat 10:00 to 20:00, Sunday closed.
 
 Description (under 750 characters):
-> HM Ibrahim & Co, 60 Siyaganj Main Road, Indore, since 1939. We manufacture barbed wire, chain link fencing and wire mesh. We also stock TMT bars (sariya), MS angles, pipes, binding wire, GI wire, perforated sheets, mosquito net, wire rope and construction tools, and Tata Wiron products. Retail and wholesale. Orders accepted across India. Ask for the rate on WhatsApp or by phone.
+> HM Ibrahim & Co, 60 Siyaganj Main Road, Indore, since 1939. We manufacture barbed wire and chain link fencing. We also stock TMT bars (sariya), MS angles, pipes, binding wire, GI wire, perforated sheets, mosquito net, wire rope and construction tools, and Tata Wiron products. Retail and wholesale. Orders accepted across India. Ask for the rate on WhatsApp or by phone.
 
 Products (one each, photo, no price, link to the page):
 Barbed wire `/products/barbed-wire` · Chain link fencing `/products/chain-link-fencing` · Welded wire mesh `/indore/weld-mesh` · MS wiremesh `/products/ms-wiremesh` · TMT bars `/indore/tmt-bars` · Mosquito net `/indore/mosquito-net` · Perforated sheet `/indore/perforated-sheets` · Binding wire `/products/binding-wire`.
 
 Q and A (post as the owner, then answer):
-- Do you manufacture barbed wire? → Yes. We manufacture barbed wire, chain link fencing and wire mesh in Indore, and stock other hardware.
+- Do you manufacture barbed wire? → Yes. We manufacture barbed wire and chain link fencing in Indore, and stock other hardware.
 - Do you supply outside Indore? → Orders accepted across India; delivery arrangements are confirmed with each quotation.
 - Do you have Tata Wiron? → Yes, we stock Tata Wiron products.
 - What are your hours? → Monday to Saturday, 10 am to 8 pm. Closed Sunday.
@@ -27,7 +27,7 @@ Category: keep the current primary. Add a manufacturer/fence category only if th
 
 ## 2. JustDial ("H Mohd Husain H M Ibrahim & Co")
 - Name shown: HM Ibrahim & Co (keep the legal name line if JustDial requires it).
-- Add categories: Barbed Wire Manufacturers, Chain Link Fencing Manufacturers, Wire Mesh Manufacturers.
+- Add categories: Barbed Wire Manufacturers, Chain Link Fencing Manufacturers, Wire Mesh Dealers.
 - Hours: Mon to Sat 10:00 am to 8:00 pm. Website: `https://www.hmibrahim.net`.
 
 ## 3. IndiaMART
@@ -37,11 +37,11 @@ Confirm the listing is claimed. Add three listings with the specs from the site 
 - Wire mesh: MS and GI, 15 x 15 to 150 x 150 mm openings, 1.2 m x 15 m rolls, cut to size.
 
 ## 4. TradeIndia ("H. Mohd. Husain HM Ibrahim Company")
-> Manufacturer of barbed wire, chain link fencing and wire mesh. Supplier of TMT bars, MS sections, pipes, GI and binding wire, perforated sheets and mosquito net. Siyaganj, Indore. Orders across India.
+> Manufacturer of barbed wire and chain link fencing. Supplier of TMT bars, MS sections, pipes, GI and binding wire, perforated sheets and mosquito net. Siyaganj, Indore. Orders across India.
 
 ## 5. Instagram bio (@hmibrahimsince1939)
 > HM Ibrahim & Co, Siyaganj, Indore, since 1939
-> Manufacturer: barbed wire, chain link, wire mesh
+> Manufacturer: barbed wire, chain link
 > Steel, wire & hardware | Pan India orders
 > hmibrahim.net → use `https://www.hmibrahim.net`
 

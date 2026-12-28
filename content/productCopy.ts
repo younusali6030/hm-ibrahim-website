@@ -128,27 +128,27 @@ export const productCopy: Record<string, ProductCopy> = {
 
   // ---------------------------------------------------------------- Wiremesh
   "ms-wiremesh": c(
-    "MS wiremesh is square-grid mild steel wire mesh, and we manufacture it at HM Ibrahim & Co in Indore. It is the cheapest mesh we sell and it is meant for indoor or painted use. Openings run from 15 mm to 150 mm. Whether a given roll is woven or welded is confirmed with the rate; see MS weldmesh for welded rolls and panels.",
+    "MS wiremesh is square-grid mild steel wire mesh, stocked and supplied at HM Ibrahim & Co in Indore. It is the cheapest mesh we sell and it is meant for indoor or painted use. Openings run from 15 mm to 150 mm. Whether a given roll is woven or welded is confirmed with the rate; see MS weldmesh for welded rolls and panels.",
     "Fabricators use it for guards, partitions, trays and cages inside buildings. It is also used for screening and as a base for plaster work indoors.",
     "Specify the opening, the wire thickness and the roll or panel size. If the mesh will see rain or damp, choose GI or PVC-coated mesh instead of MS, or paint it after fixing.",
     "The rate depends on the opening, the wire gauge, the roll size and the quantity. A smaller opening and a thicker wire mean more steel and a higher rate. Ask us with the grid and the area.",
     [
       ["Will MS wiremesh rust?", "Yes, if it stays wet. Use it indoors or paint it. For outdoor use choose GI or PVC-coated mesh."],
       ["What openings do you keep?", "15 x 15 mm, 25 x 25 mm, 50 x 50 mm, 75 x 75 mm, 100 x 100 mm and 150 x 150 mm, as per stock."],
-      ["Do you manufacture MS wiremesh, and do you supply across India?", "Yes, we manufacture MS wiremesh and sell it from our shop on Siyaganj Main Road, Indore. Orders accepted across India; delivery arrangements confirmed with each quotation."],
+      ["Do you make MS wiremesh, and do you supply across India?", "We do not make it. We stock and supply MS wiremesh from our shop on Siyaganj Main Road, Indore. Orders accepted across India; delivery arrangements confirmed with each quotation."],
     ],
     ["wire-mesh-supplier-indore-types-uses-prices", "welded-wire-mesh-vs-chain-link"],
     ["gi-wiremesh", "ms-weldmesh", "crimp-wiremesh"]
   ),
   "gi-wiremesh": c(
-    "GI wiremesh is steel wire mesh with a zinc coating, so it stands up to weather. We manufacture it at HM Ibrahim & Co in Indore, in openings from 15 mm to 100 mm in rolls.",
+    "GI wiremesh is steel wire mesh with a zinc coating, so it stands up to weather. We stock and supply it at HM Ibrahim & Co in Indore, in openings from 15 mm to 100 mm in rolls.",
     "It is used for compound screens, bird and animal cages, window guards, farm fencing and anywhere the mesh stays outdoors.",
     "Ask for the opening, the gauge and the roll width. GI mesh costs more than MS and lasts much longer outdoors. For a coated, softer finish on a fence, see PVC-coated weldmesh.",
     "The rate depends on the opening, the wire gauge, the zinc coating, the roll size and the quantity. Ask us with the grid and the area.",
     [
       ["What is the difference between GI and MS wiremesh?", "GI has a zinc coat and resists rust. MS is bare steel and should be used indoors or painted."],
       ["Can I use it for a poultry shed?", "Yes, GI wiremesh is common for cages and sheds. For hexagonal poultry net, see GI chicken mesh."],
-      ["Do you manufacture GI wiremesh, and do you supply across India?", "Yes, we manufacture GI wiremesh and sell it from our shop on Siyaganj Main Road, Indore. Orders accepted across India; delivery arrangements confirmed with each quotation."],
+      ["Do you make GI wiremesh, and do you supply across India?", "We do not make it. We stock and supply GI wiremesh from our shop on Siyaganj Main Road, Indore. Orders accepted across India; delivery arrangements confirmed with each quotation."],
     ],
     ["wire-mesh-supplier-indore-types-uses-prices", "mosquito-net-types-fibreglass-ss-aluminium-indore"],
     ["ms-wiremesh", "gi-weldmesh", "chicken-net"]

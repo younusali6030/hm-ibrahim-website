@@ -2,7 +2,7 @@
 title: "Perforated Sheet Hole Patterns: Round, Square, Slotted and Open Area Explained"
 description: "How to read a perforated sheet spec: hole size, pitch, staggered or straight, and open area. How to choose a pattern for ventilation, screening and facades."
 date: "2026-09-30"
-updated: "2026-09-30"
+updated: "2026-12-28"
 category: "Sheets"
 image: "/blog/guide-perf-patterns.webp"
 imageAlt: "Perforated sheets with slotted and round holes"
@@ -52,6 +52,8 @@ Worked example. 5 mm holes at 8 mm pitch, staggered: (5 ÷ 8)² = 0.39, so open 
 | 10 mm | 15 mm | Staggered | 40% |
 | 10 mm | 15 mm | Straight | 35% |
 
+For your own hole, pitch and thickness, use the [perforated sheet calculator](/blog/perforated-sheet-weight-calculator). It gives the open area and the weight of the sheet.
+
 ## Open area is not a safety rating
 
 Open area tells you how much air or light passes. It does not tell you whether a sheet is suitable as a machine guard. A guard must meet the machine's own safety requirements for opening size and distance from the hazard. Have a competent person specify that before you order.
@@ -64,7 +66,7 @@ Open area tells you how much air or light passes. It does not tell you whether a
 | Machine guard | Chosen to the machine's guarding rules | Open area does not decide guard suitability (see below) |
 | Screen or partition | Round, small holes | Privacy and light |
 | Facade and decorative panels | Mix of sizes, designer pattern | Look |
-| Sieve, filter, grain cleaning | Round or slot, matched to particle | Size control |
+| Sieve, filter, [grain cleaning](/blog/perforated-sheet-dal-mill-flour-mill-screen-guide) | Round or slot, matched to particle | Size control |
 | Acoustic panel | Small holes, matched to the acoustic design | Performance depends on the backing and the design, not open area alone |
 
 ## Material and thickness
@@ -102,6 +104,8 @@ We stock the common patterns and can arrange others. Send us the drawing.
 
 ## Related reading
 
+- [Perforated sheet weight calculator](/blog/perforated-sheet-weight-calculator)
+- [Sheets for dal and flour mill screens](/blog/perforated-sheet-dal-mill-flour-mill-screen-guide)
 - [Perforated sheets in Indore](/indore/perforated-sheets)
 - [Perforated sheets: MS vs GI](/blog/perforated-sheets-ms-vs-ss-applications)
 - [Expanded metal mesh (jali)](/blog/expanded-metal-mesh-uses-types-indore)

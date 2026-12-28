@@ -6,6 +6,8 @@ import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 import { PageHero } from "@/components/site/PageHero";
 import { ClosingBand } from "@/components/site/ClosingBand";
+import Link from "@/components/LocaleLink";
+import { guideGroups, type GuideLink } from "@/content/guideGroups";
 import { BlogLibrary } from "./BlogLibrary";
 import { T } from "@/lib/i18n";
 import type { PostCardData } from "@/components/blog/PostCard";
@@ -22,6 +24,18 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     path: "blog",
     keywords: ["wire mesh guide Indore", "TMT bars weight chart", "fencing wire Siyaganj", "hardware buying guide Indore", "Loha Mandi Indore"],
   });
+}
+
+function GroupLinks({ links, lang }: { links: GuideLink[]; lang: Lang }) {
+  return (
+    <ul className="mt-1 pb-3">
+      {links.map((l) => (
+        <li key={l.href}>
+          <Link href={l.href} className="link">{l[lang]}</Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function BlogIndexPage(props: { params: Promise<{ lang: string }> }) {
@@ -70,6 +84,29 @@ export default async function BlogIndexPage(props: { params: Promise<{ lang: str
           whole: true,
         }}
       />
+      <section className="surface-light hm-sec !pb-0" aria-labelledby="jobs-heading">
+        <div className="page-container">
+          <h2 id="jobs-heading" className="h-md">{t("Find it by job", "काम देखकर ढूँढिए")}</h2>
+          <p className="answer">
+            {t("Know your measurements already?", "नाप पहले से पता है?")}{" "}
+            <Link href="/calculators" className="link">{t("Go to the calculators", "कैलकुलेटर पर जाइए")}</Link>
+          </p>
+          <div className="mt-7 grid gap-x-10 pb-10 sm:grid-cols-2 lg:pb-14 lg:grid-cols-4 lg:gap-y-10">
+            {guideGroups.map((g) => (
+              <details key={g.id} className="acc sm:hidden">
+                <summary className="font-bold">{g.title[lang]}</summary>
+                <GroupLinks links={g.links} lang={lang} />
+              </details>
+            ))}
+            {guideGroups.map((g) => (
+              <div key={g.id} className="mb-8 hidden sm:block lg:mb-0">
+                <h3 className="font-bold">{g.title[lang]}</h3>
+                <GroupLinks links={g.links} lang={lang} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="surface-light hm-sec" aria-label={t("Guides", "गाइड")}>
         <div className="page-container">
           <BlogLibrary posts={cards} leadSlug={lead?.slug ?? ""} />

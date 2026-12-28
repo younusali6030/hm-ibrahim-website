@@ -2,7 +2,7 @@
 title: "Fencing Material Calculator: Posts, Jali and Wire per Acre"
 description: "Posts, chain link rolls and barbed wire coils for a 100 x 100 ft plot, 1, 2 and 5 acres and 1 hectare, with a calculator for your own size. From an Indore shop."
 date: "2025-02-08"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Fencing"
 image: "/blog/guide-chainlink-border.webp"
 imageAlt: "Border chain link rolls in stock"
@@ -19,7 +19,7 @@ Estimating fencing material correctly helps you budget and order the right quant
 
 ## Fencing material calculator
 
-Type the length and width of your plot. The calculator uses the same steps as this guide and gives the chain link rolls, barbed wire and posts to ask for.
+Type the length and width of your plot, or the full boundary if you have measured it. If you know only the area, the calculator works out a square plot and says so. It uses the same steps as this guide and gives the chain link rolls, barbed wire, coils and posts to ask for.
 
 <!-- fence-calculator -->
 
@@ -30,10 +30,10 @@ Type the length and width of your plot. The calculator uses the same steps as th
 | 100 x 100 ft | 122 | 53 | 9 | 3 |
 | 1 acre | 255 | 106 | 18 | 5–6 |
 | 2 acres | 360 | 148 | 26 | 7–8 |
-| 1 hectare | 400 | 164 | 28 | 7–8 |
-| 5 acres | 569 | 232 | 40 | 10–12 |
+| 1 hectare | 400 | 164 | 28 | 8–9 |
+| 5 acres | 569 | 232 | 40 | 11–12 |
 
-You need the rolls or the coils, not both, unless you top the jali with barbed wire. Posts are at 2.5 m, plus 4 for corners and gates. Rolls include 5% for joints. The coils are 12 x 14 gauge barbed wire with a barb every 75 mm, which runs about 200 to 230 m to a coil. A long, narrow plot has a longer boundary than a square one of the same area, so measure yours before you order.
+You need the rolls or the coils, not both, unless you top the jali with barbed wire. Posts are at 2.5 m, plus 4 for corners and gates. Rolls and coils include 5% for joints. The coils are 12 x 14 gauge barbed wire with a barb every 75 mm, which runs about 200 to 230 m to a coil. A long, narrow plot has a longer boundary than a square one of the same area, so measure yours before you order.
 
 ## Step 1: Measure the Perimeter
 
@@ -45,7 +45,7 @@ You need the rolls or the coils, not both, unless you top the jali with barbed w
 
 - **Length:** Same as perimeter (e.g. 400 m). Add 5–10% for overlap at joints and waste.
 - **Height:** Choose 3 ft, 4 ft, 5 ft, 6 ft, 8 ft, or 10 ft. Standard rolls are sold by length and height.
-- **Area:** Length × height = area in sq m. Example: 400 m × 6 ft (1.83 m) ≈ 732 sq m. Order slightly more.
+- **Area:** Length × height = area in sq m. Example: 400 m × 6 ft (1.83 m) ≈ 732 sq m. Order slightly more. The [chain link weight chart](/blog/chain-link-fencing-weight-cost-per-sq-ft) turns sq ft into kilos.
 
 [Chain Link Fencing](/products/chain-link-fencing) is available in various mesh sizes and heights from us at Siyaganj.
 
@@ -54,7 +54,7 @@ You need the rolls or the coils, not both, unless you top the jali with barbed w
 - **Length:** Usually 2–4 strands along the top. So length = perimeter × number of strands. Add a little for tying.
 - **Weight:** Depends on gauge and coil. Coils are often 5 kg to 25 kg. Order by length or weight as per supplier.
 
-See [Barbed Wire](/products/barbed-wire) for types and packing.
+See [Barbed Wire](/products/barbed-wire) for types and packing, and [barbed wire for 1 acre](/blog/barbed-wire-fencing-cost-per-acre) for kilos in 3, 4 and 5 lines.
 
 ## Step 4: Posts (Angle or GI Pipe)
 
@@ -90,6 +90,8 @@ For chain link, barbed wire, GI pipe, or binding wire in Indore, Siyaganj, or Lo
 
 - [Fencing material in Indore](/indore/fencing)
 - [Jali and chain link fencing in Indore](/indore/chain-link-fencing-jaali)
+- [Barbed wire for 1 acre](/blog/barbed-wire-fencing-cost-per-acre)
+- [Farm fencing options compared](/blog/best-farm-fencing-options-compared)
 - [Farm fencing in Madhya Pradesh](/blog/farm-fencing-madhya-pradesh-posts-wire-angle-plan)
 - [Barbed wire vs concertina wire](/blog/barbed-wire-vs-concertina-wire)
 - [Welded mesh vs chain link](/blog/welded-wire-mesh-vs-chain-link)

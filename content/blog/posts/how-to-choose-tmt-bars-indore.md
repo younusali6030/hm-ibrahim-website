@@ -2,7 +2,7 @@
 title: "How to Choose Sariya (TMT Bars) for a House: Size, Grade"
 description: "Which sariya size goes in a slab, beam, column and ring, the limits IS 456 sets, and when to take Fe 500, Fe 500D or Fe 550. From a Siyaganj, Indore counter."
 date: "2025-02-04"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Structural steel"
 image: "/blog/guide-tmt-goel.webp"
 imageAlt: "Goel TMT bars with the maker's tag on the bundle"
@@ -26,6 +26,20 @@ Common grades available in Indore include:
 - **Fe 500D:** Better ductility; suitable for seismic zones.
 
 Your structural engineer will specify the grade. For most buildings in Indore and nearby Dewas, Pithampur, and Ujjain, Fe 500 is standard.
+
+## Fe 500, 500D, 550, 550D and 600 compared
+
+| Grade | Least yield strength (N/mm²) | Least stretch before breaking |
+|---|---|---|
+| Fe 500 | 500 | 12% |
+| Fe 500D | 500 | 16% |
+| Fe 550 | 550 | 10% |
+| Fe 550D | 550 | 14.5% |
+| Fe 600 | 600 | 10% |
+
+The figures are the minimums in IS 1786. The number in the name is the strength. The **D** is for ductile: the bar stretches more before it breaks, which is why engineers ask for it where earthquakes are a concern.
+
+A higher grade is not simply "better". Fe 550 is stronger than Fe 500 but stretches less, and the number of bars has to be worked out again for it. Do not change the grade at the counter to save money. Ask the engineer first.
 
 ## Common Sizes in Indore
 

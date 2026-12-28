@@ -15,6 +15,12 @@ const posts: SupportLink = { href: "/products/ms-angles", en: "MS angles for fen
 const quantity: SupportLink = { href: "/blog/how-to-estimate-material-quantity-fencing", en: "Fencing calculator: posts, jali and wire per acre", hi: "फेंसिंग का हिसाब: 1 एकड़ में खंभे, जाली और तार" };
 const meshOrChainLink: SupportLink = { href: "/blog/welded-wire-mesh-vs-chain-link", en: "Weldmesh or chain link: cost, openings and uses", hi: "वेल्डमेश या चेन लिंक: लागत, खाना और उपयोग" };
 const farmPlan: SupportLink = { href: "/blog/farm-fencing-madhya-pradesh-posts-wire-angle-plan", en: "Farm fencing plan: posts, wire and angle", hi: "खेत की फेंसिंग का प्लान: खंभे, तार और एंगल" };
+const perAcre: SupportLink = { href: "/blog/barbed-wire-fencing-cost-per-acre", en: "Barbed wire for 1 acre: kilos and coils", hi: "1 एकड़ में कितना कांटेदार तार: किलो और कॉइल" };
+const chainWeight: SupportLink = { href: "/blog/chain-link-fencing-weight-cost-per-sq-ft", en: "Chain link weight per sq ft and per roll", hi: "चेन लिंक का वजन प्रति वर्ग फुट और प्रति रोल" };
+const weldWeight: SupportLink = { href: "/blog/weldmesh-weight-chart-size-guide", en: "Weldmesh weight chart by opening and wire", hi: "खाने और तार से वेल्डमेश का वजन चार्ट" };
+const meshCount: SupportLink = { href: "/blog/wire-mesh-count-opening-selection-guide", en: "Mesh count in mm, and which mesh for which job", hi: "मेश काउंट mm में, और किस काम की कौन सी जाली" };
+const zinc: SupportLink = { href: "/blog/zinc-coating-fencing-wire-quality-check", en: "Zinc coating: what to check on fencing wire", hi: "जिंक कोटिंग: फेंसिंग तार में क्या देखें" };
+const compareFences: SupportLink = { href: "/blog/best-farm-fencing-options-compared", en: "Farm fencing options compared", hi: "खेत की फेंसिंग के विकल्प" };
 const barbedOrConcertina: SupportLink = { href: "/blog/barbed-wire-vs-concertina-wire", en: "Barbed wire or concertina wire", hi: "कांटेदार तार या कंसर्टिना तार" };
 const steelMistakes: SupportLink = { href: "/blog/common-mistakes-buying-steel-sections", en: "Common mistakes when buying steel sections", hi: "स्टील सेक्शन खरीदते समय आम गलतियाँ" };
 const storing: SupportLink = { href: "/blog/best-practices-storing-steel-wire-warehouse", en: "How to store steel and wire", hi: "स्टील और तार गोदाम में कैसे रखें" };
@@ -33,33 +39,38 @@ export const indoreSupport: Record<IndorePageSlug, SupportLink[]> = {
   ],
   "barbed-wire": [
     { href: "/blog/barbed-wire-price-per-kg-what-decides-the-rate", en: "Barbed wire: metres in a coil and cost per metre", hi: "कांटेदार तार: एक कॉइल में कितने मीटर, प्रति मीटर खर्च" },
+    perAcre,
     barbedOrConcertina,
-    quantity,
     tata,
     posts,
     { href: "/indore/fencing", en: "All fencing material in one place", hi: "फेंसिंग का सारा सामान एक जगह" },
   ],
-  "chain-link-fencing-jaali": [meshOrChainLink, quantity, farmPlan, tata, posts],
-  fencing: [quantity, farmPlan, barbedOrConcertina, tata],
+  "chain-link-fencing-jaali": [chainWeight, meshOrChainLink, quantity, farmPlan, tata, posts],
+  fencing: [quantity, compareFences, perAcre, farmPlan, barbedOrConcertina, tata],
   "gi-wire": [
     gauge,
     { href: "/blog/gi-wire-vs-ms-wire-binding-fencing", en: "GI wire or MS wire for binding and fencing", hi: "बाइंडिंग और फेंसिंग के लिए GI तार या MS तार" },
+    zinc,
     storing,
     tata,
   ],
   "wire-mesh": [
     { href: "/blog/wire-mesh-supplier-indore-types-uses-prices", en: "Wire mesh types, uses and what sets the price", hi: "वायर मेश के प्रकार, उपयोग और दाम किससे तय होता है" },
+    meshCount,
     meshOrChainLink,
     { href: "/products/aluminium-wiremesh", en: "Aluminium wiremesh", hi: "एल्युमिनियम वायर मेश" },
     { href: "/products/expanded-metal-mesh", en: "Expanded metal mesh", hi: "एक्सपैंडेड मेटल मेश" },
   ],
-  "weld-mesh": [meshOrChainLink, gauge, { href: "/products/gi-wiremesh", en: "GI wiremesh (woven)", hi: "जीआई वायर मेश (बुनी हुई)" }],
+  "weld-mesh": [weldWeight, meshOrChainLink, gauge, { href: "/products/gi-wiremesh", en: "GI wiremesh (woven)", hi: "जीआई वायर मेश (बुनी हुई)" }],
   "perforated-sheets": [
+    { href: "/blog/perforated-sheet-weight-calculator", en: "Perforated sheet weight, 4 x 8 ft chart", hi: "छेद वाली शीट का वजन, 4 x 8 फुट चार्ट" },
+    { href: "/blog/perforated-sheet-dal-mill-flour-mill-screen-guide", en: "Screens for dal mills and flour mills", hi: "दाल मिल और आटा मिल की जाली" },
     { href: "/blog/perforated-sheet-hole-patterns-open-area-guide", en: "Perforated sheet hole patterns and open area", hi: "परफोरेटेड शीट के छेद के पैटर्न और ओपन एरिया" },
     { href: "/blog/perforated-sheets-ms-vs-ss-applications", en: "MS or GI perforated sheet", hi: "MS या GI परफोरेटेड शीट" },
     { href: "/blog/expanded-metal-mesh-uses-types-indore", en: "Expanded metal mesh: what it is and how to order", hi: "एक्सपैंडेड मेटल मेश: क्या है और कैसे ऑर्डर करें" },
   ],
   "ms-angles-channels": [
+    { href: "/blog/ms-angle-channel-flat-weight-chart", en: "Angle, channel and flat weight chart", hi: "एंगल, चैनल और पट्टी का वजन चार्ट" },
     steelMistakes,
     { href: "/blog/how-bulk-buyers-save-cost-loha-mandi-indore", en: "Buying steel in bulk at Loha Mandi", hi: "लोहा मंडी से थोक में स्टील खरीदना" },
     { href: "/indore/ms-gi-pipes", en: "MS and GI pipes", hi: "एमएस और जीआई पाइप" },

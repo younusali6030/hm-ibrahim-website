@@ -74,7 +74,7 @@ test("a cost is shown only where the shop's rate fits the weight of the steel", 
   assert.equal(costOf({ low: 52, high: 62 }, 27), "₹1,400–1,670");
   assert.equal(costOf({ low: 50, high: 50 }, 2), "₹100");
   // Per-metre and per-sq-m rates that do not match the steel in the product: weights only, until the owner checks them.
-  for (const slug of ["gi-pipes", "ms-wiremesh", "gi-wiremesh", "crimp-wiremesh", "gi-weldmesh", "ms-weldmesh", "pvc-coated-weldmesh", "gi-perforated-sheet", "ms-perforated-sheet"]) {
+  for (const slug of ["ms-wiremesh", "gi-wiremesh", "crimp-wiremesh", "gi-weldmesh", "ms-weldmesh", "pvc-coated-weldmesh", "gi-perforated-sheet", "ms-perforated-sheet"]) {
     const t = sizeTable(slug);
     assert.equal(t.example, undefined, slug);
     for (const lang of ["en", "hi"]) assert.doesNotMatch(words(t, lang).join(" "), /₹/, slug);

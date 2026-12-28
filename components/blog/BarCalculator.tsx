@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CalcAsk, estimate } from "@/components/calc/CalcAsk";
+import { Card } from "@/components/calc/parts";
 import { useT } from "@/lib/i18n";
 import { BAR_SIZES, barsWeight, orderWeight, readCount, type BarLength, type BarSize } from "@/lib/barWeight";
 import "@/components/calc/calc.css";
@@ -24,7 +25,7 @@ export function BarCalculator() {
   ].join("\n");
 
   return (
-    <div className="barcalc surface-dark" data-track="bar_calculator">
+    <Card type="tmt_bar">
       <fieldset>
         <legend>{t("Length of each bar", "एक छड़ की लंबाई")}</legend>
         <div className="barcalc-len">
@@ -88,6 +89,6 @@ export function BarCalculator() {
           </div>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

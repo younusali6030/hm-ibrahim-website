@@ -25,6 +25,7 @@ const staticPages: { path: string; date: string }[] = [
   { path: "products", date: CONTENT_DATES.products },
   { path: "services", date: CONTENT_DATES.services },
   { path: "wholesale", date: CONTENT_DATES.wholesale },
+  { path: "calculators", date: CONTENT_DATES.calculators },
   { path: "contact", date: CONTENT_DATES.contact },
   { path: "brands", date: CONTENT_DATES.brands },
   { path: "brands/cm", date: CONTENT_DATES.brandPages },

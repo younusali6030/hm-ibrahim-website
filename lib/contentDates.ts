@@ -11,6 +11,7 @@ export const CONTENT_DATES = {
   services: "2026-12-28",
   contact: "2026-12-24",
   wholesale: "2026-12-28",
+  calculators: "2026-12-28",
   brands: "2026-12-28",
   /** /brands/cm and /brands/border. */
   brandPages: "2026-12-28",

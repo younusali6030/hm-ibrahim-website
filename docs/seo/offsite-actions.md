@@ -17,18 +17,18 @@ Evidence references are rows in `query-evidence-log.csv` (Q-number is the `id` c
 
 ## B. Profile copy that matches the confirmed facts
 
-Manufacturing scope (owner, 12 Oct 2026): barbed wire, chain link fencing, wire mesh. Everything else stocked. Orders accepted across India.
+Manufacturing scope (owner, 28 Dec 2026): barbed wire and chain link fencing only, not wire mesh. Everything else stocked. Orders accepted across India.
 
 | # | Where | Exact text or change |
 |---|---|---|
-| B1 | GBP business description (750 characters max) | "HM Ibrahim & Co, 60 Siyaganj Main Road, Indore, since 1939. We manufacture barbed wire, chain link fencing and wire mesh. We also stock TMT bars, MS angles, pipes, binding wire, GI wire, perforated sheets, mosquito net, wire rope and construction tools, and Tata Wiron products. Retail and wholesale. Orders accepted across India. Ask for the rate on WhatsApp or by phone." |
+| B1 | GBP business description (750 characters max) | "HM Ibrahim & Co, 60 Siyaganj Main Road, Indore, since 1939. We manufacture barbed wire and chain link fencing. We also stock TMT bars, MS angles, pipes, binding wire, GI wire, perforated sheets, mosquito net, wire rope and construction tools, and Tata Wiron products. Retail and wholesale. Orders accepted across India. Ask for the rate on WhatsApp or by phone." |
 | B2 | GBP categories | Keep the existing primary. Look in the GBP category picker for the closest available to "Wire products manufacturer" or "Fence supply store" and add it only if the owner agrees it is true. Do not add a manufacturer category for perforated sheet, mosquito net, TMT or pipes. |
 | B3 | GBP products (one entry each, photo, no price) | Barbed wire; Chain link fencing; Welded wire mesh; Crimp wire mesh; Binding wire; Perforated sheet; Mosquito net roll; Tata Wiron binding wire. Use the site's product names and link each to its `https://www.hmibrahim.net/products/...` page. |
 | B4 | GBP Q and A | Seed four owner-written answers: "Do you manufacture barbed wire?", "Do you supply outside Indore?", "Do you have Tata Wiron?", "What are your hours?" Use the exact sentences from the FAQ blocks on `/indore/barbed-wire`. |
-| B5 | JustDial (listing "H Mohd Husain H M Ibrahim & Co") | Add categories Barbed Wire Manufacturers, Chain Link Fencing Manufacturers, Wire Mesh Manufacturers (it is listed today under dealer categories such as Stainless Steel Wire Mesh Dealers and Welded Mesh Dealers). Correct hours to the answer from A2. Website `https://www.hmibrahim.net`. |
+| B5 | JustDial (listing "H Mohd Husain H M Ibrahim & Co") | Add categories Barbed Wire Manufacturers, Chain Link Fencing Manufacturers, Wire Mesh Dealers (it is listed today under dealer categories such as Stainless Steel Wire Mesh Dealers and Welded Mesh Dealers). Correct hours to the answer from A2. Website `https://www.hmibrahim.net`. |
 | B6 | IndiaMART | IndiaMART category pages hold rank 1 to 5 on most queries tested, and no IndiaMART page for the shop appeared in the brand query. Confirm whether the listing in `content/site.ts` is live and claimed. If it is, add three product listings (barbed wire, chain link, wire mesh) with the specs from the site and no price. If it is not, the owner opens the account (not done here). |
-| B7 | TradeIndia ("H. Mohd. Husain HM Ibrahim Company") | Listing says "Distributor, Supplier of Iron & Hardware Items". Add "manufacturer of barbed wire, chain link fencing and wire mesh". |
-| B8 | Instagram bio (`@hmibrahimsince1939`) | Says "Wholesale Distributor & Retailer ... Pan India Supply". Add "Manufacturer of barbed wire, chain link, wire mesh" and the `www` link. |
+| B7 | TradeIndia ("H. Mohd. Husain HM Ibrahim Company") | Listing says "Distributor, Supplier of Iron & Hardware Items". Add "manufacturer of barbed wire and chain link fencing". |
+| B8 | Instagram bio (`@hmibrahimsince1939`) | Says "Wholesale Distributor & Retailer ... Pan India Supply". Add "Manufacturer of barbed wire and chain link" and the `www` link. |
 | B9 | Facebook | Two thin pages appear: "H. M. Ibrahim & Company" (5 likes) and `/chottemullaji/`. Claim or merge, and use one name. |
 | B10 | Name | The business is shown as "H Mohammed Husain HM Ibrahim & Co (CM)" on Google, "H Mohd Husain H M Ibrahim & Co" on JustDial, "HM Ibrahim & Co" on the site. Pick one display name and one legal name line and use it on every profile. |
 

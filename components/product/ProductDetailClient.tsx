@@ -130,7 +130,7 @@ export function ProductDetailClient({ product, category, rate, heading, fields, 
 
             <div className="surface-light askc" data-product-enquiry>
               {/* The same range is the AggregateOffer in this page's Product schema: keep the two together. */}
-              <div className="card-rate" {...(rate ? { "data-indicative-rate": rate.unit.includes("(") ? "long" : "" } : {})}>
+              <div className="card-rate" {...(rate ? { "data-indicative-rate": /[(,]/.test(rate.unit) ? "long" : "" } : {})}>
                 {rate ? (
                   <p>
                     <b>{rate.amount}</b> {rate.unit}
@@ -142,7 +142,9 @@ export function ProductDetailClient({ product, category, rate, heading, fields, 
                 )}
                 <span>
                   {rate
-                    ? t("Approximate. Size and quantity decide the final rate.", "अनुमानित। पक्का रेट साइज़ और मात्रा से तय होता है।")
+                    ? /\d{4}$/.test(rate.unit)
+                      ? t("Indicative market rate. Size and quantity decide the final rate.", "बाज़ार का अनुमानित रेट। पक्का रेट साइज़ और मात्रा से तय होता है।")
+                      : t("Approximate. Size and quantity decide the final rate.", "अनुमानित। पक्का रेट साइज़ और मात्रा से तय होता है।")
                     : t("It depends on size and quantity.", "रेट साइज़ और मात्रा पर निर्भर है।")}
                 </span>
               </div>

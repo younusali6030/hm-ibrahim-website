@@ -14,11 +14,11 @@ const TODAY = "2099-01-01";
 
 /** The sheet as it would be if nobody had touched it, with one cell changed when asked. */
 function sheet(edit = {}, marketEdit = {}) {
-  const prices = [["Product", "Low", "High", "Per", "Code"]];
+  const prices = [["Product", "Low", "High", "Per", "Code", "Checked on"]];
   for (const [slug, rows] of Object.entries(current.products))
     rows.forEach((r, i) => {
       const e = { low: r.low ?? "", high: r.high ?? "", unit: r.unit, ...edit[codeOf(slug, i)] };
-      if (!e.drop) prices.push([slug, e.low, e.high, e.unit, codeOf(slug, i)]);
+      if (!e.drop) prices.push([slug, e.low, e.high, e.unit, codeOf(slug, i), r.checked ?? ""]);
     });
   const market = [["Low", "High", "Checked on", "Code"]];
   for (const [slug, r] of Object.entries(current.market)) {
@@ -65,6 +65,10 @@ test("typing mistakes are refused, and nothing is half updated", () => {
 
 test("lost, doubled or unknown rows and renamed headings are refused", () => {
   refused(sheet({ "ms-angles": { drop: true } }), /ms-angles: row is missing/);
+  // A price the website had first ("new") waits for its row; the build goes on with the figure in git.
+  const waiting = read(sheet({ "rbt-wire": { drop: true } }));
+  assert.deepEqual(waiting.problems, []);
+  assert.deepEqual(waiting.prices.products["rbt-wire"], current.products["rbt-wire"]);
   const twice = sheet();
   twice.prices.push(twice.prices[1]);
   refused(twice, /there twice/);
@@ -88,8 +92,7 @@ test("market rates: dates from the sheet are read, future dates refused", () => 
 test('an optional "Checked on" column dates a product price; without it nothing changes', () => {
   const dated = (v) => {
     const s = sheet();
-    s.prices[0].push("Checked on");
-    s.prices.find((r) => r[4] === "ms-angles").push(v);
+    s.prices.find((r) => r[4] === "ms-angles")[5] = v;
     return s;
   };
   assert.deepEqual(read(dated("")).changed, []);

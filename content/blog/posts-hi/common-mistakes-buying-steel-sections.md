@@ -67,6 +67,7 @@ image3Alt: "पट्टे से बँधे एमएस राउंड ब
 
 ## संबंधित पठन
 
+- [एंगल, चैनल और पट्टी का वजन चार्ट](/blog/ms-angle-channel-flat-weight-chart)
 - [टीएमटी सरिया वज़न चार्ट](/blog/tmt-bar-weight-chart-size-guide-indore)
 - [लोहा मंडी में थोक खरीदार कैसे बचत करते हैं](/blog/how-bulk-buyers-save-cost-loha-mandi-indore)
 - [सियागंज के लिए ठेकेदार की चेकलिस्ट](/blog/top-hardware-contractors-buy-siyaganj)

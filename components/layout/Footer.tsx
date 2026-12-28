@@ -24,6 +24,7 @@ const usefulLinks = [
   { href: "/services", en: "Services", hi: "सेवाएँ" },
   { href: "/about", en: "About us", hi: "हमारे बारे में" },
   { href: "/blog", en: "Blog", hi: "ब्लॉग" },
+  { href: "/calculators", en: "Calculators", hi: "कैलकुलेटर" },
   { href: "/videos", en: "Videos", hi: "वीडियो" },
 ];
 

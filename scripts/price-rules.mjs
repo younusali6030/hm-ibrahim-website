@@ -80,7 +80,8 @@ export function readPriceSheet({ prices: priceValues, market: marketValues }, cu
       known.add(code);
       const row = rows.get(code);
       if (!row) {
-        if (rows.size) problems.push(`${code}: row is missing from the sheet`);
+        // A price added on the website first ("new") must not stop the build while the owner's sheet has no row for it yet.
+        if (rows.size && !was.new) problems.push(`${code}: row is missing from the sheet`);
         return was;
       }
       const unit = String(row.Per ?? "").trim();

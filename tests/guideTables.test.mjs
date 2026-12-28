@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ANGLE_KG, BARBED_G, BEAM_KG, CHANNEL_KG, PIPE_KG, flatKg, roundKg, squareBoundary } from "../lib/sizeTables.ts";
-import { ROLL_METRES, SWG_MM, fence } from "../lib/calculators.ts";
+import { ROLL_METRES, SWG_MM, barbedNeed, fence } from "../lib/calculators.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const post = (slug, lang) => fs.readFileSync(path.join(root, `content/blog/${lang === "hi" ? "posts-hi" : "posts"}/${slug}.md`), "utf8");
@@ -68,12 +68,11 @@ for (const lang of ["en", "hi"]) {
     for (const [i, [plot, boundary, posts, rolls, coils]] of all.entries()) {
       const m = Math.ceil(metres[i] - 0.01);
       assert.equal(Number(boundary), m, plot);
-      const f = fence({ perimeter: m, gates: 0, spacing: 2.5, lines: 4, mesh: true });
+      const f = fence({ perimeter: m, gates: 0, spacing: 2.5, lines: 4, mesh: true, wireExtra: 0.05 });
       assert.equal(Number(posts), f.posts, `${plot}: posts`);
       assert.equal(Number(rolls), f.rolls, `${plot}: ${ROLL_METRES} m rolls`);
       const [few, many = few] = numbers(coils);
-      assert.equal(few, Math.ceil(f.barbed / 230), `${plot}: coils at 230 m`);
-      assert.equal(many, Math.ceil(f.barbed / 200), `${plot}: coils at 200 m`);
+      assert.deepEqual([few, many], barbedNeed(f.barbed, BARBED_G[2].slice(3), 25).coils, `${plot}: 25 kg coils`);
     }
   });
 

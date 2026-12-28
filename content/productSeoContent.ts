@@ -227,10 +227,37 @@ export function getProductSeoContent(
 }
 
 /** Get related blog slugs for a product. */
+/** Guides that answer the size, weight or quantity question of a product (TASK-050). Shown before its older guides. */
+const sizeGuides: Record<string, string[]> = {
+  "barbed-wire": ["barbed-wire-price-per-kg-what-decides-the-rate", "barbed-wire-fencing-cost-per-acre", "zinc-coating-fencing-wire-quality-check"],
+  "chain-link-fencing": ["chain-link-fencing-weight-cost-per-sq-ft", "welded-wire-mesh-vs-chain-link", "best-farm-fencing-options-compared"],
+  "gi-weldmesh": ["weldmesh-weight-chart-size-guide", "welded-wire-mesh-vs-chain-link"],
+  "ms-weldmesh": ["weldmesh-weight-chart-size-guide", "welded-wire-mesh-vs-chain-link"],
+  "pvc-coated-weldmesh": ["weldmesh-weight-chart-size-guide"],
+  "gi-perforated-sheet": ["perforated-sheet-weight-calculator", "perforated-sheet-hole-patterns-open-area-guide", "perforated-sheet-dal-mill-flour-mill-screen-guide"],
+  "ms-perforated-sheet": ["perforated-sheet-weight-calculator", "perforated-sheet-dal-mill-flour-mill-screen-guide", "perforated-sheet-hole-patterns-open-area-guide"],
+  "ms-angles": ["ms-angle-channel-flat-weight-chart"],
+  "ms-channels": ["ms-angle-channel-flat-weight-chart"],
+  "ms-flats": ["ms-angle-channel-flat-weight-chart"],
+  "ms-round-bars": ["ms-angle-channel-flat-weight-chart"],
+  "jhatka-machine-fencing-wire": ["jhatka-wire-clutch-wire-insulators-guide", "best-farm-fencing-options-compared"],
+  "clutch-wire": ["jhatka-wire-clutch-wire-insulators-guide"],
+  "fencing-insulators": ["jhatka-wire-clutch-wire-insulators-guide", "best-farm-fencing-options-compared"],
+  "concrete-fencing-poles": ["best-farm-fencing-options-compared", "how-to-estimate-material-quantity-fencing"],
+  "rbt-wire": ["concertina-razor-rbt-wire-security-fencing"],
+  "concertina-wire": ["concertina-razor-rbt-wire-security-fencing"],
+  "gi-wire": ["wire-gauge-chart-swg-bwg-mm-guide", "zinc-coating-fencing-wire-quality-check"],
+  "binding-wire": ["binding-wire-per-ton-steel-quantity"],
+  "ss-fine-mesh": ["wire-mesh-count-opening-selection-guide"],
+  "gi-wiremesh": ["wire-mesh-count-opening-selection-guide"],
+  "ms-wiremesh": ["wire-mesh-count-opening-selection-guide"],
+  "crimp-wiremesh": ["wire-mesh-count-opening-selection-guide"],
+};
+
 export function getRelatedBlogSlugsForProduct(slug: string): string[] {
   const custom = contentMap[slug];
-  if (custom) return custom.relatedBlogSlugs ?? [];
-  return productCopy[slug]?.blogs.slice(0, 3) ?? [];
+  const older = (custom ? custom.relatedBlogSlugs : productCopy[slug]?.blogs.slice(0, 3)) ?? [];
+  return [...new Set([...(sizeGuides[slug] ?? []), ...older])].slice(0, 4);
 }
 
 /** Reverse map: which products should a blog post point to (used to audit internal links). */

@@ -46,6 +46,8 @@ videoCaption: "काउंटर पर नाप से कटती परफ
 | 10 mm | 15 mm | स्टैगर्ड | 40% |
 | 10 mm | 15 mm | सीधा | 35% |
 
+अपने छेद, पिच और मोटाई के लिए [परफोरेटेड शीट कैलकुलेटर](/blog/perforated-sheet-weight-calculator) लगाइए। वह ओपन एरिया और शीट का वज़न दोनों बताता है। अनाज की सफ़ाई के लिए [दाल मिल और आटा मिल की जाली](/blog/perforated-sheet-dal-mill-flour-mill-screen-guide) देखिए।
+
 ## ओपन एरिया सुरक्षा की रेटिंग नहीं है
 
 ओपन एरिया बताता है कि कितनी हवा या रोशनी गुज़रती है। यह नहीं बताता कि शीट मशीन गार्ड के लिए ठीक है या नहीं। गार्ड को छेद के साइज़ और ख़तरे से दूरी के लिए मशीन की अपनी सुरक्षा ज़रूरतें पूरी करनी होती हैं। ऑर्डर से पहले कोई जानकार व्यक्ति इसे तय कर ले।
@@ -96,6 +98,8 @@ videoCaption: "काउंटर पर नाप से कटती परफ
 
 ## संबंधित पठन
 
+- [छेद वाली शीट का वजन](/blog/perforated-sheet-weight-calculator)
+- [दाल मिल और आटा मिल की जाली](/blog/perforated-sheet-dal-mill-flour-mill-screen-guide)
 - [इंदौर में परफोरेटेड शीट](/indore/perforated-sheets)
 - [परफोरेटेड शीट: MS बनाम GI](/blog/perforated-sheets-ms-vs-ss-applications)
 - [एक्सपैंडेड मेटल मेश (जाली)](/blog/expanded-metal-mesh-uses-types-indore)

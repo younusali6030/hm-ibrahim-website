@@ -16,7 +16,7 @@ Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official
 | Alternate phone | +91 99930 78654 | Observed (Instagram bio and posts) | `phoneAlt` | schema, `llms.txt` |
 | Founded | 1939 | Observed (Instagram "Since 1939") | schema `foundingDate` | copy, `llms.txt` |
 | Opening hours | Mon to Sat 10 am to 8 pm; Sunday closed | Settled: site and Google listing agree (the 9 am conflict of 12 Oct is closed) | `hours` | schema `openingHoursSpecification`, FAQ, `llms.txt`, hi site |
-| **Manufacturing** | The shop manufactures barbed wire, chain link fencing and wire mesh. The rest of the range is stocked and supplied. | **Confirmed 12 Oct 2026** | `manufacturerTagline` (en, hi) | About, catalogue, `llms.txt` |
+| **Manufacturing** | The shop manufactures barbed wire and chain link fencing only. Wire mesh of every kind and the rest of the range are stocked and supplied. | **Confirmed by owner, 28 Dec 2026** (D-024; replaces the wider scope of 12 Oct 2026) | `manufacturerTagline` (en, hi) | About, catalogue, `llms.txt` |
 | **Order reach** | "Orders accepted across India; delivery arrangements confirmed with each quotation." | **Confirmed 12 Oct 2026** | `orderReach` (en in `content/site.ts`, hi in `content/hi/site.ts`) | schema `areaServed` = City Indore and Country India, FAQs, product and category pages, guides, `llms.txt` |
 | Delivery | Not free, not universal. Confirmed per quotation. Collection from the Siyaganj warehouse is possible. | Confirmed (same message) | FAQ id 4 | services page |
 | Local supply towns | Dewas, Ujjain, Mhow, Pithampur and nearby | Observed (existing copy; not re-confirmed) | `content/productSeoContent.ts`, FAQ id 8 | Indore pages |
@@ -27,7 +27,7 @@ Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official
 | Google rating | 4.9 from 698 reviews | Read on the business profile, 28 Dec 2026 | `googleReview` | page badges only; not in schema by design |
 | Profiles in `sameAs` | Google Maps cid 13885147699571790648, Instagram `hmibrahimsince1939`, IndiaMART, Justdial | Observed (Instagram bio links to hmibrahim.net) | `content/site.ts` | schema |
 | Domain | www.hmibrahim.net canonical; apex `hmibrahim.net` redirects to it | Checked 24 Dec 2026 | `lib/site.ts` `PRODUCTION_URL` | all canonicals |
-| Prices | Approximate rates published for 50 of 57 products (the other pages say "Ask for the rate"), and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
+| Prices | Approximate rates published for 53 of 57 products (the other pages say "Ask for the rate"), and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
 | Email | shoebali786@gmail.com (primary), akbar1972@rediffmail.com (alt) | Observed (existing) | `email`, `emailAlt` | schema `email` |
 
 ## Crawler policy (owner decision 13 Oct 2026: allow every crawler)

@@ -26,7 +26,8 @@ export type Freshness = "current" | "past" | "expired";
 export type MarketSlug = keyof typeof prices.market;
 export type PriceRow = { low: number; high: number; unit: string; note?: string; checked?: string };
 
-type StoredRow = { low: number | null; high: number | null; unit: string; note?: string; checked?: string };
+/** `new`: added here before the owner's sheet had a row for it (scripts/price-rules.mjs). */
+type StoredRow = { low: number | null; high: number | null; unit: string; note?: string; checked?: string; new?: boolean };
 type StoredMarket = { asOf: string; low: number; high: number };
 
 /**
@@ -44,7 +45,7 @@ export const MARKET_OF: Record<string, MarketSlug> = {
 const DAY = 86400000;
 
 /**
- * The make a price in the sheet stands for, where the page now sells a Tata line as well (owner, 27 Dec 2026). The rate
+ * The make (or, for poles, the height) a price in the sheet stands for, where the page now sells a Tata line as well (owner, 27 Dec 2026). The rate
  * says so wherever it is shown, so nobody takes an SR rate for a Tata one. Remove a line once the sheet has both rates.
  */
 export const RATE_FOR: Record<string, [en: string, hi: string]> = {
@@ -53,6 +54,8 @@ export const RATE_FOR: Record<string, [en: string, hi: string]> = {
   "sr-hoe-faurdha": ["SR", "एसआर"],
   "sr-pickaxe-geti": ["SR", "एसआर"],
   "binding-wire": ["regular", "सादा"],
+  // Poles come in 6 to 10 ft; the market rate found is for the common heights (28 Dec 2026).
+  "concrete-fencing-poles": ["7 to 8 ft", "7 से 8 फीट"],
 };
 
 /** The calendar day in India (Asia/Kolkata, UTC+5:30 all year) as YYYY-MM-DD. */

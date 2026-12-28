@@ -13,6 +13,9 @@
  * Sources: docs/seo/spec-reference-sources.md. Guarded by tests/sizeTables.test.mjs.
  */
 import { formatDay, marketRate, priceRows, RATE_FOR } from "./prices.ts";
+import { ANGLE_KG, BARBED_G, BEAM_KG, CHANNEL_KG, chainLinkKg, costOf, flatKg, meshKg, openArea, roundKg, squareBoundary, tidy } from "./weights.ts";
+
+export { ANGLE_KG, BARBED_G, BEAM_KG, CHANNEL_KG, chainLinkKg, costOf, flatKg, meshKg, openArea, roundKg, squareBoundary };
 
 export type Bi = { en: string; hi: string };
 export type SizeGrid = { caption?: Bi; head: Bi[]; rows: (string | Bi)[][] };
@@ -32,20 +35,13 @@ type Rate = { low: number; high: number; unit: Unit };
 const b = (en: string, hi: string): Bi => ({ en, hi });
 
 /** The rate of a product in one unit; `note` picks the row when an item has two, such as plastic and SS spikes. */
-function rateOf(slug: string, unit: Unit, note?: string): Rate | null {
+export function rateOf(slug: string, unit: Unit, note?: string): Rate | null {
   const rows = priceRows(slug).filter((r) => !note || r.note === note);
   const [r] = rows;
   return rows.length === 1 && r.unit === unit ? { low: r.low, high: r.high, unit } : null;
 }
 
 const n = (x: number) => x.toLocaleString("en-IN");
-/** Rounded the way a price is said at a counter. */
-const tidy = (x: number) => (x >= 10000 ? Math.round(x / 100) * 100 : x >= 1000 ? Math.round(x / 10) * 10 : x >= 100 ? Math.round(x / 5) * 5 : x >= 20 ? Math.round(x) : Math.round(x * 2) / 2);
-/** "₹1,400–1,670" for a quantity at a rate. */
-export function costOf(r: { low: number; high: number }, quantity: number): string {
-  const [low, high] = [tidy(r.low * quantity), tidy(r.high * quantity)];
-  return low === high ? `₹${n(low)}` : `₹${n(low)}–${n(high)}`;
-}
 const UNIT_HI: Record<Unit, string> = { kg: "किलो", metre: "मीटर", "sq m": "वर्ग मीटर", piece: "पीस" };
 
 /** Each rate of a product as it is written: "₹150–350" and "per metre (SS)", with the day it was checked when it has one. Empty when there is no figure to show. */
@@ -76,15 +72,6 @@ const perMetre = (x: number) => x.toFixed(x < 10 ? 3 : 2);
 const round5 = (x: number) => Math.round(x / 5) * 5;
 const up = (x: number) => Math.ceil(x - 1e-6);
 
-/** kg per metre of a solid steel round of d mm. */
-export const roundKg = (d: number) => (d * d) / 162;
-export const flatKg = (w: number, t: number) => w * t * 0.00785;
-/** kg per sq m of a square mesh: clear opening and wire in mm. */
-export const meshKg = (opening: number, wire: number) => (2 * roundKg(wire) * 1000) / (opening + wire);
-/** kg per sq m of chain link: two sets of wires at the mesh spacing, 5% more for the bends and the edges. */
-export const chainLinkKg = (mesh: number, wire: number) => ((2 * roundKg(wire) * 1000) / mesh) * 1.05;
-/** Part of a sheet that is holes, for round holes in a staggered pattern. */
-export const openArea = (hole: number, pitch: number) => (0.9069 * hole * hole) / (pitch * pitch);
 const SQ_FT = 10.764;
 const FT = 0.3048;
 
@@ -103,22 +90,6 @@ function costed(g: SizeGrid, r: Rate | null, quantities: number[], head: Bi = CO
 const worked = (r: Rate | null, say: (r: Rate) => Bi): Bi | undefined => (r ? say(r) : undefined);
 
 /* Rolled sections: IS 808:1989 ---------------------------------------------------------------------- */
-
-/** Equal angles, kg per metre at 3, 4, 5, 6, 8 and 10 mm. */
-export const ANGLE_KG: [string, (number | null)[]][] = [
-  ["20 x 20", [0.9, 1.1, null, null, null, null]],
-  ["25 x 25", [1.1, 1.4, 1.8, null, null, null]],
-  ["30 x 30", [1.4, 1.8, 2.2, null, null, null]],
-  ["40 x 40", [1.8, 2.4, 3.0, 3.5, null, null]],
-  ["50 x 50", [2.3, 3.0, 3.8, 4.5, null, null]],
-  ["65 x 65", [null, null, 4.9, 5.8, 7.7, 9.4]],
-  ["75 x 75", [null, null, 5.7, 6.8, 8.9, 11.0]],
-  ["100 x 100", [null, null, null, 9.2, 12.1, 14.9]],
-];
-/** Medium channels (ISMC): depth, flange, kg per metre. */
-export const CHANNEL_KG = [[75, 40, 7.14], [100, 50, 9.56], [125, 65, 13.1], [150, 75, 16.8], [200, 75, 22.3], [250, 80, 30.6], [300, 90, 36.3]] as const;
-/** Medium beams (ISMB). */
-export const BEAM_KG = [[100, 50, 8.9], [125, 70, 13.3], [150, 75, 15.0], [200, 100, 24.2], [250, 125, 37.3], [300, 140, 46.0]] as const;
 
 const SECTION_NOTE = b(
   "Weights are from IS 808:1989. A rolled length can come out a little lighter or heavier.",
@@ -241,21 +212,6 @@ const ROPE_LOAD = b(
   "For a load, go by the maker's certified table for the exact rope, not by weight.",
   "लोड के लिए उसी रोप की निर्माता की प्रमाणित तालिका देखिए, वज़न नहीं।",
 );
-
-/* Barbed wire: IS 278:2009, grams per metre: line wire, barb wire, barb spacing, least, most ---------- */
-
-export const BARBED_G: [number, number, number, number, number][] = [
-  [2.5, 2.5, 75, 136, 155],
-  [2.5, 2.5, 150, 108, 120],
-  [2.5, 2.0, 75, 108, 125],
-  [2.5, 2.0, 150, 89, 103],
-  [2.24, 2.0, 75, 97, 106],
-  [2.24, 2.0, 150, 78, 85],
-];
-
-const ACRE = 4046.86;
-/** Boundary in metres of a square plot. */
-export const squareBoundary = (acres: number) => 4 * Math.sqrt(acres * ACRE);
 
 /* The tables ---------------------------------------------------------------------------------------- */
 
@@ -399,11 +355,19 @@ const tables: Record<string, () => SizeTable> = {
       ),
     ),
 
-  "gi-pipes": () => ({
+  "gi-pipes": () => {
+    const r = rateOf("gi-pipes", "kg");
+    return {
     title: b("GI pipe weight chart, by class", "जीआई पाइप वज़न चार्ट, क्लास के हिसाब से"),
     lead: b(
       "A 1 inch (25 mm) medium-class pipe weighs 2.41 kg per metre, about 14.5 kg for a 6 m length. The same pipe in heavy class is 2.93 kg per metre, so ask which class a rate is for.",
       "1 इंच (25 mm) का मीडियम क्लास पाइप 2.41 किलो प्रति मीटर होता है, 6 मीटर का लगभग 14.5 किलो। वही पाइप हेवी क्लास में 2.93 किलो प्रति मीटर है, इसलिए रेट पूछते समय क्लास ज़रूर पूछिए।",
+    ),
+    example: worked(r, (r) =>
+      b(
+        `At that rate, 1 inch medium pipe comes to about ${costOf(r, 2.41)} per metre, or ${costOf(r, 2.41 * 6)} for a 6 m length.`,
+        `इस रेट पर 1 इंच मीडियम पाइप लगभग ${costOf(r, 2.41)} प्रति मीटर पड़ता है, यानी 6 मीटर की लंबाई ${costOf(r, 2.41 * 6)}।`,
+      ),
     ),
     grids: [
       {
@@ -412,11 +376,12 @@ const tables: Record<string, () => SizeTable> = {
         rows: PIPE_KG.map(([mm, inch, l, m, h]) => [nb(mm, inch), l === null ? "–" : l.toFixed(2), m.toFixed(2), h.toFixed(2)]),
       },
     ],
-    note: b(
+    note: plus(b(
       "Weights are from IS 1239 Part 1:2004 for plain-end pipe. The zinc coat and a socket add a little.",
       "वज़न IS 1239 भाग 1:2004 से, बिना सॉकेट के पाइप का। जिंक की परत और सॉकेट से थोड़ा बढ़ता है।",
-    ),
-  }),
+    ), r),
+    };
+  },
 
   "ms-pipes": () => {
     const r = rateOf("ms-pipes", "kg");

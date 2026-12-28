@@ -46,6 +46,8 @@ Chain link is a woven mesh of wire that is flexible and typically galvanised or 
 - **Welded mesh:** Price depends on mesh size, wire gauge, and material (MS vs GI). Often used where a flat, rigid panel is needed (partitions, reinforcement).
 - **Chain link:** Price depends on mesh size, wire gauge, height, and finish (GI vs PVC). Typically used for full-height boundary fencing.
 
+Both are easier to compare in kilos. In 50 mm (2 inch) mesh and 3 mm wire, weldmesh is about 2.1 kg per sq m and chain link about 2.3 kg. See the [weldmesh weight chart](/blog/weldmesh-weight-chart-size-guide) and the [chain link weight chart](/blog/chain-link-fencing-weight-cost-per-sq-ft).
+
 In Siyaganj and Loha Mandi, contractors often use chain link for compound walls and weldmesh for internal partitions or RCC work.
 
 ## When to Use Which in Indore
@@ -77,6 +79,8 @@ For welded wire mesh or chain link in Indore, Siyaganj, or Loha Mandi, request a
 
 - [Jali and chain link fencing in Indore](/indore/chain-link-fencing-jaali)
 - [Wire mesh in Indore](/indore/wire-mesh)
+- [Weldmesh weight chart](/blog/weldmesh-weight-chart-size-guide)
+- [Chain link weight per sq ft](/blog/chain-link-fencing-weight-cost-per-sq-ft)
 - [How to estimate fencing material](/blog/how-to-estimate-material-quantity-fencing)
 
 *Sizes, gauges and ranges on this page were compared with our product list on 28 December 2026. This is a catalogue check, not an independent technical review.*

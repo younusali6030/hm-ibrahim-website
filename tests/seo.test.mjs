@@ -10,9 +10,9 @@ import { seoOverrides } from "../content/seoOverrides.ts";
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 
-// Owner-confirmed 12 Oct 2026: barbed wire, chain link fencing and wire mesh are made by the shop. Nothing else.
+// Owner-confirmed 28 Dec 2026 (D-024): barbed wire and chain link fencing are made by the shop. Nothing else.
 // The fencing hub (owner facts D-019, 9 Nov 2026) names barbed wire and chain link as made, everything else as supplied.
-const MADE = new Set(["barbed-wire", "chain-link-fencing-jaali", "wire-mesh", "fencing"]);
+const MADE = new Set(["barbed-wire", "chain-link-fencing-jaali", "fencing"]);
 // "manufacturers" (plural, as in "branded manufacturers") is not a claim about the shop.
 const EN_CLAIM = /\bmanufactur(e|es|ed|er)\b/i;
 const HI_CLAIM = /बनाते|बनाती|निर्माता|निर्माण करते|बनाया|बनाई|बनाए/;
@@ -21,7 +21,7 @@ function pageText(p) {
   return [p.title, p.description, p.h1, p.intro, p.intro2 ?? "", ...p.specs, ...p.useCases, ...(p.faqs ?? []).flatMap((f) => [f.question, f.answer])].join("\n");
 }
 
-test("English Indore pages claim manufacturing only for barbed wire, chain link and wire mesh", () => {
+test("English Indore pages claim manufacturing only for barbed wire and chain link", () => {
   for (const [slug, page] of Object.entries(indorePages)) {
     const text = pageText(page);
     if (MADE.has(slug)) assert.match(text, EN_CLAIM, `${slug} should say the shop manufactures it`);
@@ -71,7 +71,7 @@ test("product SEO copy mentions manufacturing only under the owner-confirmed pro
 });
 
 test("product schema manufacturer is limited to the confirmed families", () => {
-  assert.deepEqual([...manufacturedProductSlugs].sort(), ["barbed-wire", "chain-link-fencing", "gi-wiremesh", "ms-wiremesh"]);
+  assert.deepEqual([...manufacturedProductSlugs].sort(), ["barbed-wire", "chain-link-fencing"]);
 });
 
 test("search-result titles stay within the display budget", () => {

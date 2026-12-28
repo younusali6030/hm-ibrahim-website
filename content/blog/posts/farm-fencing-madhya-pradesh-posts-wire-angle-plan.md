@@ -2,7 +2,7 @@
 title: "Farm Fencing in Madhya Pradesh: Posts, Wire, Angle and a Plan That Holds"
 description: "How to fence a farm or plot in Madhya Pradesh. Post spacing, wire choice, angle iron, jhatka, barbed and chain link compared, plus a material list you can send us."
 date: "2026-10-05"
-updated: "2026-10-05"
+updated: "2026-12-28"
 category: "Fencing"
 image: "/blog/guide-chainlink-brands.webp"
 imageAlt: "Border, Tata and CM chain link rolls for farm fencing"
@@ -29,7 +29,7 @@ Most failures come from one of three mistakes: posts too far apart, wire too thi
 ## Step 2: pick the wire
 
 - **[Barbed wire](/products/barbed-wire):** The cheap, fast boundary. It marks a line and stops cattle. Not for nilgai, which jump.
-- **[Jhatka machine wire](/products/jhatka-machine-fencing-wire):** High tensile wire that carries a small charge from a jhatka machine. It holds off wild boar and nilgai without a tall fence.
+- **[Jhatka machine wire](/products/jhatka-machine-fencing-wire):** High tensile wire that carries a small charge from a jhatka machine. It holds off wild boar and nilgai without a tall fence. The [jhatka wire guide](/blog/jhatka-wire-clutch-wire-insulators-guide) lists the wire and insulators for 1 acre.
 - **[Chain link](/products/chain-link-fencing):** Strong, tall and long lasting. The best all-round choice for a house plot or orchard.
 - **[Welded mesh](/products/gi-weldmesh):** Stiff panels or rolls for gates and enclosures.
 - **[Concertina coil](/products/concertina-wire):** For the top of a wall or for sites where security matters.
@@ -40,7 +40,7 @@ Posts decide how long the fence lives.
 
 - **[MS angle](/products/ms-angles):** The standard post. 40 x 40 or 50 x 50 mm for most farms. Angle takes holes for wire, is easy to weld, and is strong in the ground. Paint or galvanise it.
 - **[FRP rods](/products/frp-bars):** Light and rust free. Good for barbed wire and jhatka runs.
-- **Concrete posts:** Good for the permanent compound.
+- **[Concrete posts](/products/concrete-fencing-poles):** Good for the permanent compound. The [farm fencing comparison](/blog/best-farm-fencing-options-compared) sets concrete against angle.
 
 A rough guide:
 
@@ -94,6 +94,9 @@ Orders accepted across India; delivery arrangements confirmed with each quotatio
 
 ## Related reading
 
+- [Farm fencing options compared](/blog/best-farm-fencing-options-compared)
+- [Barbed wire for 1 acre](/blog/barbed-wire-fencing-cost-per-acre)
+- [Jhatka wire and insulators](/blog/jhatka-wire-clutch-wire-insulators-guide)
 - [Fencing material in Indore](/indore/fencing)
 - [Barbed and concertina wire in Indore](/indore/barbed-wire)
 - [How to estimate fencing material](/blog/how-to-estimate-material-quantity-fencing)

@@ -63,7 +63,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
       "stocks GI pipe from 15 to 150 mm bore (1/2 to 6 inch) in light, medium and heavy class, in 6 m lengths",
       "जीआई पाइप 15 से 150 mm बोर (1/2 से 6 इंच) तक, लाइट, मीडियम और हेवी क्लास में, 6 मीटर लंबाई में मिलता है",
     ),
-    b("What is the rate of GI pipe per metre?", "जीआई पाइप का रेट प्रति मीटर क्या है?"),
+    b("What is the rate of GI pipe?", "जीआई पाइप का रेट क्या है?"),
   ),
   "ms-pipes": a(
     b(
@@ -115,15 +115,15 @@ export const productAnswers: Record<string, ProductAnswer> = {
   // Wire mesh
   "ms-wiremesh": a(
     b(
-      "makes MS wiremesh in square openings from 15 to 150 mm, in 1.2 x 15 m rolls and 1.2 x 2.4 m panels",
-      "खुद बनाई हुई एमएस वायर मेश 15 से 150 mm के चौकोर खानों में, 1.2 x 15 मीटर के रोल और 1.2 x 2.4 मीटर के पैनल में मिलती है",
+      "stocks MS wiremesh in square openings from 15 to 150 mm, in 1.2 x 15 m rolls and 1.2 x 2.4 m panels",
+      "एमएस वायर मेश 15 से 150 mm के चौकोर खानों में, 1.2 x 15 मीटर के रोल और 1.2 x 2.4 मीटर के पैनल में मिलती है",
     ),
     b("What is the rate of MS wiremesh?", "एमएस वायर मेश का रेट क्या है?"),
   ),
   "gi-wiremesh": a(
     b(
-      "makes GI wiremesh in square openings from 15 to 100 mm, in rolls 1.2 m wide and 15 m long",
-      "खुद बनाई हुई जीआई वायर मेश 15 से 100 mm के चौकोर खानों में, 1.2 मीटर चौड़े और 15 मीटर लंबे रोल में मिलती है",
+      "stocks GI wiremesh in square openings from 15 to 100 mm, in rolls 1.2 m wide and 15 m long",
+      "जीआई वायर मेश 15 से 100 mm के चौकोर खानों में, 1.2 मीटर चौड़े और 15 मीटर लंबे रोल में मिलती है",
     ),
     b("What is the rate of GI wiremesh?", "जीआई वायर मेश का रेट क्या है?"),
   ),

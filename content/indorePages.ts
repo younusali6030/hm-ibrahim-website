@@ -47,40 +47,39 @@ export type IndorePage = {
 };
 
 /**
- * Manufacturing scope, owner-confirmed 12 Oct 2026: the shop manufactures barbed wire, chain link fencing and wire mesh.
- * Everything else is stocked and supplied. Within wire mesh, product pages carry the claim only for MS and GI wiremesh
- * (owner-confirmed 13 Oct 2026, TASK-027); welded, crimp and other mesh product pages stay stockist wording.
+ * Manufacturing scope, owner-confirmed 28 Dec 2026 (D-024): the shop manufactures barbed wire and chain link fencing, and
+ * nothing else. This replaces the wider scope of October 2026: wire mesh of every kind is stocked and supplied.
  * The word "manufacture" may only appear on pages for these families;
  * tests/seo.test.mjs fails if it shows up in product or Indore copy for anything else.
  */
-export const manufacturedProductSlugs = ["barbed-wire", "chain-link-fencing", "ms-wiremesh", "gi-wiremesh"] as const;
+export const manufacturedProductSlugs = ["barbed-wire", "chain-link-fencing"] as const;
 
 export const indorePages: Record<IndorePageSlug, IndorePage> = {
   "wire-mesh": {
     slug: "wire-mesh",
     // Owns: "wire mesh Indore", "wiremesh Indore". Not "jali" (see chain-link-fencing-jaali); not "weld mesh" (see weld-mesh).
-    title: "Wire Mesh in Indore: GI and MS Manufacturer, Supplier",
+    title: "Wire Mesh in Indore: GI, MS and Welded Mesh Supplier",
     description:
-      "We manufacture GI and MS wiremesh; weldmesh, PVC-coated and crimp mesh are stocked and supplied. Rolls and panels at Siyaganj, Indore. Ask for the rate.",
-    h1: "Wire Mesh in Indore: GI and MS Wiremesh Manufacturer",
+      "GI and MS wiremesh, weldmesh, PVC-coated and crimp mesh in rolls and panels, stocked and supplied from Siyaganj, Indore. Ask for the rate.",
+    h1: "Wire Mesh in Indore: GI, MS, Welded and Crimp Mesh",
     topic: "wire mesh",
     intro:
-      "We manufacture GI and MS wiremesh and sell it from our shop on Siyaganj Main Road, Indore. Welded mesh for slabs, cages and partitions, PVC-coated mesh for fences, and crimped mesh for screening are stocked and supplied alongside it. Rolls and panels, retail and wholesale, with orders accepted across India.",
+      "We sell GI and MS wiremesh from our shop on Siyaganj Main Road, Indore. Welded mesh for slabs, cages and partitions, PVC-coated mesh for fences, and crimped mesh for screening are here too. Rolls and panels, retail and wholesale, with orders accepted across India.",
     intro2:
-      "Tell us what the mesh is for, the opening size and the wire thickness. We check stock and call back with the rate. Many buyers call it weldmesh jali or wiremesh jali; it is the same family of products, and we will point you to the right one. Welded and PVC-coated mesh, crimp mesh, expanded metal, mosquito net and SS fine mesh are stocked and supplied rather than made by us.",
+      "Tell us what the mesh is for, the opening size and the wire thickness. We check stock and call back with the rate. Many buyers call it weldmesh jali or wiremesh jali; it is the same family of products, and we will point you to the right one. All our wire mesh is stocked and supplied, not made by us.",
     specs: [
       "Welded mesh, stocked (GI and MS): openings from 15 x 15 mm and 50 x 50 mm up to 150 x 150 mm, wire 3 to 5 mm",
       "PVC-coated weldmesh, stocked, in rolls, for fencing and cages that stand outdoors",
-      "GI and MS wiremesh, made by us; crimped wiremesh, stocked, for screening and sifting",
+      "GI and MS wiremesh, and crimped wiremesh for screening and sifting, stocked",
       "Rolls and panels; cut sizes on request",
     ],
     useCases: ["RCC slab reinforcement", "Partitions and cages", "Machine guards and screening", "Sifting and filtration", "Garden and compound fencing"],
     productSlugs: ["gi-weldmesh", "ms-weldmesh", "pvc-coated-weldmesh", "gi-wiremesh", "ms-wiremesh", "crimp-wiremesh"],
     faqs: [
       {
-        question: "Do you manufacture wire mesh in Indore?",
+        question: "Do you make the wire mesh yourselves?",
         answer:
-          "We manufacture GI and MS wiremesh and sell it from our shop on Siyaganj Main Road, Indore. Welded mesh, PVC-coated mesh, crimp mesh, expanded metal, mosquito net, SS fine mesh and perforated sheet are stocked and supplied, not made by us.",
+          "No. We stock and supply wire mesh from other makers: GI and MS wiremesh, welded, PVC-coated and crimp mesh. What we make ourselves is barbed wire and chain link fencing.",
       },
       {
         question: "What is the difference between weldmesh and wiremesh?",

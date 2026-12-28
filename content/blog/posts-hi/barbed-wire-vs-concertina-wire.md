@@ -61,6 +61,7 @@ image3Alt: "गोदाम में कंसर्टिना कॉइल �
 
 ## संबंधित पठन
 
+- [RBT और कंसर्टिना: कितने कॉइल और कैसे लगाएँ](/blog/concertina-razor-rbt-wire-security-fencing)
 - [इंदौर में कांटेदार और कंसर्टिना तार](/indore/barbed-wire)
 - [कँटीले तार का रेट किन बातों से तय होता है](/blog/barbed-wire-price-per-kg-what-decides-the-rate)
 - [मध्य प्रदेश में खेत की फेंसिंग: खंभे, तार, एंगल](/blog/farm-fencing-madhya-pradesh-posts-wire-angle-plan)

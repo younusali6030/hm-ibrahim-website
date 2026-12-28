@@ -66,6 +66,15 @@ If you have a sample, bring it. Measure the long way of the diamond with a ruler
 
 If the job needs a flat, rigid, one-piece panel, expanded mesh is hard to beat. If it must be flexible and rolled, woven wire is better. For slabs and fences, see [welded mesh](/categories/welded-mesh), and for openings and wire by job, [GI weldmesh sizes](/products/gi-weldmesh).
 
+## Expanded mesh or perforated sheet?
+
+- **Waste:** expanded mesh is stretched, so almost no metal is lost. A perforated sheet loses the metal that is punched out.
+- **Surface:** a perforated sheet is flat and smooth. Raised expanded mesh is rough and grips.
+- **Hole size:** a perforated sheet gives an exact round or square hole, so it is the choice for sorting and screening. A diamond is not exact enough for that.
+- **Cost:** for a plain guard or grill, expanded mesh usually needs less steel for the same cover.
+
+The [perforated sheet calculator](/blog/perforated-sheet-weight-calculator) gives the weight and open area of a punched sheet.
+
 ## Paint or galvanise
 
 Plain mild steel mesh rusts outdoors. For external use, ask for galvanised, or paint it with a primer and enamel before it goes up.

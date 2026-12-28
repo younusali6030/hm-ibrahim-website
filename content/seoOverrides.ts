@@ -82,14 +82,14 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "Chain link fencing we manufacture in Indore: 1 to 4 inch mesh, 1.5 to 4 mm wire, 3 to 10 ft rolls, GI or PVC. Orders across India. Ask for the rate.",
   },
   "products/ms-wiremesh": {
-    title: "MS Wiremesh Manufacturer in Indore, 15 to 150 mm",
+    title: "MS Wiremesh Supplier in Indore, 15 to 150 mm",
     description:
-      "MS wiremesh we manufacture in Indore: 15 x 15 to 150 x 150 mm openings, 1.2 m x 15 m rolls, cut to size. Orders accepted across India. Ask for the rate.",
+      "MS wiremesh rolls and panels in Indore: 15 x 15 to 150 x 150 mm openings, 1.2 m x 15 m rolls, cut to size. Orders accepted across India. Ask for the rate.",
   },
   "products/gi-wiremesh": {
-    title: "GI Wiremesh Manufacturer in Indore, 15 to 100 mm",
+    title: "GI Wiremesh Supplier in Indore, 15 to 100 mm",
     description:
-      "GI wiremesh we manufacture in Indore: 15 to 100 mm openings, zinc-coated, 1.2 m x 15 m rolls, cut to size. Orders across India. Ask for the rate.",
+      "GI wiremesh rolls in Indore: 15 to 100 mm openings, zinc-coated, 1.2 m x 15 m rolls, cut to size. Orders across India. Ask for the rate.",
   },
   "products/gi-weldmesh": {
     title: "GI Weldmesh Jali in Indore: Rolls and Panels | HM Ibrahim",

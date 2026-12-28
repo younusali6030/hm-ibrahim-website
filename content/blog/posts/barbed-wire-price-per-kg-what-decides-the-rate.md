@@ -2,7 +2,7 @@
 title: "Barbed Wire Price per Kg: Metres in a Coil, Cost per Metre"
 description: "How many metres a 25 kg barbed wire coil runs, how to turn a rate per kg into a cost per metre, and what moves the price. From a maker in Siyaganj, Indore."
 date: "2026-10-19"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Fencing"
 image: "/blog/guide-barbed-brands.webp"
 imageAlt: "CM, Tata and Border barbed wire rolls stacked together"
@@ -21,7 +21,7 @@ image3Alt: "Galvanised barbed wire coils stacked in rows"
 2. **Single or double strand.** A double strand twists two wires together, so it uses more wire per metre than a single strand.
 3. **Barb pattern.** Barbs come as 2-point or 4-point. The pattern and the spacing change how much wire goes into a metre.
 4. **Coil size.** Coils come in 5, 10, 20 and 25 kg packs, depending on type and stock. Packing and availability vary.
-5. **Galvanising.** The wire is galvanised iron. The coating protects against rust, so it matters most on farms and open boundaries.
+5. **Galvanising.** The wire is galvanised iron. The coating protects against rust, so it matters most on farms and open boundaries. See [light, medium and heavy zinc](/blog/zinc-coating-fencing-wire-quality-check).
 6. **Brand.** CM and Border are our own brands, and we are an authorised [Tata Wiron dealer](/brands/tata). The rate depends on which one you choose.
 7. **Quantity and delivery.** A few coils for a farm and a truckload for a project are priced differently. Delivery is confirmed with each quotation.
 
@@ -42,7 +42,7 @@ A 25 kg coil of one gauge and a 25 kg coil of another will not cover the same le
 
 The weights are from IS 278:2009, for two line wires twisted together. 12 x 14 gauge is closest to the 2.5 / 2.0 mm rows; full 12 gauge is 2.64 mm, so it runs a little shorter. Single strand runs longer.
 
-**Cost per metre = rate per kg x grams per metre ÷ 1,000.** Say a shop quotes ₹80 a kg for 2.5 / 2.0 mm wire. With a barb every 75 mm that is ₹8.6 to ₹10 a metre. With a barb every 150 mm it is ₹7.1 to ₹8.2. The rate per kg is the same; the fence is not, because half the barbs are gone.
+**Cost per metre = rate per kg x grams per metre ÷ 1,000.** Say a shop quotes ₹80 a kg for 2.5 / 2.0 mm wire. With a barb every 75 mm that is ₹8.6 to ₹10 a metre. With a barb every 150 mm it is ₹7.1 to ₹8.2. The rate per kg is the same; the fence is not, because half the barbs are gone. For a whole boundary, use the [barbed wire calculator](/blog/barbed-wire-fencing-cost-per-acre), which gives the kilos and coils for your lines.
 
 ## What to send for a quote
 
@@ -77,6 +77,7 @@ For barbed wire in Indore, send the gauge, strand type and number of coils on th
 
 ## Related reading
 
+- [Barbed wire for 1 acre: kilos and coils](/blog/barbed-wire-fencing-cost-per-acre)
 - [Barbed wire in Indore](/indore/barbed-wire)
 - [Barbed wire vs concertina wire](/blog/barbed-wire-vs-concertina-wire)
 - [Wire gauge chart: SWG, BWG, mm](/blog/wire-gauge-chart-swg-bwg-mm-guide)
