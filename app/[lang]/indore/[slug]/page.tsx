@@ -21,6 +21,7 @@ import { ProductTile } from "@/components/catalog/ProductTile";
 import { SizeTable } from "@/components/catalog/SizeTable";
 import { tileFor } from "@/components/catalog/tile";
 import { MessageCircle } from "lucide-react";
+import { indoreSupport } from "@/content/indoreSupport";
 import { indorePagesHi } from "@/content/hi/indore";
 import { siteHi } from "@/content/hi/site";
 import { datedRate, marketRateFaq, marketRateNow, marketWords, rupeeRange, rupees, withRate } from "@/content/marketRates";
@@ -171,6 +172,14 @@ export default async function IndoreLandingPage(props: Props) {
                 </ul>
               </>
             )}
+            <h2 className="h-md mt-12">{t("Before you order", "ऑर्डर से पहले देखें")}</h2>
+            <ul className="rows mt-5">
+              {indoreSupport[base.slug].map((l) => (
+                <li key={l.href} className="rows-a">
+                  <Link href={l.href}>{l[lang]}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="grid gap-10 max-md:-order-1">

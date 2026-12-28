@@ -36,43 +36,43 @@
     "date": "2026-10-12"
   },
   "indore/barbed-wire": {
-    "hash": "4c39edb8156f",
+    "hash": "7a05588e4758",
     "date": "2026-12-28"
   },
   "indore/chain-link-fencing-jaali": {
-    "hash": "043c0cf7fc67",
+    "hash": "bb3b9fc4cda1",
     "date": "2026-12-28"
   },
   "indore/construction-hardware": {
-    "hash": "1005e25acdf4",
-    "date": "2026-12-24"
+    "hash": "c4646a529953",
+    "date": "2026-12-28"
   },
   "indore/fencing": {
-    "hash": "773357d5a91f",
+    "hash": "e3345beceeb0",
     "date": "2026-12-28"
   },
   "indore/gi-wire": {
-    "hash": "cfeac7d91c64",
-    "date": "2026-12-24"
+    "hash": "150143e3dace",
+    "date": "2026-12-28"
   },
   "indore/mosquito-net": {
-    "hash": "2a727cf4da0f",
-    "date": "2026-12-24"
+    "hash": "f73d7787a631",
+    "date": "2026-12-28"
   },
   "indore/ms-angles-channels": {
-    "hash": "5b5fcea9e650",
+    "hash": "56b82c601aac",
     "date": "2026-12-28"
   },
   "indore/ms-gi-pipes": {
-    "hash": "fcc2a0fb6eaf",
-    "date": "2026-12-24"
+    "hash": "0f432480f446",
+    "date": "2026-12-28"
   },
   "indore/perforated-sheets": {
-    "hash": "a4d31f622210",
+    "hash": "7ce65f2d917c",
     "date": "2026-12-28"
   },
   "indore/pigeon-net": {
-    "hash": "46add5a9f67f",
+    "hash": "5a47396fe341",
     "date": "2026-12-28"
   },
   "indore/rate-list": {
@@ -80,27 +80,27 @@
     "date": "2026-12-28"
   },
   "indore/tmt-bars": {
-    "hash": "0ede6306f702",
+    "hash": "633211b97b5a",
     "date": "2026-12-28"
   },
   "indore/weld-mesh": {
-    "hash": "08a0d8d05bf9",
-    "date": "2026-12-24"
+    "hash": "1123d616d174",
+    "date": "2026-12-28"
   },
   "indore/wire-mesh": {
-    "hash": "ab6e1d20d10b",
-    "date": "2026-12-24"
+    "hash": "86e56ffd6d0b",
+    "date": "2026-12-28"
   },
   "indore/wire-rope": {
-    "hash": "57b5ea4ee91e",
-    "date": "2026-12-24"
+    "hash": "825281c6c1eb",
+    "date": "2026-12-28"
   },
   "products/aluminium-wiremesh": {
     "hash": "81c257a7208f",
     "date": "2026-12-24"
   },
   "products/barbed-wire": {
-    "hash": "04885b5638c2",
+    "hash": "f93e61c4e2b1",
     "date": "2026-12-28"
   },
   "products/binding-wire": {
@@ -112,7 +112,7 @@
     "date": "2026-12-24"
   },
   "products/chain-link-fencing": {
-    "hash": "b29f2fbfc50a",
+    "hash": "45565d6a9147",
     "date": "2026-12-28"
   },
   "products/chicken-net": {
@@ -168,7 +168,7 @@
     "date": "2026-12-24"
   },
   "products/gi-wire": {
-    "hash": "22f43c32581e",
+    "hash": "d884ab644bc3",
     "date": "2026-12-28"
   },
   "products/gi-wire-rope": {

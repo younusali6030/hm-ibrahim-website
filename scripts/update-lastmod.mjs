@@ -33,6 +33,7 @@ const { productCopy } = await imp("content/productCopy.ts");
 const { productCopyHi } = await imp("content/hi/productCopy.ts");
 const { indorePages } = await imp("content/indorePages.ts");
 const { indorePagesHi } = await imp("content/hi/indore.ts");
+const { indoreSupport } = await imp("content/indoreSupport.ts");
 const { categoryGuides } = await imp("content/categoryGuides.ts");
 const { categoryHeadings, productHeadings } = await imp("content/pageHeadings.ts");
 const { productReference } = await imp("content/productReference.ts");
@@ -66,7 +67,7 @@ for (const c of categories) {
   ]);
 }
 for (const [slug, page] of Object.entries(indorePages)) {
-  current[`indore/${slug}`] = sha([page, indorePagesHi[slug] ?? null, indoreTable(slug), prices.market[slug] ?? null, page.productSlugs.map((s) => prices.products[s] ?? null)]);
+  current[`indore/${slug}`] = sha([page, indorePagesHi[slug] ?? null, indoreTable(slug), prices.market[slug] ?? null, page.productSlugs.map((s) => prices.products[s] ?? null), indoreSupport[slug]]);
 }
 const faqs = [false, true].map((hi) => rateListFaqs([], "", hi));
 current["indore/rate-list"] = sha([rateList, faqs, prices.market, prices.products, allProducts.map((p) => [p.slug, p.name, workedCost(p.slug)])]);

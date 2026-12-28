@@ -41,8 +41,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const isTata = brand.id === "tata";
   const description = isTata
     ? lang === "hi"
-      ? `सियागंज, इंदौर में टाटा वायरॉन का सामान उपलब्ध: जीआई तार, बाइंडिंग तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name} से। रेट पूछें।`
-      : `Tata Wiron products available at Siyaganj, Indore: GI wire, binding wire, barbed wire and chain link fencing (jali) from ${site.name}. Ask for the rate.`
+      ? `${siteHi.name}, सियागंज, इंदौर: अधिकृत टाटा वायरॉन डीलर। जीआई तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली)। रेट पूछें।`
+      : `${site.name} is an authorised Tata Wiron dealer at Siyaganj, Indore: GI wire, barbed wire and chain link fencing (jali), retail and wholesale. Ask for the rate.`
     : lang === "hi"
       ? `${brand.pageContent.subtitle} ${brand.name} कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name}, सियागंज, इंदौर द्वारा 1939 से निर्मित और विक्रीत।`
       : `${brand.pageContent.subtitle} ${brand.name} barbed wire and chain link fencing (jali), made and sold by ${site.name}, Siyaganj, Indore since 1939.`;
@@ -50,8 +50,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     lang,
     title: isTata
       ? lang === "hi"
-        ? "इंदौर में टाटा वायरॉन स्टॉकिस्ट: तार, कांटेदार तार, जाली"
-        : "Tata Wiron Stockist in Indore: Wire, Barbed, Chain Link"
+        ? "इंदौर में अधिकृत टाटा वायरॉन डीलर: तार और जाली"
+        : "Authorised Tata Wiron Dealer in Indore: Wire, Fencing"
       : `${brand.name} Barbed Wire & Chain Link Fencing in Indore`,
     description,
     path: `brands/${brand.id}`,
@@ -132,7 +132,7 @@ export default async function BrandPage(props: Props) {
         after={
           <p className="mt-5 font-semibold">
             {isTata
-              ? t("Made by Tata. Sold from our shop at Siyaganj, Indore.", "टाटा का बनाया हुआ। हमारी सियागंज, इंदौर की दुकान से।")
+              ? t("Made by Tata. We are an authorised Tata Wiron dealer at Siyaganj, Indore.", "टाटा का बनाया हुआ। हम सियागंज, इंदौर में टाटा वायरॉन के अधिकृत डीलर हैं।")
               : t("Our own brand. Sold from our shop at Siyaganj, Indore.", "हमारा अपना ब्रांड। हमारी सियागंज, इंदौर की दुकान से।")}
           </p>
         }

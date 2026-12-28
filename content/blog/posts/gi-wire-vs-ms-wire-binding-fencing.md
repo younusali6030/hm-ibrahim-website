@@ -63,7 +63,7 @@ MS will rust. For outdoor fencing in Indore, use GI wire or coated wire for long
 Binding for RCC uses annealed binding wire (e.g. 16–18 SWG), not general GI wire. For other tying, choose gauge as per load.
 
 **Do you have Tata Wiron GI wire?**  
-Yes. We stock Tata Wiron GI wire, including a 10 kg bundle of 4.0 mm farming wire. Ask for the size you need.
+Yes. We are an [authorised Tata Wiron dealer](/brands/tata) and stock its GI wire, including a 10 kg bundle of 4.0 mm farming wire. Ask for the size you need.
 
 ## Request a Quote in Indore / Siyaganj
 

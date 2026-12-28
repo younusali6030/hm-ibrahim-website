@@ -62,7 +62,7 @@ Manufacturer intent was added without moving ownership of the head terms:
 | chain link fencing manufacturer Indore | `/indore/chain-link-fencing-jaali` | Title and H1 carry manufacturer and jali |
 | wire mesh manufacturer Indore | `/indore/wire-mesh` | Claim limited to wire mesh; other mesh is stocked |
 | barbed wire / chain link specifications, India-wide supply | `/products/barbed-wire`, `/products/chain-link-fencing` | Titles say gauge, coils, mesh, wire, height |
-| Tata Wiron dealer Indore | `/brands/tata` | Title says stockist (owner's wording, 28 Dec 2026) |
+| Tata Wiron dealer Indore | `/brands/tata` | Title says authorised dealer (owner, Phase 3A brief, Dec 2026). Indore, product and guide pages link here with that wording; none of them puts Tata in its title |
 
 See `visibility-audit-2026-10.md`.
 

@@ -22,7 +22,7 @@ image3Alt: "Galvanised barbed wire coils stacked in rows"
 3. **Barb pattern.** Barbs come as 2-point or 4-point. The pattern and the spacing change how much wire goes into a metre.
 4. **Coil size.** Coils come in 5, 10, 20 and 25 kg packs, depending on type and stock. Packing and availability vary.
 5. **Galvanising.** The wire is galvanised iron. The coating protects against rust, so it matters most on farms and open boundaries.
-6. **Brand.** CM and Border are our own brands, and we also stock Tata Wiron barbed wire. The rate depends on which one you choose.
+6. **Brand.** CM and Border are our own brands, and we are an authorised [Tata Wiron dealer](/brands/tata). The rate depends on which one you choose.
 7. **Quantity and delivery.** A few coils for a farm and a truckload for a project are priced differently. Delivery is confirmed with each quotation.
 
 ## Why weight alone does not settle it
@@ -57,7 +57,7 @@ If you are fencing a farm, the [farm fencing plan](/blog/farm-fencing-madhya-pra
 ## FAQs
 
 **Do you manufacture barbed wire?**  
-Yes. We manufacture barbed wire in Indore, and CM and Border are our own brands. We also stock Tata Wiron barbed wire. Orders accepted across India.
+Yes. We manufacture barbed wire in Indore, and CM and Border are our own brands. We are also an authorised Tata Wiron dealer. Orders accepted across India.
 
 **How many metres is a 25 kg coil of barbed wire?**  
 About 180 to 230 m for 12 x 14 gauge double strand with a barb every 75 mm (3 inches), and up to about 280 m with a barb every 150 mm. Thinner wire runs longer.

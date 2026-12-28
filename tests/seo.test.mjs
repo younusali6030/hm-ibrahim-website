@@ -157,10 +157,40 @@ test("category headings differ from the Indore pages on the same goods, in both 
   for (const [slug, h] of Object.entries({ ...categoryHeadings, ...productHeadings })) assert.match(h.hi, /[\u0900-\u097F]/, slug);
 });
 
-test("Tata Wiron is stocked and supplied: no page claims an authorised, official or exclusive dealership", () => {
+// Owner, Phase 3A brief (Dec 2026): the shop IS an authorised Tata Wiron dealer. Nothing wider was confirmed: no exclusivity,
+// territory, award or certificate, no other brand, and Tata steel stays "on request".
+const siteFiles = () => {
   const files = ["content", "app", "components", "lib"].flatMap((d) => fs.readdirSync(path.join(root, d), { recursive: true }).map((f) => path.join(d, f)));
-  const claim = /authori[sz]ed (?:tata|dealer|partner|line|distributor|stockist)|(?:official|exclusive) (?:tata|dealer|partner|distributor|stockist)|sole distributor|tata wiron dealer|अधिकृत|ऑथराइज़?्ड|आधिकारिक (?:डीलर|विक्रेता|पार्टनर)|टाटा वायरॉन डीलर/i;
-  for (const f of [...files.filter((f) => /\.(ts|tsx|md)$/.test(f)), "public/llms.txt"]) assert.doesNotMatch(read(f), claim, f);
+  return [...files.filter((f) => /\.(ts|tsx|md)$/.test(f)), "public/llms.txt"];
+};
+
+test("the dealership claim is 'authorised Tata Wiron dealer' and nothing wider", () => {
+  const wider = /(?:official|exclusive|sole|only|largest|leading|no\.? ?1) (?:authori[sz]ed )?(?:tata|dealer|distributor|stockist|partner)|sole distributor|authori[sz]ed (?:distributor|stockist|partner|line|reseller|tata (?!wiron))|एकमात्र|आधिकारिक (?:डीलर|विक्रेता|पार्टनर)|ऑथराइज़?्ड/i;
+  for (const f of siteFiles()) {
+    const text = read(f);
+    assert.doesNotMatch(text, wider, f);
+    // Every "authorised ... dealer" and every अधिकृत stands beside Tata Wiron, never another maker's name.
+    for (const m of text.matchAll(/authori[sz]ed[^.\n]{0,40}dealer|अधिकृत/gi)) {
+      assert.match(text.slice(Math.max(0, m.index - 160), m.index + 160), /Tata Wiron|टाटा वायरॉन/, `${f}: ${m[0]}`);
+    }
+  }
+});
+
+test("the authorised dealer wording is on the pages that sell Tata Wiron, in both languages", () => {
+  const has = (f, en, hi = en) => { assert.match(read(f), en, f); assert.match(read(f), hi, f); };
+  has("app/[lang]/brands/[slug]/page.tsx", /Authorised Tata Wiron Dealer in Indore/, /अधिकृत टाटा वायरॉन डीलर/);
+  has("app/[lang]/brands/page.tsx", /authorised Tata Wiron dealer/, /टाटा वायरॉन के अधिकृत डीलर/);
+  has("components/home/HomeHero.tsx", /authorised dealer/, /अधिकृत डीलर/);
+  for (const f of ["content/productSeoContent.ts", "content/productCopy.ts", "content/productAnswers.ts", "content/site.ts", "public/llms.txt"]) assert.match(read(f), /authorised Tata Wiron dealer/i, f);
+  for (const f of ["content/hi/productSeo.ts", "content/hi/productCopy.ts", "content/hi/indore.ts", "content/hi/site.ts"]) assert.match(read(f), /टाटा वायरॉन के अधिकृत डीलर/, f);
+  // The dealer page, not an Indore page, owns "Tata Wiron dealer Indore".
+  for (const p of Object.values(indorePages)) assert.doesNotMatch(p.title, /tata/i, p.slug);
+});
+
+test("nothing says the shop makes GI wire or Tata Wiron", () => {
+  const made = /\b(?:we|shop) (?:also )?(?:manufactures?|makes?)[^.\n]{0,40}(?:GI wire(?!mesh)|Tata Wiron)|हम[^।\n]{0,30}(?:जीआई तार|टाटा वायरॉन)[^।\n]{0,20}बनाते/i;
+  for (const f of siteFiles()) assert.doesNotMatch(read(f), made, f);
+  assert.match(read("public/llms.txt"), /GI wire, [^\n]*stocked and supplied, not made by the shop/);
 });
 
 test("the Hindi TMT page answers the words people search with, once or twice each, and claims no rate for today", () => {

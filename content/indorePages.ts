@@ -107,7 +107,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     h1: "Chain Link Fencing and Jali Manufacturer in Indore",
     topic: "chain link fencing (jali)",
     intro:
-      "Chain link jali (jaali), also called taar fencing, is what most compound walls, school grounds and factory boundaries in Indore are fenced with. We manufacture chain link fencing and sell it in rolls from our shop in Siyaganj, under our own CM and Border brands. Tata Wiron, also in stock, is Tata's product, which we supply.",
+      "Chain link jali (jaali), also called taar fencing, is what most compound walls, school grounds and factory boundaries in Indore are fenced with. We manufacture chain link fencing and sell it in rolls from our shop in Siyaganj, under our own CM and Border brands. We are also an authorised Tata Wiron dealer; that chain link is made by Tata.",
     intro2:
       "Choose the mesh opening, the wire thickness and the height of the roll. Smaller mesh and thicker wire cost more and last longer. PVC-coated roll lasts longer where it stays wet. Send us the perimeter and the height and we will work out the number of rolls.",
     specs: [
@@ -123,7 +123,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       {
         question: "Do you manufacture chain link fencing in Indore?",
         answer:
-          "Yes. We manufacture chain link fencing and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron chain link, which we also stock, is made by Tata and supplied by us.",
+          "Yes. We manufacture chain link fencing and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron chain link is made by Tata; we supply it as an authorised dealer.",
       },
       {
         question: "Is taar fencing the same as chain link?",
@@ -172,7 +172,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       {
         question: "Do you manufacture barbed wire in Indore?",
         answer:
-          "Yes. We manufacture barbed wire and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron barbed wire, which we also stock, is made by Tata and supplied by us.",
+          "Yes. We manufacture barbed wire and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron barbed wire is made by Tata; we supply it as an authorised dealer.",
       },
       {
         question: "What does 12 x 14 mean on barbed wire?",
@@ -244,7 +244,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     h1: "GI Wire in Indore",
     topic: "GI wire",
     intro:
-      "GI wire is zinc-coated steel wire. It is used for tying, fencing, hanging and general work outdoors, where plain wire would rust. We stock it in coils at our shop in Siyaganj, Indore, including Tata Wiron.",
+      "GI wire is zinc-coated steel wire. It is used for tying, fencing, hanging and general work outdoors, where plain wire would rust. We stock it in coils at our shop in Siyaganj, Indore, and are an authorised Tata Wiron dealer.",
     intro2:
       "For tying rebar on site the usual wire is black annealed binding wire, called kala taar at the counter, in 16 to 18 SWG. Tell us the job and we will give you the right gauge. A bigger gauge number means thinner wire.",
     specs: [

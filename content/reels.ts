@@ -269,7 +269,7 @@ export const reels: Reel[] = [
       note: "Tata Wiron, straight from the shelf.",
       title: "Tata Wiron wire, straight from the shelf",
       seoTitle: "Tata Wiron GI Wire at Our Shop: Video",
-      summary: "Tata Wiron GI wire stocked at HM Ibrahim & Co, Siyaganj, Indore.",
+      summary: "Tata Wiron GI wire at HM Ibrahim & Co, authorised Tata Wiron dealer, Siyaganj, Indore.",
     },
     hi: {
       short: "टाटा तार, पक्का रेट",

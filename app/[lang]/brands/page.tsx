@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
     lang,
     title: "CM, Border & Tata Wiron Brands in Indore",
     description:
-      "CM and Border are our own barbed wire and chain link brands. We also stock Tata Wiron and wire and mesh from other makers at our Siyaganj shop, Indore.",
+      "CM and Border are our own barbed wire and chain link brands. We are also an authorised Tata Wiron dealer at Siyaganj, Indore, and stock other makers' wire and mesh.",
     path: "brands",
     image: {
       url: "/brands/page-cm-header.jpg",
@@ -78,7 +78,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
     <>
       <PageHero
         title={<T en="Wire & fencing brands in Indore" hi="इंदौर में तार और जाली के ब्रांड" />}
-        lede={t("CM and Border are our own barbed wire and chain link fencing brands. Alongside them we stock Tata Wiron and wire and mesh from other makers.", "सीएम और बॉर्डर हमारे अपने कांटेदार तार और चेन लिंक फेंसिंग ब्रांड हैं। इनके साथ हम टाटा वायरॉन और दूसरे निर्माताओं के तार व जाली भी रखते हैं।")}
+        lede={t("CM and Border are our own barbed wire and chain link fencing brands. We are also an authorised Tata Wiron dealer, and stock wire and mesh from other makers.", "सीएम और बॉर्डर हमारे अपने कांटेदार तार और चेन लिंक फेंसिंग ब्रांड हैं। हम टाटा वायरॉन के अधिकृत डीलर भी हैं, और दूसरे निर्माताओं के तार व जाली भी रखते हैं।")}
       >
         <Link href={quoteLink({ category: "fencing-material" })} className="btn btn-main">
           <T en="Check price and availability" hi="रेट और स्टॉक पूछें" />
@@ -97,7 +97,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
           <div className="hm-head">
             <h2 id="compare-heading">{t("Chain link, three names", "चेन लिंक, तीन नाम")}</h2>
             <p>
-              {t("CM and Border are listed to the same mesh and wire range. What changes is the name on the wrapper and the story behind it. Tata Wiron is made by Tata, and we stock it.", "सीएम और बॉर्डर एक ही जाली और तार की रेंज में हैं। फ़र्क रैपर पर लगे नाम और उसके पीछे की कहानी का है। टाटा वायरॉन टाटा का बनाया है, और हम उसे रखते हैं।")}
+              {t("CM and Border are listed to the same mesh and wire range. What changes is the name on the wrapper and the story behind it. Tata Wiron is made by Tata, and we are an authorised dealer for it.", "सीएम और बॉर्डर एक ही जाली और तार की रेंज में हैं। फ़र्क रैपर पर लगे नाम और उसके पीछे की कहानी का है। टाटा वायरॉन टाटा का बनाया है, और हम उसके अधिकृत डीलर हैं।")}
             </p>
           </div>
           <div

@@ -10,7 +10,7 @@ export const site = {
   description:
     "Iron and hardware traders in Siyaganj, Indore, since 1939. Retail and wholesale supply of MS angles, TMT bars, pipes, wire, mesh and construction hardware.",
   /** Manufacturer tagline for About and the catalogue. Owner-confirmed 12 Oct 2026: only these three products are made by the shop. */
-  manufacturerTagline: "We manufacture barbed wire, chain link fencing and wire mesh. The rest of our range is stocked and supplied.",
+  manufacturerTagline: "We manufacture barbed wire, chain link fencing and wire mesh. We are an authorised Tata Wiron dealer. The rest of our range is stocked and supplied.",
 
   address: {
     line1: "60, Siyaganj Main Road",

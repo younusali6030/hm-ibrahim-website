@@ -99,15 +99,15 @@ export const productAnswers: Record<string, ProductAnswer> = {
   // Fencing
   "chain-link-fencing": a(
     b(
-      "makes chain link fencing under its CM and Border names and stocks Tata Wiron, in 1 to 4 inch mesh, 1.5 to 4 mm wire and 3 to 10 ft height",
-      "सीएम और बॉर्डर नाम से खुद बनाई हुई और टाटा वायरॉन की चेन लिंक जाली 1 से 4 इंच के खाने, 1.5 से 4 mm तार और 3 से 10 फीट ऊँचाई में मिलती है",
+      "makes chain link fencing under its CM and Border names and is an authorised Tata Wiron dealer, with rolls in 1 to 4 inch mesh, 1.5 to 4 mm wire and 3 to 10 ft height",
+      "सीएम और बॉर्डर नाम से खुद बनाई हुई और अधिकृत डीलर के तौर पर टाटा वायरॉन की चेन लिंक जाली 1 से 4 इंच के खाने, 1.5 से 4 mm तार और 3 से 10 फीट ऊँचाई में मिलती है",
     ),
     b("What is the rate of chain link fencing per kg?", "चेन लिंक जाली का रेट प्रति किलो क्या है?"),
   ),
   "barbed-wire": a(
     b(
-      "makes barbed wire under its CM and Border names and stocks Tata Wiron, in 12 x 14 and 14 x 14 gauge and in coils of 5, 10, 20 and 25 kg",
-      "सीएम और बॉर्डर नाम से खुद बनाया हुआ और टाटा वायरॉन का कांटेदार तार 12 x 14 और 14 x 14 गेज में, 5, 10, 20 और 25 किलो की कॉइल में मिलता है",
+      "makes barbed wire under its CM and Border names and is an authorised Tata Wiron dealer, with wire in 12 x 14 and 14 x 14 gauge and in coils of 5, 10, 20 and 25 kg",
+      "सीएम और बॉर्डर नाम से खुद बनाया हुआ और अधिकृत डीलर के तौर पर टाटा वायरॉन का कांटेदार तार 12 x 14 और 14 x 14 गेज में, 5, 10, 20 और 25 किलो की कॉइल में मिलता है",
     ),
     b("What is the rate of barbed wire?", "कांटेदार तार का रेट क्या है?"),
   ),

@@ -69,7 +69,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
               </li>
               <li>
                 <b>{t("Tata Wiron", "टाटा वायरॉन")}</b>
-                <span>{t("in stock", "स्टॉक में")}</span>
+                <span>{t("authorised dealer", "अधिकृत डीलर")}</span>
               </li>
             </ul>
           </div>

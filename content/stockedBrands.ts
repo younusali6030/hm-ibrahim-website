@@ -1,5 +1,6 @@
 /**
- * Brands the shop stocks. Tata Wiron is worded as stocked, available or stockist (owner, 28 Dec 2026).
+ * Brands the shop stocks. The shop is an authorised Tata Wiron dealer (owner, Phase 3A brief, Dec 2026).
+ * That covers Tata Wiron only: no exclusivity, territory or award is claimed, and Tata steel stays "on request".
  * Guarded by tests/seo.test.mjs.
  */
 
@@ -15,7 +16,7 @@ export const stockedBrands: StockedBrand[] = [
   {
     name: "Tata",
     specialty: "Steel products, TMT bars",
-    note: "Tata steel products available on request. Tata Wiron wire and fencing kept in stock.",
+    note: "Authorised Tata Wiron dealer: wire and fencing kept in stock. Tata steel products available on request.",
     categoryTags: ["structural-items", "tmt-bars"],
   },
   {

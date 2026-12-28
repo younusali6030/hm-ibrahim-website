@@ -331,7 +331,7 @@ export const productCopy: Record<string, ProductCopy> = {
     "The rate depends on the gauge, the zinc coat, the coil weight and the market. It is sold by weight. Ask us with the gauge and the kg.",
     [
       ["What is the difference between GI wire and binding wire?", "GI wire is galvanised and hard for outdoor use. Binding wire is black annealed wire, soft and easy to twist, for tying rebar."],
-      ["Do you stock Tata Wiron GI wire?", "Yes, we stock Tata Wiron GI wire. Ask for the size you need."],
+      ["Do you stock Tata Wiron GI wire?", "Yes. We are an authorised Tata Wiron dealer in Indore and keep its GI wire. Ask for the size you need."],
       ["How many metres are in a kg of GI wire?", "It depends on the gauge. A 12 SWG wire is about 23 m per kg."],
     ],
     ["wire-gauge-chart-swg-bwg-mm-guide", "gi-wire-vs-ms-wire-binding-fencing", "best-practices-storing-steel-wire-warehouse"],
