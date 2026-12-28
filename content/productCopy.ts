@@ -331,7 +331,7 @@ export const productCopy: Record<string, ProductCopy> = {
     "The rate depends on the gauge, the zinc coat, the coil weight and the market. It is sold by weight. Ask us with the gauge and the kg.",
     [
       ["What is the difference between GI wire and binding wire?", "GI wire is galvanised and hard for outdoor use. Binding wire is black annealed wire, soft and easy to twist, for tying rebar."],
-      ["Do you stock Tata Wiron GI wire?", "Yes, as an authorised Tata Wiron dealer. Ask for the size you need."],
+      ["Do you stock Tata Wiron GI wire?", "Yes, we stock Tata Wiron GI wire. Ask for the size you need."],
       ["How many metres are in a kg of GI wire?", "It depends on the gauge. A 12 SWG wire is about 23 m per kg."],
     ],
     ["wire-gauge-chart-swg-bwg-mm-guide", "gi-wire-vs-ms-wire-binding-fencing", "best-practices-storing-steel-wire-warehouse"],
@@ -582,6 +582,7 @@ export const productCopy: Record<string, ProductCopy> = {
     [
       ["What size mesh for pigeons?", "A small mesh that a pigeon cannot push its head through. We will show you the options at the counter."],
       ["How is it fixed?", "On GI wire or rope round the frame, pulled tight, with fixings every 30 cm or so."],
+      ["Is fitting included?", "No. We sell the net cut to your length; we do not fit it. Our guide shows how to fix it yourself or what to tell your fitter."],
     ],
     ["pigeon-net-balcony-indore-mesh-size-fixing-guide", "pigeon-spikes-netting-installation-guide"],
     ["pigeon-spikes", "gi-wire", "gi-wire-rope"]

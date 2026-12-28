@@ -1,8 +1,8 @@
 ---
-title: "TMT Bar Weight Chart: 6–32 mm, 40 ft Bars and Calculator"
-description: "How many kg is a 6 to 32 mm sariya? Chart per metre, 12 m bar, 40 ft bar and tonne, plus a calculator that adds up your whole order. From an Indore shop."
+title: "TMT Bar Weight Chart: 6 to 32 mm, per Metre, 12 m and 40 ft"
+description: "What one sariya weighs in kg: 6 to 32 mm, per metre, for a 12 m bar and for a 40 ft bar, with bars per tonne and a calculator for the whole order."
 date: "2026-10-11"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Structural steel"
 image: "/blog/guide-tmt-ribs.webp"
 imageAlt: "TMT bars with the rib detail visible"
@@ -10,22 +10,34 @@ image2: "/blog/guide-tmt-standing.webp"
 image2Alt: "Rib pattern on TMT bars, side by side"
 image2At: 3
 ---
-**Quick answer:** A TMT bar weighs diameter squared divided by 162, in kg per metre. A 12 mm bar is 0.889 kg per metre, so a 12 m bar is about 10.7 kg. A 32 mm bar is 6.321 kg per metre, about 75.9 kg for 12 m. A 6 mm bar is 0.222 kg per metre, about 2.7 kg for a 40 ft (12.19 m) bar. Use the chart to estimate what a delivery should weigh, then check it against the weighing records.
+**Quick answer:** A 12 mm TMT bar weighs 0.889 kg per metre: 10.67 kg for a 12 m bar and 10.84 kg for a 40 ft bar. A 6 mm bar of 40 ft weighs 2.71 kg. A 32 mm bar weighs 75.85 kg at 12 m and 77.07 kg at 40 ft.
 
 ## TMT bar weight chart
 
-| Size | 1 metre (kg) | 12 m bar (kg) | 40 ft bar (kg) | Bars in 1 tonne | Sut |
+| Size | kg per metre | kg per 12 m bar | kg per 40 ft bar | Bars in 1 tonne | Sut |
 |---|---|---|---|---|---|
-| 6 mm | 0.222 | 2.7 | 2.7 | 375 | 2 |
-| 8 mm | 0.395 | 4.7 | 4.8 | 211 | 2.5 |
-| 10 mm | 0.617 | 7.4 | 7.5 | 135 | 3 |
-| 12 mm | 0.889 | 10.7 | 10.8 | 94 | 4 |
-| 16 mm | 1.580 | 19.0 | 19.3 | 53 | 5 |
-| 20 mm | 2.469 | 29.6 | 30.1 | 34 | 6 |
-| 25 mm | 3.858 | 46.3 | 47.0 | 22 | 8 |
-| 32 mm | 6.321 | 75.9 | 77.1 | 13 | 10 |
+| 6 mm | 0.222 | 2.67 | 2.71 | 375 | 2 |
+| 8 mm | 0.395 | 4.74 | 4.82 | 211 | 2.5 |
+| 10 mm | 0.617 | 7.41 | 7.53 | 135 | 3 |
+| 12 mm | 0.889 | 10.67 | 10.84 | 94 | 4 |
+| 16 mm | 1.580 | 18.96 | 19.27 | 53 | 5 |
+| 20 mm | 2.469 | 29.63 | 30.10 | 34 | 6 |
+| 25 mm | 3.858 | 46.30 | 47.04 | 22 | 8 |
+| 32 mm | 6.321 | 75.85 | 77.07 | 13 | 10 |
 
-40 ft is 12.19 m. Bars per tonne are counted in 12 m bars. The count and the sut size are approximate. IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over these numbers. The next table shows how light a single bar may be.
+**12 m and 40 ft are two different lengths.** 40 ft is 12.19 m, so a 40 ft bar weighs about 1.6% more. Ask which one you are being quoted. Bars in 1 tonne are counted in 12 m bars, and the count and the sut size are approximate.
+
+Know your size? [Ask for the sariya rate by size](/indore/tmt-bars). For a full list of bars, use the [weight calculator](#sariya-weight-calculator) below.
+
+## How much does a 6 mm TMT bar weigh at 40 feet?
+
+A 6 mm TMT bar weighs 0.222 kg per metre. At 40 feet (12.19 m) that is 2.71 kg, and at 12 m it is 2.67 kg. Charts with one decimal print 2.7 kg for both.
+
+## How many kg is a 32 mm TMT bar?
+
+A 32 mm TMT bar weighs 6.321 kg per metre. One 12 m bar is 75.85 kg and one 40 ft bar is 77.07 kg.
+
+These are calculated weights. IS 1786 allows a small tolerance on mass, so a real bar can sit a little under or over them. The next table shows how light a single bar may be.
 
 ## Weight per foot, bars in a quintal and the lightest bar allowed
 
@@ -95,7 +107,7 @@ The grade goes on the structural drawing. Do not swap it at the shop because it 
 
 For a rough RCC house estimate, builders in Indore often work from about 3.5 to 4.5 kg of steel per square foot of built-up area. That is only a starting point for a quote. Your structural engineer's bar bending schedule is the real number.
 
-When you place the order, give us the diameters and the lengths from the schedule. We can then tell you how many bars and what tonnage that is. See [TMT bars](/products/tmt-bars) for what we stock, and the [sariya rate in Indore](/indore/tmt-bars) for what one bar of each size costs this month.
+When you place the order, give us the diameters and the lengths from the schedule. We can then tell you how many bars and what tonnage that is. See [TMT bars](/products/tmt-bars) for what we stock, and the [sariya rate page](/indore/tmt-bars) for what to send when you ask for a rate.
 
 ## Buy binding wire with it
 
@@ -104,19 +116,19 @@ Every tonne of rebar needs wire to tie it. A common site rule is about 8 to 10 k
 ## FAQs
 
 **What is the weight of a 12 mm TMT bar per metre?**  
-About 0.889 kg per metre, or roughly 10.7 kg for a 12 metre bar.
+0.889 kg per metre. A 12 m bar is 10.67 kg and a 40 ft bar is 10.84 kg.
 
 **How many 10 mm bars make one tonne?**  
 About 135 bars of 12 metres each.
 
 **How many kg is a 32 mm TMT bar?**  
-6.321 kg per metre. One 12 m bar is about 75.9 kg, and a 40 ft (12.19 m) bar about 77 kg.
+6.321 kg per metre. One 12 m bar is 75.85 kg, and one 40 ft (12.19 m) bar is 77.07 kg.
 
 **How many bars are in one tonne of sariya?**  
 It depends on the size. Counting 12 m bars: about 211 of 8 mm, 94 of 12 mm, 53 of 16 mm, 34 of 20 mm and 13 of 32 mm.
 
 **What does a 6 mm TMT bar weigh for 40 feet?**  
-0.222 kg per metre, so a 40 ft (12.19 m) bar is about 2.7 kg.
+2.71 kg. The bar weighs 0.222 kg per metre, and 40 ft is 12.19 m.
 
 **What is 4 sut sariya in mm?**  
 One sut is 1/8 inch, so 4 sut is half an inch, sold in the market as 12 mm. In the same way 3 sut is close to 10 mm, 5 sut to 16 mm and 6 sut to 20 mm.
@@ -128,10 +140,10 @@ One sut is 1/8 inch, so 4 sut is half an inch, sold in the market as 12 mm. In t
 Under IS 1786:2008 one bar may be up to 8% light in 6 to 10 mm, 6% in 12 and 16 mm, and 4% in 20 mm and thicker. A 12 m bar of 12 mm should not weigh less than about 10 kg.
 
 **What does one bar of sariya cost?**  
-Its weight times the day's rate per kg. The [TMT bars in Indore](/indore/tmt-bars) page works it out for each size at this month's rate.
+Its weight times the rate per kg in your quotation. A 12 mm bar of 12 m weighs 10.67 kg, so multiply the rate by 10.67. [Ask for the rate by size](/indore/tmt-bars).
 
 **What length and sizes does sariya come in?**  
-Bars usually come 12 m long, about 40 ft. The sizes are 6, 8, 10, 12, 16, 20, 25 and 32 mm.
+Bars usually come 12 m long, which is 39.4 ft. In the market they are often called 40 ft bars, so ask for the exact length. The sizes are 6, 8, 10, 12, 16, 20, 25 and 32 mm.
 
 **What does the D in Fe 500D mean?**  
 The D stands for ductile. These bars stretch more before breaking and have better bending properties, which matters in seismic zones.
@@ -149,4 +161,4 @@ Look for the maker's name, grade and size rolled into the bar, ask for the bundl
 - [Concrete cover blocks](/blog/concrete-cover-blocks-why-cover-matters-slab-beam-column)
 - [Wire gauge chart](/blog/wire-gauge-chart-swg-bwg-mm-guide)
 
-*The tables were recalculated on 24 December 2026, and the limits on light bars were read from Table 2 of IS 1786:2008. This is our own check, not an independent technical review.*
+*The tables were recalculated on 28 December 2026, and the limits on light bars were read from Table 2 of IS 1786:2008. This is our own check, not an independent technical review.*

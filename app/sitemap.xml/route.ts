@@ -31,8 +31,8 @@ const staticPages: { path: string; date: string }[] = [
   { path: "brands/tata", date: CONTENT_DATES.brandPages },
   { path: "catalog", date: CONTENT_DATES.catalog },
   { path: "indore", date: CONTENT_DATES.indore },
-  { path: "privacy", date: CONTENT_DATES.contact },
-  { path: "terms", date: CONTENT_DATES.contact },
+  { path: "privacy", date: CONTENT_DATES.privacy },
+  { path: "terms", date: CONTENT_DATES.terms },
   { path: "videos", date: CONTENT_DATES.videos },
   ...reels.map((r) => ({ path: `videos/${r.id}`, date: CONTENT_DATES.videos })),
 ];

@@ -1,11 +1,11 @@
 /**
  * Product categories and products. Edit this file to update catalog.
  * All images are local files in /public/products/
- * Prices are not here: they come from content/prices.json, which the owner's price sheet fills (docs/price-sheet/README.md).
+ * Prices are not here: lib/prices.ts reads them from content/prices.json, which the owner's price sheet fills
+ * (docs/price-sheet/README.md), and decides at render time whether each one may still be shown.
  */
 
 import type { BrandId } from "@/content/brands";
-import prices from "./prices.json" with { type: "json" };
 
 export type ProductSpec = { label: string; value: string };
 
@@ -41,16 +41,14 @@ export type Product = {
   sizes?: string[];
   materials?: string[];
   notes?: string;
-  /** Whether Tata products are available for this item (authorised dealer) */
+  /** Whether Tata products are available for this item */
   tataAvailable?: boolean;
-  /** Official Tata distributor/retailer for this product (steel only; show badge + logo) */
+  /** Steel items a customer can ask for in Tata make. Says nothing about a dealership. */
   tataOfficial?: boolean;
   /** Brand-specific variants (CM, Border) with images and range */
   brandVariants?: BrandVariant[];
   /** Short size / range line for cards and ledger rows. Overrides the tag derived from the first spec. */
   cardTag?: string;
-  /** Optional indicative rate range for catalog email (e.g. "Approx. ₹55–65 per kg") when API rates not used */
-  indicativeRate?: string;
 };
 
 export type Category = {
@@ -79,17 +77,6 @@ export function getCategoryThumbnails(
     }
   }
   return out;
-}
-
-type PriceRow = { low: number | null; high: number | null; unit: string; note?: string };
-
-/** "Approx. ₹52–62 per kg (varies by size). Confirm for current price.", from content/prices.json. */
-function rateLine(slug: string): string {
-  const rows = ((prices.products as Record<string, PriceRow[]>)[slug] ?? []).filter((r) => r.low !== null && r.high !== null);
-  if (!rows.length) return "Contact us for the price.";
-  const n = (x: number | null) => (x ?? 0).toLocaleString("en-IN");
-  const parts = rows.map((r) => `₹${n(r.low)}${r.low === r.high ? "" : `–${n(r.high)}`} per ${r.unit}${r.note ? ` (${r.note})` : ""}`);
-  return `Approx. ${parts.join(" / ")}. Confirm for current price.`;
 }
 
 const ownCategories: Category[] = [
@@ -124,7 +111,6 @@ const ownCategories: Category[] = [
         notes: "Available in different sizes and thicknesses; availability depends on stock. Commonly requested sizes include 25 x 25 mm, 40 x 40 mm, 50 x 50 mm, and 75 x 75 mm.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-angles"),
       },
       {
         slug: "ms-flats",
@@ -146,7 +132,6 @@ const ownCategories: Category[] = [
         notes: "Available in multiple sizes and weights; availability depends on stock. Commonly used for fabrication, grills, and structural supports.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-flats"),
       },
       {
         slug: "bright-bars",
@@ -168,7 +153,6 @@ const ownCategories: Category[] = [
         notes: "Cold-drawn mild steel bars with a smooth surface and a tight size tolerance, for shafts and machined parts.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("bright-bars"),
       },
       {
         slug: "tmt-bars",
@@ -191,7 +175,6 @@ const ownCategories: Category[] = [
         notes: "Available in different sizes and grades; availability depends on stock. Commonly requested sizes include 8 mm, 10 mm, 12 mm, 16 mm, and 20 mm for RCC work.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("tmt-bars"),
       },
       {
         slug: "ms-round-bars",
@@ -213,7 +196,6 @@ const ownCategories: Category[] = [
         notes: "Available in different sizes and lengths; availability depends on stock. Commonly used for fabrication, anchors, and general construction purposes.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-round-bars"),
       },
       {
         slug: "ms-channels",
@@ -235,7 +217,6 @@ const ownCategories: Category[] = [
         notes: "Available in standard channel sizes; availability depends on stock. Used for structural support, purlins, and fabrication.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-channels"),
       },
       {
         slug: "ms-i-beams-joists",
@@ -257,7 +238,6 @@ const ownCategories: Category[] = [
         notes: "Available in standard I-section sizes; availability depends on stock. Contact us for specific sizes and load requirements.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-i-beams-joists"),
       },
       {
         slug: "gi-pipes",
@@ -278,7 +258,6 @@ const ownCategories: Category[] = [
         sizes: ["15 mm (1/2\")", "20 mm (3/4\")", "25 mm (1\")", "32 mm (1.25\")", "40 mm (1.5\")", "50 mm (2\")", "65 mm (2.5\")", "80 mm (3\")", "100 mm (4\")", "125 mm (5\")", "150 mm (6\")"],
         materials: ["Galvanised iron (GI)"],
         notes: "Available in different sizes and classes; availability depends on stock. Commonly used for water supply, fencing, and structural applications.",
-        indicativeRate: rateLine("gi-pipes"),
       },
       {
         slug: "ms-pipes",
@@ -300,7 +279,6 @@ const ownCategories: Category[] = [
         notes: "Black and galvanised mild steel pipes in 6 m lengths, cut to length at the counter.",
         tataAvailable: true,
         tataOfficial: true,
-        indicativeRate: rateLine("ms-pipes"),
       },
       {
         slug: "ms-holepass",
@@ -340,7 +318,6 @@ const ownCategories: Category[] = [
         sizes: ["4 ft", "5 ft", "6 ft", "6 mm", "8 mm", "10 mm", "12 mm", "16 mm", "20 mm diameter"],
         materials: ["Glass fibre reinforced polymer (GFRP)"],
         notes: "Corrosion-resistant alternative to steel TMT, for designs that specify it. Available in 4 ft / 5 ft / 6 ft lengths and diameters 6 mm–20 mm; weight depends on the diameter and model.",
-        indicativeRate: rateLine("frp-bars"),
       },
       {
         slug: "fiber-mesh",
@@ -358,7 +335,6 @@ const ownCategories: Category[] = [
         sizes: ["4\"", "6\"", "8\"", "1 m"],
         materials: ["Fiberglass"],
         notes: "Fibre mesh for embedding in plaster or render. Available in widths of 4\", 6\", 8\" and 1 m.",
-        indicativeRate: rateLine("fiber-mesh"),
       },
     ],
   },
@@ -462,7 +438,6 @@ const ownCategories: Category[] = [
             notes: "Tata Wiron D-Fence chain link, made by Tata in 15 m and 30 m compacted bundles.",
           },
         ],
-        indicativeRate: rateLine("chain-link-fencing"),
       },
       {
         slug: "barbed-wire",
@@ -538,7 +513,6 @@ const ownCategories: Category[] = [
             notes: "Tata Wiron barbed wire for long life and corrosion resistance. Availability as per Tata stock.",
           },
         ],
-        indicativeRate: rateLine("barbed-wire"),
       },
     ],
   },
@@ -569,7 +543,6 @@ const ownCategories: Category[] = [
         sizes: ["15 mm x 15 mm", "25 x 25 mm", "50 x 50 mm", "75 x 75 mm", "100 x 100 mm", "150 x 150 mm"],
         materials: ["Mild steel"],
         notes: "Square-grid mild steel mesh for indoor or painted use.",
-        indicativeRate: rateLine("ms-wiremesh"),
       },
       {
         slug: "gi-wiremesh",
@@ -589,7 +562,6 @@ const ownCategories: Category[] = [
         sizes: ["15 mm x 15 mm", "25 x 25 mm", "50 x 50 mm", "75 x 75 mm", "100 x 100 mm"],
         materials: ["Galvanised iron"],
         notes: "Zinc-coated wire mesh for outdoor and damp places.",
-        indicativeRate: rateLine("gi-wiremesh"),
       },
       {
         slug: "aluminium-wiremesh",
@@ -607,7 +579,6 @@ const ownCategories: Category[] = [
         ],
         materials: ["Aluminium"],
         notes: "Light aluminium mesh that does not rust. Mesh count is wires per inch, not an opening size; wire diameter is confirmed with the rate.",
-        indicativeRate: rateLine("aluminium-wiremesh"),
       },
       {
         slug: "crimp-wiremesh",
@@ -629,7 +600,6 @@ const ownCategories: Category[] = [
         materials: ["Mild steel", "Galvanised iron"],
         useCases: ["Screening", "Sifting", "Reinforcement", "Partitioning", "Security"],
         notes: "Crimped wire mesh holds its wires firmly at every crossing, so the openings stay square under load.",
-        indicativeRate: rateLine("crimp-wiremesh"),
       },
       {
         slug: "expanded-metal-mesh",
@@ -672,7 +642,6 @@ const ownCategories: Category[] = [
         useCases: ["Mosquito screening", "Insect barriers", "Ventilation", "Doors and windows"],
         materials: ["Fibreglass", "Aluminium", "Galvanised iron", "Stainless steel"],
         notes: "Mosquito mesh in fibreglass, aluminium, GI and stainless steel, cut from the roll at the counter and sold by the square foot. Mesh count is wires per inch, not an opening size; wire or thread diameter depends on the material and is confirmed with the rate.",
-        indicativeRate: rateLine("mosquito-net"),
       },
       {
         slug: "ss-fine-mesh",
@@ -692,7 +661,6 @@ const ownCategories: Category[] = [
         useCases: ["Screening", "Filtration", "Mosquito net", "Insect barriers", "Ventilation"],
         materials: ["Stainless steel, SS 304"],
         notes: "Woven SS 304 stainless steel mesh in rolls, cut to size at the counter and sold by the square foot. Mesh count is wires per inch; wire diameter and aperture are confirmed with the rate, since the count alone does not fix them.",
-        indicativeRate: rateLine("ss-fine-mesh"),
       },
       {
         slug: "chicken-net",
@@ -713,7 +681,6 @@ const ownCategories: Category[] = [
         useCases: ["Poultry enclosures", "Bird cages", "Light fencing"],
         materials: ["Galvanised iron"],
         notes: "Hexagonal galvanised wire net, sold off the roll and cut by the metre.",
-        indicativeRate: rateLine("chicken-net"),
       },
       {
         slug: "plastic-hexagonal-poultry-mesh",
@@ -735,7 +702,6 @@ const ownCategories: Category[] = [
         useCases: ["Poultry", "Garden fencing", "Pet enclosures"],
         materials: ["Plastic"],
         notes: "Light plastic hexagonal mesh in blue, white, green, black and orange rolls.",
-        indicativeRate: rateLine("plastic-hexagonal-poultry-mesh"),
       },
       {
         slug: "square-mesh",
@@ -756,7 +722,6 @@ const ownCategories: Category[] = [
         materials: ["Plastic"],
         useCases: ["Poultry", "Garden fencing", "Screening", "Light barriers"],
         notes: "Light, rust-free plastic net with square holes, in blue, white, green, black and orange rolls.",
-        indicativeRate: rateLine("square-mesh"),
       },
     ],
   },
@@ -789,7 +754,6 @@ const ownCategories: Category[] = [
         sizes: ["15 mm x 15 mm", "25 x 25 mm", "50 x 50 mm", "75 x 75 mm", "100 x 100 mm", "150 x 150 mm"],
         materials: ["Galvanised iron wire"],
         notes: "Galvanised welded mesh in rolls and panels, cut to size. Used for partitions, cages, fencing and RCC slab reinforcement.",
-        indicativeRate: rateLine("gi-weldmesh"),
       },
       {
         slug: "ms-weldmesh",
@@ -813,7 +777,6 @@ const ownCategories: Category[] = [
         sizes: ["15 mm x 15 mm", "25 x 25 mm", "50 x 50 mm", "75 x 75 mm", "100 x 100 mm", "150 x 150 mm"],
         materials: ["Mild steel wire"],
         notes: "Uncoated mild steel welded mesh in rolls and panels, cut to size. Used for partitions, cages and RCC slab reinforcement.",
-        indicativeRate: rateLine("ms-weldmesh"),
       },
       {
         slug: "pvc-coated-weldmesh",
@@ -837,7 +800,6 @@ const ownCategories: Category[] = [
         useCases: ["Fencing", "Partitions", "Cages", "Boundary", "Corrosion-resistant screening"],
         materials: ["Steel wire", "PVC coating"],
         notes: "Welded steel wire mesh with a green PVC coat over the wire, in rolls.",
-        indicativeRate: rateLine("pvc-coated-weldmesh"),
       },
     ],
   },
@@ -869,7 +831,6 @@ const ownCategories: Category[] = [
         variants: ["Round holes", "Square holes", "Slot holes", "Hexagonal"],
         materials: ["Galvanised iron"],
         notes: "Galvanised perforated sheet in round, square, slot and hexagonal patterns, cut to your size.",
-        indicativeRate: rateLine("gi-perforated-sheet"),
       },
       {
         slug: "ms-perforated-sheet",
@@ -893,7 +854,6 @@ const ownCategories: Category[] = [
         variants: ["Round holes", "Square holes", "Slot holes"],
         materials: ["Mild steel"],
         notes: "Mild steel perforated sheet in round, square and slot patterns, cut to your size. For indoor use or for painting.",
-        indicativeRate: rateLine("ms-perforated-sheet"),
       },
     ],
   },
@@ -947,7 +907,6 @@ const ownCategories: Category[] = [
             notes: "Tata Wiron GI farming wire. The 4.0 mm 10 kg bundle is the pack on the shelf; the other diameters are Tata's catalogue range.",
           },
         ],
-        indicativeRate: rateLine("gi-wire"),
       },
       {
         slug: "binding-wire",
@@ -970,7 +929,6 @@ const ownCategories: Category[] = [
         materials: ["Annealed mild steel"],
         notes: "Available in different pack sizes; availability depends on stock. Specifically designed for RCC reinforcement tying work. Packing: coils up to 50 kg (varies by gauge and stock).",
         tataAvailable: true,
-        indicativeRate: rateLine("binding-wire"),
       },
       {
         slug: "jhatka-machine-fencing-wire",
@@ -992,7 +950,6 @@ const ownCategories: Category[] = [
         variants: ["Jhatka wire", "Fencing wire coils"],
         materials: ["Galvanised steel", "GI wire"],
         notes: "GI steel fencing wire, 1.5 mm, in 100 m cut-length coils, for jhatka machine lines and farm boundaries.",
-        indicativeRate: rateLine("jhatka-machine-fencing-wire"),
       },
       {
         slug: "clutch-wire",
@@ -1012,7 +969,6 @@ const ownCategories: Category[] = [
         sizes: ["Spool sizes and lengths as per stock"],
         materials: ["Steel", "Galvanised"],
         notes: "Available in spools; used for clutch cables and similar applications. Contact us for gauge, length, and quantity.",
-        indicativeRate: rateLine("clutch-wire"),
       },
       {
         slug: "ms-wire-rope",
@@ -1026,7 +982,6 @@ const ownCategories: Category[] = [
         useCases: ["Hoisting", "Rigging", "Pulling", "Lifting", "Tying"],
         materials: ["Mild steel (MS)"],
         notes: "Plain steel wire rope for dry or protected use.",
-        indicativeRate: rateLine("ms-wire-rope"),
       },
       {
         slug: "ss-wire-rope",
@@ -1040,7 +995,6 @@ const ownCategories: Category[] = [
         useCases: ["Hoisting", "Rigging", "Pulling", "Lifting", "Tying", "Marine and corrosive environments"],
         materials: ["Stainless steel (SS)"],
         notes: "Stainless steel wire rope for damp, marine and corrosive places.",
-        indicativeRate: rateLine("ss-wire-rope"),
       },
       {
         slug: "gi-wire-rope",
@@ -1054,7 +1008,6 @@ const ownCategories: Category[] = [
         useCases: ["Hoisting", "Rigging", "Pulling", "Lifting", "Tying", "Outdoor applications"],
         materials: ["Galvanised iron (GI)"],
         notes: "Zinc-coated steel wire rope for outdoor work.",
-        indicativeRate: rateLine("gi-wire-rope"),
       },
       {
         slug: "wire-rope-clamp",
@@ -1071,7 +1024,6 @@ const ownCategories: Category[] = [
         useCases: ["Rigging", "Eye splicing", "Wire rope connections", "Securing loops"],
         materials: ["Galvanised steel"],
         notes: "Wire rope clamps for forming eyes and securing wire rope connections. Each size fits a rope-diameter range given by the maker; we confirm the range for the size you ask for. No lifting rating is stated here. Contact us for size and quantity.",
-        indicativeRate: rateLine("wire-rope-clamp"),
       },
       {
         slug: "concertina-wire",
@@ -1091,7 +1043,6 @@ const ownCategories: Category[] = [
         useCases: ["Security fencing", "Perimeter", "Industrial boundaries"],
         materials: ["Galvanised steel"],
         notes: "Galvanised concertina wire in single and double coil, for walls, posts and the top of chain link fencing.",
-        indicativeRate: rateLine("concertina-wire"),
       },
     ],
   },
@@ -1111,7 +1062,6 @@ const ownCategories: Category[] = [
         image: "/products/front/sr-crowbar.webp",
         imageAlt: "Crowbars (sabbal) in bundles, black with orange tips",
         useCases: ["Demolition", "Digging", "Prying"],
-        indicativeRate: rateLine("sr-crowbar"),
       },
       {
         slug: "sr-sledge-hammer",
@@ -1130,7 +1080,6 @@ const ownCategories: Category[] = [
         sizes: ["5M", "10M", "15M"],
         materials: ["Steel"],
         notes: "SR brand sledgehammer heads in multiple sizes. Contact us for availability and handle options.",
-        indicativeRate: rateLine("sr-sledge-hammer"),
       },
       {
         slug: "sr-hoe-faurdha",
@@ -1150,10 +1099,9 @@ const ownCategories: Category[] = [
         image: "/products/front/sr-hoe-faurdha-range.webp",
         imageAlt: "Shovel (faurdha) blades in several colours, with separate handles",
         useCases: ["Agriculture", "Gardening", "Digging"],
-        indicativeRate: rateLine("sr-hoe-faurdha"),
       },
       {
-        // No indicativeRate and no sizes yet: the owner has not given them, so the page says "Ask for the rate".
+        // No price in content/prices.json and no sizes yet: the owner has not given them, so the page says "Ask for the rate".
         slug: "shovel-d-handle",
         name: "Shovel with D Handle",
         shortDesc: "Square-mouth shovel with a D handle, for lifting and moving sand, gravel, soil and concrete mix. Tata and SR.",
@@ -1187,7 +1135,6 @@ const ownCategories: Category[] = [
         image: "/products/front/sr-pickaxe-geti.webp",
         imageAlt: "Pickaxe (geti) heads in four colours, with separate handles",
         useCases: ["Breaking ground", "Rock and soil", "Construction"],
-        indicativeRate: rateLine("sr-pickaxe-geti"),
       },
       {
         slug: "santing-shikanja",
@@ -1204,7 +1151,6 @@ const ownCategories: Category[] = [
         ],
         materials: ["Steel flat bar"],
         useCases: ["RCC slab casting", "Beam formwork", "Shuttering"],
-        indicativeRate: rateLine("santing-shikanja"),
       },
       {
         slug: "concrete-cover-block",
@@ -1217,7 +1163,6 @@ const ownCategories: Category[] = [
         imageAlt: "Concrete cover blocks, stacked, with three in front",
         useCases: ["RCC slabs", "Beams", "Columns"],
         sizes: ["20 mm", "25 mm", "30 mm", "40 mm", "50 mm cover"],
-        indicativeRate: rateLine("concrete-cover-block"),
       },
       {
         slug: "welding-rods",
@@ -1237,7 +1182,6 @@ const ownCategories: Category[] = [
         sizes: ["2.5 mm", "3.15 mm", "4.0 mm"],
         materials: ["Coated electrodes"],
         notes: "Available in different types and sizes; availability depends on stock. Commonly requested types include E6013 and E7018 for general fabrication and repair work.",
-        indicativeRate: rateLine("welding-rods"),
       },
       {
         slug: "sponge",
@@ -1259,7 +1203,6 @@ const ownCategories: Category[] = [
           "Sold as single pieces or packs (as available)",
         ],
         notes: "Call or WhatsApp us for the exact size and type you need.",
-        indicativeRate: rateLine("sponge"),
       },
       {
         slug: "cutting-discs-grinding-wheels",
@@ -1279,7 +1222,6 @@ const ownCategories: Category[] = [
         sizes: ["100 mm (4\")", "115 mm", "125 mm (5\")", "150 mm (6\")", "180 mm (7\")"],
         materials: ["Abrasive"],
         notes: "Available in various sizes and grades; availability depends on stock. Contact us for bulk or specific requirements.",
-        indicativeRate: rateLine("cutting-discs-grinding-wheels"),
       },
       {
         slug: "sr-hoe-faurdha-with-handle",
@@ -1308,7 +1250,6 @@ const ownCategories: Category[] = [
         sizes: ["Standard; handle length and blade size as per stock"],
         materials: ["Carbon steel", "Handle (wood/metal as supplied)"],
         notes: "SR brand shovel (faurdha) supplied with handle. Carbon steel blade, ready to use. Available in green, black, and other colours. Contact us for availability.",
-        indicativeRate: rateLine("sr-hoe-faurdha-with-handle"),
       },
     ],
   },
@@ -1331,7 +1272,6 @@ const ownCategories: Category[] = [
         useCases: ["Structural", "Roofing", "Carpentry", "Fencing"],
         materials: ["Mild steel", "Galvanised"],
         notes: "Wire nails in lengths from 1 inch to 6 inch. Specify size and quantity.",
-        indicativeRate: rateLine("fasteners-nails"),
       },
       {
         slug: "roofing-nail",
@@ -1346,7 +1286,6 @@ const ownCategories: Category[] = [
         useCases: ["Roofing", "Shingles", "Sheet fixing"],
         materials: ["Mild steel", "Galvanised"],
         notes: "Roofing nails with wide flat head. Available from 1.5 inch to 6 inch.",
-        indicativeRate: rateLine("roofing-nail"),
       },
     ],
   },
@@ -1372,7 +1311,6 @@ const ownCategories: Category[] = [
         useCases: ["Balconies", "Windows", "Shafts"],
         materials: ["Nylon", "HDPE"],
         notes: "Knotted pigeon net (kabootar jali) for balconies, windows and shafts.",
-        indicativeRate: rateLine("pigeon-nets"),
       },
       {
         slug: "pigeon-spikes",
@@ -1391,7 +1329,6 @@ const ownCategories: Category[] = [
         variants: ["Plastic spikes", "SS wire spikes"],
         materials: ["Plastic", "Stainless steel"],
         notes: "Pigeon spikes to prevent birds from sitting on ledges and beams.",
-        indicativeRate: rateLine("pigeon-spikes"),
       },
       {
         slug: "safety-net",
@@ -1409,7 +1346,6 @@ const ownCategories: Category[] = [
         useCases: ["Scaffolding", "Debris containment", "Construction sites"],
         materials: ["Nylon", "Polyethylene"],
         notes: "Debris containment net in nylon and polyethylene for construction sites and scaffolding. Supplied as 5 x 10 m nets; cut sizes are confirmed with the rate.",
-        indicativeRate: rateLine("safety-net"),
       },
     ],
   }

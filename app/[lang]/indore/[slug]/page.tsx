@@ -22,9 +22,10 @@ import { tileFor } from "@/components/catalog/tile";
 import { MessageCircle } from "lucide-react";
 import { indorePagesHi } from "@/content/hi/indore";
 import { siteHi } from "@/content/hi/site";
-import { marketRates, marketRateFaq, formatAsOf, rupees, withRate } from "@/content/marketRates";
+import { datedRate, marketRateFaq, marketRateNow, marketWords, rupeeRange, rupees, withRate } from "@/content/marketRates";
+import { formatDay } from "@/lib/prices";
 import { indoreRateFaq } from "@/content/indoreRates";
-import { indoreTable, type Bi } from "@/lib/sizeTables";
+import { indoreTable } from "@/lib/sizeTables";
 import { localize } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 
@@ -43,12 +44,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const base = getIndorePage(slug);
   if (!base) return { title: "Products in Indore" };
   const page = lang === "hi" ? { ...base, ...indorePagesHi[base.slug] } : base;
-  const rate = marketRates[base.slug];
+  const rate = marketRateNow(base.slug);
   const hi = lang === "hi";
   const title = withRate(page.rateTitle, page.title, rate, hi);
   const description = withRate(page.rateDescription, page.description, rate, hi);
-  // A dated rate title wins over the static Hindi table in content/hi/seo.ts (TASK-035).
-  const hiRate = hi && rate && page.rateTitle ? { title, description } : undefined;
+  // A page with a rate title keeps both of its Hindi titles, dated and evergreen, in content/hi/indore.ts, so the static
+  // table in content/hi/seo.ts must not answer for it (TASK-035, TASK-045).
+  const hiRate = hi && page.rateTitle ? { title, description } : undefined;
   return buildPageMeta({ lang, title, description, hi: hiRate, path: `indore/${page.slug}` });
 }
 
@@ -65,14 +67,14 @@ export default async function IndoreLandingPage(props: Props) {
   const products = base.productSlugs.map((s) => getProductBySlug(s)).filter((p): p is NonNullable<typeof p> => !!p);
   const hero = products[0] ? getProductImages(products[0], getCategoryBySlug(products[0].categorySlug))[0] : undefined;
   const topic = page.topic ?? (hi ? page.h1.replace(/^इंदौर में /, "") : page.h1.replace(/ in Indore$/, ""));
-  const rate = marketRates[base.slug];
+  // Null once the check is too old; "past" is shown only as an earlier check (lib/prices.ts).
+  const rate = marketRateNow(base.slug);
+  const words = marketWords[base.slug];
   // The rate question goes first: it is what "<product> rate today Indore" searches ask.
-  const rateFaq = rate ? marketRateFaq(rate, hi) : indoreRateFaq(base, topic, lang);
+  const rateFaq = words ? marketRateFaq(base.slug, rate, hi) : indoreRateFaq(base, topic, lang);
   const pageFaqs = [...(rateFaq ? [rateFaq] : []), ...(page.faqs ?? [])];
   const faqSchema = faqPage(pageFaqs);
   const sizes = indoreTable(base.slug);
-  /** "{date}" in the table's text is the day of the market rate shown on the page. */
-  const dated = (x: Bi): Bi => (rate ? { en: x.en.replace("{date}", formatAsOf(rate.asOf, false)), hi: x.hi.replace("{date}", formatAsOf(rate.asOf, true)) } : x);
   const waMessage = hi
     ? `नमस्ते, मुझे ${topic} में रुचि है। कृपया भाव और उपलब्धता बताइए।`
     : `Hi, I'm interested in ${topic}. Please share price and availability.`;
@@ -119,7 +121,7 @@ export default async function IndoreLandingPage(props: Props) {
       {sizes && (
         <section className="surface-light hm-sec">
           <div className="page-container">
-            <SizeTable table={{ ...sizes, lead: dated(sizes.lead), note: dated(sizes.note) }} lang={lang} />
+            <SizeTable table={sizes} lang={lang} />
           </div>
         </section>
       )}
@@ -164,28 +166,40 @@ export default async function IndoreLandingPage(props: Props) {
           </div>
 
           <div className="grid gap-10 max-md:-order-1">
-            {rate && (
+            {words && (
               <section className="oslip" aria-labelledby="market-rate-heading">
-                <h2 id="market-rate-heading">{hi ? "इंदौर बाज़ार भाव" : "Indore market rate"}</h2>
-                <p>{hi ? `${formatAsOf(rate.asOf, true)} को, लगभग` : `On ${formatAsOf(rate.asOf, false)}, about`}</p>
-                <p className="oslip-n !mt-1">
-                  {rupees(rate.mid)} <small>{hi ? "प्रति किलो" : "per kg"}</small>
-                </p>
-                <p>
-                  {hi
-                    ? `${rupees(rate.low)}–${rupees(rate.high)} प्रति किलो का बीच का भाव, ${rate.basis.hi}। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और महीने के बीच भी बदल सकता है।`
-                    : `Midpoint of ${rupees(rate.low)}–${rupees(rate.high)} per kg for ${rate.basis.en}. A market estimate, not our quote; it can move within the month.`}
-                </p>
+                <h2 id="market-rate-heading">
+                  {rate?.state === "current"
+                    ? t("Indore market rate", "इंदौर बाज़ार भाव")
+                    : hi
+                      ? `${words.topic.hi} का रेट पूछें`
+                      : `Ask for the ${words.topic.en} rate`}
+                </h2>
+                {rate?.state === "current" && (
+                  <>
+                    <p>{hi ? `${formatDay(rate.asOf, true)} को, लगभग` : `On ${formatDay(rate.asOf, false)}, about`}</p>
+                    <p className="oslip-n !mt-1">
+                      {rupees(rate.mid)} <small>{hi ? "प्रति किलो" : "per kg"}</small>
+                    </p>
+                    <p>
+                      {hi
+                        ? `${rupeeRange(rate)} प्रति किलो का बीच का भाव, ${words.basis.hi}। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और महीने के बीच भी बदल सकता है।`
+                        : `Midpoint of ${rupeeRange(rate)} per kg for ${words.basis.en}. A market estimate, not our quote; it can move within the month.`}
+                    </p>
+                  </>
+                )}
+                <p>{words.ask[lang]}</p>
                 <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="btn">
                   {t("Ask us today's rate", "आज का रेट पूछें")}
                   <span className="sr-only"> {t("on WhatsApp (opens in a new tab)", "व्हाट्सएप पर (नए टैब में खुलेगा)")}</span>
                 </a>
+                {rate?.state === "past" && <p>{datedRate(base.slug, rate, hi)}</p>}
               </section>
             )}
             {/* How to order (TASK-033): only facts already stated on the site (hours, address, orderReach). */}
-            <section className={rate ? "" : "oslip"} aria-labelledby="how-to-order-heading">
-              <h2 id="how-to-order-heading" className={rate ? "h-md" : undefined}>{t("How to order in Indore", "इंदौर में ऑर्डर कैसे करें")}</h2>
-              <ol className={"order-steps" + (rate ? " rows mt-4" : "")}>
+            <section className={words ? "" : "oslip"} aria-labelledby="how-to-order-heading">
+              <h2 id="how-to-order-heading" className={words ? "h-md" : undefined}>{t("How to order in Indore", "इंदौर में ऑर्डर कैसे करें")}</h2>
+              <ol className={"order-steps" + (words ? " rows mt-4" : "")}>
                 <li>
                   {hi ? "उत्पाद, साइज़ और मात्रा " : "Send the product, size and quantity on "}
                   <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-2 underline-offset-4">
@@ -217,7 +231,7 @@ export default async function IndoreLandingPage(props: Props) {
                 {products.map((p) => {
                   const item = tileFor(p, lang);
                   // The market rate above speaks for the page's own product: never two different rates for one item on a page.
-                  const clash = rate && p.slug === page.productSlugs[0] && item.rate?.amount !== `${rupees(rate.low)}–${rupees(rate.high)}`;
+                  const clash = rate && p.slug === page.productSlugs[0] && item.rate?.amount !== rupeeRange(rate);
                   return <ProductTile key={p.slug} item={clash ? { ...item, rate: null } : item} />;
                 })}
               </ul>

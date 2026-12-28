@@ -1,8 +1,8 @@
 ---
-title: "Siyaganj Market, Indore: Timings, Rates and What to Buy"
-description: "Siyaganj is Indore's hardware wholesale market: timings, Sunday closing, what is sold there, how rates are quoted, and one shop's own price list. From a shop there since 1939."
+title: "Siyaganj Market, Indore: Hours, Rates and Buying Guide"
+description: "Planning a trip to Siyaganj? Our shop's hours, what the rest of the market does on Sunday, what is sold there, how to compare rates and what to bring."
 date: "2026-09-20"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Buying guide"
 image: "/blog/guide-shopfront.webp"
 imageAlt: "The HM Ibrahim & Co shop front in Siyaganj"
@@ -12,11 +12,18 @@ image3: "/blog/guide-bulk-counter.webp"
 image3Alt: "Customers at the HM Ibrahim counter"
 ---
 
-**Quick answer:** Siyaganj is Indore's wholesale market for hardware, wire, mesh, pipes, nails and tools, in the old city, with Loha Mandi close by for structural steel. Most shops are closed on Sunday. Ours is open Monday to Saturday, 10 am to 8 pm. Go on a weekday morning with a written list. To check rates before you come, see our [price list](/indore/rate-list).
+**Quick answer:** Siyaganj is Indore's wholesale market for hardware, wire, mesh, pipes, nails and tools, in the old city. Most shops are closed on Sunday. Our shop there is open Monday to Saturday, 10 am to 8 pm. Before you come, [check Indore hardware rates](/indore/rate-list) or [send us your list](/contact).
 
-If you buy iron and hardware in Indore, sooner or later you end up in Siyaganj. It is crowded, loud and the lanes are narrow. It is also where you find the range, the wholesale rate and the person who can tell you what you actually need.
+## Siyaganj timings: our shop and the market
 
-This guide is the one we wish every first-time buyer had.
+| | Our shop, HM Ibrahim & Co | The rest of the market |
+|---|---|---|
+| Open | Monday to Saturday, 10 am to 8 pm | Each shop keeps its own hours |
+| Sunday | Closed | Most shops are closed |
+| Where | 60 Siyaganj Main Road, opposite Tijori Gali, 452007 | Siyaganj Main Road and its lanes |
+| Ask first | [Call or WhatsApp us](/contact) | Call the shop you plan to visit |
+
+We know of no official opening time for the whole market, so the hours above are ours only.
 
 ## What Siyaganj is
 
@@ -52,7 +59,7 @@ Rates are quoted per kilo, per piece, per metre or per roll. Before you compare:
 
 Ask for a written quote. Any serious shop will give one on WhatsApp.
 
-We know of no price list for the whole market: each shop quotes its own rate. Ours is online. The [Indore price list](/indore/rate-list) has the dated bhav for sariya, chain link and perforated sheet, and an approximate rate for almost everything else we sell. For sariya alone, see [this month's rate and the cost of one bar](/indore/tmt-bars).
+We know of no price list for the whole market: each shop quotes its own rate. Ours is online. The [Indore price list](/indore/rate-list) has the dated bhav for sariya, chain link and perforated sheet, and an approximate rate for almost everything else we sell. For sariya alone, see [how to get a rate by size](/indore/tmt-bars).
 
 ## Wholesale and retail
 
@@ -82,8 +89,8 @@ You can send us a list at any time. See [our product range](/products), or [cont
 **Where is the hardware wholesale market in Indore?**  
 In Siyaganj, in the old city, with Loha Mandi close by for structural steel. Wire, mesh, sheets, pipes, tools, nails and fasteners are sold wholesale and retail from the shops along Siyaganj Main Road and its lanes.
 
-**What are your shop timings in Siyaganj?**  
-Monday to Saturday, 10 AM to 8 PM. Sunday closed. Most of the market keeps Sunday closed too.
+**What are the Siyaganj market timings?**  
+Each shop keeps its own hours, and most are closed on Sunday. Our shop, HM Ibrahim & Co, is open Monday to Saturday, 10 AM to 8 PM.
 
 **Is Siyaganj open on Sunday?**  
 Most shops are closed on Sunday, and so are we. Come Monday to Saturday, 10 AM to 8 PM.

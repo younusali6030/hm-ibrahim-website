@@ -32,9 +32,9 @@ test("guides promise no price, stock level or delivery date", () => {
   assert.doesNotMatch(text, /₹|\bRs\.?\s?\d|\bin stock\b|always available|same[- ]day|next[- ]day|free delivery/i);
 });
 
-test("quote unit is read from the indicative-rate note and shows no figure", () => {
-  assert.equal(quoteUnit("Approx. ₹52–62 per kg (varies by size).", false), "kg");
-  assert.equal(quoteUnit("Approx. ₹55–75 per sq m (varies).", true), "वर्ग मीटर");
-  assert.equal(quoteUnit("Approx. ₹45–85 per piece. Confirm.", false), "piece");
-  assert.equal(quoteUnit(undefined, false), null);
+test("quote unit comes from the price sheet and shows no figure", () => {
+  assert.equal(quoteUnit("tmt-bars", false), "kg");
+  assert.equal(quoteUnit("tmt-bars", true), "किलो");
+  assert.equal(quoteUnit("sr-crowbar", false), "piece");
+  assert.equal(quoteUnit("no-such-product", false), null);
 });

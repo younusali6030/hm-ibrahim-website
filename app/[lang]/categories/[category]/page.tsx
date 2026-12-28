@@ -8,6 +8,7 @@ import { buildPageMeta } from "@/lib/seo";
 import { productCopy } from "@/content/productCopy";
 import { productCopyHi } from "@/content/hi/productCopy";
 import { categoryGuides } from "@/content/categoryGuides";
+import { categoryHeadings } from "@/content/pageHeadings";
 import { getRelatedBlogSlugsForProduct } from "@/content/productSeoContent";
 import { getPostBySlug } from "@/content/blog/posts";
 import { CategoryGuide } from "@/components/catalog/CategoryGuide";
@@ -156,6 +157,7 @@ export default async function CategoryPage(props: Props) {
   const categoryEn = getCategoryBySlug(slug);
   if (!categoryEn) notFound();
   const category = localize(categoryEn, lang);
+  const heading = categoryHeadings[slug]?.[lang] ?? (hi ? `${category.name}, इंदौर` : `${category.name} in Indore`);
 
   const breadcrumbItems = [
     { name: t("Home", "होम"), url: "/" },
@@ -199,8 +201,8 @@ export default async function CategoryPage(props: Props) {
       <PageHero
         crumbs={breadcrumbItems}
         lang={lang}
-        title={hi ? `${category.name}, इंदौर` : `${category.name} in Indore`}
-        long={category.name.length > 16}
+        title={heading}
+        long={heading.length > 26}
         lede={
           hi
             ? `${category.description} हमारी इंदौर की दुकान पर, यहाँ के और देवास, उज्जैन, महू और पीथमपुर के रिटेल और थोक खरीदारों के लिए।`

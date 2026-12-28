@@ -107,7 +107,7 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
   const subject = prefilledProduct || categoryName;
   const named = brand ? (hi ? `${subject} (${brandName} ब्रांड)` : `${subject} (${brandName} brand)`) : subject;
   const itemsDefault = subject ? [named, prefilledSize, prefilledQty].filter(Boolean).join(", ") : brandPrefix;
-  const rate = product ? rateText(product.indicativeRate, lang) : null;
+  const rate = product ? rateText(product.slug, lang) : null;
   const photo = product ? getProductImages(product, getCategoryBySlug(product.categorySlug))[0] : undefined;
 
   const [values, setValues] = useState<Record<string, string>>({

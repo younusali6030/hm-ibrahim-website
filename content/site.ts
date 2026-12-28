@@ -89,13 +89,6 @@ export const site = {
   /** Areas served for schema: orders are accepted across India. */
   areasServed: ["India"],
 
-  /** Authorised dealer information */
-  authorizedDealer: {
-    brand: "Tata",
-    enabled: true,
-    note: "Authorised Tata Wiron dealer (wire and fencing) • Other Tata products available on request",
-  },
-
   /** Signature brands (CM, Border) for Barbed Wire & Chain Link Fencing */
   inHouseBrandsEnabled: true,
 

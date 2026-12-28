@@ -6,7 +6,7 @@ import { localNames } from "../content/localNames.ts";
 import { sheetKind } from "../components/product/specSheet.ts";
 import { quantityUnits, quantityWords, sizeGroups, sizeWords } from "../lib/askChoices.ts";
 import { enquiryMessage, quoteHrefFor } from "../lib/enquiry.ts";
-import { parseIndicativeRate } from "../lib/indicativeRate.ts";
+import { soldBy } from "../lib/prices.ts";
 
 const groupsOf = (slug) => {
   const p = allProducts.find((x) => x.slug === slug);
@@ -31,7 +31,7 @@ test("size lists are split by what they measure", () => {
 
 test("the unit a rate is quoted in can always be ordered", () => {
   for (const p of allProducts) {
-    const unit = parseIndicativeRate(p.indicativeRate)?.unit ?? null;
+    const unit = soldBy(p.slug);
     const units = quantityUnits(sheetKind(p), unit);
     if (unit) assert.ok(units.includes(unit), p.slug);
     assert.equal(new Set(units).size, units.length, p.slug);

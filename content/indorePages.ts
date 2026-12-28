@@ -103,11 +103,11 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     // Owns: "jali Indore", "jaali Indore", "chain link fencing Indore", "jali for compound wall".
     title: "Chain Link Fencing Jali Manufacturer in Indore",
     description:
-      "We manufacture chain link taar fencing (jali): GI and PVC-coated rolls, 1 to 4 inch mesh, 3 to 10 ft high, with this month's market rate. Siyaganj, Indore.",
+      "We manufacture chain link taar fencing (jali): GI and PVC-coated rolls, 1 to 4 inch mesh, 3 to 10 ft high. Send the perimeter and height for a quote. Siyaganj, Indore.",
     h1: "Chain Link Fencing and Jali Manufacturer in Indore",
     topic: "chain link fencing (jali)",
     intro:
-      "Chain link jali (jaali), also called taar fencing, is what most compound walls, school grounds and factory boundaries in Indore are fenced with. We manufacture chain link fencing and sell it in rolls from our shop in Siyaganj, under our own CM and Border brands. Tata Wiron, also in stock, is Tata's product, which we supply as an authorised dealer.",
+      "Chain link jali (jaali), also called taar fencing, is what most compound walls, school grounds and factory boundaries in Indore are fenced with. We manufacture chain link fencing and sell it in rolls from our shop in Siyaganj, under our own CM and Border brands. Tata Wiron, also in stock, is Tata's product, which we supply.",
     intro2:
       "Choose the mesh opening, the wire thickness and the height of the roll. Smaller mesh and thicker wire cost more and last longer. PVC-coated roll lasts longer where it stays wet. Send us the perimeter and the height and we will work out the number of rolls.",
     specs: [
@@ -123,7 +123,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       {
         question: "Do you manufacture chain link fencing in Indore?",
         answer:
-          "Yes. We manufacture chain link fencing and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron chain link, which we also stock, is made by Tata and supplied by us as an authorised dealer.",
+          "Yes. We manufacture chain link fencing and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron chain link, which we also stock, is made by Tata and supplied by us.",
       },
       {
         question: "Is taar fencing the same as chain link?",
@@ -172,7 +172,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       {
         question: "Do you manufacture barbed wire in Indore?",
         answer:
-          "Yes. We manufacture barbed wire and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron barbed wire, which we also stock, is made by Tata and supplied by us as an authorised dealer.",
+          "Yes. We manufacture barbed wire and sell it from our shop on Siyaganj Main Road, Indore. Tata Wiron barbed wire, which we also stock, is made by Tata and supplied by us.",
       },
       {
         question: "What does 12 x 14 mean on barbed wire?",
@@ -193,13 +193,13 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
   "perforated-sheets": {
     slug: "perforated-sheets",
     // Owns: "perforated sheet Indore". Category page /categories/perforated-sheets is the range page.
-    title: "Perforated Sheet (Chaddar Jali) in Indore: Rate, MS, GI",
+    title: "Perforated Sheets in Indore | MS & GI Sheet Quotes",
     rateTitle: "Perforated Sheet in Indore: {rate}",
     rateDescription:
       "Perforated sheet (chaddar jali) in Indore: MS around {rate}, a market estimate. MS and GI, 0.5 to 3 mm, round, square, slot and hex holes. Siyaganj.",
     description:
-      "Perforated sheet (chaddar jali) in Indore: MS and GI, 0.5 to 3 mm, round, square, slot and hexagonal holes. SS and aluminium on request. Siyaganj shop.",
-    h1: "Perforated Sheets in Indore",
+      "Chaddar jali in MS and GI, 0.5 to 3 mm thick, with round, square, slot or hexagonal holes, cut to size at Siyaganj. Send the size and quantity for a quote.",
+    h1: "Perforated Sheet Prices and Supply in Indore",
     intro:
       "We sell perforated sheet, called chaddar jali in the market, from our shop in Siyaganj, Indore, in mild steel and galvanised iron. Stainless steel and aluminium sheet are available on request. You pick the thickness, the hole shape and the open area. We cut it to the size you need.",
     intro2:
@@ -527,12 +527,12 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
   "tmt-bars": {
     slug: "tmt-bars",
     // Owns: "TMT bars Indore", "sariya Indore", "TMT bar supplier near me". /products/tmt-bars keeps sizes and grades; the weight chart stays in the blog.
-    title: "Sariya Rate in Indore Today: TMT Bars Fe 500D, Fe 550",
-    rateTitle: "Sariya Rate Today in Indore: {rate}",
+    title: "TMT Sariya Rates in Indore | Ask for a Quote by Size",
+    rateTitle: "Sariya Rate in Indore: {rate}",
     rateDescription:
       "Sariya (TMT bar) rate in Indore: {rate} for branded Fe 500D, a market estimate. 6 to 32 mm, Fe 500, Fe 500D, Fe 550. Retail and wholesale at Siyaganj.",
     description:
-      "TMT bars (sariya) in Indore with this month's market rate. 6 to 32 mm, typically 12 m, Fe 500, Fe 500D and Fe 550. Retail and wholesale at Siyaganj.",
+      "Get a rate for 6 to 32 mm sariya in Fe 500, Fe 500D or Fe 550. See what one 12 m rod weighs, then send the size, quantity and PIN code. Siyaganj, Indore.",
     h1: "TMT Bars (Sariya) in Indore",
     topic: "TMT bars",
     intro:
@@ -574,7 +574,7 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     title: "Fencing Material in Indore: Wire, Jali, Angles, Poles",
     description:
       "Fencing material in Indore: chain link jali, barbed wire, concertina, jhatka wire and insulators, angle posts, concrete poles and FRP bars. Siyaganj shop.",
-    h1: "Fencing Material in Indore",
+    h1: "Fencing Supplies and Quotes in Indore",
     topic: "fencing material",
     intro:
       "Everything a fence in and around Indore needs comes from one counter at our shop on Siyaganj Main Road: the jali or wire, the posts it hangs on, and the binding wire that holds it together. We manufacture barbed wire and chain link fencing. Angle posts, concrete poles, FRP bars, concertina, jhatka wire and its insulators are stocked and supplied.",

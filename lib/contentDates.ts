@@ -5,7 +5,7 @@
  * Blog posts use their own frontmatter (updated, else date).
  */
 export const CONTENT_DATES = {
-  home: "2026-12-24",
+  home: "2026-12-28",
   about: "2026-12-24",
   products: "2026-12-24",
   services: "2026-12-24",

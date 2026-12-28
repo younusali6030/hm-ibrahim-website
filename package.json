@@ -9,6 +9,7 @@
     "lastmod:check": "node --no-warnings scripts/update-lastmod.mjs --check",
     "start": "next start",
     "lint": "eslint .",
+    "prices:review": "node --no-warnings scripts/price-review.mjs",
     "test": "node --test --no-warnings \"tests/*.test.mjs\"",
     "test:smoke": "node --test --no-warnings \"tests/smoke/*.test.mjs\""
   },

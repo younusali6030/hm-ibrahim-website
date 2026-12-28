@@ -1,6 +1,9 @@
 /**
  * Blog posts: metadata and content from Markdown files.
  * Files live in content/blog/posts/*.md (slug = filename without .md).
+ *
+ * Pages are rebuilt on the server when a price runs out, so next.config.mjs packs these files with every route. If they were ever
+ * missing, reading them throws and Next keeps serving the last good page, instead of storing a page without its guides.
  */
 
 import path from "path";
@@ -69,12 +72,8 @@ export function extractFaqs(md: string): { question: string; answer: string }[] 
 const POSTS_DIR = path.join(process.cwd(), "content/blog/posts");
 
 export async function getAllPostSlugs(): Promise<string[]> {
-  try {
-    const files = await fs.readdir(POSTS_DIR);
-    return files.filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ""));
-  } catch {
-    return [];
-  }
+  const files = await fs.readdir(POSTS_DIR);
+  return files.filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ""));
 }
 
 const POSTS_DIR_HI = path.join(process.cwd(), "content/blog/posts-hi");

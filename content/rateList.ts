@@ -1,7 +1,7 @@
 /**
  * Copy of /indore/rate-list, the one page that lists every rate (TASK-039). It owns "price list", "rate list" and
  * "loha mandi bhav" (docs/seo/keyword-map.md); "sariya rate today Indore" stays with /indore/tmt-bars. Every figure
- * comes in from content/prices.json through the page, so no price is typed here.
+ * comes in from lib/prices.ts through the page, so no price is typed here and none outlives its date.
  */
 import type { Bi } from "@/lib/sizeTables";
 
@@ -17,15 +17,17 @@ export const rateList = {
   crumb: b("Price list", "रेट लिस्ट"),
 };
 
-type Market = { rate: string; date: string };
+/** One checked market rate, already written out in the page's language. Rates too old to show are left out by the page. */
+type Market = { name: string; rate: string; date: string };
 
-/** The questions under the list. The market rates and dates are passed in, already written out in the page's language. */
-export function rateListFaqs(m: { sariya: Market; jali: Market; sheet: Market }, phone: string, hi: boolean): { question: string; answer: string }[] {
+/** The questions under the list. The first answers "today's bhav" with how to get it; a figure only ever follows with its date. */
+export function rateListFaqs(checked: Market[], phone: string, hi: boolean): { question: string; answer: string }[] {
+  const list = checked.map((m) => (hi ? `${m.name} लगभग ${m.rate} प्रति किलो (${m.date})` : `${m.name} about ${m.rate} per kg (${m.date})`)).join(", ");
   return hi
     ? [
         {
-          question: "इंदौर लोहा मंडी में आज का भाव क्या है?",
-          answer: `सरिया लगभग ${m.sariya.rate} प्रति किलो (${m.sariya.date}), चेन लिंक जाली लगभग ${m.jali.rate} प्रति किलो (${m.jali.date}) और एमएस परफोरेटेड शीट लगभग ${m.sheet.rate} प्रति किलो (${m.sheet.date})। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं। आज के रेट के लिए ${phone} पर कॉल या व्हाट्सएप कीजिए।`,
+          question: "इंदौर लोहा मंडी का आज का भाव कैसे पता करें?",
+          answer: `भाव बाज़ार के साथ बदलता है, इसलिए आज के रेट के लिए ${phone} पर कॉल या व्हाट्सएप कीजिए और आइटम, साइज़ और मात्रा बताइए।${list ? ` पिछली बार देखे गए बाज़ार भाव: ${list}। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं।` : ""}`,
         },
         {
           question: "क्या ये रेट पक्के हैं?",
@@ -41,13 +43,13 @@ export function rateListFaqs(m: { sariya: Market; jali: Market; sheet: Market },
         },
         {
           question: "यह लिस्ट कब बदलती है?",
-          answer: "सरिया, चेन लिंक जाली और परफोरेटेड शीट का बाज़ार भाव हम हर महीने देखते हैं और उसकी तारीख साथ लिखते हैं। बाकी रेट अनुमानित हैं और उन पर तारीख नहीं है, इसलिए खरीदने से पहले पूछ लीजिए।",
+          answer: "सरिया, चेन लिंक जाली और परफोरेटेड शीट के बाज़ार भाव के साथ वह तारीख लिखी रहती है जिस दिन भाव देखा गया, और 45 दिन से पुराना भाव हटा दिया जाता है। बाकी रेट अनुमानित हैं और उन पर तारीख नहीं है, इसलिए खरीदने से पहले पूछ लीजिए।",
         },
       ]
     : [
         {
-          question: "What is the loha mandi bhav in Indore today?",
-          answer: `Sariya is about ${m.sariya.rate} per kg (${m.sariya.date}), chain link jali about ${m.jali.rate} per kg (${m.jali.date}) and MS perforated sheet about ${m.sheet.rate} per kg (${m.sheet.date}). These are market estimates, not our quote. For today's rate, call or WhatsApp ${phone}.`,
+          question: "How do I get today's loha mandi bhav in Indore?",
+          answer: `The bhav moves with the market, so call or WhatsApp ${phone} for today's rate and give the item, size and quantity.${list ? ` Market rates when last checked: ${list}. These are market estimates, not our quote.` : ""}`,
         },
         {
           question: "Are these the final rates?",
@@ -63,7 +65,7 @@ export function rateListFaqs(m: { sariya: Market; jali: Market; sheet: Market },
         },
         {
           question: "How often does the list change?",
-          answer: "We check the market rates of sariya, chain link jali and perforated sheet every month and print the date beside each. The other rates are approximate and carry no date, so ask before you buy.",
+          answer: "The market rates of sariya, chain link jali and perforated sheet carry the day they were checked, and one checked more than 45 days ago is taken off. The other rates are approximate and carry no date, so ask before you buy.",
         },
       ];
 }

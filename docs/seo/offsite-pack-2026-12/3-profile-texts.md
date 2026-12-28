@@ -6,7 +6,7 @@ Nothing here has been posted. Replaces `docs/seo/profile-copy-ready-to-paste.md`
 
 **Description** (Google allows 750 characters)
 
-> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, since 1939. We make barbed wire (kata taar) and chain link fencing jali under our CM and Border names, and GI and MS wire mesh. Authorised Tata Wiron dealer. Also in stock: TMT bars (sariya), MS angles, channels and flats, GI and MS pipes, GI wire, binding wire (kala taar), weld mesh, perforated sheet (chaddar jali), mosquito net (machhar jali), pigeon net, wire rope, nails and site tools. One piece or a full load, retail and wholesale. Mesh, net and wire rope are cut to your size. Orders accepted across India. सियागंज, इंदौर में लोहा, तार, जाली और हार्डवेयर।
+> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, since 1939. We make barbed wire (kata taar) and chain link fencing jali under our CM and Border names, and GI and MS wire mesh. Tata Wiron products available. Also in stock: TMT bars (sariya), MS angles, channels and flats, GI and MS pipes, GI wire, binding wire (kala taar), weld mesh, perforated sheet (chaddar jali), mosquito net (machhar jali), pigeon net, wire rope, nails and site tools. One piece or a full load, retail and wholesale. Mesh, net and wire rope are cut to your size. Orders accepted across India. सियागंज, इंदौर में लोहा, तार, जाली और हार्डवेयर।
 
 **Categories.** Keep the primary as it is. Add, if missing: **Fence supply store**, Steel distributor, Building materials
 supplier, Wire mesh supplier, Hardware store (whichever of these are not already the primary). Do not add "Fence
@@ -32,7 +32,7 @@ the post if it cannot match the number to the shop.
 
 **Company profile**
 
-> Iron, wire, mesh and hardware shop in Siyaganj, Indore, since 1939. Manufacturer of barbed wire, chain link fencing and GI and MS wire mesh. Authorised Tata Wiron dealer. Stockist of TMT bars, MS sections, pipes, GI wire, binding wire, weld mesh, perforated sheet, mosquito net, pigeon net, wire rope and construction tools. Retail and wholesale. Orders accepted across India.
+> Iron, wire, mesh and hardware shop in Siyaganj, Indore, since 1939. Manufacturer of barbed wire, chain link fencing and GI and MS wire mesh. Tata Wiron products available. Stockist of TMT bars, MS sections, pipes, GI wire, binding wire, weld mesh, perforated sheet, mosquito net, pigeon net, wire rope and construction tools. Retail and wholesale. Orders accepted across India.
 
 Business type: Manufacturer and Wholesaler. Year of establishment: 1939. Products: `2-indiamart-products.csv`. Put phone
 and address in the company profile only, never in a product's text.

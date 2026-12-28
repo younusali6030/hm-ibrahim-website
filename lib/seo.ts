@@ -3,12 +3,11 @@
  * Use with generateMetadata(): return buildPageMeta(...) or buildProductMeta(...).
  *
  * Open Graph images: one template per page type at /public/og/<type>.png (1200x630).
- * ogImage() uses the file when it exists and falls back to the logo until it does, so a
- * missing PNG can never produce a 404 og:image. See docs/seo/og-image-plan.md.
+ * OG_FILES lists the ones that exist (tests/seo.test.mjs compares it with the folder). The disk is not asked while a
+ * page is rendered: pages are rebuilt on the server, where the files of /public are not at hand. A type without a file
+ * falls back, so a missing PNG can never produce a 404 og:image. See docs/seo/og-image-plan.md.
  */
 
-import fs from "fs";
-import path from "path";
 import type { Metadata } from "next";
 import { baseUrl, site } from "@/lib/site";
 import { getSeoOverride } from "@/content/seoOverrides";
@@ -22,14 +21,12 @@ export const OG_TYPES: OgType[] = ["default", "home", "product", "category", "in
 
 const FALLBACK_OG = "/logo-dark.png";
 
-function ogFileExists(type: OgType, lang: Lang = "en"): boolean {
-  try {
-    const sub = lang === "hi" ? path.join("og", "hi") : "og";
-    return fs.existsSync(path.join(process.cwd(), "public", sub, `${type}.png`));
-  } catch {
-    return false;
-  }
-}
+export const OG_FILES: Record<Lang, readonly OgType[]> = {
+  en: ["blog", "brand", "category", "contact", "default", "indore", "product"],
+  hi: ["about", "blog", "brand", "category", "contact", "default", "home", "indore", "product"],
+};
+
+const ogFileExists = (type: OgType, lang: Lang = "en") => OG_FILES[lang].includes(type);
 
 /**
  * Absolute URL of the template image for a page type, or the logo while the PNG has not been generated.

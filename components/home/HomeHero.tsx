@@ -42,7 +42,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
             )}
           </h1>
           <div className="hh-rest">
-            <p className="hh-sub">{t("Find your item, see the going rate, then ask us for today’s price.", "अपना सामान ढूँढिए, चलता रेट देखिए, फिर आज का भाव पूछिए।")}</p>
+            <p className="hh-sub">{t("Find your item, see the approximate rate, then ask us for today’s price.", "अपना सामान ढूँढिए, अनुमानित रेट देखिए, फिर आज का भाव पूछिए।")}</p>
             <FindLink className="hh-find" label={t("Find a product", "प्रोडक्ट ढूँढिए")}>
               <span>{t("Sariya, jali, kala taar…", "सरिया, जाली, काला तार…")}</span>
               <b>{t("Search", "खोजिए")}</b>
@@ -69,7 +69,7 @@ export function HomeHero({ lang }: { lang: Lang }) {
               </li>
               <li>
                 <b>{t("Tata Wiron", "टाटा वायरॉन")}</b>
-                <span>{t("authorised dealer", "अधिकृत डीलर")}</span>
+                <span>{t("in stock", "स्टॉक में")}</span>
               </li>
             </ul>
           </div>

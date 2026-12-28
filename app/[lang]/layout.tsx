@@ -10,6 +10,7 @@ import { FindHost } from "@/components/find/FindHost";
 import { PointerFx } from "@/components/site/PointerFx";
 import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import { buildRootMeta } from "@/lib/seo";
+import { refreshWhenPricesChange } from "@/lib/refresh";
 import { isLang, htmlLang, LANGS, type Lang } from "@/lib/locale";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -87,6 +88,7 @@ export default async function RootLayout(
 ) {
   const { children } = props;
   const params = await props.params;
+  await refreshWhenPricesChange();
 
   if (!isLang(params.lang)) notFound();
   const lang: Lang = params.lang;

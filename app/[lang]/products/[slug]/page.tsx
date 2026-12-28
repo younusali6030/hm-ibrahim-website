@@ -24,7 +24,10 @@ import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ids, productJsonLd } from "@/lib/schema";
-import { parseIndicativeRate } from "@/lib/indicativeRate";
+import { parseIndicativeRate, type RateUnit } from "@/lib/indicativeRate";
+import { indicativeRate, soldBy } from "@/lib/prices";
+import { rateText } from "@/lib/rateText";
+import { productHeadings } from "@/content/pageHeadings";
 import { manufacturedProductSlugs, localPageForProductSlug, getIndorePage } from "@/content/indorePages";
 import { indorePagesHi } from "@/content/hi/indore";
 
@@ -94,8 +97,8 @@ export default async function ProductDetailPage(props: Props) {
   ];
 
   // Product schema with one AggregateOffer from the indicative rate shown on the page; no rating (the ratings are
-  // the shop's own, see lib/schema.ts). No parseable rate, no Product node. Brand only for makes really stocked.
-  const rate = parseIndicativeRate(productEn.indicativeRate);
+  // the shop's own, see lib/schema.ts). No price that may be shown now, no Product node. Brand only for makes really stocked.
+  const rate = parseIndicativeRate(indicativeRate(slug));
   const allImages = images.map((img) => (img.startsWith("http") ? img : `${baseUrl}${img}`));
   const productUrl = pageUrl(`products/${product.slug}`, lang);
   const brandNames = (productEn.brandVariants ?? [])
@@ -189,7 +192,10 @@ export default async function ProductDetailPage(props: Props) {
       <ProductDetailClient
         product={productEn}
         category={categoryEn ?? null}
+        rate={rateText(slug, lang)}
+        soldBy={soldBy(slug) as RateUnit | null}
         tx={tx}
+        heading={productHeadings[slug]?.[lang]}
         say={localNameFor(slug, product.name, lang)}
         crumbs={<Breadcrumbs items={breadcrumbItems} className="pd-crumbs" lang={lang} />}
         localNote={localNote}

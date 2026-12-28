@@ -4,14 +4,15 @@
  *
  * Weights come from a named Indian Standard, or from plain arithmetic on the sizes in content/products.ts (steel:
  * d² ÷ 162 kg per metre for a round, width x thickness x 0.00785 for a flat, thickness x 7.85 per sq m for a sheet).
- * A cost is only ever quantity x the rate in content/prices.json, and only while that rate is in the same unit; when the
- * owner's sheet removes a rate or changes its unit, the cost column goes away by itself.
+ * A cost is only ever quantity x a rate that lib/prices.ts still shows, and only while that rate is in the same unit; when
+ * the rate runs out, or the owner's sheet removes it or changes its unit, the cost column goes away by itself. The tables
+ * are worked out on every call, never once at the top of a file, so they follow the calendar.
  *
  * No cost for GI pipe, woven, crimped or welded mesh: their per-metre and per-sq-m rates do not match the steel
  * in them, so the shop has to check those first (docs/seo/seo-geo-plan-2026-12-24.md).
  * Sources: docs/seo/spec-reference-sources.md. Guarded by tests/sizeTables.test.mjs.
  */
-import prices from "../content/prices.json" with { type: "json" };
+import { formatDay, marketRate, priceRows } from "./prices.ts";
 
 export type Bi = { en: string; hi: string };
 export type SizeGrid = { caption?: Bi; head: Bi[]; rows: (string | Bi)[][] };
@@ -27,15 +28,14 @@ export type SizeTable = {
 
 type Unit = "kg" | "metre" | "sq m" | "piece";
 type Rate = { low: number; high: number; unit: Unit };
-type PriceRow = { low: number | null; high: number | null; unit: string; note?: string };
 
 const b = (en: string, hi: string): Bi => ({ en, hi });
 
 /** The rate of a product in one unit; `note` picks the row when an item has two, such as plastic and SS spikes. */
 function rateOf(slug: string, unit: Unit, note?: string): Rate | null {
-  const rows = ((prices.products as Record<string, PriceRow[]>)[slug] ?? []).filter((r) => r.low !== null && r.high !== null && (!note || r.note === note));
+  const rows = priceRows(slug).filter((r) => !note || r.note === note);
   const [r] = rows;
-  return rows.length === 1 && r.unit === unit && r.low !== null && r.high !== null ? { low: r.low, high: r.high, unit } : null;
+  return rows.length === 1 && r.unit === unit ? { low: r.low, high: r.high, unit } : null;
 }
 
 const n = (x: number) => x.toLocaleString("en-IN");
@@ -48,14 +48,15 @@ export function costOf(r: { low: number; high: number }, quantity: number): stri
 }
 const UNIT_HI: Record<Unit, string> = { kg: "किलो", metre: "मीटर", "sq m": "वर्ग मीटर", piece: "पीस" };
 
-/** Each rate of a product as it is written: "₹150–350" and "per metre (SS)". Empty when there is no figure. */
+/** Each rate of a product as it is written: "₹150–350" and "per metre (SS)", with the day it was checked when it has one. Empty when there is no figure to show. */
 export function rateLines(slug: string): { amount: string; unit: Bi }[] {
-  const rows = ((prices.products as Record<string, PriceRow[]>)[slug] ?? []).filter((r) => r.low !== null && r.high !== null && r.unit in UNIT_HI);
+  const rows = priceRows(slug).filter((r) => r.unit in UNIT_HI);
   return rows.map((r) => {
     const kind = rows.length > 1 && r.note ? ` (${r.note})` : "";
+    const [en, hi] = r.checked ? [` (checked ${formatDay(r.checked, false)})`, ` (${formatDay(r.checked, true)} को देखा)`] : ["", ""];
     return {
-      amount: r.low === r.high ? `₹${n(r.low!)}` : `₹${n(r.low!)}–${n(r.high!)}`,
-      unit: b(`per ${r.unit}${kind}`, `प्रति ${UNIT_HI[r.unit as Unit]}${kind.replace("plastic", "प्लास्टिक").replace("SS", "एसएस")}`),
+      amount: r.low === r.high ? `₹${n(r.low)}` : `₹${n(r.low)}–${n(r.high)}`,
+      unit: b(`per ${r.unit}${kind}${en}`, `प्रति ${UNIT_HI[r.unit as Unit]}${kind.replace("plastic", "प्लास्टिक").replace("SS", "एसएस")}${hi}`),
     };
   });
 }
@@ -1330,58 +1331,81 @@ export const PIPE_MM: [string, Bi, number, number, number, number][] = [
 /** Rod sizes with the sut they are asked for by, as in the TMT weight chart guide. */
 export const RODS: [number, number][] = [[6, 2], [8, 2.5], [10, 3], [12, 4], [16, 5], [20, 6], [25, 8], [32, 10]];
 
-const market = prices.market as Record<string, { low: number; high: number }>;
 const span = (r: { low: number; high: number }, unit = 1) => `₹${n(r.low * unit)}–${n(r.high * unit)}`;
-/** The page fills in {date}: the day of the market rate it shows. */
-const MARKET_NOTE = b(
-  "Costs are worked out from the Indore market rate of {date} on this page. They are a guide, not a quote.",
-  "लागत इस पेज पर दिए {date} के इंदौर बाज़ार भाव से निकाली है। यह अंदाज़ा है, कोटेशन नहीं।",
-);
+type Dated = NonNullable<ReturnType<typeof marketRate>>;
+/** Costs from a dated market rate say so twice: in the column heading and under the table. */
+const datedCost = (r: Dated): Bi => b(`Cost at the ${formatDay(r.asOf, false)} rate`, `${formatDay(r.asOf, true)} के भाव पर लागत`);
+const marketNote = (r: Dated): Bi =>
+  b(
+    `Costs are worked out from the Indore market rate of ${formatDay(r.asOf, false)}. They are a guide, not a quote${r.state === "past" ? ", and the rate may have changed since" : ""}.`,
+    `लागत ${formatDay(r.asOf, true)} के इंदौर बाज़ार भाव से निकाली है। यह अंदाज़ा है, कोटेशन नहीं${r.state === "past" ? ", और उसके बाद भाव बदल सकता है" : ""}।`,
+  );
 const HUNDRED_FT = 100 * FT;
 /** 12 x 14 barbed wire with a barb every 75 mm, in grams per metre. */
 const KATA = BARBED_G.find(([line, barb, gap]) => line === 2.5 && barb === 2 && gap === 75)!;
 
 const indore: Record<string, () => SizeTable> = {
   "tmt-bars": () => {
-    const r = market["tmt-bars"];
+    const r = marketRate("tmt-bars");
     const rod = (d: number) => roundKg(d) * 12;
+    const head = [b("Size", "साइज़"), b("Sut", "सूत"), b("One 12 m rod (kg)", "12 मीटर की एक छड़ (किलो)")];
+    const rows = RODS.map(([d, sut]) => [`${d} mm`, String(sut), kg(rod(d))]);
+    if (!r)
+      return {
+        title: b("Sariya weight by size: what one rod weighs", "साइज़ के हिसाब से सरिया: एक छड़ का वज़न"),
+        lead: b(
+          `Sariya is sold by weight. One 12 mm rod of 12 m weighs ${kg(rod(12))} kg, so its cost is ${kg(rod(12))} times the rate per kg in your quotation.`,
+          `सरिया वज़न से बिकता है। 12 mm की 12 मीटर की एक छड़ ${kg(rod(12))} किलो की होती है, यानी उसकी लागत कोटेशन के प्रति किलो रेट का ${kg(rod(12))} गुना है।`,
+        ),
+        grids: [{ head: [...head, b("Rods in 1 tonne", "1 टन में छड़ें")], rows: rows.map((row, i) => [...row, String(Math.round(1000 / rod(RODS[i][0])))]) }],
+        note: b(
+          "Weights are for rods of 12 m. The weighed quantity on the bill is the one that counts.",
+          "वज़न 12 मीटर की छड़ का है। बिल पर तौला हुआ वज़न ही माना जाता है।",
+        ),
+      };
+    const past = r.state === "past";
     return {
       title: b("Sariya rate by size: what one rod costs", "साइज़ के हिसाब से सरिया रेट: एक छड़ कितने की"),
       lead: b(
-        `On {date} sariya in Indore ran about ${span(r)} per kg. At that rate one 12 mm rod of 12 m, which weighs ${kg(rod(12))} kg, costs about ${costOf(r, rod(12))}. By weight it is ${span(r, 100)} a quintal and ${span(r, 1000)} a tonne.`,
-        `{date} को इंदौर में सरिया लगभग ${span(r)} प्रति किलो था। इस रेट पर 12 mm की 12 मीटर की एक छड़, जिसका वज़न ${kg(rod(12))} किलो है, लगभग ${costOf(r, rod(12))} की पड़ती है। वज़न से देखें तो ${span(r, 100)} प्रति क्विंटल और ${span(r, 1000)} प्रति टन।`,
+        `${past ? "An example at an earlier rate, not today's: on" : "On"} ${formatDay(r.asOf, false)} sariya in Indore ran about ${span(r)} per kg. At that rate one 12 mm rod of 12 m, which weighs ${kg(rod(12))} kg, costs about ${costOf(r, rod(12))}. By weight it is ${span(r, 100)} a quintal and ${span(r, 1000)} a tonne.`,
+        `${past ? "यह पहले के भाव का उदाहरण है, आज का भाव नहीं: " : ""}${formatDay(r.asOf, true)} को इंदौर में सरिया लगभग ${span(r)} प्रति किलो था। उस भाव पर 12 mm की 12 मीटर की एक छड़, जिसका वज़न ${kg(rod(12))} किलो है, लगभग ${costOf(r, rod(12))} की पड़ती है। वज़न से देखें तो ${span(r, 100)} प्रति क्विंटल और ${span(r, 1000)} प्रति टन।`,
       ),
-      grids: [
-        {
-          head: [b("Size", "साइज़"), b("Sut", "सूत"), b("One 12 m rod (kg)", "12 मीटर की एक छड़ (किलो)"), b("Approx. cost of one rod", "एक छड़ की लगभग लागत")],
-          rows: RODS.map(([d, sut]) => [`${d} mm`, String(sut), kg(rod(d)), costOf(r, rod(d))]),
-        },
-      ],
+      grids: [{ head: [...head, datedCost(r)], rows: rows.map((row, i) => [...row, costOf(r, rod(RODS[i][0]))]) }],
       note: b(
-        `${MARKET_NOTE.en} One range covers all sizes: thin rods of 6 and 8 mm usually sit at its upper end.`,
-        `${MARKET_NOTE.hi} एक ही रेंज सब साइज़ के लिए है: 6 और 8 mm का पतला सरिया आम तौर पर इसके ऊपरी हिस्से में रहता है।`,
+        `${marketNote(r).en} One range covers all sizes: thin rods of 6 and 8 mm usually sit at its upper end.`,
+        `${marketNote(r).hi} एक ही रेंज सब साइज़ के लिए है: 6 और 8 mm का पतला सरिया आम तौर पर इसके ऊपरी हिस्से में रहता है।`,
       ),
     };
   },
 
   "chain-link-fencing-jaali": () => {
-    const r = market["chain-link-fencing-jaali"];
+    const r = marketRate("chain-link-fencing-jaali");
     const weight = (ft: number, wire: number) => chainLinkKg(50, wire) * ft * FT * HUNDRED_FT;
+    const grids = [2.5, 3].map((wire) => ({
+      caption: b(`100 ft in ${wire} mm wire, 2 inch mesh`, `${wire} mm तार की 100 फीट जाली, 2 इंच खाना`),
+      head: [b("Height", "ऊँचाई"), b("Weight (kg)", "वज़न (किलो)"), ...(r ? [datedCost(r)] : [])],
+      rows: [4, 5, 6, 8].map((ft) => [b(`${ft} ft`, `${ft} फीट`), kg(weight(ft, wire)), ...(r ? [costOf(r, weight(ft, wire))] : [])]),
+    }));
+    const extra = b("Jali only: posts, binding wire, concrete and labour are extra.", "सिर्फ़ जाली का हिसाब: पोस्ट, बाइंडिंग तार, कंक्रीट और मज़दूरी अलग।");
+    if (!r)
+      return {
+        title: b("What 100 ft of chain link jali weighs", "100 फीट चेन लिंक जाली का वज़न"),
+        lead: b(
+          `Chain link is sold by weight. 100 ft of jali 5 ft high in 2 inch mesh weighs about ${kg(weight(5, 3))} kg in 3 mm wire and ${kg(weight(5, 2.5))} kg in 2.5 mm wire. Multiply by the rate per kg in your quotation.`,
+          `चेन लिंक जाली वज़न से बिकती है। 2 इंच खाने की 5 फीट ऊँची 100 फीट जाली 3 mm तार में लगभग ${kg(weight(5, 3))} किलो और 2.5 mm तार में ${kg(weight(5, 2.5))} किलो की होती है। इसे कोटेशन के प्रति किलो रेट से गुणा कीजिए।`,
+        ),
+        grids,
+        note: extra,
+      };
+    const past = r.state === "past";
     return {
       title: b("What 100 ft of chain link jali costs", "100 फीट चेन लिंक जाली कितने की"),
       lead: b(
-        `At ${span(r)} per kg, the Indore market rate of {date}, 100 ft of jali 5 ft high in 2 inch mesh and 3 mm wire weighs about ${kg(weight(5, 3))} kg and costs about ${costOf(r, weight(5, 3))}. In 2.5 mm wire it is about ${kg(weight(5, 2.5))} kg and ${costOf(r, weight(5, 2.5))}.`,
-        `{date} के इंदौर बाज़ार भाव ${span(r)} प्रति किलो पर 2 इंच खाने और 3 mm तार की 5 फीट ऊँची 100 फीट जाली लगभग ${kg(weight(5, 3))} किलो की होती है और लगभग ${costOf(r, weight(5, 3))} की पड़ती है। 2.5 mm तार में यही जाली लगभग ${kg(weight(5, 2.5))} किलो और ${costOf(r, weight(5, 2.5))} की।`,
+        `${past ? "An example at an earlier rate, not today's: at" : "At"} ${span(r)} per kg, the Indore market rate of ${formatDay(r.asOf, false)}, 100 ft of jali 5 ft high in 2 inch mesh and 3 mm wire weighs about ${kg(weight(5, 3))} kg and costs about ${costOf(r, weight(5, 3))}. In 2.5 mm wire it is about ${kg(weight(5, 2.5))} kg and ${costOf(r, weight(5, 2.5))}.`,
+        `${past ? "यह पहले के भाव का उदाहरण है, आज का भाव नहीं: " : ""}${formatDay(r.asOf, true)} के इंदौर बाज़ार भाव ${span(r)} प्रति किलो पर 2 इंच खाने और 3 mm तार की 5 फीट ऊँची 100 फीट जाली लगभग ${kg(weight(5, 3))} किलो की होती है और लगभग ${costOf(r, weight(5, 3))} की पड़ती है। 2.5 mm तार में यही जाली लगभग ${kg(weight(5, 2.5))} किलो और ${costOf(r, weight(5, 2.5))} की।`,
       ),
-      grids: [2.5, 3].map((wire) => ({
-        caption: b(`100 ft in ${wire} mm wire, 2 inch mesh`, `${wire} mm तार की 100 फीट जाली, 2 इंच खाना`),
-        head: [b("Height", "ऊँचाई"), b("Weight (kg)", "वज़न (किलो)"), COST],
-        rows: [4, 5, 6, 8].map((ft) => [b(`${ft} ft`, `${ft} फीट`), kg(weight(ft, wire)), costOf(r, weight(ft, wire))]),
-      })),
-      note: b(
-        `Jali only: posts, binding wire, concrete and labour are extra. ${MARKET_NOTE.en}`,
-        `सिर्फ़ जाली का हिसाब: पोस्ट, बाइंडिंग तार, कंक्रीट और मज़दूरी अलग। ${MARKET_NOTE.hi}`,
-      ),
+      grids,
+      note: b(`${extra.en} ${marketNote(r).en}`, `${extra.hi} ${marketNote(r).hi}`),
     };
   },
 
@@ -1439,7 +1463,10 @@ const indore: Record<string, () => SizeTable> = {
     const cost = (r: Rate | null, w: number) => (r ? costOf(r, w) : "–");
     return {
       title: b("What 100 ft of each fence takes and costs", "100 फीट फेंस में क्या लगता है और कितने का"),
-      lead: b(
+      lead: !jali || !kata || !angle ? b(
+        `For 100 ft of boundary, chain link jali 5 ft high takes about ${kg(jaliKg)} kg and four lines of barbed wire ${Math.round(kataLo)} to ${Math.round(kataHi)} kg. Angle posts every 10 ft add about ${kg(postKg)} kg to either.`,
+        `100 फीट बाउंड्री के लिए 5 फीट ऊँची चेन लिंक जाली लगभग ${kg(jaliKg)} किलो और कांटेदार तार की चार लाइन ${Math.round(kataLo)} से ${Math.round(kataHi)} किलो लगती है। हर 10 फीट पर एंगल पोस्ट इनमें लगभग ${kg(postKg)} किलो और जोड़ते हैं।`,
+      ) : b(
         `For 100 ft of boundary, chain link jali 5 ft high comes to about ${cost(jali, jaliKg)} and four lines of barbed wire to about ${kataCost}. Angle posts every 10 ft add about ${cost(angle, postKg)} to either.`,
         `100 फीट बाउंड्री के लिए 5 फीट ऊँची चेन लिंक जाली लगभग ${cost(jali, jaliKg)} की और कांटेदार तार की चार लाइन लगभग ${kataCost} की पड़ती है। हर 10 फीट पर एंगल पोस्ट इनमें लगभग ${cost(angle, postKg)} और जोड़ते हैं।`,
       ),
@@ -1459,7 +1486,7 @@ const indore: Record<string, () => SizeTable> = {
           "Material only. Binding wire, concrete for the posts, gates and labour are extra; a jhatka fence also needs the machine, insulators and an earth rod.",
           "सिर्फ़ सामान का हिसाब। बाइंडिंग तार, पोस्ट का कंक्रीट, गेट और मज़दूरी अलग; झटका फेंस में मशीन, इंसुलेटर और अर्थिंग रॉड भी लगती है।",
         ),
-        jali,
+        jali ?? kata ?? angle,
       ),
     };
   },
@@ -1599,7 +1626,7 @@ const indore: Record<string, () => SizeTable> = {
 
 export const indoreTableSlugs = Object.keys(indore);
 
-/** The table of an /indore/* page, or null. Text may hold "{date}", the day of the page's market rate. */
+/** The table of an /indore/* page, or null. */
 export function indoreTable(slug: string): SizeTable | null {
   return indore[slug]?.() ?? null;
 }

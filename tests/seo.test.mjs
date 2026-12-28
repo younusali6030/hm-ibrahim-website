@@ -137,3 +137,42 @@ test("Indore pages pass all their products to the review picker; review ids are 
   assert.ok(ids.length > 80);
   assert.equal(new Set(ids).size, ids.length);
 });
+
+test("the share-image list is the folder's", () => {
+  const src = read("lib/seo.ts");
+  for (const [lang, dir] of [["en", "public/og"], ["hi", "public/og/hi"]]) {
+    const listed = src.match(new RegExp(`  ${lang}: \\[([^\\]]+)\\],`))[1].match(/[a-z]+/g);
+    assert.deepEqual(listed, fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".png")).map((f) => f.slice(0, -4)).sort());
+  }
+});
+
+// TASK-045: a category page compares the range, its Indore page sells it. They must not share a heading.
+test("category headings differ from the Indore pages on the same goods, in both languages", async () => {
+  const { categoryHeadings, productHeadings } = await import("../content/pageHeadings.ts");
+  const { categories, allProducts } = await import("../content/products.ts");
+  for (const slug of Object.keys(categoryHeadings)) assert.ok(categories.some((c) => c.slug === slug), slug);
+  for (const slug of Object.keys(productHeadings)) assert.ok(allProducts.some((p) => p.slug === slug), slug);
+  const indoreH1 = new Set(Object.values(indorePages).map((p) => p.h1.toLowerCase()));
+  for (const c of categories) assert.ok(!indoreH1.has((categoryHeadings[c.slug]?.en ?? `${c.name} in Indore`).toLowerCase()), c.slug);
+  for (const [slug, h] of Object.entries({ ...categoryHeadings, ...productHeadings })) assert.match(h.hi, /[\u0900-\u097F]/, slug);
+});
+
+test("Tata Wiron is stocked and supplied: no page claims an authorised, official or exclusive dealership", () => {
+  const files = ["content", "app", "components", "lib"].flatMap((d) => fs.readdirSync(path.join(root, d), { recursive: true }).map((f) => path.join(d, f)));
+  const claim = /authori[sz]ed (?:tata|dealer|partner|line|distributor|stockist)|(?:official|exclusive) (?:tata|dealer|partner|distributor|stockist)|sole distributor|tata wiron dealer|अधिकृत|ऑथराइज़?्ड|आधिकारिक (?:डीलर|विक्रेता|पार्टनर)|टाटा वायरॉन डीलर/i;
+  for (const f of [...files.filter((f) => /\.(ts|tsx|md)$/.test(f)), "public/llms.txt"]) assert.doesNotMatch(read(f), claim, f);
+});
+
+test("the Hindi TMT page answers the words people search with, once or twice each, and claims no rate for today", () => {
+  const p = indorePagesHi["tmt-bars"];
+  assert.match(p.title, /इंदौर में सरिया का भाव/);
+  assert.ok(p.title.length <= 60 && p.description.length <= 160);
+  const text = [p.title, p.description, p.h1, p.intro, p.intro2, ...p.faqs.flatMap((f) => [f.question, f.answer])].join("\n");
+  for (const term of ["सरिया का भाव", "सरिया का रेट", "इंदौर में सरिया का भाव", "TMT सरिया", "सरिया की कीमत"]) {
+    const n = text.split(term).length - 1;
+    assert.ok(n >= 1 && n <= 3, `${term}: ${n} times`);
+  }
+  // "Today" may only ask for the rate; a figure stands in the title only through {rate}, with its date.
+  for (const m of `${p.title} ${p.description}`.matchAll(/आज का (?:रेट|भाव) (\S+)/g)) assert.match(m[1], /^पूछ/);
+  assert.doesNotMatch(p.title + p.description, /₹/);
+});

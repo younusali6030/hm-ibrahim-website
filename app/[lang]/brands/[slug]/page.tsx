@@ -38,8 +38,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const isTata = brand.id === "tata";
   const description = isTata
     ? lang === "hi"
-      ? `सियागंज, इंदौर में अधिकृत टाटा वायरॉन डीलर: जीआई तार, बाइंडिंग तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name} से। रेट पूछें।`
-      : `Authorised Tata Wiron dealer at Siyaganj, Indore: GI wire, binding wire, barbed wire and chain link fencing (jali) from ${site.name}. Ask for the rate.`
+      ? `सियागंज, इंदौर में टाटा वायरॉन का सामान उपलब्ध: जीआई तार, बाइंडिंग तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name} से। रेट पूछें।`
+      : `Tata Wiron products available at Siyaganj, Indore: GI wire, binding wire, barbed wire and chain link fencing (jali) from ${site.name}. Ask for the rate.`
     : lang === "hi"
       ? `${brand.pageContent.subtitle} ${brand.name} कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name}, सियागंज, इंदौर द्वारा 1939 से निर्मित और विक्रीत।`
       : `${brand.pageContent.subtitle} ${brand.name} barbed wire and chain link fencing (jali), made and sold by ${site.name}, Siyaganj, Indore since 1939.`;
@@ -47,8 +47,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     lang,
     title: isTata
       ? lang === "hi"
-        ? "इंदौर में टाटा वायरॉन डीलर: तार, कांटेदार तार, जाली"
-        : "Tata Wiron Dealer in Indore: Wire, Barbed, Chain Link"
+        ? "इंदौर में टाटा वायरॉन स्टॉकिस्ट: तार, कांटेदार तार, जाली"
+        : "Tata Wiron Stockist in Indore: Wire, Barbed, Chain Link"
       : `${brand.name} Barbed Wire & Chain Link Fencing in Indore`,
     description,
     path: `brands/${brand.id}`,
@@ -123,7 +123,7 @@ export default async function BrandPage(props: Props) {
         after={
           <p className="mt-5 font-semibold">
             {isTata
-              ? t("Authorised partner. Sold from our shop at Siyaganj, Indore.", "अधिकृत पार्टनर। हमारी सियागंज, इंदौर की दुकान से।")
+              ? t("Made by Tata. Sold from our shop at Siyaganj, Indore.", "टाटा का बनाया हुआ। हमारी सियागंज, इंदौर की दुकान से।")
               : t("Our own brand. Sold from our shop at Siyaganj, Indore.", "हमारा अपना ब्रांड। हमारी सियागंज, इंदौर की दुकान से।")}
           </p>
         }
@@ -279,7 +279,7 @@ export default async function BrandPage(props: Props) {
             <p className="mt-6 flex flex-wrap items-center gap-x-7">
               {others.map((o) => o && (
                 <Link key={o.id} href={`/brands/${o.id}`} className="link">
-                  {o.id === "tata" ? t("Tata Wiron, our authorised line", "टाटा वायरॉन, हमारी अधिकृत लाइन") : hi ? `${o.name} देखें` : `See ${o.name}`}
+                  {o.id === "tata" ? t("See Tata Wiron", "टाटा वायरॉन देखें") : hi ? `${o.name} देखें` : `See ${o.name}`}
                 </Link>
               ))}
             </p>

@@ -1,15 +1,12 @@
 /**
- * Brands we stock. Used for "Brands We Stock" section and messaging.
- * Only set isAuthorized: true for brands whose dealer authorisation is documented. Tata is split by scope:
- * Tata Wiron (wire and fencing) is the documented authorised line, see content/brands.ts; other Tata steel is stocked
- * or obtained on request, and is not described as an authorised-dealer relationship until a document says so.
+ * Brands the shop stocks. Tata Wiron is worded as stocked, available or stockist (owner, 28 Dec 2026).
+ * Guarded by tests/seo.test.mjs.
  */
 
 export type StockedBrand = {
   name: string;
   specialty: string;
   note?: string;
-  isAuthorized?: boolean;
   categoryTags?: string[];
   location?: string;
 };
@@ -18,15 +15,13 @@ export const stockedBrands: StockedBrand[] = [
   {
     name: "Tata",
     specialty: "Steel products, TMT bars",
-    note: "Tata steel products available on request. Authorised for Tata Wiron wire and fencing.",
-    isAuthorized: false,
+    note: "Tata steel products available on request. Tata Wiron wire and fencing kept in stock.",
     categoryTags: ["structural-items", "tmt-bars"],
   },
   {
     name: "Bansal Wire",
     specialty: "Industrial wire and mesh range",
     note: "Available; contact for availability.",
-    isAuthorized: false,
     categoryTags: ["wiremesh", "wires"],
   },
   {

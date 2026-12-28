@@ -9,9 +9,9 @@ imageAlt: "TMT bars bent for transport, with ribs along the length"
 image2: "/blog/guide-tmt-ribs.webp"
 image2Alt: "TMT bars with the rib detail visible"
 ---
-**Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand, the size and the quantity. Compare two quotes on the same grade and brand, per kg, and with or without transport on both. A gap of ₹1 a kg is about ₹11 on a 12 m bar of 12 mm and ₹1,000 on a tonne. For the figure itself, see [this month's sariya rate in Indore](/indore/tmt-bars).
+**Quick answer:** TMT bars are sold by weight, so the rate per kg moves with the steel market, the grade, the brand, the size and the quantity. Compare two quotes on the same grade and brand, per kg, and with or without transport on both. A gap of ₹1 a kg is about ₹11 on a 12 m bar of 12 mm and ₹1,000 on a tonne. For a rate on your own sizes, see [sariya rates in Indore](/indore/tmt-bars).
 
-Everyone asks "sariya ka rate kya hai?" first. The figure is on our [TMT bars in Indore](/indore/tmt-bars) page: a market range with its date, checked monthly, and what one bar of each size costs at it. This page is about the other half of the question: why two shops quote different rates on the same day, and how to compare them fairly.
+Everyone asks "sariya ka rate kya hai?" first. Our [sariya rate page](/indore/tmt-bars) says what to send for a quote, and shows the last market range we checked with its date. This page is about the other half of the question: why two shops quote different rates on the same day, and how to compare them fairly.
 
 ## What changes the rate
 

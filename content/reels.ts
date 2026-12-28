@@ -269,14 +269,14 @@ export const reels: Reel[] = [
       note: "Tata Wiron, straight from the shelf.",
       title: "Tata Wiron wire, straight from the shelf",
       seoTitle: "Tata Wiron GI Wire at Our Shop: Video",
-      summary: "Tata Wiron GI wire stocked at HM Ibrahim & Co, Siyaganj, Indore, an authorised Tata Wiron dealer.",
+      summary: "Tata Wiron GI wire stocked at HM Ibrahim & Co, Siyaganj, Indore.",
     },
     hi: {
       short: "टाटा तार, पक्का रेट",
       note: "टाटा वायरॉन, सीधे शेल्फ से।",
       title: "टाटा वायरॉन तार, सीधे शेल्फ से",
       seoTitle: "हमारी दुकान पर टाटा वायरॉन जीआई तार: वीडियो",
-      summary: "अधिकृत टाटा वायरॉन डीलर एचएम इब्राहिम एंड कंपनी, सियागंज, इंदौर में रखा टाटा वायरॉन जीआई तार।",
+      summary: "एचएम इब्राहिम एंड कंपनी, सियागंज, इंदौर में रखा टाटा वायरॉन जीआई तार।",
     },
   },
   {
@@ -310,7 +310,7 @@ export const reels: Reel[] = [
       short: "Chain link fencing",
       note: "CM and Border rolls, walked through.",
       title: "Chain link fencing (jali) walkthrough",
-      seoTitle: "Chain Link Fencing (Jali) Walkthrough Video",
+      seoTitle: "Chain Link Jali Video | Rolls in Different Heights",
       summary: "A walkthrough of chain link fencing rolls (jali) from the CM and Border brands at our Siyaganj shop in Indore.",
     },
     hi: {

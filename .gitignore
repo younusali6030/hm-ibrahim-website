@@ -48,3 +48,6 @@ docs/seo/offsite-pack-*/photos/
 
 # Picture sizes, made at every build by scripts/build-images.mjs
 /public/img/
+
+# For the owner only: price review lists, Search Console figures. The repository is public.
+/private/

@@ -28,7 +28,7 @@ const isoDate = (v) => {
 };
 
 /** Rows as objects keyed by the header text, so moved columns still work. Rows without a code are ignored. */
-function table(values, tab, needed, problems) {
+function table(values, tab, needed, problems, optional = []) {
   const head = (values?.[0] ?? []).map((h) => String(h).trim());
   const missing = needed.filter((n) => !head.includes(n));
   if (missing.length) {
@@ -37,7 +37,7 @@ function table(values, tab, needed, problems) {
   }
   const rows = new Map();
   values.slice(1).forEach((r, i) => {
-    const row = Object.fromEntries(needed.map((n) => [n, r[head.indexOf(n)]]));
+    const row = Object.fromEntries([...needed, ...optional.filter((n) => head.includes(n))].map((n) => [n, r[head.indexOf(n)]]));
     const code = String(row.Code ?? "").trim();
     if (!code) {
       if (!blank(row.Low) || !blank(row.High)) problems.push(`Tab "${tab}", row ${i + 2}: has a price but no code`);
@@ -72,7 +72,7 @@ export function readPriceSheet({ prices: priceValues, market: marketValues }, cu
   const changed = [];
   const next = { products: {}, market: {} };
 
-  const rows = table(priceValues, PRICE_TAB, ["Low", "High", "Per", "Code"], problems);
+  const rows = table(priceValues, PRICE_TAB, ["Low", "High", "Per", "Code"], problems, ["Checked on"]);
   const known = new Set();
   for (const [slug, lines] of Object.entries(current.products)) {
     next.products[slug] = lines.map((was, i) => {
@@ -88,8 +88,13 @@ export function readPriceSheet({ prices: priceValues, market: marketValues }, cu
       else if (FIXED_UNIT.has(slug) && unit !== was.unit) problems.push(`${code}: "Per" must stay ${was.unit}`);
       const none = blank(row.Low) && blank(row.High);
       const { low, high } = none ? { low: null, high: null } : checkRange(code, row, unit === was.unit ? was : null, problems);
-      if (low !== was.low || high !== was.high || unit !== was.unit) changed.push(code);
-      return { ...was, low, high, unit };
+      // Optional: a price with a date is shown with it, and taken off the site 90 days later (lib/prices.ts).
+      const dated = !none && !blank(row["Checked on"]);
+      const checked = dated ? isoDate(row["Checked on"]) : undefined;
+      if (dated && (!checked || checked > today)) problems.push(`${code}: "Checked on" must be a date, not in the future`);
+      if (low !== was.low || high !== was.high || unit !== was.unit || checked !== was.checked) changed.push(code);
+      const { checked: _, ...rest } = was;
+      return { ...rest, low, high, unit, ...(checked ? { checked } : {}) };
     });
     const empty = next.products[slug].filter((r) => r.low === null).length;
     if (empty && empty !== lines.length) problems.push(`${slug}: fill all its price rows, or leave all of them empty`);

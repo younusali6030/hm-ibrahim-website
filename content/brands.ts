@@ -52,13 +52,13 @@ export const inHouseBrands: Brand[] = [
     id: "tata",
     name: "Tata Wiron",
     logo: "/brands/tata-wiron.png",
-    tagline: "Authorised Tata Wiron partner",
+    tagline: "Tata Wiron products available",
     productsSupported: ["gi-wire", "barbed-wire", "chain-link-fencing"],
     pageContent: {
       title: "Tata Wiron",
       subtitle: "Tata quality for wire and fencing products",
       body:
-        "As an authorised Tata Wiron partner, we supply GI wire, barbed wire and chain link fencing. Tata Wiron products are made for consistent strength and corrosion resistance in fencing and general-purpose use.",
+        "We stock Tata Wiron products: GI wire, barbed wire and chain link fencing. Tata Wiron products are made for consistent strength and corrosion resistance in fencing and general-purpose use.",
     },
   },
 ];

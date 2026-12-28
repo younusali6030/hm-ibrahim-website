@@ -16,7 +16,7 @@ export type TileItem = {
   tata: "wiron" | "other" | null;
 };
 
-/** One product: what it looks like, what it is called at the counter, the size range and the going rate. */
+/** One product: what it looks like, what it is called at the counter, the size range and the approximate rate. */
 export function ProductTile({ item, heading: H = "h3", eager = false, id }: { item: TileItem; heading?: "h3" | "h4"; eager?: boolean; id?: string }) {
   return (
     <li className="pt" id={id}>

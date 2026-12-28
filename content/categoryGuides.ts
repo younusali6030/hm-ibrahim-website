@@ -7,6 +7,8 @@
  * /services and the product FAQs. Each entry is in English and Hindi, so the page needs no dictionary lookup.
  */
 
+import { soldBy } from "../lib/prices.ts";
+
 type Bi = { en: string; hi: string };
 
 export type CategoryGuide = {
@@ -396,15 +398,9 @@ export const deliveryFacts = {
   },
 } as const;
 
-/**
- * Unit the shop quotes this item in, read from the owner's own indicative-rate note ("... per kg ...").
- * Only the unit is used. No figure from that note is shown.
- */
-export function quoteUnit(rate: string | undefined, hi: boolean): string | null {
-  const m = rate?.match(/\bper\s+(kg|metre|meter|piece|sq\.? ?m)\b/i);
-  if (!m) return null;
-  const u = m[1].toLowerCase().replace(/\s|\./g, "");
-  const en: Record<string, string> = { kg: "kg", metre: "metre", meter: "metre", piece: "piece", sqm: "sq m" };
-  const hin: Record<string, string> = { kg: "किलो", metre: "मीटर", meter: "मीटर", piece: "पीस", sqm: "वर्ग मीटर" };
-  return (hi ? hin : en)[u] ?? null;
+/** Unit the shop quotes this item in, from the price sheet. No figure is shown, so it stays when a price runs out. */
+export function quoteUnit(slug: string, hi: boolean): string | null {
+  const unit = soldBy(slug);
+  const hin: Record<string, string> = { kg: "किलो", metre: "मीटर", piece: "पीस", "sq m": "वर्ग मीटर" };
+  return unit && hi ? hin[unit] ?? null : unit;
 }

@@ -34,6 +34,8 @@ const securityHeaders = [
 const nextConfig = {
   // Lets a verification build run beside a dev server without sharing .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The guides are Markdown files read while a page is rendered: every page that is rebuilt on the server needs them.
+  outputFileTracingIncludes: { '/**': ['./content/blog/posts/*.md', './content/blog/posts-hi/*.md'] },
   images: {
     // The site makes its own picture sizes, one file for each width below (scripts/build-images.mjs).
     loader: 'custom',
@@ -68,8 +70,7 @@ const nextConfig = {
       { source: '/categories/fibermesh', destination: '/categories/structural-items', permanent: true },
       { source: '/categories/chicken-mesh', destination: '/categories/wiremesh', permanent: true },
       { source: '/categories/plastic-hexa', destination: '/categories/wiremesh', permanent: true },
-      // One contact path: the quote form lives on /contact. Query strings (product, category, brand) carry over.
-      { source: '/quote', destination: '/contact', permanent: true },
+      // One contact path: the quote form lives on /contact. /quote itself is in lib/movedLinks.ts.
       { source: '/quote/success', destination: '/contact/success', permanent: true },
       { source: '/post-purchase', destination: '/contact', permanent: true },
       { source: '/purchase', destination: '/contact', permanent: true },

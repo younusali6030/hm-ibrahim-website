@@ -3,6 +3,8 @@
 Once a month (owner, 9 Nov 2026): check market prices, write the midpoints on the site, test, and publish. Suggested time: the 1st of each month, morning in India, before the shop opens.
 
 > Since 23 Dec 2026 all figures live in `content/prices.json`, not in the two `.ts` files named below. Once the Google price sheet is connected (`docs/price-sheet/README.md`), change them in the sheet instead: the sheet overwrites git.
+>
+> Since 28 Dec 2026 (TASK-045) a market rate leaves the titles after 7 days and the whole site after 45 days, by itself (`lib/prices.ts`). If a month is missed, the pages ask the buyer to send the size. Never move `asOf` without a real check.
 
 ## What gets updated
 

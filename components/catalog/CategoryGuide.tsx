@@ -45,7 +45,7 @@ export function CategoryGuide({ categoryEn, category, lang, guides }: Props) {
       name: p.name,
       material: p.materials?.slice(0, 3).join(", ") ?? "",
       types: p.variants?.slice(0, 3).join(", ") ?? "",
-      unit: quoteUnit(en?.indicativeRate, hi),
+      unit: quoteUnit(p.slug, hi),
       use: p.useCases?.slice(0, 2).join(", ") || statedUse(en?.shortDesc ?? "", p.shortDesc, hi),
     };
   });

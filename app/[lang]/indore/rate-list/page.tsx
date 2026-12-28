@@ -9,12 +9,13 @@ import { ClosingBand } from "@/components/site/ClosingBand";
 import { Prices } from "@/components/ui/Prices";
 import { allProducts, categories } from "@/content/products";
 import { localNameFor } from "@/content/localNames";
-import { formatAsOf, marketRates, rupees, type MarketRate } from "@/content/marketRates";
+import { marketRateNow, marketWords, rupeeRange } from "@/content/marketRates";
 import { rateList, rateListFaqs } from "@/content/rateList";
 import { quoteLink } from "@/lib/enquiry";
 import { localize } from "@/lib/localize";
 import { localePath, tt, type Lang } from "@/lib/locale";
 import { faqPage, itemList } from "@/lib/schema";
+import { formatDay } from "@/lib/prices";
 import { buildPageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { rateLines, workedCost } from "@/lib/sizeTables";
@@ -42,17 +43,16 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
   const groups = localize(categories, lang).map((c) => ({ ...c, products: products.filter((p) => p.categorySlug === c.slug) }));
   const rated = allProducts.filter((p) => rateLines(p.slug).length > 0).length;
 
-  const range = (r: MarketRate) => `${rupees(r.low)}–${rupees(r.high).slice(1)}`;
   const market = [
     { slug: "tmt-bars" as const, name: t("TMT bars (sariya)", "टीएमटी सरिया") },
     { slug: "chain-link-fencing-jaali" as const, name: t("Chain link jali", "चेन लिंक जाली") },
     { slug: "perforated-sheets" as const, name: t("MS perforated sheet (chaddar jali)", "एमएस परफोरेटेड शीट (चादर जाली)") },
   ].map((m) => {
-    const r = marketRates[m.slug]!;
-    return { ...m, rate: range(r), quintal: `₹${(r.low * 100).toLocaleString("en-IN")}–${(r.high * 100).toLocaleString("en-IN")}`, date: formatAsOf(r.asOf, hi) };
+    const r = marketRateNow(m.slug);
+    return { ...m, now: r && { rate: rupeeRange(r), quintal: `₹${(r.low * 100).toLocaleString("en-IN")}–${(r.high * 100).toLocaleString("en-IN")}`, date: formatDay(r.asOf, hi) } };
   });
-  const [sariya, jali, sheet] = market;
-  const faqs = rateListFaqs({ sariya, jali, sheet }, site.phone, hi);
+  const sariya = market[0].now;
+  const faqs = rateListFaqs(market.flatMap((m) => (m.now ? [{ name: m.name, ...m.now }] : [])), site.phone, hi);
   const waMessage = t("Hi, I'd like today's rate. Item, size and quantity: ", "नमस्ते, मुझे आज का रेट चाहिए। आइटम, साइज़ और मात्रा: ");
   const crumbs = [
     { name: t("Home", "होम"), url: "/" },
@@ -94,10 +94,14 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
               </h2>
               <p className="answer">
                 <Prices
-                  text={t(
-                    `On ${sariya.date} sariya in Indore ran about ${sariya.rate} per kg, which is ${sariya.quintal} a quintal.`,
-                    `${sariya.date} को इंदौर में सरिया लगभग ${sariya.rate} प्रति किलो था, यानी ${sariya.quintal} प्रति क्विंटल।`,
-                  )}
+                  text={
+                    sariya
+                      ? t(
+                          `When last checked, on ${sariya.date}, sariya in Indore ran about ${sariya.rate} per kg, which is ${sariya.quintal} a quintal. Ask us for today's rate.`,
+                          `पिछली बार ${sariya.date} को देखा गया: इंदौर में सरिया लगभग ${sariya.rate} प्रति किलो था, यानी ${sariya.quintal} प्रति क्विंटल। आज का रेट हमसे पूछिए।`,
+                        )
+                      : marketWords["tmt-bars"]!.ask[lang]
+                  }
                 />
               </p>
             </div>
@@ -109,7 +113,7 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
                       <th scope="col">{t("Item", "आइटम")}</th>
                       <th scope="col">{t("Per kg", "प्रति किलो")}</th>
                       <th scope="col">{t("Per quintal", "प्रति क्विंटल")}</th>
-                      <th scope="col">{t("Date", "तारीख")}</th>
+                      <th scope="col">{t("Checked on", "कब देखा")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -120,9 +124,19 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
                             {m.name}
                           </Link>
                         </th>
-                        <td className="fig">{m.rate}</td>
-                        <td className="fig">{m.quintal}</td>
-                        <td>{m.date}</td>
+                        {m.now ? (
+                          <>
+                            <td className="fig">{m.now.rate}</td>
+                            <td className="fig">{m.now.quintal}</td>
+                            <td>{m.now.date}</td>
+                          </>
+                        ) : (
+                          <td colSpan={3}>
+                            <Link href={`/indore/${m.slug}`} className="link">
+                              {t("Ask for the rate", "रेट पूछें")}
+                            </Link>
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -130,8 +144,8 @@ export default async function RateListPage(props: { params: Promise<{ lang: stri
               </div>
               <p className="quiet">
                 {t(
-                  "The range of published Indore prices, checked every month. A market estimate, not our quote; it can move within the month.",
-                  "इंदौर के छपे हुए भावों की रेंज, हर महीने देखी जाती है। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और महीने के बीच भी बदल सकता है।",
+                  "The range of published Indore prices on the day shown. A market estimate, not our quote; the rate may have changed since.",
+                  "लिखी हुई तारीख को इंदौर के छपे हुए भावों की रेंज। यह बाज़ार का अनुमान है, हमारा कोटेशन नहीं, और उसके बाद भाव बदल सकता है।",
                 )}
               </p>
             </div>

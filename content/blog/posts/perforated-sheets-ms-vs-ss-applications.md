@@ -2,7 +2,7 @@
 title: "MS or GI Perforated Sheet: Which One for Your Job"
 description: "MS or GI perforated sheet (jali sheet): which to take indoors, outdoors and for welding, how punching changes the weight, and how to order the right one."
 date: "2025-02-05"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Sheets"
 image: "/blog/guide-perf-range.webp"
 imageAlt: "Perforated sheets in rolls and flat panels"
@@ -11,7 +11,7 @@ image2Alt: "Perforated sheet rolls in the godown"
 image3: "/blog/perf-ms-ss-1.webp"
 image3Alt: "Slotted and round hole sheet rolls standing in stock"
 ---
-**Quick answer:** MS perforated sheet is the cheaper choice for indoor use or where you will paint it. GI perforated sheet has a zinc coat and is the better choice outdoors. Thickness runs from 0.5 to 3 mm. Choose the hole shape and open area for the airflow or the screening you need.
+**Quick answer:** MS perforated sheet is the cheaper choice for indoor use or where you will paint it. GI perforated sheet has a zinc coat and is the better choice outdoors. Thickness runs from 0.5 to 3 mm. Choose the hole shape and open area for the airflow or the screening you need. We keep MS and GI; stainless steel (SS) sheet may be possible on request.
 
 Perforated sheets are metal sheets with a regular pattern of holes. In Indore, Siyaganj, and Loha Mandi they are used for screens, ventilation, filtration, and architectural facades. This guide covers material choice (MS vs GI), hole patterns, and typical applications so you can order the right sheet from us at Siyaganj.
 
@@ -59,7 +59,7 @@ We stock MS and GI perforated sheets at Siyaganj in standard and cut sizes.
 
 Price depends on material (MS vs GI), thickness, hole pattern, open area, and quantity. Custom patterns or small orders may cost more per sq m.
 
-Sheet is sold by weight, so ask one more question: is the rate on the plain weight or the punched weight? A 4 x 8 ft sheet of 1 mm steel weighs 23.4 kg plain, and about 15.7 kg once 3 mm holes at 5 mm pitch are punched out. That is a third of the bill. This month's range is on [perforated sheets in Indore](/indore/perforated-sheets), and the weight of each thickness is on the [MS perforated sheet](/products/ms-perforated-sheet) page.
+Sheet is sold by weight, so ask one more question: is the rate on the plain weight or the punched weight? A 4 x 8 ft sheet of 1 mm steel weighs 23.4 kg plain, and about 15.7 kg once 3 mm holes at 5 mm pitch are punched out. That is a third of the bill. To ask for a rate, see [perforated sheets in Indore](/indore/perforated-sheets); the weight of each thickness is on the [MS perforated sheet](/products/ms-perforated-sheet) page.
 
 ## How to Choose
 

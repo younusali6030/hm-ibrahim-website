@@ -14,7 +14,7 @@ export function tileFor(p: Product, lang: Lang): TileItem {
     name,
     say: localNameFor(p.slug, name, lang),
     size: sizeTag(p, (s) => tr(s, lang)),
-    rate: rateText(p.indicativeRate, lang),
+    rate: rateText(p.slug, lang),
     image: getProductImages(p, getCategoryBySlug(p.categorySlug))[0] ?? "",
     imageAlt: p.imageAlt ? tr(p.imageAlt, lang) : "",
     tata: tataFlag(p),

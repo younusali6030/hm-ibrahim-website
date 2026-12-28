@@ -97,7 +97,7 @@ export default async function BrandsPage(props: { params: Promise<{ lang: string
           <div className="hm-head">
             <h2 id="compare-heading">{t("Chain link, three names", "चेन लिंक, तीन नाम")}</h2>
             <p>
-              {t("CM and Border are listed to the same mesh and wire range. What changes is the name on the wrapper and the story behind it. Tata Wiron is the authorised Tata line.", "सीएम और बॉर्डर एक ही जाली और तार की रेंज में हैं। फ़र्क रैपर पर लगे नाम और उसके पीछे की कहानी का है। टाटा वायरॉन अधिकृत टाटा लाइन है।")}
+              {t("CM and Border are listed to the same mesh and wire range. What changes is the name on the wrapper and the story behind it. Tata Wiron is made by Tata, and we stock it.", "सीएम और बॉर्डर एक ही जाली और तार की रेंज में हैं। फ़र्क रैपर पर लगे नाम और उसके पीछे की कहानी का है। टाटा वायरॉन टाटा का बनाया है, और हम उसे रखते हैं।")}
             </p>
           </div>
           <div

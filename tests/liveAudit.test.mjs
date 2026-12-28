@@ -66,7 +66,7 @@ test("safety wording: the two audited passages are corrected", () => {
   assert.ok(!/do not need a weighbridge/i.test(tmt));
   assert.ok(!/cut one metre|measure and mark/i.test(tmt));
   assert.match(tmt, /does not establish the total weight of a truck delivery/);
-  assert.match(tmt, /TMT Bar Weight Chart: 6–32 mm/);
+  assert.match(tmt, /TMT Bar Weight Chart: 6 to 32 mm/);
   const net = readFileSync(new URL("../content/blog/posts/mosquito-net-types-fibreglass-ss-aluminium-indore.md", import.meta.url), "utf8");
   assert.match(net, /not a child fall-prevention barrier/);
   assert.ok(!/children lean on/i.test(net));

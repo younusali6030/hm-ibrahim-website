@@ -16,8 +16,7 @@ import { trackProductView, trackCallClick, trackWhatsAppClick } from "@/lib/anal
 import { T, useT, useLang } from "@/lib/i18n";
 import { enquiryMessage, quoteHrefFor, type EnquiryContext } from "@/lib/enquiry";
 import { setBarYields, setEnquiryContext } from "@/lib/enquiryStore";
-import { parseIndicativeRate } from "@/lib/indicativeRate";
-import { rateText } from "@/lib/rateText";
+import type { RateUnit } from "@/lib/indicativeRate";
 import { Prices } from "@/components/ui/Prices";
 import { quantityUnits, quantityWords, sizeGroups, sizeWords, SIZE_QUESTION, UNIT_WORDS, type QtyUnit, type SizeKey } from "@/lib/askChoices";
 import "./product.css";
@@ -25,6 +24,12 @@ import "./product.css";
 type Props = {
   product: Product;
   category: Category | null;
+  /** The approximate rate that may be shown now (lib/prices.ts), written out by the server. */
+  rate: { amount: string; unit: string } | null;
+  /** The page heading when it says more than the name (content/pageHeadings.ts). */
+  heading?: string;
+  /** What the item is sold by; stays when the rate runs out. */
+  soldBy: RateUnit | null;
   /** { english: hindi } for the strings of this product, category and brands. Empty in English. */
   tx?: Record<string, string>;
   /** The counter name, e.g. "Sariya, सरिया". */
@@ -42,7 +47,7 @@ type Props = {
   afterSpecs?: ReactNode;
 };
 
-export function ProductDetailClient({ product, category, tx = {}, say, crumbs, localNote, answer, sizes: sizeTable, calculator, afterSpecs }: Props) {
+export function ProductDetailClient({ product, category, rate, heading, soldBy, tx = {}, say, crumbs, localNote, answer, sizes: sizeTable, calculator, afterSpecs }: Props) {
   const t = useT();
   const { lang } = useLang();
   const hi = lang === "hi";
@@ -61,8 +66,7 @@ export function ProductDetailClient({ product, category, tx = {}, say, crumbs, l
   const [other, setOther] = useState("");
   const [otherOpen, setOtherOpen] = useState(false);
   const kind = sheetKind(product);
-  const rate = rateText(product.indicativeRate, lang);
-  const units = quantityUnits(kind, parseIndicativeRate(product.indicativeRate)?.unit ?? null);
+  const units = quantityUnits(kind, soldBy);
   const [amount, setAmount] = useState("");
   const [unit, setUnit] = useState<QtyUnit>(units[0]);
 
@@ -154,7 +158,7 @@ export function ProductDetailClient({ product, category, tx = {}, say, crumbs, l
             </div>
 
             <header className="pd-name" data-speakable>
-              <h1 id="product-heading">{name}</h1>
+              <h1 id="product-heading">{heading ?? name}</h1>
               {say && (
                 <p className="pd-say">
                   {t("Also called", "इसे यह भी कहते हैं:")} <b>{say}</b>

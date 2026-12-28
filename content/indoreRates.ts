@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/locale";
 
 /**
  * "What is the rate of wire rope in Indore?", answered with the approximate rates of the page's own products. For the
- * /indore/* pages without a dated market rate (content/marketRates.ts). Every figure comes from content/prices.json.
+ * /indore/* pages without a dated market rate (content/marketRates.ts). Every figure comes from lib/prices.ts.
  */
 export function indoreRateFaq(page: Pick<IndorePage, "slug" | "productSlugs">, topic: string, lang: Lang): { question: string; answer: string } | null {
   const own = page.productSlugs.filter((s) => localPageForProductSlug[s] === page.slug);

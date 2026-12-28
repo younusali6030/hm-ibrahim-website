@@ -3,8 +3,9 @@
  * Keeps public/llms.txt equal to the site. Each block between two markers is generated from the same data the pages
  * use, so an AI assistant never reads an old rate, a missing product or a dead guide there:
  *
- *   MARKET    dated Indore market rates        content/marketRates.ts (figures from content/prices.json)
- *   PRODUCTS  every product, sizes and rate    content/products.ts, content/productAnswers.ts, content/prices.json
+ *   MARKET    where the dated rates are        content/marketRates.ts. No figure: this file is written once per release,
+ *                                              so a dated price in it could outlive its date (lib/prices.ts)
+ *   PRODUCTS  every product, sizes and rate    content/products.ts, content/productAnswers.ts, lib/prices.ts (undated only)
  *   INDORE    the Indore buying pages          content/indorePages.ts
  *   GUIDES    every buying guide               content/blog/posts, content/blog/posts-hi
  *
@@ -26,7 +27,8 @@ const { allProducts, categories } = await imp("content/products.ts");
 const { catalogHi } = await imp("content/hi/catalog.ts");
 const { productAnswers } = await imp("content/productAnswers.ts");
 const { localNames } = await imp("content/localNames.ts");
-const { marketRates, formatAsOf, rupees } = await imp("content/marketRates.ts");
+const { marketWords } = await imp("content/marketRates.ts");
+const { isDated } = await imp("lib/prices.ts");
 const { indorePages } = await imp("content/indorePages.ts");
 const { ratePhrase } = await imp("lib/sizeTables.ts");
 const { parseFrontMatter } = await imp("lib/frontMatter.ts");
@@ -39,11 +41,9 @@ const pages = Array.isArray(indorePages) ? indorePages : Object.values(indorePag
 const market = [
   "## Indore market rates, with dates",
   "",
-  ...Object.entries(marketRates).map(
-    ([slug, r]) => `- ${upper(r.topic.en)}: ${rupees(r.low)}–${rupees(r.high).slice(1)} per kg as of ${formatAsOf(r.asOf, false)}, for ${r.basis.en}. Page: ${BASE}/indore/${slug}`
-  ),
+  ...Object.entries(marketWords).map(([slug, w]) => `- ${upper(w.topic.en)}, for ${w.basis.en}. Page: ${BASE}/indore/${slug}`),
   "",
-  "Each range is taken from published Indore prices and checked every month. It is a market estimate, not the shop's quotation, and steel can move within the month.",
+  "These rates move with the market, so they are not copied here. Each page shows the last checked range with its date, and shows none once the check is too old. A range is a market estimate, not the shop's quotation. For today's rate, call or WhatsApp the shop with the size and quantity.",
 ];
 
 const products = [
@@ -57,7 +57,7 @@ for (const c of categories) {
   if (!items.length) continue;
   products.push(`### ${c.name}${hi(c.name) ? ` (${hi(c.name)})` : ""}`, "");
   for (const p of items) {
-    const rate = ratePhrase(p.slug)?.en;
+    const rate = isDated(p.slug) ? null : ratePhrase(p.slug)?.en;
     const local = localNames[p.slug]?.en;
     const also = local && !`${p.name} ${productAnswers[p.slug].stock.en}`.toLowerCase().includes(local.toLowerCase()) ? ` Also called ${local.toLowerCase()}.` : "";
     products.push(

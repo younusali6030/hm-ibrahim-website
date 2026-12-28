@@ -1,6 +1,6 @@
 {
   "products": {
-    "ms-angles": [{"low":52,"high":62,"unit":"kg","note":"varies by size and quantity"}],
+    "ms-angles": [{"low":52,"high":63,"unit":"kg","note":"varies by size and quantity"}],
     "ms-flats": [{"low":58,"high":68,"unit":"kg","note":"varies by size and quantity"}],
     "bright-bars": [{"low":65,"high":78,"unit":"kg","note":"varies by size and finish"}],
     "tmt-bars": [{"low":55,"high":72,"unit":"kg","note":"varies by size and grade"}],

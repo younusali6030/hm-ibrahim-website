@@ -21,7 +21,7 @@ Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official
 | Delivery | Not free, not universal. Confirmed per quotation. Collection from the Siyaganj warehouse is possible. | Confirmed (same message) | FAQ id 4 | services page |
 | Local supply towns | Dewas, Ujjain, Mhow, Pithampur and nearby | Observed (existing copy; not re-confirmed) | `content/productSeoContent.ts`, FAQ id 8 | Indore pages |
 | Own brands | CM, Border (barbed wire and chain link fencing) | Observed (existing copy, Instagram "{CM}") | `content/brands.ts` | brands pages, schema `brand` |
-| Tata | Authorised Tata Wiron dealer | Open: stated in copy, no dealership document seen | `authorizedDealer` | brands page, `llms.txt` |
+| Tata | Stocks Tata Wiron products | Owner, 28 Dec 2026: say stocked, available or stockist | `content/brands.ts` | brands page, `llms.txt` |
 | GSTIN | 23AACFH8321H1ZP | Observed (existing) | `gstin` | schema `taxID`, footer |
 | Google rating | 4.9 from 671 reviews | Count given by the owner 21 Dec 2026; 4.9 last seen on the listing 9 Nov 2026 | `googleReview` | page badges only; not in schema by design |
 | Profiles in `sameAs` | Google Maps cid 13885147699571790648, Instagram `hmibrahimsince1939`, IndiaMART, Justdial | Observed (Instagram bio links to hmibrahim.net) | `content/site.ts` | schema |

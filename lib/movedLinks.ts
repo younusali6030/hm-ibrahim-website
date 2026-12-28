@@ -31,6 +31,13 @@ export const RANGE_PAGES: Record<string, string> = {
 
 /** Where an old address lives now, or null when nothing has moved. Other parameters (utm_source…) stay after "?". */
 export function movedAddress(pathname: string, search: URLSearchParams): { pathname: string; search: string; hash: string } | null {
+  // The quote form moved to /contact. Handled here, not in next.config.mjs, so that an old /quote?product=x link takes
+  // one redirect instead of two.
+  const quote = pathname.match(/^(\/hi)?\/quote$/);
+  if (quote) {
+    const to = `${quote[1] ?? ""}/contact`;
+    return movedAddress(to, search) ?? { pathname: to, search: search.toString(), hash: "" };
+  }
   const m = pathname.match(/^(\/hi)?(\/contact|\/products)$/);
   if (!m) return null;
   const rest = new URLSearchParams(search);

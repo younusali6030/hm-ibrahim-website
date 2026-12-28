@@ -1,5 +1,5 @@
 // The size tables, the sentence under "Specifications" and the price question on every product page.
-import test from "node:test";
+import test, { mock } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,9 +11,14 @@ import { SWG_MM } from "../lib/calculators.ts";
 import { productAnswers } from "../content/productAnswers.ts";
 import { allProducts } from "../content/products.ts";
 import { indorePageSlugs, localPageForProductSlug, manufacturedProductSlugs } from "../content/indorePages.ts";
-import { marketRates } from "../content/marketRates.ts";
+import { marketRateNow, marketWords } from "../content/marketRates.ts";
+import { formatDay, priceRows } from "../lib/prices.ts";
 import { rateList, rateListFaqs } from "../content/rateList.ts";
 import prices from "../content/prices.json" with { type: "json" };
+
+// The tables follow the calendar (lib/prices.ts); here it stands on the day of the newest market rate, so every price on
+// record is shown. What happens as it grows old is in tests/prices.test.mjs.
+mock.timers.enable({ apis: ["Date"], now: Math.max(...Object.values(prices.market).map((m) => Date.parse(m.asOf))) });
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -88,8 +93,9 @@ test("the Indore tables date the market rate they use and match the guides", () 
   for (const slug of indoreTableSlugs) {
     const t = indoreTable(slug);
     for (const lang of ["en", "hi"]) {
-      // The page puts the day in the lead and the note, once each; anywhere else "{date}" would be printed as it is.
-      for (const w of words(t, lang)) assert.equal(w.split("{date}").length - 1, marketRates[slug] && [t.lead[lang], t.note[lang]].includes(w) ? 1 : 0, `${slug}: ${w}`);
+      const r = t.grids.some((g) => g.head.some((h) => /^Cost at the/.test(h.en))) && marketRateNow(slug);
+      // A cost from a dated rate says the day in the sentence, over the column and under the table.
+      if (r) for (const w of [t.lead, t.note, ...t.grids.map((g) => g.head.at(-1))]) assert.ok(w[lang].includes(formatDay(r.asOf, lang === "hi")), `${slug}: ${w[lang]}`);
     }
     if (JSON.stringify(t.grids).includes("₹")) assert.match(t.note.en, /a guide, not a quote/, slug);
   }
@@ -99,11 +105,11 @@ test("the Indore tables date the market rate they use and match the guides", () 
 });
 
 test("the rate list says what the market rates are, and each worked cost stands on its own", () => {
-  const m = (slug) => ({ rate: `₹${marketRates[slug].low}–${marketRates[slug].high}`, date: marketRates[slug].asOf });
-  const rates = { sariya: m("tmt-bars"), jali: m("chain-link-fencing-jaali"), sheet: m("perforated-sheets") };
+  const rates = Object.keys(marketWords).map((slug) => ({ name: slug, rate: `₹${prices.market[slug].low}–${prices.market[slug].high}`, date: prices.market[slug].asOf }));
   const [en, hi] = [false, true].map((h) => rateListFaqs(rates, "+91 1", h));
   assert.equal(en.length, hi.length);
-  for (const faqs of [en, hi]) for (const { rate, date } of Object.values(rates)) assert.ok(faqs[0].answer.includes(rate) && faqs[0].answer.includes(date));
+  for (const faqs of [en, hi]) for (const { rate, date } of rates) assert.ok(faqs[0].answer.includes(rate) && faqs[0].answer.includes(date));
+  for (const h of [false, true]) assert.doesNotMatch(rateListFaqs([], "+91 1", h)[0].answer, /₹|\(\)/);
   assert.doesNotMatch(rateList.title.en + rateList.title.hi, /\d/, "no month or price in the title: the rates have different dates");
   for (const p of allProducts) {
     const w = workedCost(p.slug);
@@ -116,7 +122,7 @@ test("the rate list says what the market rates are, and each worked cost stands 
 
 test("the rate in words is the price list, nothing else", () => {
   for (const p of allProducts) {
-    const rows = (prices.products[p.slug] ?? []).filter((r) => r.low !== null);
+    const rows = priceRows(p.slug);
     const said = ratePhrase(p.slug);
     assert.equal(!!said, rows.length > 0, p.slug);
     for (const r of rows) for (const n of [r.low, r.high]) for (const lang of ["en", "hi"]) assert.ok(said[lang].includes(n.toLocaleString("en-IN")), `${p.slug} ${lang}: ${n}`);

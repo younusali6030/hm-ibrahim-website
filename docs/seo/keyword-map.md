@@ -17,7 +17,7 @@ reel titles and customer reviews.
 | expanded metal jali | `/products/expanded-metal-mesh` | `/blog/expanded-metal-mesh-uses-types-indore` |
 | TMT bars Indore, sariya Indore, TMT supplier near me | `/indore/tmt-bars` | `/products/tmt-bars`, `/blog/how-to-choose-tmt-bars-indore`, `/blog/tmt-bar-weight-chart-size-guide-indore` |
 | what decides the TMT rate, how to compare two sariya quotes (no longer "rate in Indore": retitled 24 Dec 2026) | `/blog/tmt-bar-rate-what-decides-sariya-price-indore` | `/indore/tmt-bars`, `/blog/tmt-bar-weight-chart-size-guide-indore` |
-| sariya rate today Indore, Indore sariya rate, Indore sariya ka bhav (dated market rate, D-018) | `/indore/tmt-bars` | `/blog/tmt-bar-rate-what-decides-sariya-price-indore` |
+| sariya rate today Indore, Indore sariya rate, Indore sariya ka bhav (asks for the size; a dated rate only while it is fresh, D-018, TASK-045) | `/indore/tmt-bars` | `/blog/tmt-bar-rate-what-decides-sariya-price-indore` |
 | tar fencing Indore, taar fencing jali | `/indore/chain-link-fencing-jaali` | `/indore/barbed-wire` |
 | fencing Indore, fencing material Indore, fencing shop near me (whole-fence intent, D-019) | `/indore/fencing` | `/indore/chain-link-fencing-jaali`, `/indore/barbed-wire`, `/blog/farm-fencing-madhya-pradesh-posts-wire-angle-plan` |
 | pigeon net Indore, kabootar jali Indore, pigeon net installation Indore (we sell, do not install: D-019) | `/indore/pigeon-net` | `/products/pigeon-nets`, `/blog/pigeon-net-balcony-indore-mesh-size-fixing-guide` |
@@ -62,7 +62,7 @@ Manufacturer intent was added without moving ownership of the head terms:
 | chain link fencing manufacturer Indore | `/indore/chain-link-fencing-jaali` | Title and H1 carry manufacturer and jali |
 | wire mesh manufacturer Indore | `/indore/wire-mesh` | Claim limited to wire mesh; other mesh is stocked |
 | barbed wire / chain link specifications, India-wide supply | `/products/barbed-wire`, `/products/chain-link-fencing` | Titles say gauge, coils, mesh, wire, height |
-| Tata Wiron dealer Indore | `/brands/tata` | Now built; title says dealer |
+| Tata Wiron dealer Indore | `/brands/tata` | Title says stockist (owner's wording, 28 Dec 2026) |
 
 See `visibility-audit-2026-10.md`.
 

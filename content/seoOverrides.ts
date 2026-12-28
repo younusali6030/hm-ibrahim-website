@@ -17,6 +17,10 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "Iron, wire and mesh, Siyaganj Main Road, Indore, since 1939: chain link and barbed wire, machhar jali, perforated sheet, TMT sariya. Retail and wholesale.",
   },
 
+  services: {
+    title: "Retail, Wholesale & Bulk Supply | HM Ibrahim, Indore",
+  },
+
   // ---- Category pages: the RANGE. The /indore/* pages own "<term> Indore".
   "categories/structural-items": {
     title: "Steel Angles, Flats, Channels, Bars, Pipes | HM Ibrahim",
@@ -193,9 +197,9 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "GI wire 8 to 18 SWG (4.06 to 1.22 mm), sold by weight in 5, 10 and 25 kg packs, plus Tata Wiron farming wire at Siyaganj, Indore. Ask for the rate.",
   },
   "products/binding-wire": {
-    title: "Binding Wire (Kala Taar) in Indore: 16 to 18 SWG",
+    title: "Binding Wire (Kala Taar) | 16 to 18 SWG Rates in Indore",
     description:
-      "Black annealed binding wire (kala taar), 16 to 18 SWG, in coils up to 50 kg for tying rebar and general site work at Siyaganj, Indore. Ask for the rate.",
+      "Soft black annealed wire for tying sariya: 16 SWG (1.63 mm) and 18 SWG (1.22 mm), in coils up to 50 kg. Send the gauge and the kilos you need for a rate.",
   },
   "products/jhatka-machine-fencing-wire": {
     title: "Jhatka Machine Fencing Wire in Indore, 1.5 mm | HM Ibrahim",
@@ -273,9 +277,9 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "Roofing nails with a wide flat head, 1.5 to 6 inch, for sheets and felt, sold by weight at Siyaganj, Indore. Send the size and quantity for the rate.",
   },
   "products/pigeon-nets": {
-    title: "Pigeon Net (Kabootar Jali): 3 to 20 ft Wide, 50 mm Mesh",
+    title: "Pigeon Net (Kabootar Jali) | 50 mm Mesh, 3 to 20 ft Wide",
     description:
-      "Knotted nylon and HDPE pigeon net, 50 x 50 mm mesh, 3 to 20 ft wide, cut to your length at Siyaganj, Indore. Send the width and length for the rate.",
+      "Knotted nylon and HDPE net for balconies, windows and shafts, cut to your length. Net only, no fitting. Send the width and height for a rate. Siyaganj.",
   },
   "products/pigeon-spikes": {
     title: "Pigeon Spikes (Bird Spikes) in Indore, 30 cm Strips",
@@ -308,9 +312,9 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "MS perforated sheet, 0.5 to 3 mm, 4 x 8 ft sheets, round, square and slot holes, cut to size at Siyaganj, Indore. SS and aluminium sheet on request.",
   },
   "products/sr-crowbar": {
-    title: "SR Crowbar (Sabbal) in Indore | HM Ibrahim, Siyaganj",
+    title: "SR Crowbar (Sabbal) in Indore | Ask for Sizes & Rates",
     description:
-      "SR brand crowbar (sabbal) for demolition, prying and hard-ground digging, in stock at the Siyaganj counter, Indore. Tell us the length for a rate.",
+      "Heavy steel bar for prying, lifting and breaking hard ground on site. Tell us the length and the number of pieces and we will quote. Siyaganj counter.",
   },
   "products/sr-hoe-faurdha": {
     title: "SR Shovel Blade (Faurdha, Phawda) in Indore | HM Ibrahim",
@@ -414,10 +418,10 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "Spikes for ledges, net for open spaces. How to fit bird spikes and pigeon netting so they hold, with notes from the Siyaganj counter in Indore.",
   },
   "blog/siyaganj-market-guide-buying-iron-hardware-indore": {
-    title: "Indore Hardware Wholesale Market: Siyaganj Buyer's Guide",
+    title: "Siyaganj Market, Indore | Hours, Rates & Buying Guide",
   },
   "blog/tmt-bar-weight-chart-size-guide-indore": {
-    title: "TMT Bar Weight Chart: 6–32 mm, 40 ft Bars and Calculator",
+    title: "TMT Bar Weight Chart | 6 to 32 mm, per Metre and 40 ft",
   },
   "blog/top-hardware-contractors-buy-siyaganj": {
     title: "Hardware Contractors Buy in Siyaganj: Checklist",
@@ -425,12 +429,12 @@ export const seoOverrides: Record<string, SeoOverride> = {
       "A site checklist of iron, wire, mesh, nails, tools and consumables that contractors buy at Siyaganj, Indore, grouped so nothing is missed.",
   },
   "blog/welded-wire-mesh-vs-chain-link": {
-    title: "Welded Wire Mesh vs Chain Link: Cost, Strength, Use",
+    title: "Weldmesh vs Chain Link | Cost, Openings and Uses",
     description:
-      "Welded mesh or chain link jali for your fence? Cost, strength, look and where each one is the better choice, compared plainly.",
+      "Weldmesh is a stiff, flat grid; chain link bends with the ground. Compare openings, wire, roll heights and what sets the rate, then pick one for your job.",
   },
   "blog/wire-gauge-chart-swg-bwg-mm-guide": {
-    title: "Wire Gauge to mm Chart: SWG and BWG (8 SWG = 4.06 mm)",
+    title: "SWG & BWG to mm Chart | 8 and 16 SWG Wire Sizes",
   },
   "blog/wire-mesh-supplier-indore-types-uses-prices": {
     title: "Wire Mesh in Indore: Types, Uses, What Sets the Rate",

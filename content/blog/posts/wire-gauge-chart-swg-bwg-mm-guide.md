@@ -1,8 +1,8 @@
 ---
-title: "Wire Gauge to mm Chart: SWG and BWG (8 SWG = 4.06 mm)"
-description: "8 SWG = 4.06 mm, 10 SWG = 3.25 mm, 12 SWG = 2.64 mm, 12 BWG = 2.77 mm. SWG and BWG to mm for GI, binding and fencing wire, from an Indore stockist."
+title: "Wire Gauge to mm Chart: SWG and BWG Sizes"
+description: "16 SWG is 1.63 mm and 8 SWG is 4.06 mm. SWG and BWG side by side in mm, which gauge suits which job, and how many metres of GI wire make one kilo."
 date: "2026-10-03"
-updated: "2026-12-24"
+updated: "2026-12-28"
 category: "Wire"
 image: "/blog/gauge-counter.webp"
 imageAlt: "Shoeb with binding wire coils stacked at the shop"
@@ -11,19 +11,11 @@ image2Alt: "GI wire coils, 4 mm"
 image3: "/blog/guide-gauge-close.webp"
 image3Alt: "Tata GI wire strands, close up"
 ---
-**Quick answer:** A higher gauge number means thinner wire. 8 SWG is 4.06 mm, 10 SWG is 3.25 mm, 12 SWG is 2.64 mm, 14 SWG is 2.03 mm, 16 SWG is 1.63 mm and 18 SWG is 1.22 mm. Rebar tying uses 16 to 18 SWG annealed binding wire. Fence tying uses 12 to 14 SWG GI. In BWG, 12 is 2.77 mm and 14 is 2.11 mm. Buying in Indore? See [GI wire in Indore](/indore/gi-wire) for the gauges and coils we keep.
+**Quick answer:** 16 SWG is 1.63 mm and 8 SWG is 4.06 mm. SWG and BWG are two different gauges, so the same number is a slightly different wire: 16 BWG is 1.65 mm and 8 BWG is 4.19 mm. Wire in India is mostly sold in SWG. A higher number means a thinner wire.
 
-You ask for 12 gauge wire. The shop hands you a coil. How do you know it is the 12 gauge you meant?
+## SWG and BWG to mm chart
 
-Because two gauge systems are in use in India, "12 gauge" can mean two different thicknesses. Add the fact that a bigger gauge number means a thinner wire, and you can see where mistakes begin.
-
-## The rule that confuses everyone
-
-**The higher the gauge number, the thinner the wire.** 8 gauge is thick fencing wire. 20 gauge is thin tie wire.
-
-## SWG and BWG in millimetres
-
-India mainly uses SWG (Standard Wire Gauge, also called Imperial). BWG (Birmingham Wire Gauge) appears on some tube and steel wire specs. They are close but not the same.
+SWG is Standard Wire Gauge, also called Imperial. BWG is Birmingham Wire Gauge, seen on some tube and steel wire specs.
 
 | Gauge | SWG (mm) | BWG (mm) |
 |---|---|---|
@@ -36,6 +28,19 @@ India mainly uses SWG (Standard Wire Gauge, also called Imperial). BWG (Birmingh
 | 18 | 1.22 | 1.24 |
 | 20 | 0.91 | 0.89 |
 | 22 | 0.71 | 0.71 |
+
+See the gauges and coils we keep: [GI wire](/products/gi-wire) for fencing and outdoor tying, and [binding wire (kala taar)](/products/binding-wire) in 16 and 18 SWG for sariya.
+
+## 16 SWG and 8 SWG in mm
+
+- **16 SWG = 1.63 mm.** Used to tie sariya, as soft binding wire, and for light GI tying. One kilo runs about 61 m.
+- **8 SWG = 4.06 mm.** A thick wire for fence lines and tension wire. One kilo runs about 9.8 m.
+
+If a quotation says only "16 gauge", ask whether it is SWG or BWG. If it matters for the job, ask for the size in mm.
+
+## How to be sure of the gauge
+
+You ask for 12 gauge wire and the shop hands you a coil. 12 SWG is 2.64 mm and 12 BWG is 2.77 mm, so "12 gauge" alone does not settle it.
 
 Always confirm which gauge system your supplier uses, or ask for the diameter in millimetres. Our product pages use SWG unless a line says BWG or gives millimetres; barbed wire is written "12 x 14" for line wire × barb wire, both in SWG. A micrometer or vernier caliper settles it in seconds.
 
@@ -104,6 +109,12 @@ See [wires](/categories/wires) for the full range.
 **What is 8 SWG in mm?**  
 4.06 mm. 8 BWG is 4.19 mm. It is a heavy wire, used for fencing line wire and mesh.
 
+**What is 16 SWG in mm?**  
+1.63 mm.
+
+**Is 16 SWG the same as 16 BWG?**  
+No, but they are close. 16 SWG is 1.63 mm and 16 BWG is 1.65 mm. At 8 the gap is wider: 4.06 mm in SWG and 4.19 mm in BWG.
+
 **What is GI wire gauge in mm?**  
 GI wire follows the same SWG table: 8 SWG 4.06 mm, 10 SWG 3.25 mm, 12 SWG 2.64 mm, 14 SWG 2.03 mm, 16 SWG 1.63 mm and 18 SWG 1.22 mm.
 
@@ -135,4 +146,4 @@ Sites commonly budget about 8 to 10 kg per tonne of rebar. Your engineer's bar s
 - [GI wire in Indore](/indore/gi-wire)
 - [TMT bar weight chart](/blog/tmt-bar-weight-chart-size-guide-indore)
 
-*The tables and the formula were recalculated and compared with our product list on 24 December 2026. This is a catalogue check, not an independent technical review.*
+*The tables and the formula were recalculated and compared with our product list on 28 December 2026. This is a catalogue check, not an independent technical review.*

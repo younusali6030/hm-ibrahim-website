@@ -11,7 +11,7 @@ image2Alt: "Welded mesh rolls stacked in quantity"
 image3: "/blog/guide-bulk-counter.webp"
 image3Alt: "Customers at the HM Ibrahim counter in Siyaganj"
 ---
-**Quick answer:** Put the whole job in one list, fix every size before you ask, and compare two or three written quotes on the same size and brand. Take full bundles or a full truck only if the site can store them. Check the going rate first in our [Indore price list](/indore/rate-list).
+**Quick answer:** Put the whole job in one list, fix every size before you ask, and compare two or three written quotes on the same size and brand. Take full bundles or a full truck only if the site can store them. Check the approximate rates first in our [Indore price list](/indore/rate-list).
 
 Bulk buyers of steel, wire, mesh, and hardware in Loha Mandi, Siyaganj, and New Siyaganj may be able to get better rates and smoother supply. This guide outlines practical ways to plan orders when buying in volume from Indore's iron and hardware market. What we ourselves offer is stated separately below.
 
@@ -83,7 +83,7 @@ Extra stock ties up money and space. Order what you need for the next phase plus
 
 ## What to Buy in Bulk (Typical)
 
-- **[TMT bars](/products/tmt-bars):** For full building or phase. See [this month's sariya rate](/indore/tmt-bars).
+- **[TMT bars](/products/tmt-bars):** For full building or phase. See [sariya rates by size](/indore/tmt-bars).
 - **[MS angles](/products/ms-angles), [flats](/products/ms-flats), [channels](/products/ms-channels), [beams](/products/ms-i-beams-joists) and [MS pipes](/products/ms-pipes):** For fabrication lot.
 - **[Chain link](/products/chain-link-fencing), [barbed wire](/products/barbed-wire), [GI wire](/products/gi-wire):** For full boundary.
 - **[Weldmesh](/products/gi-weldmesh), [binding wire](/products/binding-wire):** For slab and RCC work.

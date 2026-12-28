@@ -6,6 +6,7 @@ import path from "node:path";
 import { codeOf, printPrices, readPriceSheet } from "../scripts/price-rules.mjs";
 import { allProducts } from "../content/products.ts";
 import { parseIndicativeRate } from "../lib/indicativeRate.ts";
+import { indicativeRate, priceRows } from "../lib/prices.ts";
 
 const text = fs.readFileSync(path.join(import.meta.dirname, "..", "content", "prices.json"), "utf8");
 const current = JSON.parse(text);
@@ -84,13 +85,27 @@ test("market rates: dates from the sheet are read, future dates refused", () => 
   refused(sheet({}, { "tmt-bars": { asOf: "soon" } }), /must be a date/);
 });
 
+test('an optional "Checked on" column dates a product price; without it nothing changes', () => {
+  const dated = (v) => {
+    const s = sheet();
+    s.prices[0].push("Checked on");
+    s.prices.find((r) => r[4] === "ms-angles").push(v);
+    return s;
+  };
+  assert.deepEqual(read(dated("")).changed, []);
+  assert.equal(read(dated("2026-12-20")).prices.products["ms-angles"][0].checked, "2026-12-20");
+  assert.equal(read(dated(46376)).prices.products["ms-angles"][0].checked, "2026-12-20");
+  refused(dated("last week"), /ms-angles: "Checked on" must be a date/);
+  refused(dated("2099-02-01"), /not in the future/);
+});
+
 test("every product line on the site says what prices.json says", () => {
   for (const p of allProducts) {
     const rows = current.products[p.slug];
-    assert.equal(Boolean(p.indicativeRate), Boolean(rows), p.slug);
+    assert.equal(Boolean(indicativeRate(p.slug)), Boolean(rows), p.slug);
     if (!rows) continue;
-    const filled = rows.filter((r) => r.low !== null);
+    const filled = priceRows(p.slug);
     const want = filled.length ? { low: Math.min(...filled.map((r) => r.low)), high: Math.max(...filled.map((r) => r.high)), unit: rows[0].unit } : null;
-    assert.deepEqual(parseIndicativeRate(p.indicativeRate), want, p.slug);
+    assert.deepEqual(parseIndicativeRate(indicativeRate(p.slug)), want, p.slug);
   }
 });

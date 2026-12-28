@@ -13,21 +13,21 @@ const ROWS = ["tmt-bars", "binding-wire", "barbed-wire", "chain-link-fencing", "
 /** Products whose front photo stands on white: shown whole, since this strip is wider than the photo. */
 const ON_WHITE = new Set(frontPhotos.filter((f) => f.fit !== "cover").map((f) => f.slug));
 
-/** Going rates from the catalogue's own indicativeRate. Nothing here is typed in twice. */
+/** Approximate rates from the price sheet (lib/prices.ts). An item whose price has run out stays, without a figure. */
 export function RateBoard({ lang }: { lang: Lang }) {
   const t = tt(lang);
   return (
     <div className="page-container hh-boardwrap">
       <div className="board surface-light">
         <div className="board-t">
-          <h2>{t("Going rates", "चलते रेट")}</h2>
-          <p>{t("Approximate. Size and quantity decide the final rate.", "अनुमानित। पक्का रेट साइज़ और मात्रा से तय होता है।")}</p>
+          <h2>{t("Approximate rates", "अनुमानित रेट")}</h2>
+          <p>{t("Size and quantity decide the final rate. Ask us for the current one.", "पक्का रेट साइज़ और मात्रा से तय होता है। अभी का रेट हमसे पूछिए।")}</p>
           <Link href="/indore/rate-list">{t("See the full price list", "पूरी रेट लिस्ट देखें")}</Link>
         </div>
         {ROWS.map((slug) => {
           const p = getProductBySlug(slug);
-          const rate = rateText(p?.indicativeRate, lang);
-          if (!p || !rate) return null;
+          const rate = rateText(slug, lang);
+          if (!p) return null;
           const name = tr(p.name, lang);
           const say = localNames[slug][lang];
           return (
@@ -36,9 +36,13 @@ export function RateBoard({ lang }: { lang: Lang }) {
               <span className="board-b">
                 <b>{name}</b>
                 {!name.includes(say) && <span>{say}</span>}
-                <span className="rate">
-                  {rate.amount} <small>{rate.unit}</small>
-                </span>
+                {rate ? (
+                  <span className="rate">
+                    {rate.amount} <small>{rate.unit}</small>
+                  </span>
+                ) : (
+                  <span>{t("Ask for the rate", "रेट पूछें")}</span>
+                )}
               </span>
             </Link>
           );

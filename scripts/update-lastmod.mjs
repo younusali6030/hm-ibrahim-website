@@ -16,6 +16,15 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
+const prices = JSON.parse(fs.readFileSync(path.join(root, "content", "prices.json"), "utf8"));
+
+const now = new Date(Date.now() + 5.5 * 3600 * 1000);
+const today = process.env.LASTMOD_DATE || now.toISOString().slice(0, 10);
+// The tables below follow the calendar (lib/prices.ts). A price growing old is not an edit, so they are always read as
+// they stood on the day of the newest check: a page's date moves when the owner changes a price, not when time passes.
+const newestCheck = Date.parse(Object.values(prices.market).map((m) => m.asOf).sort().at(-1));
+Date.now = () => newestCheck;
+
 const ledgerPath = path.join(root, "content", "lastmod.json");
 const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
 
@@ -25,11 +34,11 @@ const { productCopyHi } = await imp("content/hi/productCopy.ts");
 const { indorePages } = await imp("content/indorePages.ts");
 const { indorePagesHi } = await imp("content/hi/indore.ts");
 const { categoryGuides } = await imp("content/categoryGuides.ts");
+const { categoryHeadings, productHeadings } = await imp("content/pageHeadings.ts");
 const { productReference } = await imp("content/productReference.ts");
 const { productAnswers } = await imp("content/productAnswers.ts");
 const { sizeTable, indoreTable, workedCost } = await imp("lib/sizeTables.ts");
 const { rateList, rateListFaqs } = await imp("content/rateList.ts");
-const prices = JSON.parse(fs.readFileSync(path.join(root, "content", "prices.json"), "utf8"));
 
 const seoSource = fs.readFileSync(path.join(root, "content", "productSeoContent.ts"), "utf8");
 const reviewLines = fs.readFileSync(path.join(root, "content", "productReviews.ts"), "utf8").split("\n");
@@ -44,25 +53,22 @@ function handWritten(slug) {
   return seoSource.slice(start, end === -1 ? undefined : end);
 }
 
-const now = new Date(Date.now() + 5.5 * 3600 * 1000);
-const today = process.env.LASTMOD_DATE || now.toISOString().slice(0, 10);
-
 const current = {};
 for (const p of allProducts) {
   const taggedBy = reviewLines.filter((l) => l.includes(`"${p.slug}"`));
-  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : []), productAnswers[p.slug] ?? null, sizeTable(p.slug), prices.products[p.slug] ?? null]);
+  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : []), productAnswers[p.slug] ?? null, sizeTable(p.slug), prices.products[p.slug] ?? null, ...(productHeadings[p.slug] ? [productHeadings[p.slug]] : [])]);
 }
 for (const c of categories) {
   current[`categories/${c.slug}`] = sha([
     { slug: c.slug, name: c.name, description: c.description, image: c.image, products: c.products.map((p) => [p.slug, p.name, p.shortDesc]) },
     categoryGuides[c.slug] ?? null,
+    ...(categoryHeadings[c.slug] ? [categoryHeadings[c.slug]] : []),
   ]);
 }
 for (const [slug, page] of Object.entries(indorePages)) {
   current[`indore/${slug}`] = sha([page, indorePagesHi[slug] ?? null, indoreTable(slug), prices.market[slug] ?? null, page.productSlugs.map((s) => prices.products[s] ?? null)]);
 }
-const blank = { rate: "", date: "" };
-const faqs = [false, true].map((hi) => rateListFaqs({ sariya: blank, jali: blank, sheet: blank }, "", hi));
+const faqs = [false, true].map((hi) => rateListFaqs([], "", hi));
 current["indore/rate-list"] = sha([rateList, faqs, prices.market, prices.products, allProducts.map((p) => [p.slug, p.name, workedCost(p.slug)])]);
 
 const previous = fs.existsSync(ledgerPath) ? JSON.parse(fs.readFileSync(ledgerPath, "utf8")) : {};

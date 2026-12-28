@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
@@ -14,6 +13,7 @@ import { telHref } from "@/lib/utils";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
+import { guideTitlesHi } from "@/content/hi/seo";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
@@ -59,7 +59,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     image: post.image ? { url: post.image, alt: post.imageAlt } : undefined,
     // A Hindi URL whose body is still English must not compete with the English page.
     noIndex: lang === "hi" && post.lang !== "hi",
-    ...(hi ? { hi: { title: post.title, description: post.description || post.title } } : {}),
+    ...(hi ? { hi: { title: guideTitlesHi[slug] ?? post.title, description: post.description || post.title } } : {}),
   });
   // No Hindi edition: do not advertise a hi-IN alternate that is an English, noindex page.
   const hasHindiEdition = lang === "hi" ? post.lang === "hi" : (await getPostBySlug(slug, "hi"))?.lang === "hi";
@@ -93,7 +93,8 @@ export default async function BlogPostPage(props: Props) {
   const t = tt(lang);
   const hi = lang === "hi";
   const post = await getPostBySlug(slug, lang);
-  if (!post) notFound();
+  // Only known guides reach this page (dynamicParams), so a guide that cannot be read is a server fault, not a 404.
+  if (!post) throw new Error(`Guide ${slug} could not be read`);
   const bodyLang: Lang = post.lang;
 
   const breadcrumbItems = [

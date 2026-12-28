@@ -17,7 +17,7 @@ const OFTEN_ASKED: { href: string; en: string; hi: string }[] = [
   { href: "/indore/construction-hardware", en: "Construction hardware in Indore", hi: "इंदौर में निर्माण हार्डवेयर" },
   // "wire mesh indore" showed the homepage at #8 instead of /indore/wire-mesh (live SERP 21 Dec 2026, TASK-035).
   { href: "/indore/wire-mesh", en: "Wire mesh in Indore", hi: "इंदौर में वायर मेश (जाली)" },
-  { href: "/indore/tmt-bars", en: "Sariya rate in Indore today", hi: "इंदौर में आज सरिया का भाव" },
+  { href: "/indore/tmt-bars", en: "Sariya rate in Indore", hi: "इंदौर में सरिया का भाव" },
 ];
 
 /** Buyer's guides beside the things the counter is asked for most. */

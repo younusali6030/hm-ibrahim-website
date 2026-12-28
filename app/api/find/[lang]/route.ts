@@ -4,6 +4,7 @@ import { indoreLinkLabels, indoreLinkOrder } from "@/content/indoreLinks";
 import { sizeTag } from "@/components/catalog/ledger";
 import { buildProductEntries, buildSearchEntry } from "@/lib/productSearch";
 import { rateText } from "@/lib/rateText";
+import { refreshWhenPricesChange } from "@/lib/refresh";
 import { tr } from "@/lib/localize";
 import { isLang, LANGS, type Lang } from "@/lib/locale";
 import type { FindItem } from "@/components/find/types";
@@ -15,15 +16,17 @@ export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
 
-/** The quick-search list: products, ranges and Indore pages. Built once, fetched only when someone opens the search. */
+/** The quick-search list: products, ranges and Indore pages. Kept ready, fetched only when someone opens the search. */
 export async function GET(_req: Request, props: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await props.params;
   const lang: Lang = isLang(raw) ? raw : "en";
+  // Like the pages: a price that has run out leaves the search too.
+  await refreshWhenPricesChange();
   const search = new Map(buildProductEntries(categories, productAliases, (s) => tr(s, "hi")).map((e) => [e.id, e]));
 
   const items: FindItem[] = allProducts.map((p) => {
     const e = search.get(p.slug)!;
-    const rate = rateText(p.indicativeRate, lang);
+    const rate = rateText(p.slug, lang);
     return {
       kind: "product",
       id: p.slug,

@@ -5,6 +5,7 @@
 
 import { getProductBySlug, getCategoryBySlug, getProductImages } from "@/content/products";
 import type { ProductWithCategory } from "@/content/products";
+import { indicativeRate } from "@/lib/prices";
 import { baseUrl } from "@/lib/site";
 
 export type TentativeRate = {
@@ -203,7 +204,7 @@ export async function getCatalogData(
       tentativeRates = extractLiveRangeFromSnippets(snippets);
     }
   }
-  const indicativeRateRange = product?.indicativeRate;
+  const indicativeRateRange = product ? indicativeRate(product.slug) : undefined;
 
   return {
     productName,

@@ -184,7 +184,7 @@ export default async function WatchPage(props: Props) {
                 <h3 className="h-md">{b.name}</h3>
                 <p className="say quiet mt-3">
                   {b.id === "tata"
-                    ? t("We are an authorised Tata Wiron dealer at Siyaganj, Indore.", "हम सियागंज, इंदौर में अधिकृत टाटा वायरॉन डीलर हैं।")
+                    ? t("We stock Tata Wiron products at Siyaganj, Indore.", "हम सियागंज, इंदौर में टाटा वायरॉन का सामान रखते हैं।")
                     : hi
                       ? `${b.name} हमारा अपना ब्रांड है, जो हमारी इंदौर की दुकान से बिकता है।`
                       : `${b.name} is our own brand, sold from our Indore shop.`}

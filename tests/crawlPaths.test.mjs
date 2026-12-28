@@ -67,3 +67,10 @@ test("every range has its page in the old-link list", () => {
   for (const s of slugs) assert.equal(RANGE_PAGES[s], s, `${s} is missing from lib/movedLinks.ts`);
   for (const [from, to] of Object.entries(RANGE_PAGES)) assert.ok(slugs.includes(to), `${from} points at ${to}`);
 });
+
+test("an old /quote link reaches the form in one step, with its details", () => {
+  const to = (p, q = "") => movedAddress(p, new URLSearchParams(q));
+  assert.deepEqual(to("/quote"), { pathname: "/contact", search: "", hash: "" });
+  assert.deepEqual(to("/quote", "product=gi-wire&utm_source=x"), { pathname: "/contact", search: "utm_source=x", hash: "product=gi-wire" });
+  assert.deepEqual(to("/hi/quote", "product=gi-wire"), { pathname: "/hi/contact", search: "", hash: "product=gi-wire" });
+});
