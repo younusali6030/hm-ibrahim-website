@@ -94,10 +94,10 @@ export const site = {
 
   /** Google rating badge (hero). Update with real profile URL when available. */
   googleReview: {
-    /** Real figures from the shop's Google Business Profile (671 reviews given by the owner on 21 Dec 2026; 4.9 last checked 9 Nov 2026). */
+    /** Real figures from the shop's Google Business Profile (698 reviews at 4.9, read on the profile on 28 Dec 2026). */
     verified: true,
     rating: 4.9,
-    reviewCount: 671,
+    reviewCount: 698,
     profileUrl: "https://www.google.com/maps?cid=13885147699571790648",
   },
 } as const;

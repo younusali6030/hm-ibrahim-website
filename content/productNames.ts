@@ -8,7 +8,6 @@ import type { QtyUnit } from "../lib/askChoices";
  */
 export const productNames: Record<string, readonly [en: string, hi: string, units: QtyUnit[]]> = {
   "rbt-wire": ["RBT Wire", "आरबीटी तार", ["kg", "coil"]],
-  "jhatka-dori": ["Jhatka Dori", "झटका डोरी", ["metre", "kg", "coil"]],
   "fencing-insulators": ["Fencing Insulators", "फेंसिंग इंसुलेटर", ["piece"]],
   "concrete-fencing-poles": ["Concrete Fencing Poles", "सीमेंट फेंसिंग पोल", ["piece"]],
   "ms-angles": ["MS Angles", "एमएस एंगल", ["kg", "tonne", "piece"]],

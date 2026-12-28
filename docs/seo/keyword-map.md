@@ -100,7 +100,7 @@ New owners. Demand is from Search Console, 20 Oct to 22 Dec 2026.
 | Term | Owner URL | Must not target it |
 |---|---|---|
 | RBT wire, razor tape, blade taar, आरबीटी तार | `/products/rbt-wire` (new) | `/products/concertina-wire` keeps "concertina wire Indore" and links here |
-| jhatka dori, zatka rope, झटका डोरी | `/products/jhatka-dori` (new) | `/products/jhatka-machine-fencing-wire` keeps "jhatka wire" |
+| jhatka dori, zatka rope, झटका डोरी | `/products/jhatka-machine-fencing-wire` (28 Dec 2026: one product with jhatka wire) | |
 | fencing insulator, jhatka insulator, झटका इंसुलेटर | `/products/fencing-insulators` (new) | |
 | cement pole, RCC fencing pole, सीमेंट पोल | `/products/concrete-fencing-poles` (new) | `/indore/fencing` keeps "fencing Indore" |
 | wholesale wire, mesh, fencing and steel supplier; थोक तार जाली | `/wholesale` (new) | `/indore/*` pages keep "<product> Indore"; the Siyaganj guide keeps "hardware wholesale market" |

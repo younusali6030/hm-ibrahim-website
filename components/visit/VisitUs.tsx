@@ -6,10 +6,11 @@ import { site } from "@/content/site";
 import { T, useT, useLang } from "@/lib/i18n";
 import { siteHi } from "@/content/hi/site";
 import { cn, telHref } from "@/lib/utils";
+import { SHOP_DEST_TEXT, shopMapUrl } from "@/lib/maps";
 import { getShopState, type ShopState } from "./shopStatus";
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
-const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.fullAddress)}&output=embed`;
+export const mapsUrl = shopMapUrl;
+const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(SHOP_DEST_TEXT)}&output=embed`;
 const phoneHref = telHref(site.phone);
 
 function useShopState(): ShopState | null {

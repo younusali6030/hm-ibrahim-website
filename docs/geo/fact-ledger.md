@@ -24,10 +24,10 @@ Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official
 | Tata Wiron | Authorised Tata Wiron dealer (GI wire, barbed wire, chain link). Made by Tata, not by the shop | Owner, Phase 3A brief, Dec 2026; replaces the "stockist" wording. Not confirmed, so never claimed: exclusivity, territory, awards, certificates. Other Tata steel stays "on request" | `content/brands.ts` | brands page, `llms.txt`, `tests/seo.test.mjs` |
 | GI wire | Stocked and supplied, NOT made by the shop | Owner, Phase 3A brief, Dec 2026 | `content/indorePages.ts` | `llms.txt`, `tests/seo.test.mjs` |
 | GSTIN | 23AACFH8321H1ZP | Observed (existing) | `gstin` | schema `taxID`, footer |
-| Google rating | 4.9 from 671 reviews | Count given by the owner 21 Dec 2026; 4.9 last seen on the listing 9 Nov 2026 | `googleReview` | page badges only; not in schema by design |
+| Google rating | 4.9 from 698 reviews | Read on the business profile, 28 Dec 2026 | `googleReview` | page badges only; not in schema by design |
 | Profiles in `sameAs` | Google Maps cid 13885147699571790648, Instagram `hmibrahimsince1939`, IndiaMART, Justdial | Observed (Instagram bio links to hmibrahim.net) | `content/site.ts` | schema |
 | Domain | www.hmibrahim.net canonical; apex `hmibrahim.net` redirects to it | Checked 24 Dec 2026 | `lib/site.ts` `PRODUCTION_URL` | all canonicals |
-| Prices | Approximate rates published for 50 of 58 products (the other pages say "Ask for the rate"), and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
+| Prices | Approximate rates published for 50 of 57 products (the other pages say "Ask for the rate"), and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
 | Email | shoebali786@gmail.com (primary), akbar1972@rediffmail.com (alt) | Observed (existing) | `email`, `emailAlt` | schema `email` |
 
 ## Crawler policy (owner decision 13 Oct 2026: allow every crawler)
@@ -66,7 +66,8 @@ IndiaMART or Justdial).
 | Fact | Wording used | Status | Where |
 |---|---|---|---|
 | Barbed wire and chain link fencing | Made by the shop, under CM and Border. GI wire is not made by the shop | Confirmed by owner | product pages, `/brands/cm`, `/brands/border`, `llms.txt` |
-| New products | RBT wire, jhatka dori, fencing insulators and concrete fencing poles are available. No rate on file, so "Ask for the rate" | Confirmed by owner. Which make, blade or pack is on the shelf: Open | `content/products.ts`, `content/marketSizes.ts` |
+| New products | RBT wire, fencing insulators and concrete fencing poles are available. No rate on file, so "Ask for the rate" | Confirmed by owner. Which make, blade or pack is on the shelf: Open | `content/products.ts`, `content/marketSizes.ts` |
+| Jhatka dori | The same thing as jhatka wire; one product, listed under fencing with clutch wire | Confirmed by owner, 28 Dec 2026 | `content/products.ts`, redirect in `next.config.mjs` |
 | Standard sizes | "Multiple standard sizes available. Confirm the required size, quantity and current stock with our team." Sizes are what the trade makes and what can be asked for, never a stock list | Confirmed by owner (availability rule) | `content/marketSizes.ts`, `content/brandGuides.ts`, `tests/marketSizes.test.mjs` |
 | TMT brands | All major brands, including Tata Tiscon and Moira. No dealership is claimed for any TMT brand | Confirmed by owner | `/products/tmt-bars` |
 | Tata Wiron board | Photo of the board above the shop, which names the shop as an authorised seller in Hindi. Cropped so that no old phone number, GST number or email shows | Owner's own photo; use on the page to be confirmed by owner | `/brands/tata` |

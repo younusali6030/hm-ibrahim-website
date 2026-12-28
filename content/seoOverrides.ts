@@ -50,7 +50,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "categories/wires": {
     title: "Wire and Wire Rope: GI, Binding, Fencing | HM Ibrahim",
     description:
-      "GI wire, binding wire (kala taar), jhatka wire, MS, GI and SS wire rope, rope clamps and concertina wire, in coils at Siyaganj, Indore.",
+      "GI wire, binding wire (kala taar), MS, GI and SS wire rope, rope clamps and concertina wire, in coils and by the metre at Siyaganj, Indore.",
   },
   "categories/construction-tools": {
     title: "Sabbal, Geti, Faurdha, Ghan: Site Tools | HM Ibrahim",
@@ -204,12 +204,12 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "products/jhatka-machine-fencing-wire": {
     title: "Jhatka Machine Fencing Wire in Indore, 1.5 mm | HM Ibrahim",
     description:
-      "GI steel jhatka wire, 1.5 mm, in 100 m coils for farm boundaries and jhatka machines at Siyaganj, Indore. Send the length you need for the rate.",
+      "Jhatka wire (jhatka dori): GI steel, 1.5 mm, 100 m coils for jhatka machines and farm fences. Siyaganj, Indore. Send the length you need for the rate.",
   },
   "products/clutch-wire": {
     title: "Clutch Wire in Indore: Spools and Coils | HM Ibrahim",
     description:
-      "Clutch wire for clutch cables in thin gauge, galvanised or coated as per stock, in spools and coils at Siyaganj, Indore. Tell us the gauge for the rate.",
+      "Thin steel clutch wire for farm and jhatka fence lines and for vehicle cables, in spools and coils at Siyaganj, Indore. Tell us the size and use for the rate.",
   },
   "products/ms-wire-rope": {
     title: "MS Wire Rope in Indore: 2 to 20 mm, by the Metre",
@@ -235,11 +235,6 @@ export const seoOverrides: Record<string, SeoOverride> = {
     title: "RBT Wire in Indore: Razor Tape, Roll or Coil | HM Ibrahim",
     description:
       "RBT wire (razor tape) for wall tops and yards: straight roll or coil, blade types, lengths and how it differs from concertina. Siyaganj, Indore.",
-  },
-  "products/jhatka-dori": {
-    title: "Jhatka Dori in Indore: Fence Rope, Rolls | HM Ibrahim",
-    description:
-      "Jhatka dori for electric farm fences: which rope carries the pulse, roll lengths, how many metres you need, and dori vs jhatka wire. Siyaganj, Indore.",
   },
   "products/fencing-insulators": {
     title: "Jhatka Fencing Insulators in Indore | HM Ibrahim",

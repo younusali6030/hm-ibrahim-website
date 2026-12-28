@@ -239,7 +239,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("What is the price of jhatka machine wire?", "झटका मशीन के तार की कीमत क्या है?"),
   ),
   "clutch-wire": a(
-    b("stocks thin steel wire for clutch and control cables, in spools and coils", "क्लच और कंट्रोल केबल का पतला स्टील तार स्पूल और कॉइल में मिलता है"),
+    b("stocks thin steel clutch wire for fence lines and for control cables, in spools and coils", "फेंसिंग लाइन और कंट्रोल केबल का पतला स्टील क्लच तार स्पूल और कॉइल में मिलता है"),
     b("What is the rate of clutch wire in Indore?", "इंदौर में क्लच तार का रेट क्या है?"),
     b("Bring a short piece of the old cable so the thickness can be matched.", "पुरानी केबल का छोटा टुकड़ा लाइए, ताकि मोटाई मिलाई जा सके।"),
   ),
@@ -269,11 +269,6 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("supplies RBT wire (razor tape) as a straight roll or a coil", "आरबीटी तार (रेज़र ब्लेड वाला तार) सीधे रोल या कॉइल में मिलता है"),
     b("What is the price of RBT wire?", "आरबीटी तार की कीमत क्या है?"),
     b("Say which form you need: sellers use the name RBT for both.", "कौन-सा रूप चाहिए, यह बताइए: बाज़ार में दोनों को आरबीटी कहते हैं।"),
-  ),
-  "jhatka-dori": a(
-    b("supplies jhatka dori, the light twisted rope used on jhatka farm fences, in coils and rolls", "झटका डोरी, यानी खेत की झटका फेंस में लगने वाली हल्की बटी हुई रस्सी, कॉइल और रोल में मिलती है"),
-    b("What is the price of jhatka dori?", "झटका डोरी की कीमत क्या है?"),
-    b("For a live line, ask for the dori with steel strands inside.", "करंट वाली लाइन के लिए अंदर स्टील के तार वाली डोरी माँगिए।"),
   ),
   "fencing-insulators": a(
     b("supplies plastic insulators for jhatka fencing, for line posts and for corners", "झटका फेंसिंग के प्लास्टिक इंसुलेटर मिलते हैं, सीधी लाइन के खंभों और कोनों दोनों के लिए"),

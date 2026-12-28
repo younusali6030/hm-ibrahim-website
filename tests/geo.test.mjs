@@ -30,10 +30,10 @@ test("llms.txt is what the build script writes, with the shop's own rates and ra
   assert.doesNotMatch(llms, /prices are not|does not publish prices|do not state a price/i);
 });
 
-test("structured data names the shop as its other listings do, and says it serves Indore and India", () => {
+test("structured data names the shop as its other listings do, and says it serves Indore, Madhya Pradesh and India", () => {
   const schema = fs.readFileSync(path.join(root, "lib/schema.ts"), "utf8");
   assert.match(schema, /alternateName = \[site\.legalName, site\.googleListingName, \.\.\.site\.listedAs, siteHi\.name\]/);
-  assert.match(schema, /"@type": "City", name: "Indore" \}, \{ "@type": "Country", name: "India"/);
+  assert.match(schema, /"@type": "City", name: "Indore" \}, \{ "@type": "State", name: "Madhya Pradesh" \}, \{ "@type": "Country", name: "India"/);
 });
 
 test("social profile URLs are real https profile URLs on the right host", () => {

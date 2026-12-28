@@ -164,31 +164,6 @@ export const marketSizes: Record<string, MarketSizes> = {
       { k: "type", options: ["Short blade", "Long blade"] },
     ],
   },
-  "jhatka-dori": {
-    lead: b("Count the metal strands before you count the metres. For a line that must carry a pulse, the usual rope has 6 plastic strands and 3 stainless steel strands.", "मीटर से पहले धातु के तार गिनिए। जिस लाइन में झटका चलाना है, उसकी आम डोरी में प्लास्टिक की 6 लड़ और स्टेनलेस स्टील के 3 तार होते हैं।"),
-    tables: [
-      { caption: b("Dori types and rolls", "डोरी की किस्में और रोल"),
-        head: [b("Type", "किस्म"), b("Usual make-up", "आम बनावट"), b("Use", "काम")],
-        rows: [
-          [b("With steel strands", "स्टील के तार वाली"), b("6 plastic + 3 steel strands, about 3 mm thick, rolls of about 600 m", "6 प्लास्टिक + 3 स्टील के तार, लगभग 3 mm मोटी, लगभग 600 मीटर के रोल"), b("Live line on a jhatka machine", "झटका मशीन की चालू लाइन")],
-          [b("Plain plastic", "सादी प्लास्टिक"), b("No metal, sold by weight or roll", "धातु नहीं, वज़न या रोल से"), b("Marking, tying, a visible line", "निशान, बँधाई, दिखने वाली लाइन")],
-        ] },
-      { caption: b("How much dori for a square plot", "चौकोर खेत के लिए कितनी डोरी"),
-        head: [b("Plot", "खेत"), b("2 lines", "2 लाइन"), b("3 lines", "3 लाइन"), b("4 lines", "4 लाइन")],
-        rows: [
-          [b("1 acre", "1 एकड़"), b("508 m", "508 मीटर"), b("762 m", "762 मीटर"), b("1016 m", "1016 मीटर")],
-          [b("2 acres", "2 एकड़"), b("720 m", "720 मीटर"), b("1080 m", "1080 मीटर"), b("1440 m", "1440 मीटर")],
-          [b("5 acres", "5 एकड़"), b("1138 m", "1138 मीटर"), b("1707 m", "1707 मीटर"), b("2276 m", "2276 मीटर")],
-        ] },
-    ],
-    note: b("Add about 5% for knots and corners. A long, narrow field needs more than a square one of the same area. A jhatka line must run from a proper fence energiser with its own earthing, never from the mains, and people must be warned with boards.", "गाँठ और कोनों के लिए लगभग 5% और जोड़िए। लंबे-पतले खेत में उतने ही बड़े चौकोर खेत से ज़्यादा डोरी लगती है। झटका लाइन सिर्फ़ सही झटका मशीन और उसकी अपनी अर्थिंग से चलाइए, घर की बिजली से कभी नहीं, और चेतावनी के बोर्ड लगाइए।"),
-    ask: [
-      { k: "type", options: ["With steel strands", "Plain plastic"] },
-      { k: "diameter", options: ["3 mm"] },
-      { k: "bundle", options: ["600 m"] },
-      { k: "colour", options: ["Red", "Green"] },
-    ],
-  },
   "fencing-insulators": {
     lead: b("Two answers are enough for a quote: what your posts are made of, and how many wires the fence has. Height is the third, for wet or weedy boundaries.", "कोटेशन के लिए दो बातें काफ़ी हैं: खंभे किस चीज़ के हैं, और फेंस में कितने तार हैं। गीली या घास वाली बाउंड्री में तीसरी बात है ऊँचाई।"),
     tables: [
@@ -259,15 +234,22 @@ export const marketSizes: Record<string, MarketSizes> = {
           ["2 mm", b("40 m", "40 मीटर"), b("405 m", "405 मीटर"), b("Long runs, cattle", "लंबी लाइन, मवेशी")],
           ["2.5 mm", b("26 m", "26 मीटर"), b("260 m", "260 मीटर"), b("Strong permanent line", "मज़बूत पक्की लाइन")],
         ] },
+      { caption: b("How much wire for a square plot", "चौकोर खेत के लिए कितना तार"),
+        head: [b("Plot", "खेत"), b("2 lines", "2 लाइन"), b("3 lines", "3 लाइन"), b("4 lines", "4 लाइन")],
+        rows: [
+          [b("1 acre", "1 एकड़"), b("508 m", "508 मीटर"), b("762 m", "762 मीटर"), b("1016 m", "1016 मीटर")],
+          [b("2 acres", "2 एकड़"), b("720 m", "720 मीटर"), b("1080 m", "1080 मीटर"), b("1440 m", "1440 मीटर")],
+          [b("5 acres", "5 एकड़"), b("1138 m", "1138 मीटर"), b("1707 m", "1707 मीटर"), b("2276 m", "2276 मीटर")],
+        ] },
     ],
-    note: b("Metres are worked out from the wire diameter. Packs of 5 kg, 10 kg and 20 kg are common in the trade.", "मीटर तार के व्यास से निकाले हैं। बाज़ार में 5, 10 और 20 किलो के पैक आम हैं।"),
+    note: b("Metres are worked out from the wire diameter. Packs of 5 kg, 10 kg and 20 kg are common in the trade. Add about 5% for knots and corners; a long, narrow field needs more than a square one of the same area.", "मीटर तार के व्यास से निकाले हैं। बाज़ार में 5, 10 और 20 किलो के पैक आम हैं। गाँठ और कोनों के लिए लगभग 5% और जोड़िए; लंबे-पतले खेत में उतने ही बड़े चौकोर खेत से ज़्यादा तार लगता है।"),
     ask: [
       { k: "wire", options: ["1 mm", "1.5 mm", "2 mm", "2.5 mm"] },
       { k: "coil", options: ["5 kg", "10 kg", "20 kg"] },
     ],
     faqs: [
       { q: b("Is clutch wire the same as jhatka wire?", "क्या क्लच वायर और झटका तार एक ही हैं?"),
-        a: b("In farm fencing many sellers say clutch wire when they mean jhatka wire. The clutch wire on our own list is thin cable wire for vehicles and machines. For a fence, ask for jhatka wire and give the size in mm.", "खेत की फेंसिंग में कई दुकानदार झटका तार को ही क्लच वायर कह देते हैं। हमारी सूची का क्लच वायर गाड़ी और मशीन की केबल का पतला तार है। फेंस के लिए झटका तार माँगिए और mm में साइज़ बताइए।") },
+        a: b("In farm fencing the two names are often used for the same job: a thin steel line that carries the pulse. We list both. Give the size in mm and say it is for a fence, and we show you the wire that suits it.", "खेत की फेंसिंग में दोनों नाम अक्सर एक ही काम के लिए बोले जाते हैं: पतली स्टील की लाइन जिसमें झटका चलता है। हम दोनों रखते हैं। साइज़ mm में बताइए और कहिए कि फेंसिंग के लिए चाहिए, हम सही तार दिखा देंगे।") },
     ],
   },
   "gi-wire": {

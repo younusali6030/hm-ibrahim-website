@@ -75,12 +75,17 @@ export const MAX_TEXT = 80;
 const tidy = (v: unknown, max = MAX_TEXT) =>
   typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "";
 
+/** Products folded into another one. A list saved on a phone, or a shared link, still names the old one. */
+const MERGED: Record<string, string> = { "jhatka-dori": "jhatka-machine-fencing-wire" };
+
 /**
  * An item from storage or from the form, checked field by field. Null when the product is no longer sold. Used on the
  * phone (old or damaged storage) and again on the server (nothing a browser sends is trusted).
  */
 export function cleanItem(raw: unknown): EnquiryItem | null {
-  const r = raw as Partial<EnquiryItem> | null;
+  let r = raw as Partial<EnquiryItem> | null;
+  // The size choices belonged to the old product, so only the item and its quantity move over.
+  if (r && typeof r.slug === "string" && Object.hasOwn(MERGED, r.slug)) r = { ...r, slug: MERGED[r.slug], specs: [] };
   if (!r || typeof r !== "object" || typeof r.slug !== "string" || !Object.hasOwn(productNames, r.slug)) return null;
   const specs: SpecPick[] = [];
   for (const s of Array.isArray(r.specs) ? r.specs.slice(0, 12) : []) {

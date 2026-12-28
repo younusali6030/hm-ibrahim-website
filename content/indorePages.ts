@@ -595,12 +595,12 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       "Chain link fencing (jali): GI and PVC-coated, 1 to 4 inch mesh, rolls 3 to 10 ft high",
       "Barbed wire (kata taar): single and double strand, 12 x 14 and 14 x 14 gauge",
       "RBT and concertina wire: straight roll, single and double coil",
-      "Jhatka wire: GI, 1.5 mm, 100 m coils; jhatka dori; line and corner insulators",
+      "Jhatka wire: GI, 1.5 mm, 100 m coils; line and corner insulators",
       "Posts: MS angle posts, concrete poles and FRP bars",
       "Weld mesh and binding wire",
     ],
     useCases: ["Plot and boundary fencing", "Farm and field fencing", "Jhatka fencing against cattle and wild animals", "Wire on top of compound walls", "Factory and site perimeters"],
-    productSlugs: ["chain-link-fencing", "barbed-wire", "concertina-wire", "jhatka-machine-fencing-wire", "rbt-wire", "jhatka-dori", "fencing-insulators", "concrete-fencing-poles", "ms-angles", "frp-bars", "gi-weldmesh", "binding-wire"],
+    productSlugs: ["chain-link-fencing", "barbed-wire", "concertina-wire", "jhatka-machine-fencing-wire", "rbt-wire", "fencing-insulators", "concrete-fencing-poles", "ms-angles", "frp-bars", "gi-weldmesh", "binding-wire"],
     faqs: [
       {
         question: "What do I need to fence a plot in Indore?",
@@ -719,7 +719,6 @@ export const localPageForProductSlug: Record<string, IndorePageSlug> = {
   "santing-shikanja": "construction-hardware",
   "jhatka-machine-fencing-wire": "fencing",
   "rbt-wire": "fencing",
-  "jhatka-dori": "fencing",
   "fencing-insulators": "fencing",
   "concrete-fencing-poles": "fencing",
   "pigeon-nets": "pigeon-net",

@@ -12,5 +12,7 @@ Prioritisation: (Impact × Confidence) ÷ Effort, adjusted for dependency and ri
 | 5 Reliability | Detect problems before customers do | 014 (e2e), 012 (analytics verification), 020 (CMS decision), 007 (image rights) | Smoke suite in CI; uptime/error alerts |
 | 6 Continuous | Cadence | TASK-021 | Monthly LH + SC review recorded in 13 |
 
+**SEO phases (order corrected 28 Dec 2026):** 3A competitors, keywords, indexing (live) → 3B products and catalogue (live) → 3C local SEO, Google Maps, regions (TASK-049, released) → 3D guides, calculators, AI answers (not started) → Phase 4 links and mentions from other sites (not started).
+
 Dependencies: 017 needs 005; 014 needs 005; 015 needs 003 results (≥4 weeks); 010 before 017 (set budget after improvement); 004 before 001's failure-path test.
 Parallel: 003 (calendar-bound) runs alongside everything; 007 and 018 are owner-led.

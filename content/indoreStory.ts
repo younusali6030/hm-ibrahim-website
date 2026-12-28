@@ -158,4 +158,31 @@ export const indoreFaqs = [
     answer:
       "Across Indore, from Siyaganj, Rajwada and Chhatribagh to Palasia, Vijay Nagar, Bhawarkuan, Rau and the Super Corridor, and to Mhow, Pithampur, Sanwer Road, Dewas and Ujjain. Orders accepted across India; delivery arrangements confirmed with each quotation.",
   },
+  {
+    question: "Do you have a shop in Pithampur, Dewas or Ujjain?",
+    answer:
+      "Our shop is in Siyaganj, Indore. Buyers from these towns come to the counter, or send the list with the delivery town and get one quotation. Delivery is agreed with that quotation.",
+  },
 ];
+
+/** Ordering from another town: what to send, how it reaches the buyer, and the page each kind of buyer needs. */
+export const outsideIndore = {
+  heading: { en: "Ordering from Pithampur, Dewas, Ujjain or further away", hi: "पीथमपुर, देवास, उज्जैन या और दूर से ऑर्डर" },
+  lead: {
+    en: "Our shop is in Siyaganj, Indore. You can come and pick the material, or send the list first and travel only when it is ready.",
+    hi: "हमारी दुकान सियागंज, इंदौर में है। आप आकर माल चुन सकते हैं, या पहले लिस्ट भेजिए और माल तैयार होने पर ही आइए।",
+  },
+  steps: [
+    { en: "Send the item, size and quantity with the name of your town. A photo of a handwritten list is fine.", hi: "आइटम, साइज़ और मात्रा के साथ अपने शहर का नाम भेजिए। हाथ से लिखी लिस्ट की फ़ोटो भी चलेगी।" },
+    { en: "We check the stock and give one rate for the whole list. Ask for a GST bill if you need one.", hi: "हम स्टॉक देखकर पूरी लिस्ट का एक रेट देते हैं। GST बिल चाहिए तो बता दीजिए।" },
+    { en: "Collect from the shop, or agree the delivery with the quotation. Ask for the freight separately, so you can compare rates fairly.", hi: "दुकान से उठाइए, या कोटेशन के साथ डिलीवरी तय कीजिए। भाड़ा अलग से पूछिए, ताकि रेट की तुलना सही हो।" },
+    { en: "Collecting it yourself? Tell us the vehicle. Sariya and pipes are long; mesh and wire travel in rolls and coils.", hi: "खुद उठा रहे हैं? गाड़ी बता दीजिए। सरिया और पाइप लंबे होते हैं; जाली और तार रोल और कॉइल में जाते हैं।" },
+  ],
+  linksHeading: { en: "What are you buying for?", hi: "किस काम के लिए चाहिए?" },
+  links: [
+    { href: "/indore/fencing", en: "A farm or plot boundary", hi: "खेत या प्लॉट की बाउंड्री" },
+    { href: "/indore/wire-mesh", en: "A factory: guards, screens and mesh", hi: "फैक्ट्री: गार्ड, छलनी और जाली" },
+    { href: "/indore/tmt-bars", en: "A building: sariya and binding wire", hi: "मकान: सरिया और बाइंडिंग तार" },
+    { href: "/wholesale", en: "A shop: stock to resell", hi: "दुकान: आगे बेचने का माल" },
+  ],
+};

@@ -70,6 +70,9 @@ const nextConfig = {
       { source: '/categories/fibermesh', destination: '/categories/structural-items', permanent: true },
       { source: '/categories/chicken-mesh', destination: '/categories/wiremesh', permanent: true },
       { source: '/categories/plastic-hexa', destination: '/categories/wiremesh', permanent: true },
+      // Jhatka dori and jhatka wire are one product (owner, 28 Dec 2026).
+      { source: '/products/jhatka-dori', destination: '/products/jhatka-machine-fencing-wire', permanent: true },
+      { source: '/hi/products/jhatka-dori', destination: '/hi/products/jhatka-machine-fencing-wire', permanent: true },
       // One contact path: the quote form lives on /contact. /quote itself is in lib/movedLinks.ts.
       { source: '/quote/success', destination: '/contact/success', permanent: true },
       { source: '/post-purchase', destination: '/contact', permanent: true },

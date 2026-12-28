@@ -34,8 +34,8 @@ export const wholesale = {
     },
     {
       who: b("Farm and agri suppliers", "खेती के सामान की दुकान"),
-      what: b("Jhatka wire, jhatka dori, insulators, barbed wire, concrete poles, poultry mesh", "झटका तार, झटका डोरी, इंसुलेटर, कांटेदार तार, सीमेंट पोल, मुर्गी जाली"),
-      send: b("Wire or dori type, roll length, insulator type and pack count", "तार या डोरी की किस्म, रोल की लंबाई, इंसुलेटर की किस्म और पैक की गिनती"),
+      what: b("Jhatka wire, insulators, barbed wire, concrete poles, poultry mesh", "झटका तार, इंसुलेटर, कांटेदार तार, सीमेंट पोल, मुर्गी जाली"),
+      send: b("Wire size, coil length, insulator type and pack count", "तार का साइज़, कॉइल की लंबाई, इंसुलेटर की किस्म और पैक की गिनती"),
     },
     {
       who: b("Contractors and builders", "ठेकेदार और बिल्डर"),

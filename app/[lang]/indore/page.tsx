@@ -8,7 +8,7 @@ import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { indorePageSlugs, getIndorePage, type IndorePage } from "@/content/indorePages";
 import { getProductBySlug, getProductImages, getCategoryBySlug } from "@/content/products";
-import { indoreFaqs, indorePhotos, supplied } from "@/content/indoreStory";
+import { indoreFaqs, indorePhotos, outsideIndore, supplied } from "@/content/indoreStory";
 import { baseUrl, localSeo } from "@/lib/site";
 import { breadcrumbList, faqPage } from "@/lib/schema";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
@@ -68,6 +68,7 @@ const imageSchemas = (lang: Lang) => Object.entries(indorePhotos).map(([key, p])
   height: p.height,
   creditText: `${p.author} / Wikimedia Commons`,
   creator: { "@type": "Person", name: p.author },
+  copyrightNotice: `${p.author}, ${p.license}`,
   license: p.licenseUrl,
   acquireLicensePage: p.sourceUrl,
 }));
@@ -327,6 +328,33 @@ export default async function IndoreIndexPage(props: { params: Promise<{ lang: s
                 {t("Tell us where you need it", "बताइए माल कहाँ चाहिए")}
               </Link>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-light hm-sec scroll-mt-24" id="outside-indore" aria-labelledby="outside-heading">
+        <div className="page-container two">
+          <div>
+            <h2 id="outside-heading" className="h-md">{outsideIndore.heading[lang]}</h2>
+            <p className="say mt-4">{outsideIndore.lead[lang]}</p>
+            <ol className="order-steps rows mt-5">
+              {outsideIndore.steps.map((s) => (
+                <li key={s.en}>{s[lang]}</li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3 className="h-md">{outsideIndore.linksHeading[lang]}</h3>
+            <ul className="rows mt-5">
+              {outsideIndore.links.map((l) => (
+                <li key={l.href} className="rows-a">
+                  <Link href={l.href}>{l[lang]}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/contact" className="btn btn-main mt-8">
+              {t("Send your list", "अपनी लिस्ट भेजें")}
+            </Link>
           </div>
         </div>
       </section>

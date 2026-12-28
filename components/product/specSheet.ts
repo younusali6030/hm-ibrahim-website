@@ -25,7 +25,7 @@ export function sheetKind(p: { slug: string; categorySlug: string }): SheetKind 
   if (p.categorySlug === "perforated-sheets") return "sheet";
   if (p.categorySlug === "construction-tools") return "tool";
   if (p.categorySlug === "nails") return "nails";
-  if (/wire-rope$/.test(p.slug) || p.slug === "jhatka-dori") return "rope";
+  if (/wire-rope$/.test(p.slug)) return "rope";
   if (SINGLE_WIRE.includes(p.slug)) return "wire";
   if (NET_SLUGS.includes(p.slug)) return "net";
   if (MESH_SLUGS.includes(p.slug) || ["wiremesh", "welded-mesh"].includes(p.categorySlug)) return "mesh";

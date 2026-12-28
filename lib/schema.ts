@@ -2,7 +2,7 @@
  * JSON-LD builders and a sanitiser for the whole site.
  *
  * Rules (do not relax without evidence):
- * - No AggregateRating or Review nodes: the 4.9 / 633 Google figures are the shop's own rating of itself
+ * - No AggregateRating or Review nodes: the Google rating and review count are the shop's own rating of itself
  *   and are shown on the page, not marked up.
  * - A Product carries one AggregateOffer built from the owner's indicative rate (lib/indicativeRate.ts), the
  *   same range the page shows. A product without a parseable rate gets no Product node at all, because
@@ -69,8 +69,8 @@ export function postalAddress(): Json {
 /** Global @graph: Organization, HardwareStore (LocalBusiness) and WebSite. Rendered once, in the root layout. */
 export function globalGraph(lang: Lang = "en"): Json {
   const hi = lang === "hi";
-  // Counter sales are in Indore; orders are accepted across India (owner-confirmed).
-  const areaServed: Json[] = [{ "@type": "City", name: "Indore" }, { "@type": "Country", name: "India" }];
+  // Counter sales are in Indore, buyers come from across Madhya Pradesh; orders are accepted across India (owner-confirmed).
+  const areaServed: Json[] = [{ "@type": "City", name: "Indore" }, { "@type": "State", name: "Madhya Pradesh" }, { "@type": "Country", name: "India" }];
   const alternateName = [site.legalName, site.googleListingName, ...site.listedAs, siteHi.name];
   const sameAs = sameAsUrls();
   const phone = nap.phone;

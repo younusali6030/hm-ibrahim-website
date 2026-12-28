@@ -4,9 +4,9 @@ import { ShopStatus } from "@/components/visit/VisitUs";
 import { site } from "@/content/site";
 import { siteHi } from "@/content/hi/site";
 import { tt, type Lang } from "@/lib/locale";
+import { shopMapUrl } from "@/lib/maps";
 import { telHref } from "@/lib/utils";
 
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
 
 /** Shoeb at the counter. The orange bar is the counter: the photo is cropped at the forearms and a second, small layer puts the fingers over its edge. */
 export function ShopFront({ lang }: { lang: Lang }) {
@@ -42,7 +42,7 @@ export function ShopFront({ lang }: { lang: Lang }) {
         <div className="slip">
           <ShopStatus className="slip-status" />
           <div className="slip-go">
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" data-track="home_visit_map" className="btn slip-main">
+            <a href={shopMapUrl} target="_blank" rel="noopener noreferrer" data-track="home_visit_map" className="btn slip-main">
               <MapPin className="h-5 w-5" aria-hidden />
               {t("Open in Google Maps", "गूगल मैप्स पर खोलें")}
               <span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>

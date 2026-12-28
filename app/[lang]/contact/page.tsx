@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "@/components/LocaleLink";
 import { telHref } from "@/lib/utils";
 import { baseUrl, entityIds, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
@@ -104,6 +105,10 @@ export default async function ContactPage(props: { params: Promise<{ lang: strin
       <section className="surface-light q-visit">
         <div className="page-container">
           <VisitUs source="contact_visit" embed />
+          <p className="hm-links mt-6">
+            <Link href="/indore#visit" className="link">{t("Driving directions from your area", "अपने इलाके से ड्राइविंग रास्ता")}</Link>{" "}
+            <Link href="/indore#outside-indore" className="link">{t("Ordering from outside Indore", "इंदौर के बाहर से ऑर्डर")}</Link>
+          </p>
           <dl className="q-mail" data-track="contact_details">
             <div>
               <dt>{t("Email", "ईमेल")}</dt>

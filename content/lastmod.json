@@ -4,7 +4,7 @@
     "date": "2026-12-28"
   },
   "categories/fencing-material": {
-    "hash": "6b52a1786a6e",
+    "hash": "319a395f5560",
     "date": "2026-12-28"
   },
   "categories/nails": {
@@ -32,7 +32,7 @@
     "date": "2026-12-24"
   },
   "categories/wires": {
-    "hash": "bd985d5e3d0d",
+    "hash": "aa579b446463",
     "date": "2026-12-28"
   },
   "indore/barbed-wire": {
@@ -48,7 +48,7 @@
     "date": "2026-12-28"
   },
   "indore/fencing": {
-    "hash": "163f0bd881d2",
+    "hash": "63c52f56e22e",
     "date": "2026-12-28"
   },
   "indore/gi-wire": {
@@ -76,7 +76,7 @@
     "date": "2026-12-28"
   },
   "indore/rate-list": {
-    "hash": "c834581d814d",
+    "hash": "8cecbf16fd45",
     "date": "2026-12-28"
   },
   "indore/tmt-bars": {
@@ -120,8 +120,8 @@
     "date": "2026-12-28"
   },
   "products/clutch-wire": {
-    "hash": "13dacf6e1b05",
-    "date": "2026-12-24"
+    "hash": "58c5586f8d16",
+    "date": "2026-12-28"
   },
   "products/concertina-wire": {
     "hash": "d8e247fe06c2",
@@ -152,7 +152,7 @@
     "date": "2026-12-24"
   },
   "products/fencing-insulators": {
-    "hash": "048cbe42015e",
+    "hash": "5e271fde1f60",
     "date": "2026-12-28"
   },
   "products/fiber-mesh": {
@@ -187,12 +187,8 @@
     "hash": "2840ffe093ec",
     "date": "2026-12-24"
   },
-  "products/jhatka-dori": {
-    "hash": "33aef871512e",
-    "date": "2026-12-28"
-  },
   "products/jhatka-machine-fencing-wire": {
-    "hash": "c0043667e9ba",
+    "hash": "4ff52cc5430c",
     "date": "2026-12-28"
   },
   "products/mosquito-net": {

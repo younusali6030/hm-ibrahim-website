@@ -29,10 +29,9 @@ export const relatedProducts: Record<string, Related> = {
   "chain-link-fencing": { accessories: ["concrete-fencing-poles", "ms-angles", "barbed-wire", "gi-wire"], alternatives: ["gi-weldmesh", "pvc-coated-weldmesh", "barbed-wire"] },
   "barbed-wire": { accessories: ["concrete-fencing-poles", "ms-angles", "gi-wire"], alternatives: ["chain-link-fencing", "rbt-wire", "jhatka-machine-fencing-wire"] },
   "concertina-wire": { accessories: ["ms-angles", "gi-wire"], alternatives: ["rbt-wire", "barbed-wire"] },
-  "jhatka-machine-fencing-wire": { accessories: ["fencing-insulators", "frp-bars", "ms-angles"], alternatives: ["jhatka-dori", "barbed-wire", "gi-wire"] },
+  "jhatka-machine-fencing-wire": { accessories: ["fencing-insulators", "frp-bars", "ms-angles"], alternatives: ["barbed-wire", "gi-wire"] },
   "rbt-wire": { accessories: ["ms-angles", "gi-wire"], alternatives: ["concertina-wire", "barbed-wire"] },
-  "jhatka-dori": { accessories: ["fencing-insulators", "frp-bars"], alternatives: ["jhatka-machine-fencing-wire", "barbed-wire"] },
-  "fencing-insulators": { accessories: ["jhatka-dori", "jhatka-machine-fencing-wire", "frp-bars"], alternatives: [] },
+  "fencing-insulators": { accessories: ["jhatka-machine-fencing-wire", "frp-bars"], alternatives: [] },
   "concrete-fencing-poles": { accessories: ["barbed-wire", "chain-link-fencing", "gi-wire"], alternatives: ["ms-angles", "frp-bars"] },
 
   "ms-wiremesh": { accessories: ["ms-angles", "binding-wire"], alternatives: ["ms-weldmesh", "gi-wiremesh", "crimp-wiremesh"] },
@@ -55,7 +54,7 @@ export const relatedProducts: Record<string, Related> = {
 
   "gi-wire": { accessories: ["chain-link-fencing", "ms-angles"], alternatives: ["binding-wire", "jhatka-machine-fencing-wire", "gi-wire-rope"] },
   "binding-wire": { accessories: ["tmt-bars", "concrete-cover-block"], alternatives: ["gi-wire"] },
-  "clutch-wire": { accessories: [], alternatives: ["ss-wire-rope", "gi-wire-rope"] },
+  "clutch-wire": { accessories: ["fencing-insulators"], alternatives: ["jhatka-machine-fencing-wire", "gi-wire-rope"] },
   "ms-wire-rope": { accessories: ["wire-rope-clamp"], alternatives: ["gi-wire-rope", "ss-wire-rope"] },
   "ss-wire-rope": { accessories: ["wire-rope-clamp"], alternatives: ["gi-wire-rope", "ms-wire-rope"] },
   "gi-wire-rope": { accessories: ["wire-rope-clamp"], alternatives: ["ss-wire-rope", "ms-wire-rope"] },

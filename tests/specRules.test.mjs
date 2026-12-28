@@ -89,8 +89,8 @@ test("every rule names real products, questions and options, in question order",
   for (const [slug, ks] of Object.entries(OWN_WORDS)) for (const k of ks) assert.ok(Object.values(fieldsOf(slug)).some((f) => f.main.find((x) => x.own)?.k === k), `${slug} ${k}`);
 });
 
-test("all 58 products, every brand and every pair: what the card offers is what the list and the server keep", () => {
-  assert.equal(allProducts.length, 58);
+test("all 57 products, every brand and every pair: what the card offers is what the list and the server keep", () => {
+  assert.equal(allProducts.length, 57);
   let pairs = 0;
   let refused = 0;
   for (const p of allProducts) {

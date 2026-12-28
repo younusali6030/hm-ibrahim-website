@@ -352,21 +352,23 @@ export const productCopy: Record<string, ProductCopy> = {
     ["gi-wire", "tmt-bars", "concrete-cover-block"]
   ),
   "jhatka-machine-fencing-wire": c(
-    "Jhatka wire is GI steel fencing wire used in jhatka (shock) machines and for farm boundaries. We supply it at 1.5 mm in 100 m cut-length coils. It is hard and springy, not meant for tying.",
+    "Jhatka wire, also called jhatka dori, is GI steel fencing wire used in jhatka (shock) machines and for farm boundaries. We supply it at 1.5 mm in 100 m cut-length coils. It is hard and springy, not meant for tying.",
     "Farmers use it to run fence lines on posts and to carry the electric charge on jhatka fencing against animals. It also works as a tension line on a boundary.",
     "Tell us the length of the fence and how many 100 m coils you need. Do not use soft binding wire for a tension line; it will stretch. For a plain physical fence, barbed wire may do the job.",
     "The rate depends on the wire diameter, the length of the coil and the market. Ask us with the length you need.",
     [
       ["What is jhatka wire used for?", "Boundary and agricultural fencing, and electrified jhatka machine lines against animals."],
       ["What diameter do you sell?", "1.5 mm GI steel fencing wire, in 100 m cut-length coils."],
+      ["Is jhatka dori the same as jhatka wire?", "Yes. At our counter both names mean the same thing: the line that runs on a jhatka fence. Ask for either and tell us the length."],
+      ["Can I connect jhatka wire to the house supply?", "Never. Mains current on a fence kills people and animals. Use only a proper jhatka machine (fence energiser) made to IS 302-2-76, with its own earthing, and have it installed by someone trained."],
     ],
     ["farm-fencing-madhya-pradesh-posts-wire-angle-plan", "wire-gauge-chart-swg-bwg-mm-guide"],
-    ["barbed-wire", "gi-wire", "ms-angles"]
+    ["fencing-insulators", "barbed-wire", "gi-wire"]
   ),
   "clutch-wire": c(
-    "Clutch wire is thin steel wire for clutch and control cables on vehicles and machinery. It comes in spools and coils, galvanised or coated as per stock.",
-    "Mechanics and cable makers use it for clutch and brake cables, control linkages and light mechanical pull lines.",
-    "Tell us the gauge, the length and the spool size. If you are replacing a cable, bring a short piece so we match the diameter. It is not wire rope for lifting.",
+    "Clutch wire is thin steel wire. Farmers ask for it by this name for jhatka and other fence lines, and mechanics for clutch and control cables. It comes in spools and coils, galvanised or coated as per stock.",
+    "On a farm it is run as a fence line from post to post. In a workshop it goes into clutch and brake cables, control linkages and light pull lines.",
+    "Say whether it is for a fence or for a cable, then the size in mm, the length and the spool size. On a jhatka fence it needs insulators and a proper fence energiser, never the mains. If you are replacing a cable, bring a short piece so we match the diameter. It is not wire rope for lifting.",
     "The rate depends on the gauge, the finish and the weight. Ask us with the gauge and the quantity.",
     [
       ["Can clutch wire be used for lifting?", "No. Use wire rope with a known working load for lifting."],
@@ -436,19 +438,6 @@ export const productCopy: Record<string, ProductCopy> = {
     ["barbed-wire-vs-concertina-wire"],
     ["concertina-wire", "barbed-wire", "ms-angles"]
   ),
-  "jhatka-dori": c(
-    "Jhatka dori is a twisted plastic rope used in place of plain wire on a jhatka (electric) farm fence. The kind made for a live line has thin steel strands twisted in with the plastic; the steel carries the pulse and the plastic carries the pull. It is light, does not rust on the outside and can be wound up and used again.",
-    "Farmers run it round standing crops against nilgai, wild boar and stray cattle, and use it for fences that move from field to field. The red colour also makes the line easy to see.",
-    "Tell us the boundary length, the number of lines and the machine you have. Look for steel strands at the cut end: without them the dori will not carry a pulse. For a permanent fence on strong posts, GI jhatka wire lasts longer and pulls tighter. Use one insulator per line at every post, so the dori never touches the post.",
-    "The rate depends on the number of plastic and steel strands, the thickness and the length of the roll. Two rolls of the same weight can differ in length, so ask for both.",
-    [
-      ["What is the difference between jhatka dori and jhatka wire?", "Jhatka wire is a solid GI steel wire: strong, tight and best for a fence that stays. Dori is a plastic rope with thin steel strands: light, easy to tie and best for a fence that moves."],
-      ["Does every dori carry the jhatka current?", "No. Only a dori with metal strands does. A plain nylon or plastic dori looks alike but stays dead. Check the cut end, or ask us to check it."],
-      ["Can I connect the dori to the house supply?", "Never. Mains current on a fence kills people and animals. Use only a proper jhatka machine (fence energiser) made to IS 302-2-76, with its own earthing, and have it installed by someone trained."],
-    ],
-    ["farm-fencing-madhya-pradesh-posts-wire-angle-plan"],
-    ["jhatka-machine-fencing-wire", "fencing-insulators", "frp-bars"]
-  ),
   "fencing-insulators": c(
     "A fencing insulator is the plastic holder between the fence wire and the post. Without it the pulse leaks through the post into the ground and the fence goes weak. A line insulator holds the wire on straight stretches; a corner insulator takes the pull where the line turns or ends.",
     "They go on jhatka and solar fences round farms, orchards, ponds and plots, on angle, FRP, concrete or wooden posts.",
@@ -460,7 +449,7 @@ export const productCopy: Record<string, ProductCopy> = {
       ["Do FRP posts need insulators?", "FRP itself does not conduct, so a clip or a tie is often enough there. Steel, concrete and wooden posts need an insulator."],
     ],
     ["farm-fencing-madhya-pradesh-posts-wire-angle-plan"],
-    ["jhatka-dori", "jhatka-machine-fencing-wire", "frp-bars"]
+    ["jhatka-machine-fencing-wire", "frp-bars", "barbed-wire"]
   ),
   "concrete-fencing-poles": c(
     "A concrete fencing pole is a cement post with steel bars inside, cast in a mould and used to carry barbed wire, chain link or plain wire. It does not rust like a steel post or rot like wood, but it is heavy and can crack if it is dropped.",

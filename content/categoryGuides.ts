@@ -23,8 +23,8 @@ export type CategoryGuide = {
 export const categoryGuides: Record<string, CategoryGuide> = {
   "fencing-material": {
     decision: {
-      en: "Fencing is chosen by what it must stop. Chain link keeps people and animals out and can be seen through. Barbed and concertina wire add deterrence on top of a wall or around a plot. Welded mesh panels are rigid and suit guards and cages. A jhatka line of wire or dori, held on insulators, turns animals away without a solid fence.",
-      hi: "फेंसिंग इस आधार पर चुनी जाती है कि उसे क्या रोकना है। चेन लिंक लोगों और जानवरों को रोकती है और आर-पार दिखती है। कांटेदार और कंसर्टिना तार दीवार के ऊपर या प्लॉट के चारों ओर रोक बढ़ाते हैं। वेल्डेड मेश पैनल सख्त होते हैं और गार्ड व पिंजरों में काम आते हैं। झटका लाइन, यानी इंसुलेटर पर टिका तार या डोरी, बिना ठोस बाड़ के जानवरों को लौटा देती है।",
+      en: "Fencing is chosen by what it must stop. Chain link keeps people and animals out and can be seen through. Barbed and concertina wire add deterrence on top of a wall or around a plot. Welded mesh panels are rigid and suit guards and cages. A jhatka wire line, held on insulators, turns animals away without a solid fence.",
+      hi: "फेंसिंग इस आधार पर चुनी जाती है कि उसे क्या रोकना है। चेन लिंक लोगों और जानवरों को रोकती है और आर-पार दिखती है। कांटेदार और कंसर्टिना तार दीवार के ऊपर या प्लॉट के चारों ओर रोक बढ़ाते हैं। वेल्डेड मेश पैनल सख्त होते हैं और गार्ड व पिंजरों में काम आते हैं। झटका लाइन, यानी इंसुलेटर पर टिका तार, बिना ठोस बाड़ के जानवरों को लौटा देती है।",
     },
     choose: [
       {
@@ -71,7 +71,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       },
     ],
     send: [
-      { en: "Item: chain link, barbed wire, RBT or concertina, jhatka wire or dori, insulators, poles or weld mesh", hi: "आइटम: चेन लिंक, कांटेदार तार, आरबीटी या कंसर्टिना, झटका तार या डोरी, इंसुलेटर, पोल या वेल्ड मेश" },
+      { en: "Item: chain link, barbed wire, RBT or concertina, jhatka wire, clutch wire, insulators, poles or weld mesh", hi: "आइटम: चेन लिंक, कांटेदार तार, आरबीटी या कंसर्टिना, झटका तार, क्लच तार, इंसुलेटर, पोल या वेल्ड मेश" },
       { en: "Height, mesh opening and wire thickness (chain link and mesh)", hi: "ऊँचाई, जाली का छेद और तार की मोटाई (चेन लिंक और मेश)" },
       { en: "Finish: GI or PVC-coated, and brand if you have one in mind (CM, Border, Tata Wiron)", hi: "फिनिश: जीआई या पीवीसी कोटेड, और ब्रांड अगर तय हो (CM, Border, Tata Wiron)" },
       { en: "Length of boundary or number of rolls and coils", hi: "बाउंड्री की लंबाई या रोल और कॉइल की संख्या" },
@@ -226,7 +226,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       },
     ],
     send: [
-      { en: "Item: GI wire, binding wire, jhatka wire, wire rope or clamps", hi: "आइटम: जीआई तार, बाइंडिंग तार, झटका तार, वायर रोप या क्लैंप" },
+      { en: "Item: GI wire, binding wire, wire rope or clamps", hi: "आइटम: जीआई तार, बाइंडिंग तार, वायर रोप या क्लैंप" },
       { en: "Gauge in SWG, or diameter in mm", hi: "गेज SWG में, या व्यास mm में" },
       { en: "Material for rope: MS, GI or SS", hi: "रोप का मटेरियल: एमएस, जीआई या एसएस" },
       { en: "Quantity in kg or coils", hi: "मात्रा kg या कॉइल में" },

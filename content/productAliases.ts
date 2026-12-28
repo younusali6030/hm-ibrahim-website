@@ -6,6 +6,9 @@
  * aliases, so a word never reaches a product it does not describe. Spelling variants (jali / jaali / jhali) are
  * folded by normalizeText() in lib/productSearch.ts, so only genuinely different words are repeated here.
  *
+ * "lenter wire", "punch hole jali", "sheet with holes", "barik jali" and "tar fencing" were added on 28 Dec 2026: people typed
+ * them into Google and were shown the shop's profile.
+ *
  * Not mapped, because nothing in the catalogue data confirms them: "waterproofing mesh". Add the product here
  * once the shop confirms which item it is (see docs/report/AUDIT-2026-10.md).
  */
@@ -34,19 +37,18 @@ const JALI_FAMILY = [
 const SPECIFIC: Record<string, string[]> = {
   // Binding wire: "kala taar" is the market name (productCopy FAQ, reel title).
   // "biranji" is how buyers write binding wire in their Google reviews (g011, g111, g125).
-  "binding-wire": ["binding taar", "kala taar", "kala tar", "black wire", "annealed wire", "biranji", "बिरंजी", "काला तार", "बाइंडिंग तार", "tata binding wire", "tata wiron binding wire", "टाटा बाइंडिंग तार"],
+  "binding-wire": ["binding taar", "lenter wire", "centring wire", "लेंटर तार", "सेंटिंग तार", "kala taar", "kala tar", "black wire", "annealed wire", "biranji", "बिरंजी", "काला तार", "बाइंडिंग तार", "tata binding wire", "tata wiron binding wire", "टाटा बाइंडिंग तार"],
   "barbed-wire": ["kata taar", "kanta taar", "katila taar", "kantila taar", "कांटेदार तार", "काँटेदार तार", "कांटा तार", "काँटा तार", "कटीला तार", "कंटीला तार", "कँटीला तार"],
   "concertina-wire": ["razor wire", "razor coil", "concertina coil", "रेज़र तार", "कंसर्टिना"],
   "rbt-wire": ["rbt", "rbt taar", "razor barbed tape", "razor tape", "blade wire", "blade taar", "आरबीटी", "आरबीटी तार", "ब्लेड तार"],
-  "jhatka-dori": ["zatka dori", "jhatka rassi", "zatka rassi", "polywire", "poly wire", "fence rope", "electric fence rope", "nylon jhatka wire", "झटका डोरी", "झटका रस्सी"],
   "fencing-insulators": ["insulator", "jhatka insulator", "zatka insulator", "corner insulator", "line insulator", "electric fence insulator", "इंसुलेटर", "झटका इंसुलेटर"],
   "concrete-fencing-poles": ["cement pole", "cement pol", "rcc pole", "fencing pole", "cement khamba", "concrete post", "fencing post", "सीमेंट पोल", "सीमेंट का खंभा", "आरसीसी पोल"],
   "gi-wire": ["galvanised wire", "galvanized wire", "gi taar", "जीआई तार", "गैल्वनाइज़्ड तार"],
-  "jhatka-machine-fencing-wire": ["jhatka machine wire", "jhatka taar", "झटका तार", "झटका मशीन"],
-  "chain-link-fencing": ["chainlink", "chain link wire", "chainlink wire", "chain link jali", "compound wall jali", "fencing jali", "चेन लिंक", "चैन लिंक", "फेंसिंग जाली"],
+  "jhatka-machine-fencing-wire": ["jhatka machine wire", "jhatka taar", "jhatka dori", "zatka dori", "jhatka rassi", "zatka rassi", "zatka wire", "fence rope", "electric fence rope", "nylon jhatka wire", "झटका तार", "झटका डोरी", "झटका रस्सी", "झटका मशीन"],
+  "chain-link-fencing": ["chainlink", "chain link wire", "chainlink wire", "chain link jali", "tar fencing", "taar fencing", "compound wall jali", "fencing jali", "चेन लिंक", "चैन लिंक", "फेंसिंग जाली"],
   "mosquito-net": ["machhar jali", "machhar net", "mosquito mesh", "window jali", "window mesh", "मच्छर जाली", "मच्छरदानी", "मच्छर जाल"],
   "ms-holepass": ["hole pass", "holepass bracket", "होलपास"],
-  "ss-fine-mesh": ["ss wire mesh", "ss jali", "ss mesh", "ss mosquito net", "stainless mesh", "stainless steel jali", "एसएस जाली"],
+  "ss-fine-mesh": ["ss wire mesh", "barik jali", "बारीक जाली", "ss jali", "ss mesh", "ss mosquito net", "stainless mesh", "stainless steel jali", "एसएस जाली"],
   "chicken-net": ["murga jali", "murga net", "chicken mesh", "chicken wire", "poultry jali", "poultry mesh", "मुर्गा जाली", "मुर्गी जाली", "चिकन मेश"],
   "plastic-hexagonal-poultry-mesh": ["pvc hexa mesh", "plastic jali", "garden jali", "poultry fencing", "हेक्सा मेश"],
   "pigeon-nets": ["kabootar jali", "kabutar jali", "kabootar net", "balcony net", "balcony jali", "pigeon jali", "कबूतर जाली", "कबूतर जाल", "बालकनी जाली"],
@@ -54,8 +56,8 @@ const SPECIFIC: Record<string, string[]> = {
   "gi-weldmesh": ["weldmesh jali", "welded jali", "weld mesh", "वेल्डमेश जाली", "वेल्ड मेश"],
   "ms-weldmesh": ["weldmesh jali", "welded jali", "weld mesh", "वेल्डमेश जाली", "वेल्ड मेश"],
   "pvc-coated-weldmesh": ["weldmesh jali", "welded jali", "pvc jali", "वेल्डमेश जाली"],
-  "gi-perforated-sheet": ["chaddar jali", "chadar jali", "chaddar", "punched sheet", "jali sheet", "छेद वाली चादर", "चादर जाली", "चद्दर जाली"],
-  "ms-perforated-sheet": ["chaddar jali", "chadar jali", "chaddar", "punched sheet", "jali sheet", "छेद वाली चादर", "चादर जाली", "चद्दर जाली"],
+  "gi-perforated-sheet": ["chaddar jali", "chadar jali", "chaddar", "punched sheet", "punch hole jali", "punch hole sheet", "sheet with holes", "jali sheet", "छेद वाली चादर", "चादर जाली", "चद्दर जाली"],
+  "ms-perforated-sheet": ["chaddar jali", "chadar jali", "chaddar", "punched sheet", "punch hole jali", "punch hole sheet", "sheet with holes", "jali sheet", "छेद वाली चादर", "चादर जाली", "चद्दर जाली"],
   "expanded-metal-mesh": ["expanded jali", "diamond jali", "expanded metal jali", "एक्सपैंडेड जाली"],
   "tmt-bars": ["sariya", "saria", "sarya", "tmt sariya", "rebar", "reinforcement bar", "fe 500", "fe 500d", "fe 550", "सरिया", "टीएमटी", "टीएमटी सरिया"],
   "ms-round-bars": ["round bar", "round rod", "ms rod", "गोल सरिया", "एमएस रॉड"],

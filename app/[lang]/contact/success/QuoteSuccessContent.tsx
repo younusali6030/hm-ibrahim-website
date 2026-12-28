@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "@/components/LocaleLink";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/content/site";
+import { shopMapUrl } from "@/lib/maps";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { trackWhatsAppClick, trackCallClick } from "@/lib/analytics";
 import { T, useT, useLang } from "@/lib/i18n";
@@ -21,7 +22,6 @@ export function QuoteSuccessContent() {
   const t = useT();
   const { lang } = useLang();
   const a = lang === "hi" ? siteHi.address : site.address;
-  const fullAddress = lang === "hi" ? siteHi.fullAddress : site.fullAddress;
   const [data, setData] = useState<QuoteSent | null>(null);
 
   useEffect(() => {
@@ -116,7 +116,7 @@ export function QuoteSuccessContent() {
             </p>
             <ShopStatus className="mt-2" />
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+              href={shopMapUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-track="quote_success_map"

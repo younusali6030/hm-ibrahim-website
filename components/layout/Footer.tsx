@@ -6,6 +6,7 @@ import { Phone, Mail, MessageCircle, MapPin, ChevronDown } from "lucide-react";
 import { site } from "@/content/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { T, useT } from "@/lib/i18n";
+import { shopMapUrl } from "@/lib/maps";
 import { categoryNames, catNameHi } from "@/content/hi/names";
 import { siteHi } from "@/content/hi/site";
 import { ShopStatus } from "@/components/visit/VisitUs";
@@ -52,7 +53,6 @@ function FooterGroup({ label, children, className = "" }: { label: string; child
 }
 
 const tel = (n: string) => telHref(n);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
 
 export function Footer() {
   const t = useT();
@@ -79,7 +79,7 @@ export function Footer() {
                 <span className="flex flex-wrap items-center gap-x-4">
                   <ShopStatus tone="dark" className="mt-0.5 !text-sm" />
                 <a
-                  href={mapsUrl}
+                  href={shopMapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track="footer_visit_map"

@@ -10,7 +10,6 @@ export const localNames: Record<string, { en: string; hi: string }> = {
   "barbed-wire": { en: "Kata taar", hi: "कांटेदार तार" },
   "concertina-wire": { en: "Razor wire", hi: "रेज़र तार" },
   "rbt-wire": { en: "Blade taar", hi: "ब्लेड तार" },
-  "jhatka-dori": { en: "Jhatka rassi", hi: "झटका रस्सी" },
   "fencing-insulators": { en: "Jhatka insulator", hi: "झटका इंसुलेटर" },
   "concrete-fencing-poles": { en: "Cement pole", hi: "सीमेंट पोल" },
   "gi-wire": { en: "GI taar", hi: "जीआई तार" },

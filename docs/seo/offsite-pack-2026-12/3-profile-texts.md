@@ -6,7 +6,7 @@ Nothing here has been posted. Replaces `docs/seo/profile-copy-ready-to-paste.md`
 
 **Description** (Google allows 750 characters)
 
-> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, since 1939. We make barbed wire (kata taar) and chain link fencing jali under our CM and Border names, and GI and MS wire mesh. Tata Wiron products available. Also in stock: TMT bars (sariya), MS angles, channels and flats, GI and MS pipes, GI wire, binding wire (kala taar), weld mesh, perforated sheet (chaddar jali), mosquito net (machhar jali), pigeon net, wire rope, nails and site tools. One piece or a full load, retail and wholesale. Mesh, net and wire rope are cut to your size. Orders accepted across India. सियागंज, इंदौर में लोहा, तार, जाली और हार्डवेयर।
+> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, since 1939. We make barbed wire (kata taar) and chain link fencing jali under our CM and Border names. Authorised Tata Wiron dealer. Also in stock: TMT bars (sariya), MS angles, channels and flats, GI and MS pipes, GI wire, binding wire (kala taar), weld mesh, perforated sheet (chaddar jali), mosquito net (machhar jali), pigeon net, wire rope, nails and site tools. One piece or a full load, retail and wholesale. Mesh, net and wire rope are cut to your size. Orders accepted across India. सियागंज, इंदौर में लोहा, तार, जाली और हार्डवेयर।
 
 **Categories.** Keep the primary as it is. Add, if missing: **Fence supply store**, Steel distributor, Building materials
 supplier, Wire mesh supplier, Hardware store (whichever of these are not already the primary). Do not add "Fence
@@ -32,7 +32,7 @@ the post if it cannot match the number to the shop.
 
 **Company profile**
 
-> Iron, wire, mesh and hardware shop in Siyaganj, Indore, since 1939. Manufacturer of barbed wire, chain link fencing and GI and MS wire mesh. Tata Wiron products available. Stockist of TMT bars, MS sections, pipes, GI wire, binding wire, weld mesh, perforated sheet, mosquito net, pigeon net, wire rope and construction tools. Retail and wholesale. Orders accepted across India.
+> Iron, wire, mesh and hardware shop in Siyaganj, Indore, since 1939. Maker of barbed wire and chain link fencing. Authorised Tata Wiron dealer. Stockist of TMT bars, MS sections, pipes, GI wire, binding wire, weld mesh, perforated sheet, mosquito net, pigeon net, wire rope and construction tools. Retail and wholesale. Orders accepted across India.
 
 Business type: Manufacturer and Wholesaler. Year of establishment: 1939. Products: `2-indiamart-products.csv`. Put phone
 and address in the company profile only, never in a product's text.
@@ -41,21 +41,21 @@ and address in the company profile only, never in a product's text.
 
 Name: HM Ibrahim & Co. Year of establishment: **1939**. Hours: Monday to Saturday 10:00 am to 8:00 pm.
 Website: `https://www.hmibrahim.net`. Categories to add: Barbed Wire Manufacturers, Chain Link Fencing Manufacturers, Wire
-Mesh Manufacturers, Fencing Material Dealers, Pigeon Net Dealers, TMT Bar Dealers.
+Mesh Dealers, Fencing Material Dealers, Pigeon Net Dealers, TMT Bar Dealers.
 
 ## 4. TradeIndia, Aajjo, ExportersIndia
 
-> Manufacturer of barbed wire, chain link fencing and GI and MS wire mesh in Indore, since 1939. Supplier of TMT bars, MS angles and channels, pipes, GI and binding wire, weld mesh, perforated sheets, mosquito net and pigeon net. Retail and wholesale from Siyaganj, Indore. Orders accepted across India.
+> Maker of barbed wire and chain link fencing in Indore, since 1939. Supplier of TMT bars, MS angles and channels, pipes, GI and binding wire, weld mesh, perforated sheets, mosquito net and pigeon net. Retail and wholesale from Siyaganj, Indore. Orders accepted across India.
 
 ## 5. Instagram bio (150 characters at most)
 
 > HM Ibrahim & Co | Siyaganj, Indore, since 1939
-> We make barbed wire, chain link jali & wire mesh
+> We make barbed wire & chain link jali
 > Rates: hmibrahim.net/indore/rate-list
 
-## 6. Review message (WhatsApp, to real customers only)
+## 6. Review message (WhatsApp, to every real customer, not only happy ones)
 
-> Namaste! HM Ibrahim & Co, Siyaganj se kharidne ke liye dhanyavaad. Agar saamaan aur service achchhi lagi ho, to Google par ek chhota review likh dijiye, aur bataiye aapne kya kharida (jaise kata taar, jali ya sariya). Isse doosre kharidaron ko madad milti hai.
+> HM Ibrahim & Co, Siyaganj se kharidne ke liye shukriya. Apna anubhav Google par likhiye:
 > https://search.google.com/local/writereview?placeid=ChIJ____Dw79YjkROBPPHkT0scA
 
 Open the link once on your own phone first and check that it shows the shop. Never offer a discount or gift, and never ask

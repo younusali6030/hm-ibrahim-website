@@ -107,7 +107,7 @@ export const enquirySpecs: Record<string, SpecChoice[]> = {
   ],
   "binding-wire": [],
   "jhatka-machine-fencing-wire": [{ k: "use", options: ["Farm fencing", "Boundary wire", "Jhatka machine use"] }],
-  "clutch-wire": [{ k: "type", options: ["Clutch cable wire", "Control wire spools"] }],
+  "clutch-wire": [{ k: "type", options: ["Fence line wire", "Clutch cable wire", "Control wire spools"] }],
   "ms-wire-rope": ROPE,
   "ss-wire-rope": ROPE,
   "gi-wire-rope": ROPE,
@@ -115,7 +115,6 @@ export const enquirySpecs: Record<string, SpecChoice[]> = {
   "concertina-wire": [{ k: "coilDiameter", options: ["450 mm", "600 mm"] }, { k: "type", options: ["Single coil", "Double coil"] }],
   // The choices of these four are the standard trade sizes in content/marketSizes.ts.
   "rbt-wire": [],
-  "jhatka-dori": [],
   "fencing-insulators": [],
   "concrete-fencing-poles": [],
   "sr-crowbar": [{ k: "make", options: ["SR", "Tata"] }],
