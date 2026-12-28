@@ -53,12 +53,12 @@ export const inHouseBrands: Brand[] = [
     name: "Tata Wiron",
     logo: "/brands/tata-wiron.png",
     tagline: "Authorised Tata Wiron dealer",
-    productsSupported: ["gi-wire", "barbed-wire", "chain-link-fencing"],
+    productsSupported: ["gi-wire", "binding-wire", "barbed-wire", "chain-link-fencing"],
     pageContent: {
       title: "Tata Wiron Dealer in Indore",
       subtitle: "Tata quality for wire and fencing products",
       body:
-        "We are an authorised Tata Wiron dealer and stock its GI wire, barbed wire and chain link fencing. Tata Wiron products are made for consistent strength and corrosion resistance in fencing and general-purpose use.",
+        "We are an authorised Tata Wiron dealer for GI wire, binding wire, barbed wire and chain link fencing. We also sell Tata Agrico hand tools. Tata Wiron products are made for consistent strength and corrosion resistance in fencing and general-purpose use.",
     },
   },
 ];

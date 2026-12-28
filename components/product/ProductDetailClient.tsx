@@ -130,7 +130,7 @@ export function ProductDetailClient({ product, category, rate, heading, fields, 
 
             <div className="surface-light askc" data-product-enquiry>
               {/* The same range is the AggregateOffer in this page's Product schema: keep the two together. */}
-              <div className="card-rate" {...(rate ? { "data-indicative-rate": "" } : {})}>
+              <div className="card-rate" {...(rate ? { "data-indicative-rate": rate.unit.includes("(") ? "long" : "" } : {})}>
                 {rate ? (
                   <p>
                     <b>{rate.amount}</b> {rate.unit}

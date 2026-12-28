@@ -26,10 +26,14 @@ export const relatedProducts: Record<string, Related> = {
   "frp-bars": { accessories: ["concrete-cover-block"], alternatives: ["tmt-bars", "fiber-mesh"] },
   "fiber-mesh": { accessories: ["sponge"], alternatives: ["chicken-net", "expanded-metal-mesh"] },
 
-  "chain-link-fencing": { accessories: ["barbed-wire", "gi-wire", "ms-angles", "binding-wire"], alternatives: ["gi-weldmesh", "pvc-coated-weldmesh", "barbed-wire"] },
-  "barbed-wire": { accessories: ["ms-angles", "gi-wire", "chain-link-fencing"], alternatives: ["concertina-wire", "jhatka-machine-fencing-wire"] },
-  "concertina-wire": { accessories: ["ms-angles", "gi-wire"], alternatives: ["barbed-wire"] },
-  "jhatka-machine-fencing-wire": { accessories: ["ms-angles"], alternatives: ["barbed-wire", "gi-wire"] },
+  "chain-link-fencing": { accessories: ["concrete-fencing-poles", "ms-angles", "barbed-wire", "gi-wire"], alternatives: ["gi-weldmesh", "pvc-coated-weldmesh", "barbed-wire"] },
+  "barbed-wire": { accessories: ["concrete-fencing-poles", "ms-angles", "gi-wire"], alternatives: ["chain-link-fencing", "rbt-wire", "jhatka-machine-fencing-wire"] },
+  "concertina-wire": { accessories: ["ms-angles", "gi-wire"], alternatives: ["rbt-wire", "barbed-wire"] },
+  "jhatka-machine-fencing-wire": { accessories: ["fencing-insulators", "frp-bars", "ms-angles"], alternatives: ["jhatka-dori", "barbed-wire", "gi-wire"] },
+  "rbt-wire": { accessories: ["ms-angles", "gi-wire"], alternatives: ["concertina-wire", "barbed-wire"] },
+  "jhatka-dori": { accessories: ["fencing-insulators", "frp-bars"], alternatives: ["jhatka-machine-fencing-wire", "barbed-wire"] },
+  "fencing-insulators": { accessories: ["jhatka-dori", "jhatka-machine-fencing-wire", "frp-bars"], alternatives: [] },
+  "concrete-fencing-poles": { accessories: ["barbed-wire", "chain-link-fencing", "gi-wire"], alternatives: ["ms-angles", "frp-bars"] },
 
   "ms-wiremesh": { accessories: ["ms-angles", "binding-wire"], alternatives: ["ms-weldmesh", "gi-wiremesh", "crimp-wiremesh"] },
   "gi-wiremesh": { accessories: ["gi-wire", "ms-angles"], alternatives: ["gi-weldmesh", "ms-wiremesh", "crimp-wiremesh"] },

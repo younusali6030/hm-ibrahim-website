@@ -413,6 +413,10 @@ html[lang="hi-IN"] .ph h1.ph-long {
 .sizes > div {
   min-width: 0;
 }
+/* The sizes to order sit straight above the trade reference on a product page. */
+.sizes[data-market-sizes] + section {
+  margin-top: 3.5rem;
+}
 .sizes .cmp {
   margin-top: 1rem;
 }

@@ -125,6 +125,9 @@ export default async function ServicesPage(props: { params: Promise<{ lang: stri
               );
             })}
           </ul>
+          <p className="mt-8">
+            <Link href="/wholesale" className="link">{t("Wholesale supply for shops, contractors and industry", "दुकानदार, ठेकेदार और उद्योग के लिए थोक सप्लाई")}</Link>
+          </p>
         </div>
       </section>
 

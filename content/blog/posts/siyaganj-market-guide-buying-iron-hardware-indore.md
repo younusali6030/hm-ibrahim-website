@@ -43,7 +43,7 @@ What we keep ourselves: [wire](/categories/wires), [mesh](/categories/wiremesh),
 ## What to bring
 
 1. **The list** with sizes, quantities and units. "Wire mesh" is not a list. "GI weld mesh, 1 inch, 14 gauge, 3 feet wide, 10 rolls" is.
-2. **A sketch or photo** of the job, if it is for fencing, a gate, a grill or a roof.
+2. **A sketch or photo** of the job, if it is for fencing, a gate, a grill or a roof. For a fence, note the height and opening first: see [chain link sizes](/products/chain-link-fencing).
 3. **Samples.** A piece of the old wire, a sample nail, a photo of the old sheet.
 4. **A vehicle plan.** Long bars and mesh rolls need a tempo or a truck, and the lanes are tight.
 5. **Your GST number**, if you want a tax invoice.

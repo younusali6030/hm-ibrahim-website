@@ -43,6 +43,18 @@ export const MARKET_OF: Record<string, MarketSlug> = {
 
 const DAY = 86400000;
 
+/**
+ * The make a price in the sheet stands for, where the page now sells a Tata line as well (owner, 27 Dec 2026). The rate
+ * says so wherever it is shown, so nobody takes an SR rate for a Tata one. Remove a line once the sheet has both rates.
+ */
+export const RATE_FOR: Record<string, [en: string, hi: string]> = {
+  "sr-crowbar": ["SR", "एसआर"],
+  "sr-sledge-hammer": ["SR", "एसआर"],
+  "sr-hoe-faurdha": ["SR", "एसआर"],
+  "sr-pickaxe-geti": ["SR", "एसआर"],
+  "binding-wire": ["regular", "सादा"],
+};
+
 /** The calendar day in India (Asia/Kolkata, UTC+5:30 all year) as YYYY-MM-DD. */
 export function indiaDay(now: number = Date.now()): string {
   return new Date(now + 5.5 * 3600 * 1000).toISOString().slice(0, 10);

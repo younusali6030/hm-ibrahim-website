@@ -7,6 +7,10 @@ import type { QtyUnit } from "../lib/askChoices";
  * after adding or renaming a product, that test says which line to change.
  */
 export const productNames: Record<string, readonly [en: string, hi: string, units: QtyUnit[]]> = {
+  "rbt-wire": ["RBT Wire", "आरबीटी तार", ["kg", "coil"]],
+  "jhatka-dori": ["Jhatka Dori", "झटका डोरी", ["metre", "kg", "coil"]],
+  "fencing-insulators": ["Fencing Insulators", "फेंसिंग इंसुलेटर", ["piece"]],
+  "concrete-fencing-poles": ["Concrete Fencing Poles", "सीमेंट फेंसिंग पोल", ["piece"]],
   "ms-angles": ["MS Angles", "एमएस एंगल", ["kg", "tonne", "piece"]],
   "ms-flats": ["MS Flat Bars", "एमएस फ्लैट बार (पट्टी)", ["kg", "tonne", "piece"]],
   "bright-bars": ["Bright Bars", "ब्राइट बार", ["kg", "tonne", "piece"]],

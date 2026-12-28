@@ -338,7 +338,7 @@ export const productCopy: Record<string, ProductCopy> = {
     ["binding-wire", "barbed-wire", "jhatka-machine-fencing-wire"]
   ),
   "binding-wire": c(
-    "Binding wire is black annealed wire, soft enough to twist by hand, used to tie reinforcement bars. In the market it is called kala taar. We keep 16 and 18 SWG, in coils of up to 50 kg.",
+    "Binding wire is black annealed wire, soft enough to twist by hand, used to tie reinforcement bars. In the market it is called kala taar. We keep 16 and 18 SWG, in coils of up to 50 kg, and we sell Tata Wiron binding wire.",
     "Every RCC job uses it: tying bars in slabs, beams and columns, tying cover blocks and tying centering. It is also used for general tying in workshops.",
     "18 SWG is easier on the hands and fine for most ties; 16 SWG is stronger and used on heavier bars. Soft wire twists without breaking. A coil that feels stiff and springy is not binding wire. A common site budget is 8 to 10 kg per tonne of steel, but your bar schedule decides the real figure.",
     "The rate depends on the gauge, the coil weight and the market. It is sold by weight, and bulk coils are cheaper per kg. Ask us with the gauge and the kg.",
@@ -423,6 +423,58 @@ export const productCopy: Record<string, ProductCopy> = {
     ["how-to-estimate-material-quantity-fencing"],
     ["gi-wire-rope", "ms-wire-rope", "ss-wire-rope"]
   ),
+  "rbt-wire": c(
+    "RBT is short for reinforced barbed tape, often called razor tape: a thin steel strip punched into sharp blades and crimped round a core wire. It cuts, where barbed wire only pricks, so it goes on boundaries where climbing must be stopped and not just discouraged. We supply it in galvanised steel.",
+    "It is run along the top of compound walls, over factory and godown gates, round solar plants and yards, and above chain link on angle arms.",
+    "First decide the form. A straight roll is stretched in parallel lines, like barbed wire. A coil is opened along the wall and stands up as a round barrier. Then tell us the running length and, for a straight roll, the number of lines. Keep it out of reach of people passing by, put up a warning board, and have it fitted by someone with cut-proof gloves and eye protection.",
+    "The rate depends on the form (straight roll or coil), the blade, the core wire, the zinc coating and the length. Rolls are sold by weight, by the roll or by length, so compare two quotes per metre.",
+    [
+      ["Is RBT wire the same as concertina wire?", "The blade strip is the same. Concertina is that strip made into a coil whose loops are clipped together so it opens like a spring. Many sellers call both of them RBT, so say straight roll or coil when you ask."],
+      ["RBT or barbed wire: which one for a farm?", "Barbed wire. Razor tape can injure cattle and wild animals badly, and it costs more. Keep RBT for walls, yards and stores."],
+      ["Can RBT go on an existing boundary wall?", "Yes, on angle posts or Y-shaped arms fixed to the wall. Send a photo of the wall top and its length and we work out the wire and the angles."],
+    ],
+    ["barbed-wire-vs-concertina-wire"],
+    ["concertina-wire", "barbed-wire", "ms-angles"]
+  ),
+  "jhatka-dori": c(
+    "Jhatka dori is a twisted plastic rope used in place of plain wire on a jhatka (electric) farm fence. The kind made for a live line has thin steel strands twisted in with the plastic; the steel carries the pulse and the plastic carries the pull. It is light, does not rust on the outside and can be wound up and used again.",
+    "Farmers run it round standing crops against nilgai, wild boar and stray cattle, and use it for fences that move from field to field. The red colour also makes the line easy to see.",
+    "Tell us the boundary length, the number of lines and the machine you have. Look for steel strands at the cut end: without them the dori will not carry a pulse. For a permanent fence on strong posts, GI jhatka wire lasts longer and pulls tighter. Use one insulator per line at every post, so the dori never touches the post.",
+    "The rate depends on the number of plastic and steel strands, the thickness and the length of the roll. Two rolls of the same weight can differ in length, so ask for both.",
+    [
+      ["What is the difference between jhatka dori and jhatka wire?", "Jhatka wire is a solid GI steel wire: strong, tight and best for a fence that stays. Dori is a plastic rope with thin steel strands: light, easy to tie and best for a fence that moves."],
+      ["Does every dori carry the jhatka current?", "No. Only a dori with metal strands does. A plain nylon or plastic dori looks alike but stays dead. Check the cut end, or ask us to check it."],
+      ["Can I connect the dori to the house supply?", "Never. Mains current on a fence kills people and animals. Use only a proper jhatka machine (fence energiser) made to IS 302-2-76, with its own earthing, and have it installed by someone trained."],
+    ],
+    ["farm-fencing-madhya-pradesh-posts-wire-angle-plan"],
+    ["jhatka-machine-fencing-wire", "fencing-insulators", "frp-bars"]
+  ),
+  "fencing-insulators": c(
+    "A fencing insulator is the plastic holder between the fence wire and the post. Without it the pulse leaks through the post into the ground and the fence goes weak. A line insulator holds the wire on straight stretches; a corner insulator takes the pull where the line turns or ends.",
+    "They go on jhatka and solar fences round farms, orchards, ponds and plots, on angle, FRP, concrete or wooden posts.",
+    "Count the posts and multiply by the number of wires: that is your line insulators. Add corner insulators for every turn, end and gate. Take a few extra, since one cracked piece can weaken a whole line. A taller insulator keeps the wire further from the post, which helps in the rains.",
+    "The rate depends on the type, the height, the plastic and the number of pieces. Ask with the count and the kind of post.",
+    [
+      ["How many insulators do I need?", "One for every wire at every post. A fence of 50 posts with 4 wires needs 200 line insulators, plus corner insulators at each turn, end and gate."],
+      ["What is the difference between a line and a corner insulator?", "A line insulator only guides the wire past the post. A corner insulator is built to take the full pull of the wire, so it is used where the line turns or stops."],
+      ["Do FRP posts need insulators?", "FRP itself does not conduct, so a clip or a tie is often enough there. Steel, concrete and wooden posts need an insulator."],
+    ],
+    ["farm-fencing-madhya-pradesh-posts-wire-angle-plan"],
+    ["jhatka-dori", "jhatka-machine-fencing-wire", "frp-bars"]
+  ),
+  "concrete-fencing-poles": c(
+    "A concrete fencing pole is a cement post with steel bars inside, cast in a mould and used to carry barbed wire, chain link or plain wire. It does not rust like a steel post or rot like wood, but it is heavy and can crack if it is dropped.",
+    "Poles go round farms, orchards, plots, schools and godowns. Stronger posts with side supports stand at the corners, the gates and at intervals on a long line.",
+    "Pick the length from the fence height you want plus about 2 ft in the ground. Then count: a post about every 10 ft on a straight line, with a braced post at each corner and gate. Check the poles before unloading for cracks and for steel showing at the surface, and lift them from two points, not from the middle.",
+    "The rate depends on the length, the section, the number of poles and the distance to your site. Poles are heavy, so the carriage is a large part of the cost; ask for it with the rate.",
+    [
+      ["Concrete pole or MS angle: which is better for a fence?", "Concrete does not need paint and suits a long farm line where a tractor can bring the poles. MS angle is lighter, quicker to fix and easy to weld, so it suits plots, slopes and places a loaded vehicle cannot reach."],
+      ["How deep should a fencing pole go?", "About 2 ft in firm ground for a 6 to 7 ft pole. Go deeper, or set the pole in concrete, in loose or black cotton soil and at the corners."],
+      ["How far apart should the poles be?", "About 10 ft (3 m) for barbed wire and chain link. IS 4996, the Indian Standard for these posts, takes 3 m between line posts and a strainer post every 30 m."],
+    ],
+    ["farm-fencing-madhya-pradesh-posts-wire-angle-plan"],
+    ["barbed-wire", "chain-link-fencing", "ms-angles"]
+  ),
   "concertina-wire": c(
     "Concertina wire is barbed or razor wire formed into coils that are stretched along a boundary. It is a stronger deterrent than plain barbed wire. We supply single and double coil in galvanised steel.",
     "It is used on top of boundary walls, along industrial and warehouse perimeters, on plots and at sensitive sites where plain barbed wire is not enough.",
@@ -438,29 +490,29 @@ export const productCopy: Record<string, ProductCopy> = {
 
   // ---------------------------------------------------------------- Tools
   "sr-crowbar": c(
-    "The crowbar, called sabbal at the counter, is a heavy steel bar with a flat or pointed end, for prying, lifting and breaking. We stock SR brand crowbars for site and demolition work.",
+    "The crowbar, called sabbal at the counter, is a heavy steel bar with a flat or pointed end, for prying, lifting and breaking. We sell SR and Tata Agrico crowbars for site and demolition work.",
     "It is used for demolition, lifting slabs and kerbs, prying shuttering, digging in hard ground and moving heavy objects.",
     "Pick the length and weight for the job. A long bar gives more leverage; a short one is easier to carry. Check that the ends are not chipped.",
     "The rate depends on the length, the weight and the number of pieces. Ask us with the size.",
-    [["What is a sabbal called in English?", "A crowbar. Sabbal is the Hindi name for the same tool: a heavy steel bar with a flat or pointed end, for lifting, prying and breaking."], ["Which brand of crowbar do you sell?", "SR brand."], ["Do you keep different lengths?", "Yes. Tell us the length or the job and we will show you what is in stock."]],
+    [["What is a sabbal called in English?", "A crowbar. Sabbal is the Hindi name for the same tool: a heavy steel bar with a flat or pointed end, for lifting, prying and breaking."], ["Which brand of crowbar do you sell?", "SR and Tata. Say which one you want when you ask for the rate."], ["Do you keep different lengths?", "Yes. Tell us the length or the job and we will show you what is in stock."]],
     ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-sledge-hammer", "sr-pickaxe-geti", "sr-hoe-faurdha"]
   ),
   "sr-sledge-hammer": c(
-    "The sledge hammer is a long-handled heavy hammer for breaking, driving stakes and demolition. We stock SR brand sledge hammer heads in 5M, 10M and 15M sizes.",
+    "The sledge hammer is a long-handled heavy hammer for breaking, driving stakes and demolition. We sell SR sledge hammer heads in 5M, 10M and 15M sizes, and Tata Agrico heads by weight.",
     "Labour crews use it for breaking concrete and masonry, driving fence posts and stakes, and in smithy work.",
     "Choose the head size by the work: the lighter head is for stakes and long days; the heavy one is for breaking. Handles are fitted from the market on request. Check the head is tight on the handle before use.",
     "The rate depends on the head size and the number of pieces. Ask us with the size.",
-    [["What is a ghan called in English?", "A sledge hammer. Ghan is the heavy two-handed hammer that breaks concrete and masonry and drives in posts and stakes."], ["What sizes do you stock?", "5M, 10M and 15M heads, SR brand."], ["Do you supply the handle?", "Ask when you request the rate; handle options depend on stock."]],
+    [["What is a ghan called in English?", "A sledge hammer. Ghan is the heavy two-handed hammer that breaks concrete and masonry and drives in posts and stakes."], ["What sizes do you stock?", "SR heads marked 5M, 10M and 15M. Tata heads are sold by weight: tell us the kilos you want."], ["Do you supply the handle?", "Ask when you request the rate; handle options depend on stock."]],
     ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-crowbar", "sr-pickaxe-geti", "santing-shikanja"]
   ),
   "sr-hoe-faurdha": c(
-    "The shovel, called faurdha or phawda, is a digging and levelling tool with a flat steel blade. We stock the SR brand blade, which is fitted with a handle after purchase.",
+    "The shovel, called faurdha or phawda, is a digging and levelling tool with a flat steel blade. We sell SR and Tata Agrico blades, which are fitted with a handle after purchase.",
     "It is used in farms and gardens for digging, weeding and levelling, and on sites for light digging and mixing.",
     "Choose the blade size by the soil: a heavier blade for hard ground. If you want a ready tool, ask for the faurdha with handle.",
     "The rate depends on the blade size and the number of pieces. Ask us with the size.",
-    [["What is a phawda called in English?", "A digging hoe, though many people call it a shovel or a spade. Phawda and faurdha are two Hindi names for the same tool: the blade sits across the handle, for digging and pulling soil."], ["Is the handle included?", "This listing is for the blade. A shovel with a fitted handle is listed separately."], ["Which brand?", "SR brand."]],
+    [["What is a phawda called in English?", "A digging hoe, though many people call it a shovel or a spade. Phawda and faurdha are two Hindi names for the same tool: the blade sits across the handle, for digging and pulling soil."], ["Is the handle included?", "This listing is for the blade. A shovel with a fitted handle is listed separately."], ["Which brand?", "SR and Tata."]],
     ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-hoe-faurdha-with-handle", "sr-pickaxe-geti", "sr-crowbar"]
   ),
@@ -474,11 +526,11 @@ export const productCopy: Record<string, ProductCopy> = {
     ["sr-hoe-faurdha", "sr-hoe-faurdha-with-handle", "sr-pickaxe-geti"]
   ),
   "sr-pickaxe-geti": c(
-    "The pickaxe, called geti, has a pointed head for breaking hard ground and rock. We stock SR brand heads for site and trench work.",
+    "The pickaxe, called geti, has a pointed head for breaking hard ground and rock. We sell SR and Tata Agrico heads for site and trench work.",
     "It is used for trench digging, breaking soil and soft rock, and breaking old concrete and masonry.",
     "Choose by weight: a heavier head breaks harder ground but tires the user faster. Handles are fitted after purchase. Check that the head is well wedged before use.",
     "The rate depends on the head weight and the number of pieces. Ask us with the size.",
-    [["What is a geti called in English?", "A pickaxe. Geti, also said gaiti, has a pointed head that breaks hard ground, soft rock and old masonry."], ["Which brand do you sell?", "SR brand."]],
+    [["What is a geti called in English?", "A pickaxe. Geti, also said gaiti, has a pointed head that breaks hard ground, soft rock and old masonry."], ["Which brand do you sell?", "SR and Tata."]],
     ["hardware-tool-names-hindi-english", "top-hardware-contractors-buy-siyaganj"],
     ["sr-crowbar", "sr-sledge-hammer", "sr-hoe-faurdha"]
   ),
@@ -525,7 +577,7 @@ export const productCopy: Record<string, ProductCopy> = {
     ["cutting-discs-grinding-wheels", "welding-rods", "santing-shikanja"]
   ),
   "cutting-discs-grinding-wheels": c(
-    "Cutting discs and grinding wheels are abrasive wheels for angle grinders. We stock 4 inch (100 mm) to 7 inch (180 mm) discs with a 22 mm bore, in cutting thickness of 1 to 3 mm and grinding thickness of 6 mm.",
+    "Cutting discs and grinding wheels are abrasive wheels for angle grinders. We stock 4 inch (100 mm) to 7 inch (180 mm) discs, in cutting thickness of 1 to 3 mm and grinding thickness of 6 mm, including Yuri cutting discs. The hole is 16 mm in a 4 inch disc and 22 mm in larger ones.",
     "Fabricators use cutting discs to cut pipe, angle, bar and sheet. Grinding wheels clean welds and shape metal. Flexible discs are for finishing.",
     "The disc diameter must match the guard and the spindle speed of your grinder. Use a cutting disc to cut and a grinding wheel to grind. Do not side-grind with a cutting disc. Always wear eye protection.",
     "The rate depends on the diameter, the thickness, the type and the brand. Ask us with the size and the count.",

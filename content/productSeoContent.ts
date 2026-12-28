@@ -28,6 +28,7 @@ export type ProductSeoContent = {
 
 import type { ProductWithCategory } from "./products";
 import { productCopy } from "./productCopy";
+import { marketSizes } from "./marketSizes";
 import { productAnswers } from "./productAnswers";
 import { site } from "./site";
 import type { Lang } from "@/lib/locale";
@@ -221,7 +222,8 @@ export function getProductSeoContent(
   if (!product) return null;
   const text = handWritten(product, lang);
   const rate = rateQuestion(slug, text.pricingFactors, lang);
-  return { ...text, buying: buyingText(product.categorySlug, lang), faqs: rate ? [rate, ...text.faqs] : text.faqs };
+  const sizes = (marketSizes[slug]?.faqs ?? []).map((f) => ({ question: f.q[lang], answer: f.a[lang] }));
+  return { ...text, buying: buyingText(product.categorySlug, lang), faqs: [...(rate ? [rate] : []), ...text.faqs, ...sizes] };
 }
 
 /** Get related blog slugs for a product. */

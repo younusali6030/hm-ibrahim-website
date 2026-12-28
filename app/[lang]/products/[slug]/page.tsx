@@ -12,6 +12,8 @@ import { inHouseBrands, getBrandById } from "@/content/brands";
 import { ProductCalculator } from "@/components/calc";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 import { ProductSeoContent } from "@/components/ProductSeoContent";
+import { MarketSizes } from "@/components/product/MarketSizes";
+import { marketSizes } from "@/content/marketSizes";
 import { ProductReference } from "@/components/product/ProductReference";
 import { SizeTable } from "@/components/catalog/SizeTable";
 import { sizeTable } from "@/lib/sizeTables";
@@ -29,7 +31,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ids, productJsonLd } from "@/lib/schema";
 import { parseIndicativeRate } from "@/lib/indicativeRate";
-import { indicativeRate } from "@/lib/prices";
+import { indicativeRate, RATE_FOR } from "@/lib/prices";
 import { askFields } from "@/lib/enquiryFields";
 import { productUnits } from "@/content/productNames";
 import { sizeTag } from "@/components/catalog/ledger";
@@ -147,7 +149,8 @@ export default async function ProductDetailPage(props: Props) {
       category: category?.name || product.categorySlug,
       materials: product.materials,
       specs: product.specs,
-      brands: brandNames,
+      // A rate that is not for the Tata line must not stand beside its name.
+      brands: RATE_FOR[slug] ? [] : brandNames,
       rate,
     }),
     "@id": `${productUrl}#product`,
@@ -190,6 +193,14 @@ export default async function ProductDetailPage(props: Props) {
       >
         {localPage.h1}
       </Link>
+      {product.slug === "chain-link-fencing" && (
+        <>
+          {hi ? "। ऊपर की लाइन के लिए: " : ". For the line on top: "}
+          <Link href="/indore/barbed-wire" className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4">
+            {hi ? "इंदौर में कांटेदार तार निर्माता" : "barbed wire made in Indore"}
+          </Link>
+        </>
+      )}
     </p>
   ) : null;
 
@@ -214,7 +225,12 @@ export default async function ProductDetailPage(props: Props) {
         answer={getProductAnswer(slug, lang)}
         sizes={<SizeTable table={sizeTable(product.slug)} lang={lang} />}
         calculator={<ProductCalculator slug={product.slug} lang={lang} />}
-        afterSpecs={<ProductReference slug={product.slug} lang={lang} />}
+        afterSpecs={
+          <>
+            <MarketSizes sizes={marketSizes[product.slug]} name={product.name} lang={lang} />
+            <ProductReference slug={product.slug} lang={lang} />
+          </>
+        }
         also={<AlsoNeed items={bySlug(accessories).map((p) => tileFor(p, lang))} lang={lang} />}
         proof={<ShopProof />}
       />

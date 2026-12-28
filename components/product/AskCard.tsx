@@ -12,6 +12,7 @@ import { trackCallClick, trackEvent, trackWhatsAppClick } from "@/lib/analytics"
 import { quantityWords, UNIT_WORDS, type QtyUnit } from "@/lib/askChoices";
 import { enquiryMessage, NOT_SURE, quoteHrefFor, SPEC_LABELS, type EnquiryBrand, type EnquiryItem, type SpecKey, type SpecPick } from "@/lib/enquiry";
 import type { AskField, AskFieldsByBrand } from "@/lib/enquiryFields";
+import { limits, ownWords, settle } from "@/lib/specRules";
 import { setBarYields, setEnquiryContext } from "@/lib/enquiryStore";
 import { useLang, useT } from "@/lib/i18n";
 import { CHOICES_EVENT, readChoices, saveChoices, setTown, useQuoteList } from "@/lib/quoteList";
@@ -48,8 +49,22 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
   const [restored, setRestored] = useState(false);
   const more = useRef<HTMLDetailsElement>(null);
 
-  const { main, more: extra } = byBrand[brandId ?? "any"] ?? byBrand.any;
-  const [first] = main;
+  // Only what goes with the brand and the answers so far (content/specRules.ts). The question that takes the visitor's
+  // own words stays even when none of the listed sizes fits.
+  const { main, extra, first } = useMemo(() => {
+    const all = byBrand[brandId ?? "any"] ?? byBrand.any;
+    const { hidden, only } = limits(slug, brandId, picks);
+    const fit = (fields: AskField[]) =>
+      fields.flatMap((f) => {
+        const allowed = only[f.k];
+        const options = allowed ? f.options.filter((o) => allowed.includes(o[1])) : f.options;
+        return hidden.has(f.k) || (!options.length && !f.own) ? [] : [options.length === f.options.length ? f : { ...f, options }];
+      });
+    const main = fit(all.main);
+    return { main, extra: fit(all.more), first: main.find((f) => f.own) };
+  }, [byBrand, brandId, slug, picks]);
+  // Said when a new answer clears an older one, so nothing disappears without a word.
+  const [cleared, setCleared] = useState<SpecKey[]>([]);
 
   // What was chosen here earlier in this visit, or the line of the quotation the visitor came to change.
   useEffect(() => {
@@ -58,9 +73,10 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
       setRestored(true);
       if (!c) return;
       const f = byBrand[c.brandId ?? "any"] ?? byBrand.any;
-      const lead = f.main[0];
+      const lead = f.main.find((x) => x.own);
       const typed = lead && c.picks[lead.k];
-      const byHand = !!typed && typed !== NOT_SURE && !lead.options.some((o) => o[1] === typed);
+      const byHand = !!typed && typed !== NOT_SURE && (c.own === lead.k || !lead.options.some((o) => o[1] === typed));
+      setCleared([]);
       onBrand(c.brandId ?? null);
       setPicks(byHand ? { ...c.picks, [lead.k]: undefined } : c.picks);
       setOther(byHand ? typed : "");
@@ -83,7 +99,7 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
     const specs: SpecPick[] = [];
     // A pick the chosen brand does not come in is left out, not sent.
     const take = (f: AskField) => {
-      if (f === first && otherOpen) return typed && specs.push({ k: f.k, en: typed, hi: typed });
+      if (f === first && otherOpen) return typed && specs.push({ k: f.k, en: typed, hi: typed, ...(ownWords(slug, f.k) ? { own: true as const } : {}) });
       const v = picks[f.k];
       const o = f.options.find((x) => x[1] === v);
       if (v === NOT_SURE) specs.push({ k: f.k, en: NOT_SURE, hi: NOT_SURE });
@@ -105,7 +121,7 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
   useEffect(() => {
     if (!restored) return;
     const kept = Object.fromEntries(item.specs.filter((s) => s.k !== "note").map((s) => [s.k, s.en]));
-    saveChoices(slug, { brandId, picks: kept, note, amount, unit, editing });
+    saveChoices(slug, { brandId, picks: kept, own: item.specs.find((s) => s.own)?.k, note, amount, unit, editing });
   }, [restored, slug, brandId, item, note, amount, unit, editing]);
 
   // While these buttons are on screen the phone bar steps aside: one way to ask at a time.
@@ -121,8 +137,14 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
     };
   }, []);
 
+  /** Every change goes through here: answers that no longer go with the new one are cleared, and the card says so. */
+  const change = (brand: EnquiryBrand | null, wanted: Partial<Record<SpecKey, string>>, k?: SpecKey) => {
+    const next = settle(slug, brand, wanted);
+    setPicks(next);
+    setCleared((Object.keys(wanted) as SpecKey[]).filter((x) => x !== k && wanted[x] && wanted[x] !== NOT_SURE && !next[x]));
+  };
   const pick = (k: SpecKey, v: string | undefined) => {
-    setPicks((p) => ({ ...p, [k]: v }));
+    change(brandId, { ...picks, [k]: v }, k);
     if (v) trackEvent("specification_select", { item_id: slug, spec_name: k, spec_value: v === NOT_SURE ? "not sure" : v });
   };
   const show = (o: AskField["options"][number]) => (hi ? o[2] : o[0]);
@@ -151,6 +173,7 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
           selectedBrandId={brandId}
           onSelect={(b) => {
             onBrand(b);
+            change(b, picks);
             if (b) trackEvent("specification_select", { item_id: slug, spec_name: "brand", spec_value: b });
           }}
           L={L}
@@ -174,7 +197,10 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
                 </button>
               ))}
               {lead && (
-                <button type="button" className="pick" aria-pressed={otherOpen} aria-expanded={otherOpen} aria-controls="other-size" onClick={() => setOtherOpen((v) => !v)}>
+                <button type="button" className="pick" aria-pressed={otherOpen} aria-expanded={otherOpen} aria-controls="other-size" onClick={() => {
+                    if (!otherOpen && picks[f.k]) change(brandId, { ...picks, [f.k]: undefined }, f.k);
+                    setOtherOpen(!otherOpen);
+                  }}>
                   {t("Another", "दूसरा")}
                 </button>
               )}
@@ -199,6 +225,10 @@ export function AskCard({ slug, categorySlug, fields: byBrand, units, brandVaria
         );
       })}
       {main.length === 0 && noteField}
+      <p className={cleared.length ? "pick-note" : "sr-only"} role="status">
+        {cleared.length > 0 &&
+          t(`Cleared, because it does not go with your new choice: ${cleared.map((k) => SPEC_LABELS[k][0]).join(", ")}.`, `नई पसंद के साथ मेल नहीं खाता, इसलिए हटाया: ${cleared.map((k) => SPEC_LABELS[k][1]).join(", ")}।`)}
+      </p>
 
       <div>
         <label htmlFor="ask-amount">{t("How much?", "कितना चाहिए?")}</label>

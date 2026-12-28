@@ -9,7 +9,7 @@ export type SheetKind = "wire" | "rope" | "mesh" | "net" | "sheet" | "tool" | "n
 
 type Def = { key: string; label: string; hi: string; match: RegExp; /** Listed under "confirmed when you ask for the rate" when the data has no value. Non-core rows are left out instead. */ core?: boolean; /** Products for which a non-core row is core (sold by the roll, so its length matters). */ coreFor?: string[] };
 
-const SINGLE_WIRE = ["binding-wire", "gi-wire", "jhatka-machine-fencing-wire", "clutch-wire", "barbed-wire", "concertina-wire"];
+const SINGLE_WIRE = ["binding-wire", "gi-wire", "jhatka-machine-fencing-wire", "clutch-wire", "barbed-wire", "concertina-wire", "rbt-wire"];
 const MESH_SLUGS = ["chain-link-fencing", "chicken-net", "plastic-hexagonal-poultry-mesh", "square-mesh", "expanded-metal-mesh"];
 const NET_SLUGS = ["pigeon-nets", "safety-net", "fiber-mesh", "pigeon-spikes"];
 /** Extruded plastic mesh has no wire, so it is never asked for a gauge. */
@@ -18,14 +18,14 @@ const NO_WIRE = ["plastic-hexagonal-poultry-mesh", "square-mesh"];
 const STRAND = "expanded-metal-mesh";
 
 /** Fittings and accessories: sold by piece, no length or roll. */
-const PIECE_ITEMS = ["wire-rope-clamp", "ms-holepass", "concrete-cover-block"];
+const PIECE_ITEMS = ["wire-rope-clamp", "ms-holepass", "concrete-cover-block", "fencing-insulators", "concrete-fencing-poles"];
 
 export function sheetKind(p: { slug: string; categorySlug: string }): SheetKind {
   if (PIECE_ITEMS.includes(p.slug)) return "tool";
   if (p.categorySlug === "perforated-sheets") return "sheet";
   if (p.categorySlug === "construction-tools") return "tool";
   if (p.categorySlug === "nails") return "nails";
-  if (/wire-rope$/.test(p.slug)) return "rope";
+  if (/wire-rope$/.test(p.slug) || p.slug === "jhatka-dori") return "rope";
   if (SINGLE_WIRE.includes(p.slug)) return "wire";
   if (NET_SLUGS.includes(p.slug)) return "net";
   if (MESH_SLUGS.includes(p.slug) || ["wiremesh", "welded-mesh"].includes(p.categorySlug)) return "mesh";

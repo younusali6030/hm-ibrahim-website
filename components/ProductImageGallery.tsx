@@ -139,7 +139,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                     className={`${isIllustration(item.src) ? "object-contain p-6" : isCutout(item.src) ? "object-contain p-[4%]" : isTall(item.src) ? "object-contain" : "object-cover"} [transform-origin:var(--zx,50%)_var(--zy,50%)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:lg:group-hover/zoom:scale-[1.9]`}
                     // The first photo is what a visitor waits for: ahead of the scripts and the thumbnails.
                     loading={i === 0 ? "eager" : "lazy"}
-                    fetchPriority={i === 0 ? "high" : "auto"}
+                    fetchPriority={i === 0 ? "high" : "low"}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     {...(blurFor(item.src) ? { placeholder: "blur" as const, blurDataURL: blurFor(item.src) } : {})}
                   />
@@ -178,7 +178,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
         if (!credit && !drawing) return null;
         return (
           <p className="mt-2 text-sm text-[#b4c0c7]">
-            {drawing ? (hi ? "चित्र: सेक्शन प्रोफ़ाइल (फ़ोटो नहीं)" : "Drawing: section profile, not a photograph") : `${hi ? "फ़ोटो" : "Photo"}: ${credit}`}
+            {drawing ? (/-drawing\./.test(cur.src) ? (hi ? "चित्र (फ़ोटो नहीं)" : "Drawing, not a photograph") : hi ? "चित्र: सेक्शन प्रोफ़ाइल (फ़ोटो नहीं)" : "Drawing: section profile, not a photograph") : `${hi ? "फ़ोटो" : "Photo"}: ${credit}`}
           </p>
         );
       })()}
@@ -203,13 +203,13 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
             >
               {item.type === "video" ? (
                 <>
-                  <ImageWithFallback src={item.src.replace(/\.mp4$/, ".jpg")} alt="" fill className="object-cover" sizes="120px" />
+                  <ImageWithFallback src={item.src.replace(/\.mp4$/, ".jpg")} alt="" fill className="object-cover" sizes="120px" fetchPriority="low" />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/35">
                     <Play className="h-6 w-6 text-white" fill="currentColor" />
                   </span>
                 </>
               ) : (
-                <ImageWithFallback src={item.src} alt="" fill className={isCutout(item.src) ? "bg-white object-contain p-1" : isTall(item.src) ? "object-contain" : "object-cover"} sizes="120px" />
+                <ImageWithFallback src={item.src} alt="" fill className={isCutout(item.src) ? "bg-white object-contain p-1" : isTall(item.src) ? "object-contain" : "object-cover"} sizes="120px" fetchPriority="low" />
               )}
             </button>
           ))}

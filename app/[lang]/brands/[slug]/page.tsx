@@ -19,6 +19,10 @@ import { BrandVideo } from "../BrandVideo";
 import { PageHero } from "@/components/site/PageHero";
 import { Seam } from "@/components/site/Seam";
 import { ClosingBand } from "@/components/site/ClosingBand";
+import { Faqs } from "@/components/site/Faqs";
+import { MarketSizes } from "@/components/product/MarketSizes";
+import { brandGuides } from "@/content/brandGuides";
+import { faqPage } from "@/lib/schema";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -41,8 +45,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const isTata = brand.id === "tata";
   const description = isTata
     ? lang === "hi"
-      ? `${siteHi.name}, सियागंज, इंदौर: अधिकृत टाटा वायरॉन डीलर। जीआई तार, कांटेदार तार और चेन लिंक फेंसिंग (जाली)। रेट पूछें।`
-      : `${site.name} is an authorised Tata Wiron dealer at Siyaganj, Indore: GI wire, barbed wire and chain link fencing (jali), retail and wholesale. Ask for the rate.`
+      ? `${siteHi.name}, सियागंज, इंदौर: अधिकृत टाटा वायरॉन डीलर। जीआई, बाइंडिंग और कांटेदार तार, चेन लिंक फेंसिंग (जाली)। रेट पूछें।`
+      : `${site.name} is an authorised Tata Wiron dealer at Siyaganj, Indore: GI, binding and barbed wire and chain link fencing (jali). Ask for the rate.`
     : lang === "hi"
       ? `${brand.pageContent.subtitle} ${brand.name} कांटेदार तार और चेन लिंक फेंसिंग (जाली), ${siteHi.name}, सियागंज, इंदौर द्वारा 1939 से निर्मित और विक्रीत।`
       : `${brand.pageContent.subtitle} ${brand.name} barbed wire and chain link fencing (jali), made and sold by ${site.name}, Siyaganj, Indore since 1939.`;
@@ -78,9 +82,34 @@ export default async function BrandPage(props: Props) {
       : []),
     { slug: "barbed-wire", label: t("Barbed wire", "कांटेदार तार"), blurb: isTata ? t("Coils for farms, boundaries and security fencing, with Tata's coating.", "खेत, बाउंड्री और सुरक्षा फेंसिंग के लिए टाटा की कोटिंग वाले कॉइल।") : t("Single and double strand coils for farms, boundaries and security.", "खेत, बाउंड्री और सुरक्षा के लिए सिंगल और डबल स्ट्रैंड कॉइल।") },
     { slug: "chain-link-fencing", label: t("Chain link fencing (jali)", "चेन लिंक फेंसिंग (जाली)"), blurb: t("Rolls in a range of mesh sizes and heights for compounds, grounds and industry.", "कंपाउंड, मैदान और उद्योग के लिए अलग-अलग खानों और ऊँचाइयों के रोल।") },
-    // Tata's own tool, not part of the Wiron wire line, so the enquiry carries the stocked brand "Tata".
+    // Tata's own tools (Tata Agrico), not part of the Wiron wire line, so the enquiry carries the brand "Tata".
     ...(isTata
       ? [{
+          slug: "binding-wire",
+          label: t("Binding wire (kala taar)", "बाइंडिंग तार (काला तार)"),
+          blurb: t("Soft black wire for tying sariya, in Tata's 5 kg bundles.", "सरिया बाँधने का नरम काला तार, टाटा के 5 किलो के बंडल में।"),
+        },
+        {
+          slug: "sr-hoe-faurdha",
+          label: t("Tata faurdha (hoe) blades", "टाटा फावड़े के फाल"),
+          blurb: t("Tata Agrico blades from 1 to 1.8 kg for farm and site digging. The handle is fitted after purchase.", "खेत और साइट की खुदाई के लिए टाटा एग्रिको के 1 से 1.8 किलो के फाल। दस्ता खरीद के बाद लगता है।"),
+          askBrand: "Tata",
+          specs: [
+            { label: t("Weights Tata makes", "टाटा के वज़न"), value: t("1, 1.05, 1.2, 1.25, 1.4, 1.6 and 1.8 kg", "1, 1.05, 1.2, 1.25, 1.4, 1.6 और 1.8 किलो") },
+          ],
+        },
+        {
+          slug: "sr-pickaxe-geti",
+          label: t("Tata geti, ghan and sabbal", "टाटा गेंती, घन और सब्बल"),
+          blurb: t("Tata Agrico pickaxe heads, sledge hammer heads and crowbars for breaking, digging and prying.", "तोड़ने, खोदने और उखाड़ने के लिए टाटा एग्रिको की गेंती, घन के हेड और सब्बल।"),
+          askBrand: "Tata",
+          specs: [
+            { label: t("Pickaxe heads", "गेंती के हेड"), value: t("1.4 to 4 kg", "1.4 से 4 किलो") },
+            { label: t("Hammer heads", "घन के हेड"), value: t("0.45 to 9 kg", "0.45 से 9 किलो") },
+            { label: t("Crowbars", "सब्बल"), value: t("33 inch, 4 ft and 5.5 ft", "33 इंच, 4 फीट और 5.5 फीट") },
+          ],
+        },
+        {
           slug: "shovel-d-handle",
           label: t("Tata shovels", "टाटा बेलचे"),
           blurb: t("Square-mouth shovel with the D handle fitted, for lifting sand, gravel, soil and concrete mix. A Tata tool, separate from the Wiron wire line.", "D हैंडल लगा चौकोर मुँह का बेलचा, रेत, गिट्टी, मिट्टी और कंक्रीट उठाने के लिए। यह टाटा का औज़ार है, वायरॉन तार की लाइन से अलग।"),
@@ -95,6 +124,8 @@ export default async function BrandPage(props: Props) {
 
   const { title, subtitle, body, prominentTagline } = brand.pageContent;
   const others = inHouseBrands.filter((b) => b.id !== brand.id).map((b) => localize(b, lang));
+  const guide = brandGuides[brand.id];
+  const faqs = guide.faqs.map((f) => ({ question: f.q[lang], answer: f.a[lang] }));
   const addr = hi ? siteHi.address : site.address;
 
   const schema = {
@@ -118,6 +149,7 @@ export default async function BrandPage(props: Props) {
         data={schema}
         lang={lang}
       />
+      <SeoJsonLd data={faqPage(faqs)!} lang={lang} />
       <PageHero
         crumbs={[
           { name: t("Home", "होम"), url: "/" },
@@ -223,6 +255,25 @@ export default async function BrandPage(props: Props) {
         </div>
       </section>
 
+      <section className="surface-light hm-sec">
+        <div className="page-container">
+          <MarketSizes sizes={guide.sizes} name={brand.name} heading={guide.heading[lang]} lang={lang} />
+          <p className="mt-6 flex flex-wrap items-center gap-x-7">
+            {guide.links.map((l) => (
+              <Link key={l.href} href={l.href} className="link">
+                {l.label[lang]}
+              </Link>
+            ))}
+          </p>
+          {isTata && (
+            <figure className="mt-8 max-w-[400px]">
+              <Image src="/brands/tata-wiron-dealer-board.jpg" alt={t("Tata Wiron Aayush board above our shop in Siyaganj, naming HM Ibrahim and Company as an authorised seller", "सियागंज की हमारी दुकान के ऊपर टाटा वायरॉन आयुष का बोर्ड, जिस पर अधिकृत विक्रेता में एचएम इब्राहिम एंड कंपनी का नाम है")} width={400} height={213} sizes="(min-width: 440px) 400px, 100vw" className="h-auto w-full rounded-[5px]" />
+              <figcaption className="quiet mt-3">{t("The Tata Wiron board above our shop at Siyaganj, Indore.", "सियागंज, इंदौर की हमारी दुकान के ऊपर टाटा वायरॉन का बोर्ड।")}</figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+
       <Seam to="dark" />
       <section className="surface-dark hm-sec" aria-labelledby="story-heading">
         <div className={"page-container" + (isTata ? "" : " two two-flip")}>
@@ -296,6 +347,8 @@ export default async function BrandPage(props: Props) {
           )}
         </div>
       </section>
+
+      <Faqs heading={hi ? `${brand.name} के बारे में सवाल` : `Questions about ${brand.name}`} faqs={faqs.map((f, i) => ({ id: `brand-${i + 1}`, ...f }))} />
 
       <ClosingBand
         heading={hi ? `अपनी साइट के लिए ${brand.name} चाहिए?` : `Need ${brand.name} for your site?`}

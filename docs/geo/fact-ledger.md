@@ -1,7 +1,7 @@
 # Fact ledger
 
 One row per business fact the site, its structured data or `llms.txt` states. "Source" is where the value is
-authored; everything else must read from it or match it. Last reviewed 24 Dec 2026.
+authored; everything else must read from it or match it. Last reviewed 28 Dec 2026.
 
 Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official profile, not confirmed by the owner),
 **Open** (conflict or unverified, left as is).
@@ -20,14 +20,14 @@ Status: **Confirmed** (owner said so in chat), **Observed** (seen on an official
 | **Order reach** | "Orders accepted across India; delivery arrangements confirmed with each quotation." | **Confirmed 12 Oct 2026** | `orderReach` (en in `content/site.ts`, hi in `content/hi/site.ts`) | schema `areaServed` = City Indore and Country India, FAQs, product and category pages, guides, `llms.txt` |
 | Delivery | Not free, not universal. Confirmed per quotation. Collection from the Siyaganj warehouse is possible. | Confirmed (same message) | FAQ id 4 | services page |
 | Local supply towns | Dewas, Ujjain, Mhow, Pithampur and nearby | Observed (existing copy; not re-confirmed) | `content/productSeoContent.ts`, FAQ id 8 | Indore pages |
-| Own brands | CM, Border (barbed wire and chain link fencing) | Observed (existing copy, Instagram "{CM}") | `content/brands.ts` | brands pages, schema `brand` |
+| Own brands | CM, Border: selected products made by the shop, among them barbed wire and chain link fencing | **Confirmed by owner, Phase 3B brief, Dec 2026** | `content/brands.ts` | brands pages, schema `brand` |
 | Tata Wiron | Authorised Tata Wiron dealer (GI wire, barbed wire, chain link). Made by Tata, not by the shop | Owner, Phase 3A brief, Dec 2026; replaces the "stockist" wording. Not confirmed, so never claimed: exclusivity, territory, awards, certificates. Other Tata steel stays "on request" | `content/brands.ts` | brands page, `llms.txt`, `tests/seo.test.mjs` |
 | GI wire | Stocked and supplied, NOT made by the shop | Owner, Phase 3A brief, Dec 2026 | `content/indorePages.ts` | `llms.txt`, `tests/seo.test.mjs` |
 | GSTIN | 23AACFH8321H1ZP | Observed (existing) | `gstin` | schema `taxID`, footer |
 | Google rating | 4.9 from 671 reviews | Count given by the owner 21 Dec 2026; 4.9 last seen on the listing 9 Nov 2026 | `googleReview` | page badges only; not in schema by design |
 | Profiles in `sameAs` | Google Maps cid 13885147699571790648, Instagram `hmibrahimsince1939`, IndiaMART, Justdial | Observed (Instagram bio links to hmibrahim.net) | `content/site.ts` | schema |
 | Domain | www.hmibrahim.net canonical; apex `hmibrahim.net` redirects to it | Checked 24 Dec 2026 | `lib/site.ts` `PRODUCTION_URL` | all canonicals |
-| Prices | Approximate rates published for 50 of 54 products, and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
+| Prices | Approximate rates published for 50 of 58 products (the other pages say "Ask for the rate"), and dated Indore market ranges for TMT bars, chain link and perforated sheet. Final rate by phone or WhatsApp. Not stated whether the rates include GST | Confirmed (D-018 for the market ranges; TASK-036 price sheet for the product rates) | `content/prices.json` (owner's Google sheet once connected) | product pages, `/indore/rate-list`, Product schema, `llms.txt` |
 | Email | shoebali786@gmail.com (primary), akbar1972@rediffmail.com (alt) | Observed (existing) | `email`, `emailAlt` | schema `email` |
 
 ## Crawler policy (owner decision 13 Oct 2026: allow every crawler)
@@ -61,3 +61,20 @@ IndiaMART or Justdial).
 | Retail at Siyaganj | Retail quantities of the structural items are also stocked at the Siyaganj shop. | Confirmed by owner 13 Oct 2026 | same |
 | Customers | Bulk orders, retail quantities, walk-in customers, shop owners (plus contractors, traders, industrial buyers). | Confirmed by owner 13 Oct 2026 | FAQ 2 |
 | Phawda | Sold with and without handle, wood / metal / plastic handles, different weights and qualities. Not yet reflected in product specs. | Owner statement; spec details not entered | product pages `sr-hoe-faurdha*` |
+
+## Added 28 Dec 2026 (owner statements, Phase 3B brief)
+| Fact | Wording used | Status | Where |
+|---|---|---|---|
+| Barbed wire and chain link fencing | Made by the shop, under CM and Border. GI wire is not made by the shop | Confirmed by owner | product pages, `/brands/cm`, `/brands/border`, `llms.txt` |
+| New products | RBT wire, jhatka dori, fencing insulators and concrete fencing poles are available. No rate on file, so "Ask for the rate" | Confirmed by owner. Which make, blade or pack is on the shelf: Open | `content/products.ts`, `content/marketSizes.ts` |
+| Standard sizes | "Multiple standard sizes available. Confirm the required size, quantity and current stock with our team." Sizes are what the trade makes and what can be asked for, never a stock list | Confirmed by owner (availability rule) | `content/marketSizes.ts`, `content/brandGuides.ts`, `tests/marketSizes.test.mjs` |
+| TMT brands | All major brands, including Tata Tiscon and Moira. No dealership is claimed for any TMT brand | Confirmed by owner | `/products/tmt-bars` |
+| Tata Wiron board | Photo of the board above the shop, which names the shop as an authorised seller in Hindi. Cropped so that no old phone number, GST number or email shows | Owner's own photo; use on the page to be confirmed by owner | `/brands/tata` |
+| Wholesale | Supplied to shops, dealers, contractors, workshops and farms. No minimum, discount, delivery time or credit term is stated | Observed (existing copy) | `content/wholesale.ts` |
+| Tata Agrico tools | The shop sells Tata Agrico hoe (faurdha) blades, pickaxes, hammers, crowbars and shovels. No dealership is claimed for them; the dealership is for Tata Wiron | Confirmed by owner, 27 Dec 2026. Weights and sizes: Tata's own catalogue. Which are on the shelf: Open | `content/marketSizes.ts`, `/brands/tata` |
+| Tata Wiron binding wire | Sold by the shop, beside regular black annealed wire | Confirmed by owner, 27 Dec 2026. Sizes: Tata's own list | `/products/binding-wire`, `/brands/tata`, `llms.txt` |
+| Yuri cutting discs | Sold by the shop: Green Line 107 x 1.0 x 16 mm and Red Race 107 x 1.2 x 16 mm, 15,200 rpm | Confirmed by owner, 27 Dec 2026; figures as printed on the discs | `/products/cutting-discs-grinding-wheels` |
+| Disc hole | 16 mm in 4 inch discs, 22 mm in larger ones. Replaces "22 mm standard" | Corrected from the disc label | same |
+| Rates on tool pages | The existing ranges are for SR, and for regular binding wire. They say "(SR)" or "(regular)" until the sheet has Tata rates | Owner to confirm | `RATE_FOR` in `lib/prices.ts` |
+| Two pictures of white insulators | Computer-made (ChatGPT), sent by the owner for the page on 28 Dec 2026 | The page says they are computer-made | `public/products/front/fencing-insulators-*` |
+| Six product pictures | Two Tata hoes, the Tata Agrico range, three Yuri pictures | Sent by the owner, who confirmed permission on 27 Dec 2026 | `public/products/front/tata-*`, `yuri-*` |

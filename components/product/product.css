@@ -319,6 +319,14 @@
   .card-rate b {
     font-size: 3.5rem;
   }
+  /* "per piece (SR)" is too long to share a line with the note: the note goes under it. */
+  .card-rate[data-indicative-rate="long"] {
+    display: block;
+  }
+  .card-rate[data-indicative-rate="long"] span {
+    max-width: none;
+    margin-top: 0.4rem;
+  }
   .pd-cols {
     grid-template-columns: 7fr 5fr;
     gap: 5rem;

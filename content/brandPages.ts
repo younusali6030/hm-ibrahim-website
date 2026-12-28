@@ -72,6 +72,8 @@ export const brandPageVisuals: Partial<Record<BrandId, BrandPageVisuals>> = {
     logoClear: "/brands/tata-wiron.png",
     hero: { src: "/products/tata-chainlink-1.png", alt: "Tata Wiron chain link fencing roll at the HM Ibrahim & Co shop" },
     range: {
+      "sr-hoe-faurdha": { src: "/products/front/tata-hoe-1-05kg.webp", alt: "A black Tata Agrico hoe blade marked 1.05 kg, with TATA pressed into the steel" },
+      "sr-pickaxe-geti": { src: "/products/front/tata-agrico-range.webp", alt: "Tata Agrico range: shovels, pickaxes, hammers, hoe blades and crowbars" },
       "shovel-d-handle": { src: "/brands/page-tata-shovels.jpg", alt: "Black Tata shovels with D handles, standing in a row" },
     },
     gallery: [

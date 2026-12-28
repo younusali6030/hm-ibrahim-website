@@ -23,8 +23,8 @@ export type CategoryGuide = {
 export const categoryGuides: Record<string, CategoryGuide> = {
   "fencing-material": {
     decision: {
-      en: "Fencing is chosen by what it must stop. Chain link keeps people and animals out and can be seen through. Barbed and concertina wire add deterrence on top of a wall or around a plot. Welded mesh panels are rigid and suit guards and cages.",
-      hi: "फेंसिंग इस आधार पर चुनी जाती है कि उसे क्या रोकना है। चेन लिंक लोगों और जानवरों को रोकती है और आर-पार दिखती है। कांटेदार और कंसर्टिना तार दीवार के ऊपर या प्लॉट के चारों ओर रोक बढ़ाते हैं। वेल्डेड मेश पैनल सख्त होते हैं और गार्ड व पिंजरों में काम आते हैं।",
+      en: "Fencing is chosen by what it must stop. Chain link keeps people and animals out and can be seen through. Barbed and concertina wire add deterrence on top of a wall or around a plot. Welded mesh panels are rigid and suit guards and cages. A jhatka line of wire or dori, held on insulators, turns animals away without a solid fence.",
+      hi: "फेंसिंग इस आधार पर चुनी जाती है कि उसे क्या रोकना है। चेन लिंक लोगों और जानवरों को रोकती है और आर-पार दिखती है। कांटेदार और कंसर्टिना तार दीवार के ऊपर या प्लॉट के चारों ओर रोक बढ़ाते हैं। वेल्डेड मेश पैनल सख्त होते हैं और गार्ड व पिंजरों में काम आते हैं। झटका लाइन, यानी इंसुलेटर पर टिका तार या डोरी, बिना ठोस बाड़ के जानवरों को लौटा देती है।",
     },
     choose: [
       {
@@ -49,6 +49,20 @@ export const categoryGuides: Record<string, CategoryGuide> = {
         },
       },
       {
+        q: { en: "Straight RBT or a concertina coil?", hi: "सीधा आरबीटी या कंसर्टिना कॉइल?" },
+        a: {
+          en: "Both use the same razor strip. Straight RBT is pulled in lines on angle arms, like barbed wire. A concertina coil opens into a round barrier along the wall top. Many sellers call both RBT, so say straight roll or coil when you ask.",
+          hi: "दोनों में वही रेज़र पट्टी है। सीधा आरबीटी कांटेदार तार की तरह एंगल की भुजाओं पर लाइनों में खींचा जाता है। कंसर्टिना कॉइल दीवार के ऊपर गोल घेरे में खुलती है। बाज़ार में दोनों को आरबीटी कहते हैं, इसलिए पूछते समय सीधा रोल या कॉइल बताइए।",
+        },
+      },
+      {
+        q: { en: "Which post: concrete, MS angle or FRP?", hi: "कौन-सा खंभा: सीमेंट, एमएस एंगल या एफआरपी?" },
+        a: {
+          en: "Concrete poles suit long farm lines that a vehicle can reach and need no paint. MS angle is lighter, can be welded and suits plots and slopes. FRP does not conduct electricity, so it suits a jhatka line.",
+          hi: "सीमेंट के पोल खेत की लंबी लाइन के लिए ठीक हैं जहाँ गाड़ी पहुँच सके, और पेंट नहीं माँगते। एमएस एंगल हल्का है, वेल्ड हो जाता है और प्लॉट व ढलान के लिए ठीक है। एफआरपी में करंट नहीं चलता, इसलिए झटका लाइन के लिए ठीक है।",
+        },
+      },
+      {
         q: { en: "How is fencing quoted?", hi: "फेंसिंग का रेट किस इकाई में बताया जाता है?" },
         a: {
           en: "The unit differs by item: wire is usually by weight, chain link by area or roll, and posts by piece. We confirm the unit with the rate so two quotes can be compared on the same basis. Send quantity and the delivery town with your request.",
@@ -57,7 +71,7 @@ export const categoryGuides: Record<string, CategoryGuide> = {
       },
     ],
     send: [
-      { en: "Item: chain link, barbed wire, concertina, jhatka wire or weld mesh", hi: "आइटम: चेन लिंक, कांटेदार तार, कंसर्टिना, झटका तार या वेल्ड मेश" },
+      { en: "Item: chain link, barbed wire, RBT or concertina, jhatka wire or dori, insulators, poles or weld mesh", hi: "आइटम: चेन लिंक, कांटेदार तार, आरबीटी या कंसर्टिना, झटका तार या डोरी, इंसुलेटर, पोल या वेल्ड मेश" },
       { en: "Height, mesh opening and wire thickness (chain link and mesh)", hi: "ऊँचाई, जाली का छेद और तार की मोटाई (चेन लिंक और मेश)" },
       { en: "Finish: GI or PVC-coated, and brand if you have one in mind (CM, Border, Tata Wiron)", hi: "फिनिश: जीआई या पीवीसी कोटेड, और ब्रांड अगर तय हो (CM, Border, Tata Wiron)" },
       { en: "Length of boundary or number of rolls and coils", hi: "बाउंड्री की लंबाई या रोल और कॉइल की संख्या" },

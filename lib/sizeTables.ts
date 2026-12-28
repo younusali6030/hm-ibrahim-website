@@ -12,7 +12,7 @@
  * in them, so the shop has to check those first (docs/seo/seo-geo-plan-2026-12-24.md).
  * Sources: docs/seo/spec-reference-sources.md. Guarded by tests/sizeTables.test.mjs.
  */
-import { formatDay, marketRate, priceRows } from "./prices.ts";
+import { formatDay, marketRate, priceRows, RATE_FOR } from "./prices.ts";
 
 export type Bi = { en: string; hi: string };
 export type SizeGrid = { caption?: Bi; head: Bi[]; rows: (string | Bi)[][] };
@@ -65,7 +65,9 @@ export function rateLines(slug: string): { amount: string; unit: Bi }[] {
 export function ratePhrase(slug: string): Bi | null {
   const lines = rateLines(slug);
   if (!lines.length) return null;
-  return b(lines.map((l) => `${l.amount} ${l.unit.en}`).join(" or "), lines.map((l) => `${l.amount} ${l.unit.hi}`).join(" या "));
+  const only = RATE_FOR[slug];
+  const tail = (i: 0 | 1) => (only ? ` (${only[i]})` : "");
+  return b(lines.map((l) => `${l.amount} ${l.unit.en}`).join(" or ") + tail(0), lines.map((l) => `${l.amount} ${l.unit.hi}`).join(" या ") + tail(1));
 }
 
 /** Kilos as a buyer reads them: 0.889, 4.5, 27, 141. */

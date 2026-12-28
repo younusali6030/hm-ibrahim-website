@@ -2,7 +2,7 @@
 
 > Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, trading since 1939. Third-generation family business. Retail and wholesale. Makes barbed wire, chain link fencing and GI and MS wire mesh; own fencing brands CM and Border. Authorised Tata Wiron dealer. Approximate rates for almost every product are published on the website and listed below.
 
-Last verified: 24 December 2026
+Last verified: 28 December 2026
 
 ## Business facts
 
@@ -18,7 +18,7 @@ Last verified: 24 December 2026
 - Languages: the site is in English and Hindi. Hindi pages live under /hi, for example https://www.hmibrahim.net/hi/products/binding-wire
 - Supplies: based in Indore; serves Indore, Dewas, Ujjain, Mhow, Pithampur and nearby towns. Orders accepted across India; delivery arrangements confirmed with each quotation.
 - Manufacturing: the shop manufactures barbed wire, chain link fencing and wire mesh (GI and MS wiremesh). GI wire, welded mesh, PVC-coated mesh, crimp mesh and the rest of the range are stocked and supplied, not made by the shop.
-- Dealership: authorised Tata Wiron dealer (GI wire, barbed wire, chain link fencing). Tata Wiron is made by Tata. Page: https://www.hmibrahim.net/brands/tata
+- Dealership: authorised Tata Wiron dealer (GI wire, binding wire, barbed wire, chain link fencing). Tata Wiron is made by Tata. The shop also sells Tata Agrico hand tools; no dealership is claimed for those. Page: https://www.hmibrahim.net/brands/tata
 - Not offered: installation. Pigeon net, spikes and fencing are sold as material.
 - Warehouses: structural products (TMT bars, MS flat bars, MS round bars, MS channels, MS pipes, GI pipes, angles) are handled from warehouses in Loha Mandi and New Loha Mandi; retail quantities of these are also stocked at the Siyaganj shop. Warehouse street addresses are not published on the website.
 - Who is served: bulk orders, retail quantities, walk-in customers, shop owners, traders and contractors.
@@ -58,6 +58,10 @@ Sold retail (single pieces, cut lengths, small quantities) and wholesale or in b
 
 - [Chain Link Fencing](https://www.hmibrahim.net/products/chain-link-fencing) / [चेन लिंक फेंसिंग (जाली)](https://www.hmibrahim.net/hi/products/chain-link-fencing): Makes chain link fencing under its CM and Border names and is an authorised Tata Wiron dealer, with rolls in 1 to 4 inch mesh, 1.5 to 4 mm wire and 3 to 10 ft height. Ask for the rate. Also called fencing jali.
 - [Barbed Wire](https://www.hmibrahim.net/products/barbed-wire) / [कांटेदार तार (कांटा तार)](https://www.hmibrahim.net/hi/products/barbed-wire): Makes barbed wire under its CM and Border names and is an authorised Tata Wiron dealer, with wire in 12 x 14 and 14 x 14 gauge and in coils of 5, 10, 20 and 25 kg. About ₹75–92 per kg. Also called kata taar.
+- [RBT Wire](https://www.hmibrahim.net/products/rbt-wire) / [Hindi page](https://www.hmibrahim.net/hi/products/rbt-wire): Supplies RBT wire (razor tape) as a straight roll or a coil. Ask for the rate. Also called blade taar.
+- [Jhatka Dori](https://www.hmibrahim.net/products/jhatka-dori) / [Hindi page](https://www.hmibrahim.net/hi/products/jhatka-dori): Supplies jhatka dori, the light twisted rope used on jhatka farm fences, in coils and rolls. Ask for the rate. Also called jhatka rassi.
+- [Fencing Insulators](https://www.hmibrahim.net/products/fencing-insulators) / [Hindi page](https://www.hmibrahim.net/hi/products/fencing-insulators): Supplies plastic insulators for jhatka fencing, for line posts and for corners. Ask for the rate. Also called jhatka insulator.
+- [Concrete Fencing Poles](https://www.hmibrahim.net/products/concrete-fencing-poles) / [Hindi page](https://www.hmibrahim.net/hi/products/concrete-fencing-poles): Supplies cement concrete fencing poles for barbed wire, chain link and farm boundaries. Ask for the rate. Also called cement pole.
 
 ### Wiremesh (वायर मेश (जाली))
 
@@ -86,7 +90,7 @@ Sold retail (single pieces, cut lengths, small quantities) and wholesale or in b
 ### Wires (तार और वायर रोप)
 
 - [GI Wire](https://www.hmibrahim.net/products/gi-wire) / [जीआई तार](https://www.hmibrahim.net/hi/products/gi-wire): Stocks GI wire from 8 to 18 SWG (4.06 to 1.22 mm) in 5, 10 and 25 kg packs, and Tata Wiron farming wire in 4.0 mm. About ₹72–88 per kg. Also called gi taar.
-- [Binding Wire](https://www.hmibrahim.net/products/binding-wire) / [बाइंडिंग तार (काला तार)](https://www.hmibrahim.net/hi/products/binding-wire): Stocks black annealed binding wire (kala taar) in 16 and 18 SWG, in coils of up to 50 kg. About ₹65–78 per kg.
+- [Binding Wire](https://www.hmibrahim.net/products/binding-wire) / [बाइंडिंग तार (काला तार)](https://www.hmibrahim.net/hi/products/binding-wire): Stocks black annealed binding wire (kala taar) in 16 and 18 SWG, in coils of up to 50 kg, and sells Tata Wiron binding wire. About ₹65–78 per kg (regular).
 - [Jhatka Wire](https://www.hmibrahim.net/products/jhatka-machine-fencing-wire) / [झटका तार](https://www.hmibrahim.net/hi/products/jhatka-machine-fencing-wire): Stocks 1.5 mm GI jhatka wire in 100 m coils. About ₹68–82 per kg. Also called jhatka taar.
 - [Clutch Wire](https://www.hmibrahim.net/products/clutch-wire) / [क्लच तार](https://www.hmibrahim.net/hi/products/clutch-wire): Stocks thin steel wire for clutch and control cables, in spools and coils. About ₹70–85 per kg.
 - [MS Wire Rope](https://www.hmibrahim.net/products/ms-wire-rope) / [एमएस वायर रोप](https://www.hmibrahim.net/hi/products/ms-wire-rope): Stocks MS wire rope from 2 mm to over 20 mm, cut to your length or in 500 m reels. About ₹85–180 per kg.
@@ -97,16 +101,16 @@ Sold retail (single pieces, cut lengths, small quantities) and wholesale or in b
 
 ### Construction Tools (निर्माण के औज़ार)
 
-- [Crowbar](https://www.hmibrahim.net/products/sr-crowbar) / [सब्बल (क्रोबार)](https://www.hmibrahim.net/hi/products/sr-crowbar): Stocks the SR crowbar, called sabbal (सब्बल) in the market. About ₹350–650 per piece.
-- [Sledge Hammer](https://www.hmibrahim.net/products/sr-sledge-hammer) / [घन (स्लेज हैमर)](https://www.hmibrahim.net/hi/products/sr-sledge-hammer): Stocks SR sledge hammer heads, called ghan (घन) in the market, marked 5M, 10M and 15M. About ₹400–1,200 per piece.
-- [Shovel (Faurdha)](https://www.hmibrahim.net/products/sr-hoe-faurdha) / [फावड़ा (फौड़ा)](https://www.hmibrahim.net/hi/products/sr-hoe-faurdha): Stocks the SR faurdha (phawda) blade, without the handle. About ₹180–320 per piece.
+- [Crowbar](https://www.hmibrahim.net/products/sr-crowbar) / [सब्बल (क्रोबार)](https://www.hmibrahim.net/hi/products/sr-crowbar): Sells SR and Tata crowbars, called sabbal (सब्बल) in the market. About ₹350–650 per piece (SR).
+- [Sledge Hammer](https://www.hmibrahim.net/products/sr-sledge-hammer) / [घन (स्लेज हैमर)](https://www.hmibrahim.net/hi/products/sr-sledge-hammer): Sells sledge hammer heads, called ghan (घन) in the market: SR marked 5M, 10M and 15M, and Tata by weight. About ₹400–1,200 per piece (SR).
+- [Shovel (Faurdha)](https://www.hmibrahim.net/products/sr-hoe-faurdha) / [फावड़ा (फौड़ा)](https://www.hmibrahim.net/hi/products/sr-hoe-faurdha): Sells SR and Tata faurdha (phawda) blades, without the handle. About ₹180–320 per piece (SR).
 - [Shovel with D Handle](https://www.hmibrahim.net/products/shovel-d-handle) / [बेलचा (D हैंडल)](https://www.hmibrahim.net/hi/products/shovel-d-handle): Stocks the square-mouth shovel with a D handle, in Tata (black) and SR (blue). Ask for the rate.
-- [Pickaxe (Geti)](https://www.hmibrahim.net/products/sr-pickaxe-geti) / [गेंती](https://www.hmibrahim.net/hi/products/sr-pickaxe-geti): Stocks SR pickaxe heads, called geti or gaiti (गेंती) in the market. About ₹280–450 per piece.
+- [Pickaxe (Geti)](https://www.hmibrahim.net/products/sr-pickaxe-geti) / [गेंती](https://www.hmibrahim.net/hi/products/sr-pickaxe-geti): Sells SR and Tata pickaxe heads, called geti or gaiti (गेंती) in the market. About ₹280–450 per piece (SR).
 - [Shikanja](https://www.hmibrahim.net/products/santing-shikanja) / [शिकंजा](https://www.hmibrahim.net/hi/products/santing-shikanja): Stocks the shuttering clamp called shikanja, in 600 mm and 900 mm lengths. About ₹45–85 per piece.
 - [Concrete Cover Blocks](https://www.hmibrahim.net/products/concrete-cover-block) / [कंक्रीट कवर ब्लॉक](https://www.hmibrahim.net/hi/products/concrete-cover-block): Stocks concrete cover blocks in 20, 25, 30, 40 and 50 mm. About ₹3–8 per piece.
 - [Welding Rods](https://www.hmibrahim.net/products/welding-rods) / [वेल्डिंग रॉड](https://www.hmibrahim.net/hi/products/welding-rods): Stocks E6013 and E7018 welding rods in 2.5, 3.15 and 4.0 mm, in 1 kg and 5 kg boxes. About ₹95–130 per kg.
 - [Construction Sponge](https://www.hmibrahim.net/products/sponge) / [कंस्ट्रक्शन स्पंज](https://www.hmibrahim.net/hi/products/sponge): Stocks construction sponge in small, medium and large, from soft to firm. About ₹25–75 per piece.
-- [Cutting Disc & Grinding Wheels](https://www.hmibrahim.net/products/cutting-discs-grinding-wheels) / [कटिंग डिस्क और ग्राइंडिंग व्हील](https://www.hmibrahim.net/hi/products/cutting-discs-grinding-wheels): Stocks cutting discs and grinding wheels from 100 to 180 mm (4 to 7 inch). About ₹35–95 per piece.
+- [Cutting Disc & Grinding Wheels](https://www.hmibrahim.net/products/cutting-discs-grinding-wheels) / [कटिंग डिस्क और ग्राइंडिंग व्हील](https://www.hmibrahim.net/hi/products/cutting-discs-grinding-wheels): Stocks cutting discs and grinding wheels from 100 to 180 mm (4 to 7 inch), including Yuri cutting discs. About ₹35–95 per piece.
 - [Shovel (Faurdha) with Handle](https://www.hmibrahim.net/products/sr-hoe-faurdha-with-handle) / [फौड़ा (दस्ते सहित)](https://www.hmibrahim.net/hi/products/sr-hoe-faurdha-with-handle): Stocks the SR faurdha (phawda) with a carbon steel blade and the handle already fitted. About ₹220–380 per piece.
 
 ### Nails (कील)
@@ -125,6 +129,7 @@ Sold retail (single pieces, cut lengths, small quantities) and wholesale or in b
 ## Buying in Indore: one page per material
 
 - [Price list: every rate on one page](https://www.hmibrahim.net/indore/rate-list) / [हिंदी](https://www.hmibrahim.net/hi/indore/rate-list)
+- [Wholesale supply: shops, dealers, contractors, industry](https://www.hmibrahim.net/wholesale) / [हिंदी](https://www.hmibrahim.net/hi/wholesale)
 - [Wire Mesh in Indore: GI and MS Wiremesh Manufacturer](https://www.hmibrahim.net/indore/wire-mesh) / [हिंदी](https://www.hmibrahim.net/hi/indore/wire-mesh)
 - [Chain Link Fencing and Jali Manufacturer in Indore](https://www.hmibrahim.net/indore/chain-link-fencing-jaali) / [हिंदी](https://www.hmibrahim.net/hi/indore/chain-link-fencing-jaali)
 - [Barbed Wire Manufacturer in Indore](https://www.hmibrahim.net/indore/barbed-wire) / [हिंदी](https://www.hmibrahim.net/hi/indore/barbed-wire)

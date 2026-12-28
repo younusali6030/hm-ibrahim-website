@@ -188,3 +188,101 @@ test("photos load: none is refused, missing or replaced by the placeholder", asy
   );
   assert.deepEqual(bad, []);
 });
+
+/** The words of the WhatsApp message on the product card. */
+const waText = async (p) => new URL(await p.locator(".card-go a.btn-main").getAttribute("href")).searchParams.get("text");
+const optionsOf = (p, id) => p.locator(`#${id} option`).evaluateAll((o) => o.map((x) => x.value).filter((v) => v && v !== "?"));
+const tap = (p, name) => p.locator(".card-b").getByRole("button", { name, exact: true }).click();
+const openMore = (p) => p.locator(".ask-more").evaluate((d) => (d.open = true));
+
+test("choices that do not go together are cleared, on the page, in the list, after an edit and in Hindi", async () => {
+  const { p, close } = await page(390, 844);
+  try {
+    await p.goto(BASE + "/products/chain-link-fencing", { waitUntil: "networkidle" });
+    await openMore(p);
+    await p.locator(".pick-brand").filter({ hasText: "Tata" }).click();
+    await tap(p, "3 x 3 in");
+    assert.deepEqual(await optionsOf(p, "ask-wire"), ["2.5 mm", "2.64 mm", "3.0 mm"]);
+    await p.locator("#ask-wire").selectOption("2.64 mm");
+    assert.match(await waText(p), /Wire thickness: 2\.64 mm/);
+    await tap(p, "4 x 4 in");
+    assert.deepEqual(await optionsOf(p, "ask-wire"), ["2.5 mm", "3.0 mm"]);
+    assert.match(await p.locator('.card-b [role="status"].pick-note').innerText(), /Wire thickness/);
+    assert.doesNotMatch(await waText(p), /2\.64/);
+
+    // Saved, then changed from the quotation, with another brand.
+    await p.locator("#ask-wire").selectOption("3.0 mm");
+    await tap(p, "Add to quotation");
+    await p.goto(BASE + "/contact", { waitUntil: "networkidle" });
+    assert.match(await p.locator(".ql-list").first().innerText(), /4 x 4 inches, Wire thickness: 3\.0 mm/);
+    await p.locator(".ql-list a").first().click();
+    await p.waitForURL(/chain-link-fencing/);
+    await p.locator(".pick-brand[aria-pressed=true]").waitFor();
+    await openMore(p);
+    assert.equal(await p.locator("#ask-wire").inputValue(), "3.0 mm");
+    await p.locator(".pick-brand").filter({ hasText: "CM" }).click();
+    assert.doesNotMatch(await waText(p), /4 x 4|3\.0 mm/);
+    await tap(p, '1"');
+    assert.deepEqual(await optionsOf(p, "ask-wire"), ["1.5 mm", "2 mm", "2.5 mm", "3 mm"]);
+    await p.locator("#ask-wire").selectOption("2 mm");
+    await tap(p, "Update quotation");
+
+    // The same choice in Hindi.
+    await p.goto(BASE + "/hi/products/chain-link-fencing", { waitUntil: "networkidle" });
+    await p.locator(".pick-brand[aria-pressed=true]").waitFor();
+    assert.match(await waText(p), /खाने का साइज़: 1 इंच\nतार की मोटाई: 2 mm/);
+    assert.deepEqual(await optionsOf(p, "ask-wire"), ["1.5 mm", "2 mm", "2.5 mm", "3 mm"]);
+    await p.goto(BASE + "/hi/contact", { waitUntil: "networkidle" });
+    assert.equal(await p.locator(".ql-list li").count(), 1);
+    assert.match(await p.locator(".ql-list").first().innerText(), /1 इंच, तार की मोटाई: 2 mm/);
+  } finally {
+    await close();
+  }
+});
+
+test("RBT wire, hammer, tube and hand-written sizes ask only what fits", async () => {
+  const { p, close } = await page();
+  try {
+    await p.goto(BASE + "/products/rbt-wire", { waitUntil: "networkidle" });
+    await openMore(p);
+    await tap(p, "Coil");
+    await p.locator("#ask-coilDiameter").selectOption("450 mm");
+    assert.equal(await p.locator("#ask-bundle").count(), 0);
+    await tap(p, "Straight roll");
+    assert.equal(await p.locator("#ask-coilDiameter").count(), 0);
+    assert.equal(await p.locator("#ask-bundle").count(), 1);
+    assert.doesNotMatch(await waText(p), /450 mm/);
+
+    await p.goto(BASE + "/products/sr-sledge-hammer", { waitUntil: "networkidle" });
+    const legends = () => p.locator(".card-b fieldset legend").allInnerTexts();
+    await tap(p, "SR");
+    await tap(p, "5M");
+    assert.deepEqual(await legends(), ["Brand", "Size"]);
+    await tap(p, "Tata");
+    assert.deepEqual(await legends(), ["Brand", "Weight"]);
+    assert.doesNotMatch(await waText(p), /5M/);
+    await tap(p, "4.54 kg");
+    assert.match(await waText(p), /Brand: Tata\nWeight: 4\.54 kg/);
+
+    await p.goto(BASE + "/products/ms-pipes", { waitUntil: "networkidle" });
+    await tap(p, "25 mm");
+    await tap(p, "Square tube");
+    assert.doesNotMatch(await waText(p), /25 mm/);
+    await tap(p, "Another");
+    await p.locator("#other-size").fill("40 x 40 mm");
+    assert.match(await waText(p), /Shape: Square tube\nSize: 40 x 40 mm/);
+
+    // A size Tata does not list, asked for in the customer's own words, survives a reload.
+    await p.goto(BASE + "/products/chain-link-fencing", { waitUntil: "networkidle" });
+    await p.locator(".pick-brand").filter({ hasText: "Tata" }).click();
+    await tap(p, "Another");
+    await p.locator("#other-size").fill("3 ft");
+    assert.match(await waText(p), /Height: 3 ft/);
+    await p.reload({ waitUntil: "load" });
+    await p.locator("#other-size").waitFor();
+    assert.equal(await p.locator("#other-size").inputValue(), "3 ft");
+    assert.match(await waText(p), /Brand: Tata Wiron\nHeight: 3 ft/);
+  } finally {
+    await close();
+  }
+});

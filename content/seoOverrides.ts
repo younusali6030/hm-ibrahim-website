@@ -231,6 +231,26 @@ export const seoOverrides: Record<string, SeoOverride> = {
     description:
       "Galvanised U-bolt wire rope clips for joining and ending wire rope, at Siyaganj, Indore. Send the rope diameter and quantity for the rate.",
   },
+  "products/rbt-wire": {
+    title: "RBT Wire in Indore: Razor Tape, Roll or Coil | HM Ibrahim",
+    description:
+      "RBT wire (razor tape) for wall tops and yards: straight roll or coil, blade types, lengths and how it differs from concertina. Siyaganj, Indore.",
+  },
+  "products/jhatka-dori": {
+    title: "Jhatka Dori in Indore: Fence Rope, Rolls | HM Ibrahim",
+    description:
+      "Jhatka dori for electric farm fences: which rope carries the pulse, roll lengths, how many metres you need, and dori vs jhatka wire. Siyaganj, Indore.",
+  },
+  "products/fencing-insulators": {
+    title: "Jhatka Fencing Insulators in Indore | HM Ibrahim",
+    description:
+      "Line and corner insulators for jhatka and solar fences: sizes, which one goes where, and how many you need for your posts. Siyaganj, Indore.",
+  },
+  "products/concrete-fencing-poles": {
+    title: "Cement Fencing Poles in Indore: Sizes, Spacing | HM Ibrahim",
+    description:
+      "Concrete (RCC) fencing poles for farms and plots: lengths, depth in the ground, spacing and poles per acre. Ask for the rate at Siyaganj, Indore.",
+  },
   "products/concertina-wire": {
     title: "Concertina Wire in Indore: 450 and 600 mm Coils | HM Ibrahim",
     description:
@@ -264,7 +284,7 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "products/cutting-discs-grinding-wheels": {
     title: "Cutting Discs, Grinding Wheels in Indore, 4 to 7 in",
     description:
-      "Metal cutting discs (1 to 3 mm) and grinding wheels (6 mm), 4 to 7 inch, 22 mm bore, at Siyaganj, Indore. Send the diameter and quantity for the rate.",
+      "Metal cutting discs (1 to 3 mm), Yuri included, and grinding wheels (6 mm), 4 to 7 inch, at Siyaganj, Indore. Send the diameter and quantity for the rate.",
   },
   "products/fasteners-nails": {
     title: "Wire Nails in Indore: 1 to 6 Inch | HM Ibrahim",
@@ -314,12 +334,12 @@ export const seoOverrides: Record<string, SeoOverride> = {
   "products/sr-crowbar": {
     title: "SR Crowbar (Sabbal) in Indore | Ask for Sizes & Rates",
     description:
-      "Heavy steel bar for prying, lifting and breaking hard ground on site. Tell us the length and the number of pieces and we will quote. Siyaganj counter.",
+      "SR and Tata crowbars (sabbal) for prying, lifting and breaking hard ground. Tell us the length and the pieces and we will quote. Siyaganj, Indore.",
   },
   "products/sr-hoe-faurdha": {
     title: "SR Shovel Blade (Faurdha, Phawda) in Indore | HM Ibrahim",
     description:
-      "SR brand shovel blade (faurdha, phawda) for farm, garden and site digging, from Siyaganj, Indore. Need it ready to use? See the shovel with handle.",
+      "SR and Tata shovel blades (faurdha, phawda), 1 to 1.8 kg in Tata, for farm, garden and site digging. Siyaganj, Indore. Ask for the rate.",
   },
   "products/sr-hoe-faurdha-with-handle": {
     title: "SR Shovel (Faurdha, Phawda) with Handle, Indore | HM Ibrahim",
@@ -336,12 +356,12 @@ export const seoOverrides: Record<string, SeoOverride> = {
     // people type; the page shows an indicative price per piece.
     title: "Geti (SR Pickaxe) Price in Indore | HM Ibrahim, Siyaganj",
     description:
-      "SR brand pickaxe (geti) heads for hard ground, trench work and demolition, at the Siyaganj counter in Indore. Retail and wholesale. Ask for the rate.",
+      "SR and Tata pickaxe (geti) heads for hard ground, trench work and demolition, at the Siyaganj counter in Indore. Retail and wholesale. Ask for the rate.",
   },
   "products/sr-sledge-hammer": {
     title: "SR Sledge Hammer (Ghan) 5M, 10M, 15M, Indore | HM Ibrahim",
     description:
-      "SR brand sledge hammer heads in 5M, 10M and 15M for breaking and driving stakes, at the Siyaganj counter, Indore. Ask for handle options and the rate.",
+      "SR sledge hammer heads in 5M, 10M and 15M, and Tata heads by weight, for breaking and driving stakes. Siyaganj, Indore. Ask for the rate.",
   },
 
   // ---- Blog posts

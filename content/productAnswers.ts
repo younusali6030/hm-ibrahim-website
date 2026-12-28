@@ -231,7 +231,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("What is the rate of GI wire per kg?", "जीआई तार का रेट प्रति किलो क्या है?"),
   ),
   "binding-wire": a(
-    b("stocks black annealed binding wire (kala taar) in 16 and 18 SWG, in coils of up to 50 kg", "काला बाइंडिंग तार 16 और 18 SWG में, 50 किलो तक की कॉइल में मिलता है"),
+    b("stocks black annealed binding wire (kala taar) in 16 and 18 SWG, in coils of up to 50 kg, and sells Tata Wiron binding wire", "काला बाइंडिंग तार 16 और 18 SWG में, 50 किलो तक की कॉइल में, और टाटा वायरॉन बाइंडिंग तार मिलता है"),
     b("What is the rate of binding wire (kala taar) in Indore?", "इंदौर में बाइंडिंग तार (काला तार) का रेट क्या है?"),
   ),
   "jhatka-machine-fencing-wire": a(
@@ -265,6 +265,24 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("stocks galvanised U-bolt clamps for wire rope, sized by the rope they hold", "वायर रोप के गैल्वनाइज़्ड यू-बोल्ट क्लैंप रोप के व्यास के हिसाब से अलग-अलग साइज़ में मिलते हैं"),
     b("What is the price of a wire rope clamp?", "वायर रोप क्लैंप की कीमत क्या है?"),
   ),
+  "rbt-wire": a(
+    b("supplies RBT wire (razor tape) as a straight roll or a coil", "आरबीटी तार (रेज़र ब्लेड वाला तार) सीधे रोल या कॉइल में मिलता है"),
+    b("What is the price of RBT wire?", "आरबीटी तार की कीमत क्या है?"),
+    b("Say which form you need: sellers use the name RBT for both.", "कौन-सा रूप चाहिए, यह बताइए: बाज़ार में दोनों को आरबीटी कहते हैं।"),
+  ),
+  "jhatka-dori": a(
+    b("supplies jhatka dori, the light twisted rope used on jhatka farm fences, in coils and rolls", "झटका डोरी, यानी खेत की झटका फेंस में लगने वाली हल्की बटी हुई रस्सी, कॉइल और रोल में मिलती है"),
+    b("What is the price of jhatka dori?", "झटका डोरी की कीमत क्या है?"),
+    b("For a live line, ask for the dori with steel strands inside.", "करंट वाली लाइन के लिए अंदर स्टील के तार वाली डोरी माँगिए।"),
+  ),
+  "fencing-insulators": a(
+    b("supplies plastic insulators for jhatka fencing, for line posts and for corners", "झटका फेंसिंग के प्लास्टिक इंसुलेटर मिलते हैं, सीधी लाइन के खंभों और कोनों दोनों के लिए"),
+    b("What is the price of a jhatka fencing insulator?", "झटका फेंसिंग इंसुलेटर की कीमत क्या है?"),
+  ),
+  "concrete-fencing-poles": a(
+    b("supplies cement concrete fencing poles for barbed wire, chain link and farm boundaries", "कांटेदार तार, चेन लिंक और खेत की बाउंड्री के लिए सीमेंट के फेंसिंग पोल मिलते हैं"),
+    b("What is the price of a cement fencing pole?", "सीमेंट के फेंसिंग पोल की कीमत क्या है?"),
+  ),
   "concertina-wire": a(
     b("stocks concertina wire in 450 mm and 600 mm coils, single and double", "कंसर्टिना तार 450 mm और 600 mm की कॉइल में, सिंगल और डबल मिलता है"),
     b("What is the price of concertina wire per metre?", "कंसर्टिना तार की कीमत प्रति मीटर क्या है?"),
@@ -272,7 +290,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
 
   // Tools and consumables
   "sr-crowbar": a(
-    b("stocks the SR crowbar, called sabbal (सब्बल) in the market", "एसआर ब्रांड का सब्बल (क्रोबार) मिलता है"),
+    b("sells SR and Tata crowbars, called sabbal (सब्बल) in the market", "एसआर और टाटा का सब्बल (क्रोबार) मिलता है"),
     b("What is the price of a sabbal (crowbar)?", "सब्बल की कीमत क्या है?"),
     b(
       "It is the bar to ask for when a slab, a kerb stone or shuttering has to be lifted or broken loose.",
@@ -280,12 +298,12 @@ export const productAnswers: Record<string, ProductAnswer> = {
     ),
   ),
   "sr-sledge-hammer": a(
-    b("stocks SR sledge hammer heads, called ghan (घन) in the market, marked 5M, 10M and 15M", "एसआर ब्रांड के घन (स्लेज हैमर) के हेड 5M, 10M और 15M निशान में मिलते हैं"),
+    b("sells sledge hammer heads, called ghan (घन) in the market: SR marked 5M, 10M and 15M, and Tata by weight", "घन (स्लेज हैमर) के हेड मिलते हैं: एसआर 5M, 10M और 15M निशान में, और टाटा वज़न से"),
     b("What is the price of a ghan (sledge hammer)?", "घन की कीमत क्या है?"),
-    b("5M, 10M and 15M are the maker's marks; the weight in kilos is read off the label when you ask.", "5M, 10M और 15M कंपनी के निशान हैं; किलो में वज़न पूछने पर लेबल से पढ़कर बताते हैं।"),
+    b("5M, 10M and 15M are SR's own marks; the weight in kilos is read off the label when you ask.", "5M, 10M और 15M एसआर के अपने निशान हैं; किलो में वज़न पूछने पर लेबल से पढ़कर बताते हैं।"),
   ),
   "sr-hoe-faurdha": a(
-    b("stocks the SR faurdha (phawda) blade, without the handle", "एसआर ब्रांड के फावड़े (फौड़े) का फाल बिना दस्ते के मिलता है"),
+    b("sells SR and Tata faurdha (phawda) blades, without the handle", "एसआर और टाटा के फावड़े (फौड़े) का फाल बिना दस्ते के मिलता है"),
     b("What is the price of a faurdha (phawda) blade?", "फावड़े के फाल की कीमत क्या है?"),
     b("It suits a buyer who already has a good handle, or a crew that wears out blades faster than handles.", "जिनके पास अच्छा दस्ता पहले से है, या जिनके यहाँ फाल दस्ते से जल्दी घिसता है, उनके लिए यही ठीक है।"),
   ),
@@ -300,7 +318,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("The blade is in line with the shaft, so it lifts and throws sand, gravel and mix.", "इसका फाल डंडे की सीध में होता है, इसलिए यह रेत, गिट्टी और मसाला उठाने और डालने के काम आता है।"),
   ),
   "sr-pickaxe-geti": a(
-    b("stocks SR pickaxe heads, called geti or gaiti (गेंती) in the market", "एसआर ब्रांड की गेंती (पिकैक्स) का हेड मिलता है"),
+    b("sells SR and Tata pickaxe heads, called geti or gaiti (गेंती) in the market", "एसआर और टाटा की गेंती (पिकैक्स) का हेड मिलता है"),
     b("What is the price of a geti (pickaxe)?", "गेंती की कीमत क्या है?"),
     b("The point breaks ground that a faurdha only scrapes: murram, old plaster floors and trench beds.", "जो ज़मीन फावड़े से सिर्फ़ खुरचती है, उसे इसकी नोक तोड़ देती है: मुरम, पुराना फ़र्श और नाली की तली।"),
   ),
@@ -323,7 +341,7 @@ export const productAnswers: Record<string, ProductAnswer> = {
     b("Soft is for wiping tile and grout, firm is for finishing plaster.", "नरम स्पंज टाइल और ग्राउट पोंछने के लिए है, सख़्त स्पंज प्लास्टर की फिनिश के लिए।"),
   ),
   "cutting-discs-grinding-wheels": a(
-    b("stocks cutting discs and grinding wheels from 100 to 180 mm (4 to 7 inch)", "कटिंग डिस्क और ग्राइंडिंग व्हील 100 से 180 mm (4 से 7 इंच) तक मिलते हैं"),
+    b("stocks cutting discs and grinding wheels from 100 to 180 mm (4 to 7 inch), including Yuri cutting discs", "कटिंग डिस्क और ग्राइंडिंग व्हील 100 से 180 mm (4 से 7 इंच) तक मिलते हैं, यूरी की कटिंग डिस्क भी"),
     b("What is the price of a cutting disc in Indore?", "इंदौर में कटिंग डिस्क की कीमत क्या है?"),
   ),
   "fasteners-nails": a(

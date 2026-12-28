@@ -252,5 +252,8 @@
   "alt": "Pickaxe (geti) and phawda blades in stock",
   "source": "owner photo, shot March 2026 (IMG_73xx), added 13 Oct 2026",
   "license": "owner-held; location metadata stripped"
- }
+ },
+ {"id": "fencing-insulators-drawing", "slug": "fencing-insulators", "generated": true, "dest": "/products/fencing-insulators-drawing", "alt": "Drawing of line and corner fence insulators (not a photograph)", "source": "drawn for TASK-048", "license": "own illustration"},
+ {"id": "concrete-poles-drawing", "slug": "concrete-fencing-poles", "generated": true, "dest": "/products/concrete-poles-drawing", "alt": "Drawing of concrete fence poles in four lengths (not a photograph)", "source": "drawn for TASK-048", "license": "own illustration"},
+ {"id": "concrete-poles-fence-drawing", "slug": "concrete-fencing-poles", "generated": true, "dest": "/products/concrete-poles-fence-drawing", "alt": "Drawing of concrete fence poles set in the ground (not a photograph)", "source": "drawn for TASK-048", "license": "own illustration"}
 ]

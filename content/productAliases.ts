@@ -34,9 +34,13 @@ const JALI_FAMILY = [
 const SPECIFIC: Record<string, string[]> = {
   // Binding wire: "kala taar" is the market name (productCopy FAQ, reel title).
   // "biranji" is how buyers write binding wire in their Google reviews (g011, g111, g125).
-  "binding-wire": ["binding taar", "kala taar", "kala tar", "black wire", "annealed wire", "biranji", "बिरंजी", "काला तार", "बाइंडिंग तार"],
+  "binding-wire": ["binding taar", "kala taar", "kala tar", "black wire", "annealed wire", "biranji", "बिरंजी", "काला तार", "बाइंडिंग तार", "tata binding wire", "tata wiron binding wire", "टाटा बाइंडिंग तार"],
   "barbed-wire": ["kata taar", "kanta taar", "katila taar", "kantila taar", "कांटेदार तार", "काँटेदार तार", "कांटा तार", "काँटा तार", "कटीला तार", "कंटीला तार", "कँटीला तार"],
   "concertina-wire": ["razor wire", "razor coil", "concertina coil", "रेज़र तार", "कंसर्टिना"],
+  "rbt-wire": ["rbt", "rbt taar", "razor barbed tape", "razor tape", "blade wire", "blade taar", "आरबीटी", "आरबीटी तार", "ब्लेड तार"],
+  "jhatka-dori": ["zatka dori", "jhatka rassi", "zatka rassi", "polywire", "poly wire", "fence rope", "electric fence rope", "nylon jhatka wire", "झटका डोरी", "झटका रस्सी"],
+  "fencing-insulators": ["insulator", "jhatka insulator", "zatka insulator", "corner insulator", "line insulator", "electric fence insulator", "इंसुलेटर", "झटका इंसुलेटर"],
+  "concrete-fencing-poles": ["cement pole", "cement pol", "rcc pole", "fencing pole", "cement khamba", "concrete post", "fencing post", "सीमेंट पोल", "सीमेंट का खंभा", "आरसीसी पोल"],
   "gi-wire": ["galvanised wire", "galvanized wire", "gi taar", "जीआई तार", "गैल्वनाइज़्ड तार"],
   "jhatka-machine-fencing-wire": ["jhatka machine wire", "jhatka taar", "झटका तार", "झटका मशीन"],
   "chain-link-fencing": ["chainlink", "chain link wire", "chainlink wire", "chain link jali", "compound wall jali", "fencing jali", "चेन लिंक", "चैन लिंक", "फेंसिंग जाली"],
@@ -67,16 +71,16 @@ const SPECIFIC: Record<string, string[]> = {
   // "kheel" and "Bombay kheel" appear in review g147.
   "fasteners-nails": ["wire nail", "kheel", "bombay kheel", "कील", "तार की कील"],
   "roofing-nail": ["roof nail", "छत की कील"],
-  "sr-hoe-faurdha": ["phawda", "phavda", "fawda", "faurdha", "fauda", "hoe", "फावड़ा", "फौड़ा"],
+  "sr-hoe-faurdha": ["phawda", "phavda", "fawda", "faurdha", "fauda", "hoe", "फावड़ा", "फौड़ा", "tata hoe", "tata faurdha", "tata phawda", "tata fawda", "tata agrico", "powrah", "kudal", "टाटा फावड़ा"],
   "sr-hoe-faurdha-with-handle": ["phawda", "phavda", "fawda", "faurdha", "fauda", "hoe with handle", "फावड़ा", "फौड़ा"],
   // The owner's own words, 23 Dec 2026: "showel D handle". "Belcha" is the usual Hindi word; owner to confirm it.
-  "shovel-d-handle": ["d handle shovel", "d shovel", "showel", "square shovel", "belcha", "बेलचा"],
-  "sr-pickaxe-geti": ["geti", "gaiti", "pickaxe", "pick axe", "गेंती", "गैंती"],
-  "sr-crowbar": ["sabbal", "sabal", "saabal", "crow bar", "सब्बल", "सबल"],
-  "sr-sledge-hammer": ["ghan", "ghun", "hammer", "घन", "हथौड़ा"],
+  "shovel-d-handle": ["d handle shovel", "d shovel", "showel", "square shovel", "belcha", "बेलचा", "tata shovel", "tata belcha", "tata agrico", "टाटा बेलचा"],
+  "sr-pickaxe-geti": ["geti", "gaiti", "pickaxe", "pick axe", "गेंती", "गैंती", "tata geti", "tata gaiti", "tata pickaxe", "tata agrico", "टाटा गेंती"],
+  "sr-crowbar": ["sabbal", "sabal", "saabal", "crow bar", "सब्बल", "सबल", "tata crowbar", "tata sabbal", "tata agrico", "टाटा सब्बल"],
+  "sr-sledge-hammer": ["ghan", "ghun", "hammer", "घन", "हथौड़ा", "tata hammer", "tata ghan", "tata agrico", "टाटा घन"],
   "santing-shikanja": ["shikanja", "shuttering clamp", "centring clamp", "शिकंजा", "सेंटरिंग"],
   "welding-rods": ["welding rod", "electrode", "वेल्डिंग रॉड"],
-  "cutting-discs-grinding-wheels": ["cutting wheel", "grinding disc", "कटिंग डिस्क"],
+  "cutting-discs-grinding-wheels": ["cutting wheel", "grinding disc", "कटिंग डिस्क", "yuri", "yuri cutting wheel", "yuri disc", "cutting disk", "cutting blade", "यूरी", "यूरी कटिंग डिस्क"],
   "ms-wire-rope": ["rope", "wire rope", "वायर रोप"],
   "gi-wire-rope": ["rope", "wire rope", "वायर रोप"],
   "ss-wire-rope": ["rope", "wire rope", "ss rope", "वायर रोप"],

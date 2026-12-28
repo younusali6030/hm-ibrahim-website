@@ -1,6 +1,7 @@
 import { productName, productNames } from "../content/productNames.ts";
 import { quantityWords, UNIT_WORDS, type QtyUnit } from "./askChoices.ts";
 import type { Lang } from "./locale";
+import { ownWords, settle, type Picks } from "./specRules.ts";
 
 /**
  * One description of "what the visitor is asking about", used by the product page, the phone bar, the quotation list,
@@ -8,6 +9,7 @@ import type { Lang } from "./locale";
  */
 export const SPEC_LABELS = {
   size: ["Size", "साइज़"],
+  weight: ["Weight", "वज़न"],
   height: ["Height", "ऊँचाई"],
   opening: ["Mesh opening", "खाने का साइज़"],
   diameter: ["Diameter", "साइज़ (व्यास)"],
@@ -28,6 +30,7 @@ export const SPEC_LABELS = {
   grade: ["Grade", "ग्रेड"],
   type: ["Type", "किस्म"],
   points: ["Barbs", "काँटे"],
+  spacing: ["Barb spacing", "काँटों की दूरी"],
   shape: ["Shape", "आकार"],
   finish: ["Finish", "फिनिश"],
   colour: ["Colour", "रंग"],
@@ -45,7 +48,13 @@ export const NOT_SURE = "?";
 const NOT_SURE_WORDS = { en: "Not sure, please advise", hi: "पक्का नहीं, आप बताइए" };
 
 /** One choice, in both languages, so a list started in English can be sent in Hindi. */
-export type SpecPick = { k: SpecKey; en: string; hi: string };
+export type SpecPick = {
+  k: SpecKey;
+  en: string;
+  hi: string;
+  /** Written by the customer, not picked: "3 ft" asked of a brand whose list starts at 4 ft is a request, not a mistake. */
+  own?: true;
+};
 
 export const BRANDS = { cm: ["CM", "CM"], border: ["Border", "बॉर्डर"], tata: ["Tata Wiron", "टाटा वायरॉन"] } as const;
 export type EnquiryBrand = keyof typeof BRANDS;
@@ -77,15 +86,18 @@ export function cleanItem(raw: unknown): EnquiryItem | null {
   for (const s of Array.isArray(r.specs) ? r.specs.slice(0, 12) : []) {
     if (!s || typeof s.k !== "string" || !Object.hasOwn(SPEC_LABELS, s.k) || specs.some((x) => x.k === s.k)) continue;
     const en = tidy(s.en);
-    if (en) specs.push({ k: s.k, en, hi: tidy(s.hi) || en });
+    if (en) specs.push({ k: s.k, en, hi: tidy(s.hi) || en, ...(s.own === true && ownWords(r.slug, s.k) ? { own: true as const } : {}) });
   }
   const amount = tidy(r.amount, 12);
   const unit = typeof r.unit === "string" && Object.hasOwn(UNIT_WORDS, r.unit) ? r.unit : undefined;
   const real = !!unit && !!quantityWords(amount, unit, "en");
+  const brandId = typeof r.brandId === "string" && Object.hasOwn(BRANDS, r.brandId) ? r.brandId : null;
+  // Choices that do not go together are dropped here, on the phone and on the server alike (content/specRules.ts).
+  const kept = settle(r.slug, brandId, Object.fromEntries(specs.map((s) => [s.k, s.en])) as Picks, specs.filter((s) => s.own).map((s) => s.k));
   return {
     slug: r.slug,
-    brandId: typeof r.brandId === "string" && Object.hasOwn(BRANDS, r.brandId) ? r.brandId : null,
-    specs,
+    brandId,
+    specs: specs.filter((s) => Object.hasOwn(kept, s.k)),
     ...(real ? { amount, unit } : {}),
   };
 }

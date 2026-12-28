@@ -29,7 +29,7 @@ SWG is Standard Wire Gauge, also called Imperial. BWG is Birmingham Wire Gauge, 
 | 20 | 0.91 | 0.89 |
 | 22 | 0.71 | 0.71 |
 
-See the gauges and coils we keep: [GI wire](/products/gi-wire) for fencing and outdoor tying, and [binding wire (kala taar)](/products/binding-wire) in 16 and 18 SWG for sariya.
+See the gauges and coils we keep: [GI wire](/products/gi-wire) for fencing and outdoor tying, and [binding wire (kala taar)](/products/binding-wire) in 16 and 18 SWG for sariya. On barbed wire two gauges are written together, line wire first: see [barbed wire gauges and metres per coil](/products/barbed-wire).
 
 ## 16 SWG and 8 SWG in mm
 

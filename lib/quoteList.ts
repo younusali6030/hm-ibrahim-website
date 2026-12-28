@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { cleanItem, MAX_ITEMS, type EnquiryItem } from "./enquiry.ts";
+import { cleanItem, MAX_ITEMS, type EnquiryItem, type SpecKey } from "./enquiry.ts";
 import { quantityRange, trackEvent } from "./analytics.ts";
 import { productName } from "../content/productNames.ts";
 
@@ -174,6 +174,8 @@ export type Choices = {
   brandId: EnquiryItem["brandId"];
   /** The English words of each choice. */
   picks: Partial<Record<EnquiryItem["specs"][number]["k"], string>>;
+  /** The question answered in the visitor's own words. */
+  own?: SpecKey;
   note: string;
   amount: string;
   unit?: EnquiryItem["unit"];
@@ -194,10 +196,12 @@ export function readChoices(slug: string): Choices | null {
   try {
     const c = JSON.parse(sessionStorage.getItem(picksKey(slug)) ?? "null") as Partial<Choices> | null;
     if (!c || typeof c !== "object") return null;
-    const item = cleanItem({ slug, brandId: c.brandId, specs: Object.entries(c.picks ?? {}).map(([k, en]) => ({ k, en, hi: en })) as EnquiryItem["specs"], amount: c.amount, unit: c.unit });
+    const item = cleanItem({ slug, brandId: c.brandId, specs: Object.entries(c.picks ?? {}).map(([k, en]) => ({ k, en, hi: en, ...(k === c.own ? { own: true } : {}) })) as EnquiryItem["specs"], amount: c.amount, unit: c.unit });
     if (!item) return null;
+    const own = item.specs.find((s) => s.own)?.k;
     return {
       brandId: item.brandId,
+      ...(own ? { own } : {}),
       picks: Object.fromEntries(item.specs.map((s) => [s.k, s.en])),
       note: typeof c.note === "string" ? c.note.slice(0, 80) : "",
       amount: item.amount ?? "",
@@ -213,6 +217,7 @@ export function readChoices(slug: string): Choices | null {
 export function editOnPage(item: ListItem): void {
   saveChoices(item.slug, {
     brandId: item.brandId,
+    own: item.specs.find((s) => s.own)?.k,
     picks: Object.fromEntries(item.specs.filter((s) => s.k !== "note").map((s) => [s.k, s.en])),
     note: item.specs.find((s) => s.k === "note")?.en ?? "",
     amount: item.amount ?? "",

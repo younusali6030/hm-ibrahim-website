@@ -8,6 +8,7 @@ import { enquirySpecs, SIZE_MEANS } from "../content/enquirySpecs.ts";
 import { productNames } from "../content/productNames.ts";
 import { site } from "../content/site.ts";
 import { askFields, writtenHi, writtenOut } from "../lib/enquiryFields.ts";
+import { marketSizes } from "../content/marketSizes.ts";
 import { cleanItem, enquiryMessage, itemFromDetails, itemLine, itemRows, MAX_ITEMS, NOT_SURE, quoteHrefFor, readQuoteDetails, SPEC_LABELS } from "../lib/enquiry.ts";
 import { getWhatsAppLink } from "../lib/whatsapp.ts";
 import { quantityUnits } from "../lib/askChoices.ts";
@@ -31,7 +32,7 @@ test("every product has its choices, and its name in both languages", () => {
 /** "2.5 mm" is offered when the record says it, or gives a range it falls in ("0.5 mm to 3 mm"). */
 function inRecord(p, brand, option) {
   const v = brand === "any" ? null : p.brandVariants.find((x) => x.brandId === brand);
-  const text = JSON.stringify([p.specs, p.sizes, p.materials, p.variants, p.useCases, p.notes, v?.specs, v?.sizes, v?.materials, v?.useCases]).replace(/\\"/g, '"').replace(/(\d) mm x/g, "$1 x").toLowerCase();
+  const text = JSON.stringify([p.specs, p.sizes, p.materials, p.variants, p.useCases, p.notes, v?.specs, v?.sizes, v?.materials, v?.useCases, marketSizes[p.slug]]).replace(/\\"/g, '"').replace(/(\d) mm x/g, "$1 x").toLowerCase();
   const want = option.toLowerCase();
   if (text.includes(want)) return true;
   const n = Number.parseFloat(want);
@@ -49,7 +50,7 @@ test("nothing is offered that the product's own record does not say", () => {
   each((p, brand, fields) => {
     for (const f of fields) {
       if (f.k === "make" && f.options.some((o) => o[0] === "Any brand")) {
-        assert.ok(p.tataOfficial || p.tataAvailable, p.slug);
+        assert.ok(p.tataOfficial || p.tataAvailable || p.specs?.some((s) => /^Brands?$/.test(s.label)), p.slug);
         continue;
       }
       for (const [o] of f.options) assert.ok(inRecord(p, brand, o), `${p.slug} (${brand}) ${f.k}: ${o}`);
@@ -79,7 +80,7 @@ test("Tata Wiron offers its own list only", () => {
   assert.deepEqual(get("tata", "wire"), ["2.5 mm", "2.64 mm", "3.0 mm"]);
   assert.deepEqual(get("tata", "height"), ["4 ft", "5 ft", "6 ft"]);
   assert.equal(get("tata", "finish"), undefined);
-  assert.deepEqual(get("cm", "height"), ["3 ft", "4 ft", "5 ft", "6 ft", "8 ft", "10 ft"]);
+  assert.deepEqual(get("cm", "height"), ["3 ft", "4 ft", "5 ft", "6 ft", "7 ft", "8 ft", "10 ft"]);
 });
 
 test("units are written out", () => {

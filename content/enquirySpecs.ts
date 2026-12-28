@@ -41,6 +41,23 @@ const HOLES: SpecChoice[] = [
   { k: "hole", options: ["2 mm", "3 mm", "5 mm", "6 mm"] },
 ];
 
+/** The two questions on the card, first one first, where the size list alone would ask the wrong thing. The rest follow under "More details". */
+export const CARD_FIRST: Record<string, SpecKey[]> = {
+  "chain-link-fencing": ["height", "opening"],
+  "barbed-wire": ["gauge", "coil"],
+  "rbt-wire": ["form", "type"],
+  "gi-weldmesh": ["opening", "wire"],
+  "ms-weldmesh": ["opening", "wire"],
+  "tmt-bars": ["diameter", "grade"],
+  "sr-sledge-hammer": ["make", "size", "weight"],
+  // The listed sizes are for round pipe only, so the shape comes first.
+  "ms-pipes": ["shape", "size"],
+  "cutting-discs-grinding-wheels": ["diameter", "make"],
+};
+
+/** The question on the card that also takes the customer's own words, where it is not the first one. */
+export const CARD_OWN: Record<string, SpecKey> = { "ms-pipes": "size" };
+
 export const enquirySpecs: Record<string, SpecChoice[]> = {
   "ms-angles": [{ k: "thickness", options: ["3 mm", "4 mm", "5 mm", "6 mm", "8 mm", "10 mm"] }, LENGTHS, { k: "type", options: ["Equal angles", "Unequal angles"] }],
   "ms-flats": [LENGTHS, { k: "finish", options: ["Black", "Bright"] }],
@@ -96,11 +113,16 @@ export const enquirySpecs: Record<string, SpecChoice[]> = {
   "gi-wire-rope": ROPE,
   "wire-rope-clamp": [],
   "concertina-wire": [{ k: "coilDiameter", options: ["450 mm", "600 mm"] }, { k: "type", options: ["Single coil", "Double coil"] }],
-  "sr-crowbar": [],
-  "sr-sledge-hammer": [],
-  "sr-hoe-faurdha": [],
+  // The choices of these four are the standard trade sizes in content/marketSizes.ts.
+  "rbt-wire": [],
+  "jhatka-dori": [],
+  "fencing-insulators": [],
+  "concrete-fencing-poles": [],
+  "sr-crowbar": [{ k: "make", options: ["SR", "Tata"] }],
+  "sr-sledge-hammer": [{ k: "make", options: ["SR", "Tata"] }],
+  "sr-hoe-faurdha": [{ k: "make", options: ["SR", "Tata"] }],
   "shovel-d-handle": [{ k: "make", options: ["Tata", "SR"] }],
-  "sr-pickaxe-geti": [],
+  "sr-pickaxe-geti": [{ k: "make", options: ["SR", "Tata"] }],
   "santing-shikanja": [{ k: "length", options: ["600 mm", "900 mm"] }],
   "concrete-cover-block": [],
   "welding-rods": [{ k: "grade", options: ["E6013", "E7018", "E7024", "E6010"] }, { k: "pack", options: ["1 kg", "5 kg"] }],
@@ -116,6 +138,17 @@ export const enquirySpecs: Record<string, SpecChoice[]> = {
 
 /** Options the catalogue dictionary has no Hindi for. */
 export const OPTION_HI: Record<string, string> = {
+  "Chisel and point": "एक सिरा चपटा, एक नुकीला",
+  "Double point": "दोनों सिरे नुकीले",
+  "Double face": "दोनों तरफ़ चपटा",
+  "Straight pein": "एक तरफ़ धार वाला",
+  "Square mouth": "चौकोर मुँह",
+  "Round mouth": "गोल मुँह",
+  "Steel handle": "स्टील का हैंडल",
+  "Wooden handle": "लकड़ी का हैंडल",
+  "5 kg bundle": "5 किलो का बंडल",
+  "30 kg pack": "30 किलो का पैक",
+  Yuri: "यूरी",
   Black: "काला",
   Bright: "ब्राइट",
   Green: "हरा",
@@ -154,4 +187,37 @@ export const OPTION_HI: Record<string, string> = {
   Tata: "टाटा",
   SR: "एसआर",
   "Any brand": "कोई भी ब्रांड",
+  Red: "लाल",
+  Coil: "कॉइल",
+  "Straight roll": "सीधा रोल",
+  "With steel strands": "स्टील के तार वाली",
+  "Plain plastic": "सादी प्लास्टिक",
+  "Line insulator": "लाइन इंसुलेटर",
+  "Corner insulator": "कॉर्नर इंसुलेटर",
+  "2 inch": "2 इंच",
+  "2.5 inch": "2.5 इंच",
+  "3 inch": "3 इंच",
+  "4 inch": "4 इंच",
+  "50 pieces": "50 पीस",
+  "100 pieces": "100 पीस",
+  "Barbed wire": "कांटेदार तार",
+  "Chain link": "चेन लिंक",
+  "Jhatka fence": "झटका फेंस",
+  "Light coating": "हल्की कोटिंग",
+  "Medium coating": "मध्यम कोटिंग",
+  "Heavy coating": "भारी कोटिंग",
+  "Short blade": "छोटा ब्लेड",
+  "Long blade": "लंबा ब्लेड",
+  "Tata Tiscon": "टाटा टिस्कॉन",
+  Moira: "मोयरा",
+  "JSW Neosteel": "जेएसडब्ल्यू नियोस्टील",
+  "Jindal Panther": "जिंदल पैंथर",
+  SAIL: "सेल",
+  "Kamdhenu Nxt": "कामधेनु नेक्स्ट",
+  "Goel TMT": "गोयल टीएमटी",
+  "45 GSM": "45 जीएसएम",
+  "80 GSM": "80 जीएसएम",
+  "120 GSM": "120 जीएसएम",
+  "145 GSM": "145 जीएसएम",
+  "160 GSM": "160 जीएसएम",
 };

@@ -95,6 +95,20 @@ New owners. Demand is from Search Console, 20 Oct to 22 Dec 2026.
 | how many nails in a kilo | `/products/fasteners-nails` | Nails guide keeps "which nail for which job" |
 | how much pigeon net, how many spike strips, how many concertina coils | `/products/pigeon-nets`, `/products/pigeon-spikes`, `/products/concertina-wire` | |
 
+## Update, 28 Dec 2026 (TASK-048)
+
+| Term | Owner URL | Must not target it |
+|---|---|---|
+| RBT wire, razor tape, blade taar, आरबीटी तार | `/products/rbt-wire` (new) | `/products/concertina-wire` keeps "concertina wire Indore" and links here |
+| jhatka dori, zatka rope, झटका डोरी | `/products/jhatka-dori` (new) | `/products/jhatka-machine-fencing-wire` keeps "jhatka wire" |
+| fencing insulator, jhatka insulator, झटका इंसुलेटर | `/products/fencing-insulators` (new) | |
+| cement pole, RCC fencing pole, सीमेंट पोल | `/products/concrete-fencing-poles` (new) | `/indore/fencing` keeps "fencing Indore" |
+| wholesale wire, mesh, fencing and steel supplier; थोक तार जाली | `/wholesale` (new) | `/indore/*` pages keep "<product> Indore"; the Siyaganj guide keeps "hardware wholesale market" |
+| barbed wire and chain link sizes, gauge, coil weight, roll length | `/products/barbed-wire`, `/products/chain-link-fencing` | Indore pages answer in one line and link |
+| Tata faurdha, Tata geti, Tata ghan, Tata sabbal, Tata belcha | The product page of each tool | `/brands/tata` lists them and links; it keeps "Tata Wiron dealer Indore" and claims no dealership for tools |
+| Tata binding wire | `/products/binding-wire` | `/brands/tata` lists it and links |
+| Yuri cutting disc | `/products/cutting-discs-grinding-wheels` | |
+
 ## Hindi and Hinglish terms (used where a person at the counter would say them)
 
 | Term | Meaning | Where it appears |

@@ -37,6 +37,7 @@ const { indoreSupport } = await imp("content/indoreSupport.ts");
 const { categoryGuides } = await imp("content/categoryGuides.ts");
 const { categoryHeadings, productHeadings } = await imp("content/pageHeadings.ts");
 const { productReference } = await imp("content/productReference.ts");
+const { marketSizes } = await imp("content/marketSizes.ts");
 const { productAnswers } = await imp("content/productAnswers.ts");
 const { sizeTable, indoreTable, workedCost } = await imp("lib/sizeTables.ts");
 const { rateList, rateListFaqs } = await imp("content/rateList.ts");
@@ -57,7 +58,7 @@ function handWritten(slug) {
 const current = {};
 for (const p of allProducts) {
   const taggedBy = reviewLines.filter((l) => l.includes(`"${p.slug}"`));
-  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : []), productAnswers[p.slug] ?? null, sizeTable(p.slug), prices.products[p.slug] ?? null, ...(productHeadings[p.slug] ? [productHeadings[p.slug]] : [])]);
+  current[`products/${p.slug}`] = sha([p, productCopy[p.slug] ?? null, productCopyHi[p.slug] ?? null, handWritten(p.slug), taggedBy, ...(productReference[p.slug] ? [productReference[p.slug]] : []), productAnswers[p.slug] ?? null, sizeTable(p.slug), prices.products[p.slug] ?? null, ...(productHeadings[p.slug] ? [productHeadings[p.slug]] : []), ...(marketSizes[p.slug] ? [marketSizes[p.slug]] : [])]);
 }
 for (const c of categories) {
   current[`categories/${c.slug}`] = sha([

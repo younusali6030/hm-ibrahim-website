@@ -19,6 +19,7 @@ const usefulLinks = [
   { href: "/contact", en: "Get a quote", hi: "कोटेशन पाएँ" },
   { href: "/catalog", en: "Catalog", hi: "कैटलॉग" },
   { href: "/indore", en: "Products in Indore", hi: "इंदौर में उत्पाद" },
+  { href: "/wholesale", en: "Wholesale", hi: "थोक" },
   { href: "/services", en: "Services", hi: "सेवाएँ" },
   { href: "/about", en: "About us", hi: "हमारे बारे में" },
   { href: "/blog", en: "Blog", hi: "ब्लॉग" },

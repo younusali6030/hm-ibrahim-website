@@ -160,7 +160,8 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
       "For a perimeter that needs more deterrent than plain barbed wire, we also stock concertina wire in single and double coil. Concertina is supplied by us, not made by us. Tell us the length of the boundary and whether it runs on posts or along a wall, and we will suggest the wire.",
     specs: [
       "Type: single strand and double strand, 2-point and 4-point barbs",
-      "Common gauges: 12 x 14 and 14 x 14",
+      "Common gauges: 12 x 14 and 14 x 14; ask for 12 x 12 and 13 x 13",
+      "Barb spacing: 75 mm, 100 mm or 150 mm, confirmed with the order",
       "Coils: 5 kg, 10 kg, 20 kg and 25 kg, as per stock",
       "Finish: galvanised (GI)",
       "Brands: CM, Border and Tata Wiron",
@@ -183,6 +184,16 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
         question: "Which is better for a boundary, barbed wire or concertina wire?",
         answer:
           "Barbed wire is the usual choice for farms, plots and compound boundaries. Concertina is coiled and gives a stronger deterrent on wall tops and industrial perimeters, at a higher cost. Our guide on barbed wire versus concertina wire compares them.",
+      },
+      {
+        question: "What should I send to get a barbed wire quote in Indore?",
+        answer:
+          "Send the length of the boundary and the number of lines, or the number of coils. Add the gauge, the coil weight and the brand (CM, Border or Tata Wiron) if you know them. We reply with the wire that suits, the number of coils and the rate, for pickup at Siyaganj or delivery.",
+      },
+      {
+        question: "Can shops and contractors buy barbed wire in bulk?",
+        answer:
+          "Yes. We make barbed wire and sell it wholesale to hardware shops, farm suppliers and contractors as well as over the counter. Send the coils per gauge and the delivery town for a wholesale rate.",
       },
       {
         question: "Do you supply barbed wire outside Indore?",
@@ -287,12 +298,12 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     intro:
       "Site tools and consumables from our shop in Siyaganj, Indore: crowbar (sabbal), pickaxe (geti), shovel (faurdha or phawda), sledge hammer (ghan), shikanja for shuttering, cover blocks, welding rods, cutting discs and nails.",
     intro2:
-      "Most of the tools are SR brand. Buy one piece or a carton for the site. Tell us what you are building or repairing and we will put the list together.",
+      "The tools are SR and Tata Agrico. Buy one piece or a carton for the site. Tell us what you are building or repairing and we will put the list together.",
     specs: [
-      "SR crowbar (sabbal), pickaxe (geti), shovel (faurdha, phawda; blade or with handle) and sledge hammer (5M, 10M, 15M)",
+      "SR and Tata crowbar (sabbal), pickaxe (geti), shovel blade (faurdha, phawda) and sledge hammer; SR faurdha with handle",
       "Shikanja clamps for slab and beam shuttering",
       "Concrete cover blocks in 20 to 50 mm cover",
-      "Welding rods, cutting discs and grinding wheels",
+      "Welding rods, cutting discs (Yuri and others) and grinding wheels",
       "Wire nails and roofing nails",
     ],
     useCases: ["Site work and digging", "Demolition", "Slab and beam shuttering", "Welding and fabrication", "General construction"],
@@ -583,13 +594,13 @@ export const indorePages: Record<IndorePageSlug, IndorePage> = {
     specs: [
       "Chain link fencing (jali): GI and PVC-coated, 1 to 4 inch mesh, rolls 3 to 10 ft high",
       "Barbed wire (kata taar): single and double strand, 12 x 14 and 14 x 14 gauge",
-      "Concertina wire: single and double coil",
-      "Jhatka wire: GI, 1.5 mm, 100 m coils, with insulators to mount it on posts",
+      "RBT and concertina wire: straight roll, single and double coil",
+      "Jhatka wire: GI, 1.5 mm, 100 m coils; jhatka dori; line and corner insulators",
       "Posts: MS angle posts, concrete poles and FRP bars",
       "Weld mesh and binding wire",
     ],
     useCases: ["Plot and boundary fencing", "Farm and field fencing", "Jhatka fencing against cattle and wild animals", "Wire on top of compound walls", "Factory and site perimeters"],
-    productSlugs: ["chain-link-fencing", "barbed-wire", "concertina-wire", "jhatka-machine-fencing-wire", "ms-angles", "frp-bars", "gi-weldmesh", "binding-wire"],
+    productSlugs: ["chain-link-fencing", "barbed-wire", "concertina-wire", "jhatka-machine-fencing-wire", "rbt-wire", "jhatka-dori", "fencing-insulators", "concrete-fencing-poles", "ms-angles", "frp-bars", "gi-weldmesh", "binding-wire"],
     faqs: [
       {
         question: "What do I need to fence a plot in Indore?",
@@ -707,6 +718,10 @@ export const localPageForProductSlug: Record<string, IndorePageSlug> = {
   "sr-sledge-hammer": "construction-hardware",
   "santing-shikanja": "construction-hardware",
   "jhatka-machine-fencing-wire": "fencing",
+  "rbt-wire": "fencing",
+  "jhatka-dori": "fencing",
+  "fencing-insulators": "fencing",
+  "concrete-fencing-poles": "fencing",
   "pigeon-nets": "pigeon-net",
   "pigeon-spikes": "pigeon-net",
 };

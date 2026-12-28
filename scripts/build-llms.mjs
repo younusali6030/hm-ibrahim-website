@@ -72,6 +72,7 @@ const indore = [
   "## Buying in Indore: one page per material",
   "",
   `- [Price list: every rate on one page](${BASE}/indore/rate-list) / [हिंदी](${BASE}/hi/indore/rate-list)`,
+  `- [Wholesale supply: shops, dealers, contractors, industry](${BASE}/wholesale) / [हिंदी](${BASE}/hi/wholesale)`,
   ...pages.map((p) => `- [${p.h1}](${BASE}/indore/${p.slug}) / [हिंदी](${BASE}/hi/indore/${p.slug})`),
 ];
 

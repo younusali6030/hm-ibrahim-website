@@ -2,7 +2,7 @@
 title: "Expanded Metal Mesh (Jali): What It Is, Where It Goes and How to Order"
 description: "Expanded metal mesh is cut and stretched from a single steel sheet. See the uses for gates, grills, plaster, stairs and cable trays and how to specify it."
 date: "2026-09-12"
-updated: "2026-09-12"
+updated: "2026-12-28"
 category: "Mesh and nets"
 image: "/blog/guide-expanded.webp"
 imageAlt: "Expanded metal mesh in rolls and flat sheets"
@@ -64,7 +64,7 @@ If you have a sample, bring it. Measure the long way of the diamond with a ruler
 | Weight per area | Light | Medium | Light |
 | Best for | Plaster, guards, grills | Fencing, cages, slabs | Screens, sieves |
 
-If the job needs a flat, rigid, one-piece panel, expanded mesh is hard to beat. If it must be flexible and rolled, woven wire is better. For slabs and fences, see [welded mesh](/categories/welded-mesh).
+If the job needs a flat, rigid, one-piece panel, expanded mesh is hard to beat. If it must be flexible and rolled, woven wire is better. For slabs and fences, see [welded mesh](/categories/welded-mesh), and for openings and wire by job, [GI weldmesh sizes](/products/gi-weldmesh).
 
 ## Paint or galvanise
 
