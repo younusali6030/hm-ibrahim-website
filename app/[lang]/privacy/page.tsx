@@ -48,8 +48,8 @@ export default async function PrivacyPage(props: { params: Promise<{ lang: strin
         <h2>{t("Information we collect", "हम कौन-सी जानकारी लेते हैं")}</h2>
         <p>
           {t(
-            "When you submit a quote request or contact form, we collect the information you provide, such as name, phone number, email address, and message content. We use this only to respond to your enquiry and conduct our business.",
-            "जब आप कोटेशन अनुरोध या संपर्क फ़ॉर्म भेजते हैं, तो आपकी दी हुई जानकारी, जैसे नाम, फ़ोन नंबर, ईमेल पता और संदेश, हम लेते हैं। इसका उपयोग हम सिर्फ़ आपकी पूछताछ का जवाब देने और अपना कामकाज चलाने के लिए करते हैं।"
+            "When you submit a quote request or contact form, we collect the information you provide, such as name, phone number, town, products and sizes, and message. Email, PIN code, business name and customer type are optional. We use this only to respond to your enquiry and conduct our business.",
+            "जब आप कोटेशन अनुरोध या संपर्क फ़ॉर्म भेजते हैं, तो आपकी दी हुई जानकारी, जैसे नाम, फ़ोन नंबर, शहर, प्रोडक्ट और साइज़, और संदेश, हम लेते हैं। ईमेल, पिन कोड, दुकान या कंपनी का नाम और ग्राहक का प्रकार देना ज़रूरी नहीं है। इसका उपयोग हम सिर्फ़ आपकी पूछताछ का जवाब देने और अपना कामकाज चलाने के लिए करते हैं।"
           )}
         </p>
 
@@ -64,8 +64,16 @@ export default async function PrivacyPage(props: { params: Promise<{ lang: strin
         <h2>{t("Cookies and analytics", "कुकीज़ और एनालिटिक्स")}</h2>
         <p>
           {t(
-            "We use Google Analytics to count visits and see which pages help buyers. It stays in a no-cookie mode until you press Allow in the banner; your choice is saved in your browser and you can clear it by clearing site data. Without your permission Google only receives anonymous, cookie-free pings. The site also keeps your landing page in your browser for the visit so a quote request can be traced to the page you came from.",
-            "हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज खरीदारों के काम आते हैं। जब तक आप बैनर में 'अनुमति दें' नहीं दबाते, यह बिना कुकीज़ वाले मोड में रहता है; आपकी पसंद आपके ब्राउज़र में सेव होती है और साइट डेटा साफ़ करके हटाई जा सकती है। अनुमति के बिना गूगल को केवल बिना पहचान वाले, कुकी-रहित संकेत मिलते हैं। साइट विज़िट के दौरान आपका लैंडिंग पेज भी आपके ब्राउज़र में रखती है ताकि कोटेशन अनुरोध को उस पेज से जोड़ा जा सके जहाँ से आप आए।"
+            "We use Google Analytics to count visits and see which pages help buyers. It stays in a no-cookie mode until you press Allow in the banner; your choice is saved in your browser and you can clear it by clearing site data. Without your permission Google only receives anonymous, cookie-free pings. The site also keeps your landing page and where you came from in your browser for the visit, and sends them with a quote request so we know which page brought you. If you press Allow, your first visit is remembered the same way for later visits.",
+            "हम विज़िट गिनने और यह देखने के लिए गूगल एनालिटिक्स इस्तेमाल करते हैं कि कौन से पेज खरीदारों के काम आते हैं। जब तक आप बैनर में 'अनुमति दें' नहीं दबाते, यह बिना कुकीज़ वाले मोड में रहता है; आपकी पसंद आपके ब्राउज़र में सेव होती है और साइट डेटा साफ़ करके हटाई जा सकती है। अनुमति के बिना गूगल को केवल बिना पहचान वाले, कुकी-रहित संकेत मिलते हैं। साइट विज़िट के दौरान आपका लैंडिंग पेज और आप कहाँ से आए, यह आपके ब्राउज़र में रखती है और कोटेशन अनुरोध के साथ भेजती है, ताकि हमें पता चले कि आप किस पेज से आए। 'अनुमति दें' दबाने पर आपकी पहली विज़िट भी इसी तरह आगे के लिए याद रखी जाती है।"
+          )}
+        </p>
+
+        <h2>{t("Your quotation list", "आपकी कोटेशन लिस्ट")}</h2>
+        <p>
+          {t(
+            "The products and sizes you add to a quotation stay in your own browser for up to 30 days, and a half-filled form for one day. We see them only when you send the form or the WhatsApp message. You can remove any product from the list, and the list is cleared once your request has reached us.",
+            "कोटेशन में जोड़े हुए प्रोडक्ट और साइज़ आपके अपने ब्राउज़र में 30 दिन तक रहते हैं, और अधूरा भरा फ़ॉर्म एक दिन तक। हमें वे तभी दिखते हैं जब आप फ़ॉर्म या व्हाट्सएप संदेश भेजते हैं। आप लिस्ट से कोई भी प्रोडक्ट हटा सकते हैं, और अनुरोध हम तक पहुँचते ही लिस्ट खाली हो जाती है।"
           )}
         </p>
 

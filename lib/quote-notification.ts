@@ -4,6 +4,8 @@
  */
 
 import nodemailer from "nodemailer";
+import { CUSTOMER_TYPES, dialable } from "./quoteValidation";
+import { safeCell } from "./safeCell";
 
 /**
  * Sender and recipient come only from env (QUOTE_FROM_EMAIL, QUOTE_NOTIFY_EMAIL, GMAIL_APP_PASSWORD).
@@ -31,13 +33,24 @@ export type QuoteSubmission = {
   /** First page of the visit and how the visitor arrived, so enquiries can be traced to a landing page. */
   landingPage?: string;
   trafficSource?: string;
+  pin?: string;
+  business?: string;
+  /** The language the form was filled in. */
+  language?: string;
+  /** This visit's channel and the first one we know of (lib/attribution.ts). */
+  channel?: string;
+  firstChannel?: string;
+  firstLanding?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
   /** One optional photo or specification sheet, already checked by the action. */
   attachment?: { filename: string; contentType: string; content: Buffer } | null;
 };
 
 /** Escape a CSV field (wrap in quotes if needed, escape " as "") */
 function csvEscape(value: string): string {
-  const s = value.replace(/"/g, '""');
+  const s = safeCell(value).replace(/"/g, '""');
   if (/[",\r\n]/.test(s)) return `"${s}"`;
   return s;
 }
@@ -60,6 +73,11 @@ function buildQuoteCsv(data: QuoteSubmission): string {
     "landing page",
     "traffic source",
     "attachment",
+    "pin code",
+    "business name",
+    "language",
+    "channel",
+    "first channel",
   ].join(",");
 
   const row = [
@@ -78,17 +96,15 @@ function buildQuoteCsv(data: QuoteSubmission): string {
     csvEscape(data.landingPage ?? ""),
     csvEscape(data.trafficSource ?? ""),
     csvEscape(data.attachment?.filename ?? ""),
+    csvEscape(data.pin ?? ""),
+    csvEscape(data.business ?? ""),
+    csvEscape(data.language ?? ""),
+    csvEscape(data.channel ?? ""),
+    csvEscape(data.firstChannel ?? ""),
   ].join(",");
 
   return `${header}\r\n${row}`;
 }
-
-const CUSTOMER_TYPE_LABELS: Record<string, string> = {
-  retail: "Retail",
-  wholesale: "Wholesale",
-  contractor: "Contractor / Builder",
-  other: "Other",
-};
 
 const DELIVERY_LABELS: Record<string, string> = {
   pickup: "Pickup from warehouse",
@@ -117,7 +133,7 @@ export async function sendQuoteNotification(
   }
 
   const csvContent = buildQuoteCsv(data);
-  const customerTypeLabel = data.customerType ? (CUSTOMER_TYPE_LABELS[data.customerType] ?? data.customerType) : "—";
+  const customerTypeLabel = data.customerType ? (CUSTOMER_TYPES[data.customerType as keyof typeof CUSTOMER_TYPES]?.[0] ?? data.customerType) : "—";
   const deliveryLabel = data.delivery ? (DELIVERY_LABELS[data.delivery] ?? data.delivery) : "—";
 
   const lines = [
@@ -126,21 +142,24 @@ export async function sendQuoteNotification(
     "Name: " + data.name,
     "Phone number: " + data.phone,
     "Email: " + data.email,
+    "Business: " + (data.business || "—"),
     "Customer type: " + customerTypeLabel,
     "Product category: " + (data.productCategory || "—"),
-    "Items/products needed: " + data.items,
+    "Items/products needed: " + (data.items.includes("\n") ? "\n" + data.items : data.items),
     "Quantity: " + (data.quantity || "—"),
     "Delivery: " + deliveryLabel,
-    "Delivery location: " + (data.deliveryLocation || "—"),
+    "Delivery location: " + ([data.deliveryLocation, data.pin].filter(Boolean).join(", ") || "—"),
     "Needed by: " + (data.neededBy || "—"),
     "Additional notes: " + (data.additionalNotes || "—"),
     "Started from product: " + (data.productSlug || "—"),
     "Landing page: " + (data.landingPage || "—"),
-    "How they arrived: " + (data.trafficSource || "—"),
+    "How they arrived: " + (data.trafficSource || "—") + (data.channel ? " (" + data.channel + ")" : ""),
+    "First visit came from: " + (data.firstChannel || "—"),
+    "Form filled in: " + (data.language || "—"),
     "Attachment: " + (data.attachment ? data.attachment.filename + " (attached)" : "none"),
     "",
-    "Call back: tel:+91" + data.phone.replace(/\D/g, "").slice(-10),
-    "WhatsApp: https://wa.me/91" + data.phone.replace(/\D/g, "").slice(-10),
+    "Call back: tel:" + dialable(data.phone),
+    "WhatsApp: https://wa.me/" + dialable(data.phone).slice(1),
   ];
   if (rateSharedWithCustomer?.trim()) {
     lines.push("", "---", "Price/rate shared with customer (in their catalog email):", "", rateSharedWithCustomer.trim());
@@ -165,7 +184,7 @@ export async function sendQuoteNotification(
       from: `"HM Ibrahim & Co" <${QUOTE_FROM_EMAIL}>`,
       to: QUOTE_NOTIFY_EMAIL,
       replyTo: data.email || undefined,
-      subject: `${data.reference ? "[" + data.reference + "] " : ""}New quote: ${data.name}, ${data.phone} — ${data.items.slice(0, 50)}${data.items.length > 50 ? "…" : ""}`,
+      subject: `${data.reference ? "[" + data.reference + "] " : ""}New quote: ${data.name}, ${data.phone} — ${data.items.replace(/\n/g, "; ").slice(0, 50)}${data.items.length > 50 ? "…" : ""}`,
       text,
       attachments: [
         {

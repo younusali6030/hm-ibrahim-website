@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { PageAsk } from "@/components/conversion/PageAsk";
 import { quoteLink } from "@/lib/enquiry";
 import { categories, getCategoryBySlug, type Category } from "@/content/products";
 import { baseUrl, site, localSeo } from "@/lib/site";
@@ -14,7 +15,7 @@ import { getPostBySlug } from "@/content/blog/posts";
 import { CategoryGuide } from "@/components/catalog/CategoryGuide";
 import { localPageForProductSlug, getIndorePage } from "@/content/indorePages";
 import { indorePagesHi } from "@/content/hi/indore";
-import { localize } from "@/lib/localize";
+import { localize, tr } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 import { pageUrl } from "@/lib/seo";
 
@@ -198,6 +199,11 @@ export default async function CategoryPage(props: Props) {
       <JsonLdBreadcrumb items={breadcrumbItems} lang={lang} />
       <SeoJsonLd data={[itemListSchema, ...(faqSchema ? [faqSchema] : [])]} lang={lang} />
 
+      <PageAsk
+        en={`Hello HM Ibrahim & Co., I need ${categoryEn.name}. Please share the sizes and the rate.\nSize: \nQuantity: `}
+        hi={`नमस्ते एचएम इब्राहिम एंड कंपनी, मुझे ${tr(categoryEn.name, "hi")} चाहिए। कृपया साइज़ और रेट बताइए।\nसाइज़: \nमात्रा: `}
+        quoteHref={quoteLink({ category: category.slug })}
+      />
       <PageHero
         crumbs={breadcrumbItems}
         lang={lang}
@@ -230,7 +236,7 @@ export default async function CategoryPage(props: Props) {
           <h2 id="products-heading" className="h-md mb-7 md:mb-9">
             {hi ? `${category.name} में ${category.products.length} आइटम` : `${category.products.length} ${category.products.length === 1 ? "product" : "products"} in ${category.name}`}
           </h2>
-          <ul className="pts">
+          <ul className="pts" data-list={`category_${category.slug}`}>
             {categoryEn.products.map((p, i) => (
               <ProductTile key={p.slug} id={`p-${p.slug}`} item={tileFor(p, lang)} eager={i < 2} />
             ))}
@@ -263,6 +269,7 @@ export default async function CategoryPage(props: Props) {
         heading={hi ? `${category.name} चाहिए?` : `Need ${category.name.toLowerCase()}?`}
         quoteHref={quoteLink({ category: category.slug })}
         quoteLabel={<T en="Ask for the rate" hi="रेट पूछें" />}
+        bulkHref={quoteLink({ category: category.slug, need: "wholesale" })}
       />
     </>
   );

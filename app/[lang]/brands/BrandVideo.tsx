@@ -29,6 +29,7 @@ export function BrandVideo() {
       >
         <video
           ref={ref}
+          data-video="chainlink-walkthrough"
           className="h-full w-full object-cover"
           poster="/reels/chainlink-walkthrough.jpg"
           preload="none"

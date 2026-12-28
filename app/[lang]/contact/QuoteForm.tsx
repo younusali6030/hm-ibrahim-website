@@ -1,45 +1,40 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Paperclip, Phone, X } from "lucide-react";
 import Link from "@/components/LocaleLink";
-import { categories, getProductBySlug, getCategoryBySlug, getProductImages } from "@/content/products";
-import { getBrandById, type BrandId } from "@/content/brands";
+import { QuoteLines } from "@/components/quote/QuoteLines";
+import { ShopProof } from "@/components/trust/ShopProof";
 import { site } from "@/content/site";
-import { baseUrl } from "@/lib/site";
-import { stockedBrands } from "@/content/stockedBrands";
 import { submitQuote } from "./actions";
-import { trackQuoteRequest, trackContactSubmit, trackWhatsAppClick, trackCallClick } from "@/lib/analytics";
+import { trackCallClick, trackEvent, trackOnce, trackLead, trackWhatsAppClick } from "@/lib/analytics";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { T, useT, useLang } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
-import { ATTACHMENT_ACCEPT, ATTACHMENT_MAX_BYTES, sniffAttachment, validateQuoteFields } from "@/lib/quoteValidation";
-import { readLanding } from "@/lib/attribution";
-import { rateText } from "@/lib/rateText";
+import { enquiryMessage, itemFromDetails, type EnquiryItem } from "@/lib/enquiry";
+import { addItem, clearItems, getList, setTown, useQuoteList } from "@/lib/quoteList";
+import { ATTACHMENT_ACCEPT, ATTACHMENT_MAX_BYTES, CUSTOMER_TYPES, sniffAttachment, validateQuoteFields, type QuoteFieldKey } from "@/lib/quoteValidation";
+import { readFirstTouch, readLanding } from "@/lib/attribution";
 
 export const QUOTE_STORAGE_KEY = "hmQuoteSuccess";
+/** What the thank-you page needs to repeat the enquiry on WhatsApp, in either language. */
+export type QuoteSent = { reference: string; catalogSent: boolean; name: string; items: EnquiryItem[]; town: string; notes: string };
+
 const DRAFT_KEY = "hmQuoteDraft";
 /** An unsent draft older than this is dropped, so a shared phone does not keep someone's number for ever. */
 const DRAFT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const TRY_KEY = "hmQuoteTry";
 
-type FieldKey = "name" | "phone" | "email" | "items";
-type FieldErrors = Partial<Record<FieldKey, string>>;
+type FieldErrors = Partial<Record<QuoteFieldKey, string>>;
 
-/** Resolve brand= to a display name: our own brands by id (old "boarder" id included), or a stocked brand by name. */
-function resolveBrand(raw: string): { key: string; name: string; id?: BrandId } | null {
-  const clean = raw.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60);
-  if (!clean) return null;
-  // Exact stocked-brand names win, so the stocked "Tata" (steel) is not mistaken for our "tata" (Tata Wiron) id.
-  const exact = stockedBrands.find((b) => b.name === clean);
-  if (exact) return { key: exact.name, name: exact.name };
-  const id = (clean.toLowerCase() === "boarder" ? "border" : clean.toLowerCase()) as BrandId;
-  const own = getBrandById(id);
-  if (own) return { key: own.id, name: own.name, id: own.id };
-  const stocked = stockedBrands.find((b) => b.name.toLowerCase() === clean.toLowerCase());
-  return stocked ? { key: stocked.name, name: stocked.name } : null;
-}
+/** Names the form needs from the catalogue, sent by the page so the catalogue itself stays on the server. */
+export type FormNames = {
+  /** Category slug → name in the page's language. */
+  categories: Record<string, string>;
+  /** Our brands (by id) and the brands we stock (by name). label: the name in the page's language. */
+  brands: { key: string; en: string; label: string; own?: boolean }[];
+};
 
 function deliveryLabel(key: string, hi: boolean): string {
   const en: Record<string, string> = { pickup: "I will collect from Siyaganj", delivery: "Delivery needed", flexible: "Either is fine" };
@@ -47,26 +42,30 @@ function deliveryLabel(key: string, hi: boolean): string {
   return (hi ? hin : en)[key] ?? key;
 }
 
-function buildQuoteMessage(v: Record<string, string>, categoryName: string, reference?: string, brandName?: string, hi = false): string {
-  return [
-    hi
-      ? `कोटेशन अनुरोध${reference ? ` ${reference}` : ""}, ${new URL(baseUrl).hostname} से`
-      : `Quote request${reference ? ` ${reference}` : ""} from ${new URL(baseUrl).hostname}`,
-    ...(brandName ? [hi ? `ब्रांड: ${brandName}` : `Brand: ${brandName}`] : []),
-    "",
-    v.name && (hi ? `नाम: ${v.name}` : `Name: ${v.name}`),
-    v.phone && (hi ? `फ़ोन: ${v.phone}` : `Phone: ${v.phone}`),
-    v.email && (hi ? `ईमेल: ${v.email}` : `Email: ${v.email}`),
-    categoryName && (hi ? `श्रेणी: ${categoryName}` : `Category: ${categoryName}`),
-    v.items && (hi ? `माल: ${v.items}` : `Items: ${v.items}`),
-    v.delivery && (hi ? `डिलीवरी / पिकअप: ${deliveryLabel(v.delivery, true)}` : `Delivery or pickup: ${deliveryLabel(v.delivery, false)}`),
-    v.deliveryLocation && (hi ? `डिलीवरी की जगह: ${v.deliveryLocation}` : `Delivery location: ${v.deliveryLocation}`),
-    v.neededBy && (hi ? `कब तक चाहिए: ${v.neededBy}` : `Needed by: ${v.neededBy}`),
-    v.notes && (hi ? `टिप्पणी: ${v.notes}` : `Notes: ${v.notes}`),
-  ]
-    .filter(Boolean)
-    .join("\n");
+/** Short fingerprint, so a retry can be told from a changed enquiry without keeping what was typed. */
+function fingerprint(s: string): string {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return `${h.toString(36)}-${s.length}`;
 }
+const newId = () => (typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`);
+
+/** The id of this submission. The same content sent again keeps it, also after a reload, so the shop gets it once. */
+function submissionId(content: string): { id: string; repeat: boolean } {
+  const print = fingerprint(content);
+  try {
+    const last = JSON.parse(sessionStorage.getItem(TRY_KEY) ?? "null") as { print?: string; id?: string } | null;
+    if (last?.print === print && last.id) return { id: last.id, repeat: true };
+    const id = newId();
+    sessionStorage.setItem(TRY_KEY, JSON.stringify({ print, id }));
+    return { id, repeat: false };
+  } catch {
+    if (memoryTry?.print === print) return { id: memoryTry.id, repeat: true };
+    memoryTry = { print, id: newId() };
+    return { id: memoryTry.id, repeat: false };
+  }
+}
+let memoryTry: { print: string; id: string } | null = null;
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -78,37 +77,28 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /** details: "product=tmt-bars&size=12+mm", read from the address by QuoteFormWrapper. */
-export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<string, string> }) {
+export function QuoteForm({ details, names }: { details: string; names: FormNames }) {
   const router = useRouter();
-  const asked = new URLSearchParams(details);
   const t = useT();
   const { lang } = useLang();
   const hi = lang === "hi";
-  const L = (s: string) => tx[s] ?? s;
+  const { items, town } = useQuoteList();
 
-  const prefilledCategory = asked.get("category") ?? "";
-  const productParam = (asked.get("product") ?? "").slice(0, 120);
+  const asked = new URLSearchParams(details);
   const clean = (key: string) => (asked.get(key) ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 60);
-  // Product links carry the slug; the customer should see the name ("GI Wire", not "gi-wire").
-  const product = getProductBySlug(productParam);
-  const prefilledProduct = L(product?.name ?? productParam);
-  // What was picked on the product page: "12 mm" and "500 kg".
-  const prefilledSize = clean("size");
-  const prefilledQty = clean("qty") || clean("quantity");
-  // location=Dewas (from the Indore regional map) pre-fills the delivery town; the customer can still change it.
-  const prefilledLocation = clean("location");
-  // Resolves our own brand ids (old "boarder" links included) and stocked-brand names.
-  const brand = resolveBrand(asked.get("brand") ?? "");
-  const prefilledBrand = brand?.key ?? "";
-  const selectedBrand = brand?.id ? getBrandById(brand.id) : null;
-  const categoryName = L(categories.find((c) => c.slug === prefilledCategory)?.name ?? "");
-  const brandName = brand ? L(brand.name) : "";
-  const brandPrefix = brand ? (hi ? `${brandName} ब्रांड: ` : `${brandName} brand: `) : "";
-  const subject = prefilledProduct || categoryName;
-  const named = brand ? (hi ? `${subject} (${brandName} ब्रांड)` : `${subject} (${brandName} brand)`) : subject;
-  const itemsDefault = subject ? [named, prefilledSize, prefilledQty].filter(Boolean).join(", ") : brandPrefix;
-  const rate = product ? rateText(product.slug, lang) : null;
-  const photo = product ? getProductImages(product, getCategoryBySlug(product.categorySlug))[0] : undefined;
+  const category = clean("category");
+  const categoryName = names.categories[category] ?? "";
+  // Our own brands by id (old "boarder" links included) or a stocked brand by name. Exact names win, so the stocked
+  // "Tata" (steel) is not mistaken for our "tata" (Tata Wiron) id.
+  const rawBrand = clean("brand");
+  const brandId = rawBrand.toLowerCase() === "boarder" ? "border" : rawBrand.toLowerCase();
+  const brand = names.brands.find((b) => !b.own && b.key === rawBrand) ?? names.brands.find((b) => b.key.toLowerCase() === brandId);
+  // A product goes on the list below. A range, a brand or a wholesale request has no size yet, so it opens as text.
+  const forProduct = !!itemFromDetails(asked);
+  const brandPrefix = brand ? (hi ? `${brand.label} ब्रांड: ` : `${brand.label} brand: `) : "";
+  const range = categoryName && brand ? `${categoryName} (${hi ? `${brand.label} ब्रांड` : `${brand.label} brand`})` : categoryName;
+  const bulk = clean("need") === "wholesale" ? t("Wholesale rate for a bulk order", "थोक माल का रेट चाहिए") : "";
+  const itemsDefault = [forProduct ? "" : range || brandPrefix.trim(), bulk].filter(Boolean).join(range || !brandPrefix || forProduct ? ". " : " ");
 
   const [values, setValues] = useState<Record<string, string>>({
     name: "",
@@ -116,10 +106,28 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
     email: "",
     items: itemsDefault,
     delivery: "",
-    deliveryLocation: prefilledLocation,
     neededBy: "",
     customerType: "",
+    pin: "",
+    business: "",
   });
+
+  // The product the link names joins the list, unless it is already there with its full choice (a link followed on this
+  // site puts it there first). Then the details leave the address: a reload must not bring back what was removed.
+  useEffect(() => {
+    const q = new URLSearchParams(details);
+    const item = itemFromDetails(q);
+    if (item && !getList().items.some((i) => i.slug === item.slug)) {
+      const make = brand && !brand.own ? [{ k: "make" as const, en: brand.en, hi: brand.label }] : [];
+      addItem({ ...item, specs: [...make, ...item.specs] }, "quote_link");
+    }
+    const place = (q.get("location") ?? "").trim();
+    if (place) setTown(place);
+    if (item) window.history.replaceState(null, "", window.location.pathname);
+    // Once per link: the wrapper gives every link its own form.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [details]);
+
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -128,13 +136,14 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
   const today = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
   const [honeypot, setHoneypot] = useState("");
   const submitting = useRef(false);
+  const sentAlready = useRef(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [failed, setFailed] = useState(false);
 
   // What this page was opened for, independent of language. A draft is only merged into the same context.
-  const context = [productParam, prefilledCategory, prefilledBrand, prefilledSize, prefilledQty].join("|");
+  const context = [category, brand?.key ?? "", bulk ? "wholesale" : ""].join("|");
 
   // Restore an unsent draft, so a dropped network or a language switch never costs the customer their typing.
   // The list is restored only if the customer edited it: an untouched prefill is rebuilt in the current language.
@@ -149,13 +158,15 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
       }
       const edited = !!d.items && d.items !== d.defaultItems;
       const sameContext = d.context === context;
+      if (d.deliveryLocation && !getList().town) setTown(d.deliveryLocation);
       setValues((prev) => ({
         ...prev,
         name: d.name || prev.name,
         phone: d.phone || prev.phone,
         email: d.email || prev.email,
         delivery: prev.delivery || d.delivery || "",
-        deliveryLocation: prev.deliveryLocation || d.deliveryLocation || "",
+        pin: prev.pin || d.pin || "",
+        business: prev.business || d.business || "",
         customerType: prev.customerType || d.customerType || "",
         items: !prev.items || (edited && sameContext) ? d.items || prev.items : prev.items,
       }));
@@ -165,6 +176,7 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
   }, [context]);
 
   useEffect(() => {
+    if (sentAlready.current) return;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...values, defaultItems: itemsDefault, context, ts: Date.now() }));
     } catch {
@@ -198,19 +210,24 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
     setFile(f);
   }
 
-  /** What we actually send as the list: a brand-only prefill ("CM brand: ") is not a list. */
-  const cleanItems = () => {
-    const raw = values.items.trim();
-    return brandPrefix && raw === brandPrefix.trim() ? "" : raw;
-  };
-  const sendValues = () => ({ ...values, items: cleanItems() });
-  const waMessage = buildQuoteMessage(sendValues(), categoryName, undefined, brand ? brandName : undefined, hi);
+  /** The typed part. A prefill the visitor did not finish ("CM brand:") still says which brand they asked about. */
+  const typed = values.items.trim();
+  const notes = [
+    typed,
+    values.delivery && deliveryLabel(values.delivery, hi),
+    values.neededBy && `${t("Needed by", "कब तक चाहिए")}: ${values.neededBy}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const place = [town.trim(), values.pin.trim()].filter(Boolean).join(", ");
+  const waMessage = enquiryMessage(items, lang, { town: place, notes });
 
-  const msg: Record<FieldKey, string> = {
+  const msg: Record<QuoteFieldKey, string> = {
     name: t("Please enter your name.", "कृपया अपना नाम लिखिए।"),
-    phone: t("Enter a 10-digit mobile number, like 98260 53563.", "10 अंकों का मोबाइल नंबर लिखिए, जैसे 98260 53563।"),
+    phone: t("Enter a 10-digit mobile number, like 98260 53563. For a number outside India, start with + and the country code.", "10 अंकों का मोबाइल नंबर लिखिए, जैसे 98260 53563। भारत से बाहर का नंबर हो तो + और देश के कोड से शुरू कीजिए।"),
     email: t("That email looks incomplete.", "यह ईमेल अधूरा लग रहा है।"),
     items: t("Please tell us what you need, or leave it and call us.", "कृपया बताइए आपको क्या चाहिए, या खाली छोड़कर हमें कॉल कीजिए।"),
+    pin: t("A PIN code has six digits, like 452007.", "पिन कोड में 6 अंक होते हैं, जैसे 452007।"),
   };
 
   function focusField(id: string) {
@@ -229,9 +246,10 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
 
     // Check on the phone first: no network round trip for a typo.
     const local: FieldErrors = {};
-    const bad = validateQuoteFields({ name: values.name, phone: values.phone, email: values.email });
-    (Object.keys(bad) as FieldKey[]).forEach((k) => (local[k] = msg[k]));
+    const bad = validateQuoteFields({ name: values.name, phone: values.phone, email: values.email, pin: values.pin });
+    (Object.keys(bad) as QuoteFieldKey[]).forEach((k) => (local[k] = msg[k]));
     if (Object.keys(local).length) {
+      trackEvent("quote_error", { source: "quote_form", error_type: "invalid" });
       setFieldErrors(local);
       setError(t("Please check the highlighted fields.", "कृपया लाल निशान वाले खाने देख लीजिए।"));
       focusField(Object.keys(local)[0]);
@@ -239,62 +257,73 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
     }
     setFieldErrors({});
 
-    const sv = sendValues();
+    const list = items.map(({ id: _id, ...item }) => item);
     const fd = new FormData();
-    Object.entries(sv).forEach(([k, v]) => fd.set(k, v));
-    if (brand && !sv.items.toLowerCase().includes(brandName.toLowerCase())) {
-      fd.set("notes", `Brand enquired: ${brand.name}`);
-    }
-    fd.set("category", prefilledCategory);
+    Object.entries(values).forEach(([k, v]) => fd.set(k, v));
+    fd.set("list", JSON.stringify(list));
+    fd.set("deliveryLocation", town);
+    fd.set("category", category);
     fd.set("website", honeypot);
+    fd.set("language", lang);
     const landing = readLanding();
+    const first = readFirstTouch();
     if (landing) {
       fd.set("landing", landing.path);
       fd.set("source", landing.source);
+      fd.set("channel", landing.channel);
+      fd.set("utmSource", landing.utmSource ?? "");
+      fd.set("utmMedium", landing.utmMedium ?? "");
+      fd.set("utmCampaign", landing.utmCampaign ?? "");
     }
+    if (first) {
+      fd.set("firstChannel", first.channel);
+      fd.set("firstLanding", first.path);
+    }
+    const { id, repeat } = submissionId(JSON.stringify([values, list, town, file && [file.name, file.size]]));
+    fd.set("submission", id);
+    if (repeat) fd.set("repeat", "1");
     if (file) fd.set("attachment", file);
-    // The server looks the product up by slug (catalogue email); the visible name is already in the list.
-    if (productParam) fd.set("product", productParam);
-    if (prefilledBrand) fd.set("brand", prefilledBrand);
 
     submitting.current = true;
     setLoading(true);
+    trackEvent("quote_submit_attempt", { source: "quote_form", item_count: list.length, has_attachment: !!file });
     let navigating = false;
     try {
       const res = await submitQuote(fd);
       if (res.success) {
-        const lead = {
+        trackLead(list.length || typed ? "quote" : "call_back", "quote_form", res.reference, {
           landing: landing?.path,
-          channel: landing?.source,
-          product: productParam || undefined,
-          category: prefilledCategory || undefined,
+          channel: landing?.channel,
+          firstChannel: first?.channel,
+          campaign: landing?.utmCampaign,
+          campaignSource: landing?.utmSource,
+          campaignMedium: landing?.utmMedium,
+          product: list[0]?.slug,
+          category: category || undefined,
           delivery: values.delivery || undefined,
+          customerType: values.customerType || undefined,
+          itemCount: list.length,
           hasAttachment: !!file,
-        };
-        if (sv.items) trackQuoteRequest("quote_form", lead);
-        else trackContactSubmit("quote_form", lead);
+        });
         try {
-          sessionStorage.setItem(
-            QUOTE_STORAGE_KEY,
-            JSON.stringify({
-              reference: res.reference,
-              catalogSent: res.catalogSent,
-              name: values.name,
-              message: buildQuoteMessage(sv, categoryName, res.reference, brand ? brandName : undefined, hi),
-            })
-          );
+          const sent: QuoteSent = { reference: res.reference, catalogSent: res.catalogSent, name: values.name, items: list, town: place, notes };
+          sessionStorage.setItem(QUOTE_STORAGE_KEY, JSON.stringify(sent));
+          sessionStorage.removeItem(TRY_KEY);
           localStorage.removeItem(DRAFT_KEY);
         } catch {
           /* ignore */
         }
+        sentAlready.current = true;
+        clearItems();
         // Stay locked while the success page loads: a second tap must not send a second request.
         navigating = true;
         router.push(localePath(lang, "/contact/success"));
         return;
       }
+      trackEvent("quote_error", { source: "quote_form", error_type: res.code ?? "not_saved" });
       if (res.code === "invalid" && res.fieldErrors) {
         const fe: FieldErrors = {};
-        (Object.keys(res.fieldErrors) as FieldKey[]).forEach((k) => {
+        (Object.keys(res.fieldErrors) as QuoteFieldKey[]).forEach((k) => {
           fe[k] = msg[k] || res.fieldErrors?.[k];
         });
         setFieldErrors(fe);
@@ -319,10 +348,11 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
         setFailed(true);
       }
     } catch {
+      trackEvent("quote_error", { source: "quote_form", error_type: "connection" });
       setError(
         t(
-          "Your connection dropped before we could confirm. Your details are still here.",
-          "कनेक्शन टूट गया, पक्का नहीं हो पाया। आपकी जानकारी यहीं रखी है।"
+          "Your connection dropped before we could confirm. Your details are still here. Try again: we will not count it twice.",
+          "कनेक्शन टूट गया, पक्का नहीं हो पाया। आपकी जानकारी यहीं रखी है। फिर कोशिश कीजिए, अनुरोध दो बार नहीं गिना जाएगा।"
         )
       );
       setFailed(true);
@@ -334,6 +364,8 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
     }
   }
 
+  // A number typed with its own country code shows it; +91 beside it would be wrong.
+  const abroad = /^\s*(\+|00)/.test(values.phone);
   const describe = (...ids: (string | false | undefined)[]) => ids.filter(Boolean).join(" ") || undefined;
   const dropFile = () => {
     setFile(null);
@@ -341,7 +373,12 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate data-track="quote_form" className="q-form" aria-describedby={error ? "quote-error" : undefined} aria-busy={loading}>
+    <form
+      onSubmit={handleSubmit}
+      // A list started on a product page has already counted as a start.
+      onInput={() => !getList().items.length && trackOnce("quote-form", "quote_start", { source: "quote_form" })}
+      noValidate
+      data-track="quote_form" className="q-form" aria-describedby={error ? "quote-error" : undefined} aria-busy={loading}>
       <input
         type="text"
         name="website"
@@ -353,43 +390,32 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
         aria-hidden
       />
 
-      {(product || brand) && (
-        <div className="q-item">
-          {photo ? (
-            <span className="q-pic">
-              <Image src={photo} alt="" fill sizes="112px" />
-            </span>
-          ) : selectedBrand ? (
-            <span className="q-pic q-logo">
-              <Image src={selectedBrand.logo} alt="" fill sizes="112px" />
-            </span>
-          ) : null}
-          <div>
-            <b>{product ? L(product.name) : brandName}</b>
-            {product && (brand || prefilledSize || prefilledQty) && <span>{[brandName, prefilledSize, prefilledQty].filter(Boolean).join(", ")}</span>}
-            {rate && (
-              <span>
-                <strong>{rate.amount}</strong> {rate.unit}, {t("approximate", "अनुमानित")}
-              </span>
-            )}
-          </div>
-          <Link href={product ? `/products/${product.slug}` : "/products"} className="link">
-            {t("Change", "बदलें")}
-          </Link>
-        </div>
-      )}
+      <section aria-labelledby="q-list-head">
+        <h2 id="q-list-head" className="q-h">
+          {items.length > 0 ? t("Your list", "आपकी लिस्ट") : t("What do you need?", "आपको क्या चाहिए?")}
+        </h2>
+        {items.length > 0 && <QuoteLines items={items} source="quote_form" />}
+        <Link href="/products" className="link">
+          {items.length > 0 ? t("Add more products", "और उत्पाद जोड़ें") : t("Choose from our products", "हमारे उत्पादों में से चुनिए")}
+        </Link>
+      </section>
 
       <div>
         <label htmlFor="items">
-          <T en="What do you need?" hi="आपको क्या चाहिए?" />
+          {items.length > 0 ? <T en="Anything else? (optional)" hi="और कुछ? (ज़रूरी नहीं)" /> : <T en="Or write your list" hi="या अपनी लिस्ट लिखिए" />}
         </label>
         <p id="items-hint">
-          <T en="Item, size and quantity. Leave it empty if you would rather talk." hi="सामान, साइज़ और मात्रा। सीधे बात करनी हो तो खाली छोड़ दीजिए।" />
+          {items.length > 0 ? (
+            <T en="Other items, or what the material is for." hi="और सामान, या माल किस काम के लिए है।" />
+          ) : (
+            <T en="Item, size and quantity. Leave it empty if you would rather talk." hi="सामान, साइज़ और मात्रा। सीधे बात करनी हो तो खाली छोड़ दीजिए।" />
+          )}
         </p>
         <textarea
           id="items"
           name="items"
           rows={3}
+          maxLength={2000}
           value={values.items}
           onChange={set("items")}
           placeholder={t("e.g. Welded wire mesh 4x4, 2.5 mm, 5 rolls. Binding wire 20 kg.", "जैसे: वेल्डेड जाली 4x4, 2.5 mm, 5 रोल। बाइंडिंग तार 20 kg।")}
@@ -435,6 +461,7 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
             name="name"
             value={values.name}
             onChange={set("name")}
+            maxLength={100}
             autoComplete="name"
             enterKeyHint="next"
             className="fld"
@@ -449,16 +476,17 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
             <T en="Mobile number" hi="मोबाइल नंबर" />
           </label>
           <div className="q-phone">
-            <span aria-hidden="true">+91</span>
+            {!abroad && <span aria-hidden="true">+91</span>}
             <input
               id="phone"
               name="phone"
               type="tel"
               inputMode="tel"
-              autoComplete="tel-national"
+              autoComplete="tel"
+              maxLength={24}
               value={values.phone}
               onChange={set("phone")}
-              className="fld"
+              className={abroad ? "fld q-abroad" : "fld"}
               aria-required="true"
               aria-invalid={!!fieldErrors.phone}
               aria-describedby={describe("phone-hint", fieldErrors.phone && "phone-error")}
@@ -468,10 +496,26 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
         </div>
       </div>
 
+      <div>
+        <label htmlFor="deliveryLocation">
+          <T en="City or delivery location" hi="शहर या डिलीवरी की जगह" />
+        </label>
+        <input
+          id="deliveryLocation"
+          name="deliveryLocation"
+          value={town}
+          onChange={(e) => setTown(e.target.value)}
+          placeholder={t("e.g. Pithampur, Sector 3", "जैसे पीथमपुर, सेक्टर 3")}
+          className="fld"
+          autoComplete="off"
+          maxLength={80}
+        />
+      </div>
+
       <details ref={optionalRef} className="acc" data-optional-details>
         <summary>
           <span>
-            <T en="Delivery, date or email (optional)" hi="डिलीवरी, तारीख़ या ईमेल (ज़रूरी नहीं)" />
+            <T en="Business, date or email (optional)" hi="फ़र्म का नाम, तारीख़ या ईमेल (ज़रूरी नहीं)" />
           </span>
         </summary>
         <div className="q-more">
@@ -488,19 +532,23 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
               </select>
             </div>
             <div>
-              <label htmlFor="deliveryLocation">
-                <T en="Delivery town or site" hi="डिलीवरी का शहर या साइट" />
+              <label htmlFor="pin">
+                <T en="PIN code" hi="पिन कोड" />
               </label>
               <input
-                id="deliveryLocation"
-                name="deliveryLocation"
-                value={values.deliveryLocation}
-                onChange={set("deliveryLocation")}
-                placeholder={t("e.g. Pithampur, Sector 3", "जैसे पीथमपुर, सेक्टर 3")}
+                id="pin"
+                name="pin"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={7}
+                value={values.pin}
+                onChange={set("pin")}
+                placeholder={t("e.g. 454775", "जैसे 454775")}
                 className="fld"
-                autoComplete="off"
-                maxLength={160}
+                aria-invalid={!!fieldErrors.pin}
+                aria-describedby={describe(fieldErrors.pin && "pin-error")}
               />
+              <FieldError id="pin-error" message={fieldErrors.pin} />
             </div>
             <div>
               <label htmlFor="neededBy">
@@ -520,12 +568,19 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
                 className="fld"
               >
                 <option value="">{t("Prefer not to say", "बताना ज़रूरी नहीं")}</option>
-                <option value="retail">{t("Retail (for my own use)", "रिटेल (अपने इस्तेमाल के लिए)")}</option>
-                <option value="wholesale">{t("Wholesale or dealer", "थोक या डीलर")}</option>
-                <option value="contractor">{t("Contractor or builder", "ठेकेदार या बिल्डर")}</option>
-                <option value="other">{t("Other", "अन्य")}</option>
+                {Object.entries(CUSTOMER_TYPES).map(([k, [en, hin]]) => (
+                  <option key={k} value={k}>
+                    {hi ? hin : en}
+                  </option>
+                ))}
               </select>
             </div>
+          </div>
+          <div>
+            <label htmlFor="business">
+              <T en="Business name" hi="फ़र्म या दुकान का नाम" />
+            </label>
+            <input id="business" name="business" value={values.business} onChange={set("business")} maxLength={120} autoComplete="organization" className="fld" />
           </div>
           <div>
             <label htmlFor="email">
@@ -562,11 +617,12 @@ export function QuoteForm({ details, tx = {} }: { details: string; tx?: Record<s
         </div>
       )}
 
+      <ShopProof />
       <div className="q-go">
         <button type="submit" aria-disabled={loading} className="btn btn-main">
           {loading ? t("Sending your request…", "आपका अनुरोध भेज रहे हैं…") : failed ? t("Try again", "फिर कोशिश करें") : t("Get my quote", "मेरा कोटेशन भेजें")}
         </button>
-        <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("quote_form_whatsapp")} className="btn">
+        <a href={getWhatsAppLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("quote_form_whatsapp", { item_count: items.length })} className="btn">
           <MessageCircle className="h-5 w-5" aria-hidden />
           <T en="Send it on WhatsApp" hi="इसे व्हाट्सएप पर भेजें" />
           <span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>

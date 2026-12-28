@@ -12,29 +12,31 @@ import { Seam } from "@/components/site/Seam";
 import "@/components/site/site.css";
 import "@/components/site/page.css";
 import { ShopStatus } from "@/components/visit/VisitUs";
+import { cleanItem, enquiryMessage, itemLine } from "@/lib/enquiry";
+import type { QuoteSent } from "../QuoteForm";
 
 const QUOTE_STORAGE_KEY = "hmQuoteSuccess";
-
-type Stored = { reference: string; catalogSent: boolean; name: string; message: string };
 
 export function QuoteSuccessContent() {
   const t = useT();
   const { lang } = useLang();
   const a = lang === "hi" ? siteHi.address : site.address;
   const fullAddress = lang === "hi" ? siteHi.fullAddress : site.fullAddress;
-  const [data, setData] = useState<Stored | null>(null);
+  const [data, setData] = useState<QuoteSent | null>(null);
 
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(QUOTE_STORAGE_KEY);
-      if (raw) setData(JSON.parse(raw) as Stored);
+      if (!raw) return;
+      const sent = JSON.parse(raw) as QuoteSent;
+      setData({ ...sent, items: (Array.isArray(sent.items) ? sent.items : []).flatMap((i) => cleanItem(i) ?? []) });
     } catch {
       /* page still reads correctly without it */
     }
   }, []);
 
   const first = data?.name?.split(" ")[0];
-  const wa = getWhatsAppLink(site.whatsapp, data?.message ?? t("Hi, I just sent a quote request on your website.", "नमस्ते, मैंने अभी आपकी वेबसाइट पर कोटेशन अनुरोध भेजा है।"));
+  const wa = getWhatsAppLink(site.whatsapp, data ? enquiryMessage(data.items, lang, { town: data.town, notes: data.notes, reference: data.reference }) : t("Hi, I just sent a quote request on your website.", "नमस्ते, मैंने अभी आपकी वेबसाइट पर कोटेशन अनुरोध भेजा है।"));
 
   return (
     <div data-track="quote_success">
@@ -64,6 +66,13 @@ export function QuoteSuccessContent() {
                 <dd>{data.reference}</dd>
               </div>
             </dl>
+          )}
+          {data && data.items.length > 0 && (
+            <ul className="mt-5 max-w-[60ch] list-disc space-y-1 pl-5 text-[#dbe2e5]">
+              {data.items.map((i, n) => (
+                <li key={n}>{itemLine(i, lang)}</li>
+              ))}
+            </ul>
           )}
           {data?.catalogSent && (
             <p className="mt-5 max-w-[52ch] text-[#dbe2e5]">

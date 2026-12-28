@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { ShopProof } from "@/components/trust/ShopProof";
+import { PageAsk } from "@/components/conversion/PageAsk";
 import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { inHouseBrands, getBrandById } from "@/content/brands";
@@ -9,7 +11,7 @@ import { brandPageVisuals, CHAIN_LINK_HEIGHTS } from "@/content/brandPages";
 import { getProductBySlug } from "@/content/products";
 import { baseUrl, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
-import { localize } from "@/lib/localize";
+import { localize, tr } from "@/lib/localize";
 import { tt, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
@@ -32,7 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const { slug } = params;
   const lang = params.lang as Lang;
-  const brand = localize(getBrandById(slug as BrandId), lang);
+  const brandEn = getBrandById(slug as BrandId);
+  const brand = localize(brandEn, lang);
   const visuals = localize(brandPageVisuals[slug as BrandId], lang);
   if (!brand?.pageContent || !validSlugs.includes(brand.id)) return { title: "Brand" };
   const isTata = brand.id === "tata";
@@ -63,9 +66,10 @@ export default async function BrandPage(props: Props) {
   const t = tt(lang);
   const hi = lang === "hi";
   if (!validSlugs.includes(slug as BrandId)) notFound();
-  const brand = localize(getBrandById(slug as BrandId), lang);
+  const brandEn = getBrandById(slug as BrandId);
+  const brand = localize(brandEn, lang);
   const visuals = localize(brandPageVisuals[slug as BrandId], lang);
-  if (!brand?.pageContent || !visuals) notFound();
+  if (!brandEn || !brand?.pageContent || !visuals) notFound();
 
   const isTata = brand.id === "tata";
   const RANGE: { slug: string; label: string; blurb: string; askBrand?: string; specs?: { label: string; value: string }[] }[] = [
@@ -105,6 +109,11 @@ export default async function BrandPage(props: Props) {
 
   return (
     <>
+      <PageAsk
+        en={`Hello HM Ibrahim & Co., I need ${brandEn.name} products. Please share the rate.\nProduct and size: \nQuantity: `}
+        hi={`नमस्ते एचएम इब्राहिम एंड कंपनी, मुझे ${tr(brandEn.name, "hi")} का माल चाहिए। कृपया रेट बताइए।\nउत्पाद और साइज़: \nमात्रा: `}
+        quoteHref={quoteLink({ brand: brandEn.id })}
+      />
       <SeoJsonLd
         data={schema}
         lang={lang}
@@ -144,6 +153,7 @@ export default async function BrandPage(props: Props) {
             </span>
             {prominentTagline && <p className="say-lead">{prominentTagline}</p>}
           </div>
+          <ShopProof className="mt-6" />
           <dl className="facts mt-8">
             {visuals.facts.map((f) => (
               <div key={f.small}>

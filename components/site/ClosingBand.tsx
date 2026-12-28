@@ -21,6 +21,7 @@ export function ClosingBand({
   quoteHref,
   quoteLabel,
   waMessage,
+  bulkHref,
   headingId = "closing-heading",
   seam = true,
 }: {
@@ -30,6 +31,8 @@ export function ClosingBand({
   quoteLabel?: ReactNode;
   waMessage?: string;
   headingId?: string;
+  /** The quote link for wholesale buyers, on pages where they compare a whole range. */
+  bulkHref?: string;
   /** Off when the section above is already dark. */
   seam?: boolean;
 }) {
@@ -41,7 +44,7 @@ export function ClosingBand({
       "Send the product, size and quantity. We confirm stock and call back with the rate.",
       "उत्पाद, साइज़ और मात्रा भेजिए। हम स्टॉक देखकर रेट के साथ वापस कॉल करेंगे।"
     );
-  const enq = useEnquiryLinks(lang, t("Hi, I'd like a rate. Product, size and quantity: ", "नमस्ते, मुझे रेट चाहिए। उत्पाद, साइज़ और मात्रा: "));
+  const enq = useEnquiryLinks(lang);
   // A page that names its own destination keeps it; otherwise a product the visitor was just looking at carries over.
   const waText = waMessage ?? enq.waText;
   const quoteTo = quoteHref ?? enq.quoteHref;
@@ -67,6 +70,11 @@ export function ClosingBand({
                 <T en="Call" hi="कॉल" />
               </a>
             </div>
+            {bulkHref && (
+              <Link href={bulkHref} className="link mt-3" data-bulk="">
+                <T en="Buying in bulk? Ask for the wholesale rate" hi="थोक में लेना है? थोक भाव पूछें" />
+              </Link>
+            )}
           </div>
         </div>
       </section>

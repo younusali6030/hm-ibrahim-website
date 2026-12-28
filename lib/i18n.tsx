@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { localePath, stripLocale, type Lang } from "@/lib/locale";
+import { trackEvent } from "@/lib/analytics";
 import { noteQuoteLink } from "@/lib/enquiryStore";
 
 export type { Lang } from "@/lib/locale";
@@ -46,13 +47,15 @@ export function useAltLangPath(): { lang: Lang; target: Lang; href: string } {
   return { lang, target, href: localePath(target, path) };
 }
 
-export function LangToggle({ className = "" }: { className?: string }) {
+/** compact: a phone narrower than 430px shows only the other language, which is the one there is to tap. */
+export function LangToggle({ className = "", compact }: { className?: string; compact?: boolean }) {
   const { lang } = useLang();
   const { href } = useAltLangPath();
   const router = useRouter();
 
   // Real links so crawlers see the alternate-language URL; the click keeps ?query and #hash.
   const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    trackEvent("language_switch", { to_language: lang === "hi" ? "en" : "hi" });
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     const extra = window.location.search + window.location.hash;
     if (!extra) return;
@@ -78,7 +81,7 @@ export function LangToggle({ className = "" }: { className?: string }) {
           (on ? "bg-white text-[#0b121a]" : "text-white/85 hover:text-white");
         const label = l === "en" ? "EN" : "हिं";
         return on ? (
-          <span key={l} aria-current="true" lang={l} style={style} className={cls}>
+          <span key={l} aria-current="true" lang={l} style={style} className={cls + (compact ? " max-[429px]:hidden" : "")}>
             {label}
           </span>
         ) : (

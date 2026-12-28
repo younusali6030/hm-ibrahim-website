@@ -1,6 +1,6 @@
 # SEO Phase 1: what was done, 28 December 2026 (TASK-045)
 
-Status: built and tested on this computer. **Not released.** Nothing on www.hmibrahim.net has changed yet.
+Status: released on 28 December 2026 (India time), together with Phase 2 (`docs/phase-2/`).
 
 | Report | What is in it |
 |---|---|

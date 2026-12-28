@@ -225,3 +225,27 @@
     margin-top: 0;
   }
 }
+
+/* A question inside a guide, where the reader is about to decide. */
+.gask {
+  margin-top: 2rem;
+  padding: 1.1rem 0 1.3rem;
+  border-block: 2px solid hsl(var(--foreground));
+}
+.gask-h {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.gask-h + p {
+  margin-top: 0.4rem;
+  max-width: 60ch;
+  line-height: 1.55;
+}
+.gask-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.2rem;
+  margin-top: 1rem;
+}

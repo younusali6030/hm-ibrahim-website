@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
-import { site } from "@/content/site";
+import { CalcAsk, estimate } from "@/components/calc/CalcAsk";
 import { useT } from "@/lib/i18n";
-import { getWhatsAppLink } from "@/lib/utils";
 import { BAR_SIZES, barsWeight, orderWeight, readCount, type BarLength, type BarSize } from "@/lib/barWeight";
 import "@/components/calc/calc.css";
 
@@ -70,11 +68,20 @@ export function BarCalculator() {
         </p>
         {picked.length > 0 && (
           <div className="barcalc-go">
-            <a className="btn btn-main" href={getWhatsAppLink(site.whatsapp, message)} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="h-5 w-5" aria-hidden />
-              {t("Ask the rate for this list", "इस लिस्ट का रेट पूछिए")}
-              <span className="sr-only"> {t("(opens WhatsApp in a new tab)", "(व्हाट्सएप नए टैब में खुलेगा)")}</span>
-            </a>
+            <CalcAsk
+              type="tmt_bar"
+              message={message}
+              items={picked.map((s) => ({
+                slug: "tmt-bars",
+                specs: [
+                  { k: "diameter", en: `${s} mm`, hi: `${s} mm` },
+                  { k: "length", en: { m12: "12 m", ft40: "40 ft" }[length], hi: { m12: "12 मीटर", ft40: "40 फीट" }[length] },
+                  estimate(`about ${kg(barsWeight(s, length, counts[s] ?? 0))} kg`, `लगभग ${kg(barsWeight(s, length, counts[s] ?? 0))} किलो`),
+                ],
+                amount: String(counts[s]),
+                unit: "piece",
+              }))}
+            />
             <button type="button" className="barcalc-clear" onClick={() => setCounts({})}>
               {t("Clear", "मिटाइए")}
             </button>

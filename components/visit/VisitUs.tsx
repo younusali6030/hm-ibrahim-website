@@ -8,7 +8,7 @@ import { siteHi } from "@/content/hi/site";
 import { cn, telHref } from "@/lib/utils";
 import { getShopState, type ShopState } from "./shopStatus";
 
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.fullAddress)}`;
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.fullAddress)}&output=embed`;
 const phoneHref = telHref(site.phone);
 

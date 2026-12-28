@@ -48,6 +48,7 @@ function Reel({ id, title: titleEn, note: noteEn }: (typeof REELS)[number]) {
         <video
           ref={ref}
           data-reel
+          data-video={id}
           className="h-full w-full object-cover"
           preload="none"
           poster={reelPoster(id)}

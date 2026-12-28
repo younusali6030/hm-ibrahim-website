@@ -1,0 +1,137 @@
+/* The quotation list: a sheet from the side on a desk, the whole screen on a phone. ----------------- */
+.ql-back {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 13, 17, 0.72);
+}
+.ql {
+  position: fixed;
+  z-index: 91;
+  inset: 0 0 0 auto;
+  width: min(30rem, 100vw);
+  display: flex;
+  flex-direction: column;
+  border-top: 6px solid hsl(var(--primary));
+  box-shadow: 0 0 90px -10px rgba(0, 0, 0, 0.7);
+  animation: ql-in 0.22s ease-out;
+}
+.ql:focus {
+  outline: none;
+}
+@keyframes ql-in {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ql {
+    animation: none;
+  }
+}
+.ql-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.5rem 0.6rem 1.1rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.ql-head h2 {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.ql-head h2 span {
+  color: hsl(var(--muted-foreground));
+}
+.ql-x {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+}
+.ql-x:focus-visible,
+.ql .link:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+}
+.ql-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.1rem;
+}
+.ql-list:focus {
+  outline: none;
+}
+.ql-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.ql-list .ql-x {
+  margin: -0.6rem -0.6rem 0 0;
+}
+.ql-name b {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ql-name p {
+  margin-top: 0.15rem;
+  line-height: 1.4;
+  color: hsl(var(--muted-foreground));
+  overflow-wrap: anywhere;
+}
+.ql-qty {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 6.5rem) minmax(0, 9rem) auto;
+  gap: 8px;
+  align-items: center;
+}
+.ql-qty .fld {
+  min-height: 48px;
+}
+.ql-qty .link {
+  justify-self: end;
+}
+.ql-go {
+  display: grid;
+  gap: 8px;
+  padding: 0.9rem 1.1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+.ql-go .link,
+.ql-none .link {
+  justify-self: center;
+}
+.ql-none {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.1rem;
+  line-height: 1.5;
+}
+.ql-none b {
+  font-size: 1.25rem;
+}
+/* A phone keyboard leaves little room: the list matters more than the buttons then. */
+@media (max-height: 460px) {
+  .ql {
+    overflow-y: auto;
+  }
+  .ql-body {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* Add to quotation, wherever it stands. */
+.addq-on {
+  background: hsl(var(--foreground));
+  border-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+}

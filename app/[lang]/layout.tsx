@@ -7,6 +7,7 @@ import "@/components/site/site.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FindHost } from "@/components/find/FindHost";
+import { QuoteHost } from "@/components/quote/QuoteHost";
 import { PointerFx } from "@/components/site/PointerFx";
 import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import { buildRootMeta } from "@/lib/seo";
@@ -109,6 +110,7 @@ export default async function RootLayout(
           <PageCredits />
           <MobileStickyCTA />
           <FindHost />
+          <QuoteHost />
           <PointerFx />
           <ConsentBanner />
           <JsonLd lang={lang} />

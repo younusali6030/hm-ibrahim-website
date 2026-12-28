@@ -22,7 +22,11 @@ export function saveConsent(choice: ConsentChoice): void {
     /* private mode: the choice still applies for this page view */
   }
   if (typeof window !== "undefined") {
-    window.gtag?.("consent", "update", { analytics_storage: choice });
+    try {
+      window.gtag?.("consent", "update", { analytics_storage: choice });
+    } catch {
+      /* the choice is saved either way */
+    }
     window.dispatchEvent(new Event(CONSENT_EVENT));
   }
 }

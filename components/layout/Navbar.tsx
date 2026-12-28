@@ -4,13 +4,15 @@ import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { ClipboardList, Menu, Search, X } from "lucide-react";
 import { site } from "@/content/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 import { LangToggle, T, useT, useLang } from "@/lib/i18n";
 import { useEnquiryLinks } from "@/lib/enquiryStore";
+import { useQuoteList } from "@/lib/quoteList";
+import { openQuote, warmQuote } from "@/components/quote/open";
 import { stripLocale } from "@/lib/locale";
 import { openFind, warmFind } from "@/components/find/open";
 import { clearEarlyTap, takeEarlyTap } from "@/lib/earlyTap";
@@ -29,10 +31,8 @@ export function Navbar() {
   const pathname = stripLocale(usePathname() || "/").path;
   const t = useT();
   const { lang: navLang } = useLang();
-  const enq = useEnquiryLinks(
-    navLang,
-    t("Hi, I'm interested in your products. Please share prices and availability.", "नमस्ते, मुझे आपके उत्पादों में रुचि है। कृपया भाव और उपलब्धता बताइए।")
-  );
+  const enq = useEnquiryLinks(navLang);
+  const inQuote = useQuoteList().items.length;
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -177,7 +177,23 @@ export function Navbar() {
               >
                 <Search className="h-[22px] w-[22px]" aria-hidden />
               </button>
-              <LangToggle />
+              {/* Appears with the first product. On a narrow phone it takes the room of the language already in use. */}
+              {inQuote > 0 && (
+                <button
+                  type="button"
+                  onPointerDown={warmQuote}
+                  onClick={() => openQuote("header")}
+                  aria-haspopup="dialog"
+                  aria-label={t(`Your quotation, ${inQuote} ${inQuote === 1 ? "item" : "items"}`, `आपका कोटेशन, ${inQuote} आइटम`)}
+                  className="relative flex h-11 w-11 items-center justify-center rounded-[5px] text-white transition-colors hover:bg-white/10"
+                >
+                  <ClipboardList className="h-[22px] w-[22px]" aria-hidden />
+                  <span aria-hidden className="absolute right-0 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+                    {inQuote}
+                  </span>
+                </button>
+              )}
+              <LangToggle compact={inQuote > 0} />
               <a
                 href={telHref(site.phone)}
                 onClick={() => trackCallClick("navbar")}

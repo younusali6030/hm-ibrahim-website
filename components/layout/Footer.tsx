@@ -5,9 +5,8 @@ import { LazyLiquidMark } from "@/components/fx/Lazy";
 import { Phone, Mail, MessageCircle, MapPin, ChevronDown } from "lucide-react";
 import { site } from "@/content/site";
 import { getWhatsAppLink, telHref } from "@/lib/utils";
-import { categories } from "@/content/products";
 import { T, useT } from "@/lib/i18n";
-import { catNameHi } from "@/content/hi/names";
+import { categoryNames, catNameHi } from "@/content/hi/names";
 import { siteHi } from "@/content/hi/site";
 import { ShopStatus } from "@/components/visit/VisitUs";
 import { ClickTracker } from "@/components/conversion/ClickTracker";
@@ -143,9 +142,9 @@ export function Footer() {
 
           <FooterGroup label={t("Product categories", "उत्पाद श्रेणियाँ")} className="sm:col-span-2 lg:col-span-1">
             <ul className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-2">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/categories/${c.slug}`} className={linkCls}>{hi ? catNameHi[c.slug] ?? c.name : c.name}</Link>
+              {categoryNames.map(([slug, name]) => (
+                <li key={slug}>
+                  <Link href={`/categories/${slug}`} className={linkCls}>{hi ? catNameHi[slug] ?? name : name}</Link>
                 </li>
               ))}
             </ul>

@@ -11,17 +11,38 @@ export function normalizeIndianMobile(raw: string): string | null {
   return /^[6-9]\d{9}$/.test(d) ? d : null;
 }
 
+/**
+ * A phone number the shop can call back. Indian mobiles come out as 10 digits, as they always have. A number typed with
+ * another country's code ("+971 50 123 4567") is kept whole; without the plus sign nothing is guessed.
+ */
+export function normalizePhone(raw: string): string | null {
+  const indian = normalizeIndianMobile(raw);
+  if (indian) return indian;
+  if (!/^\s*(\+|00)/.test(raw) || /[a-z]/i.test(raw)) return null;
+  const d = raw.replace(/\D/g, "").replace(/^00/, "");
+  return !d.startsWith("91") && /^[1-9]\d{7,14}$/.test(d) ? `+${d}` : null;
+}
+/** "+919826053563" for tel: links; without the plus for wa.me. */
+export const dialable = (phone: string): string => (phone.startsWith("+") ? phone : `+91${phone.replace(/\D/g, "").slice(-10)}`);
+
+/** An Indian PIN code, or "" when none was given. Null: something was typed that is not one. */
+export function normalizePin(raw: string): string | null {
+  const d = raw.replace(/\s/g, "");
+  return d === "" ? "" : /^[1-9]\d{5}$/.test(d) ? d : null;
+}
+
 export function validEmail(raw: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw.trim());
 }
 
-export type QuoteFieldKey = "name" | "phone" | "email" | "items";
+export type QuoteFieldKey = "name" | "phone" | "email" | "items" | "pin";
 
 /** Name and phone are required; email is optional but must look like one when given; the list is optional. */
-export function validateQuoteFields(v: { name: string; phone: string; email?: string }): Partial<Record<QuoteFieldKey, true>> {
+export function validateQuoteFields(v: { name: string; phone: string; email?: string; pin?: string }): Partial<Record<QuoteFieldKey, true>> {
   const bad: Partial<Record<QuoteFieldKey, true>> = {};
   if (v.name.trim().length < 2) bad.name = true;
-  if (!normalizeIndianMobile(v.phone)) bad.phone = true;
+  if (!normalizePhone(v.phone)) bad.phone = true;
+  if (normalizePin(v.pin ?? "") === null) bad.pin = true;
   if (v.email && v.email.trim() && !validEmail(v.email)) bad.email = true;
   return bad;
 }
@@ -34,10 +55,20 @@ export function normalizeDeliveryMode(raw: string): DeliveryMode | "" {
   return (DELIVERY_MODES as readonly string[]).includes(v) ? (v as DeliveryMode) : "";
 }
 
-export const CUSTOMER_TYPES = ["retail", "wholesale", "contractor", "other"] as const;
+/** Who is buying. The label is what the owner reads in the email and the sheet. */
+export const CUSTOMER_TYPES = {
+  retail: ["Retail customer", "रिटेल ग्राहक"],
+  farmer: ["Farmer", "किसान"],
+  contractor: ["Contractor", "ठेकेदार"],
+  fabricator: ["Fabricator", "फैब्रिकेटर"],
+  dealer: ["Dealer", "डीलर"],
+  wholesale: ["Wholesaler", "थोक व्यापारी"],
+  industrial: ["Industrial buyer", "फैक्ट्री या उद्योग"],
+  other: ["Other", "अन्य"],
+} as const;
 export function normalizeCustomerType(raw: string): string {
   const v = raw.trim().toLowerCase();
-  return (CUSTOMER_TYPES as readonly string[]).includes(v) ? v : "";
+  return Object.hasOwn(CUSTOMER_TYPES, v) ? v : "";
 }
 
 /**

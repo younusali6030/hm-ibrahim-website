@@ -4,8 +4,7 @@ import { allProducts } from "../content/products.ts";
 import { productAliases } from "../content/productAliases.ts";
 import { localNames } from "../content/localNames.ts";
 import { sheetKind } from "../components/product/specSheet.ts";
-import { quantityUnits, quantityWords, sizeGroups, sizeWords } from "../lib/askChoices.ts";
-import { enquiryMessage, quoteHrefFor } from "../lib/enquiry.ts";
+import { quantityUnits, quantityWords, sizeGroups } from "../lib/askChoices.ts";
 import { soldBy } from "../lib/prices.ts";
 
 const groupsOf = (slug) => {
@@ -38,14 +37,7 @@ test("the unit a rate is quoted in can always be ordered", () => {
   }
 });
 
-test("the message carries only what was chosen", () => {
-  const base = { productSlug: "tmt-bars", categorySlug: "structural-items", productName: "TMT Bars" };
-  assert.equal(enquiryMessage(base, "en"), "Hi, I need TMT Bars. What is today's rate?");
-  const picked = { ...base, size: sizeWords({ size: "12 mm" }, "en"), quantity: quantityWords("500", "kg", "en") };
-  assert.equal(enquiryMessage(picked, "en"), "Hi, I need TMT Bars, 12 mm, 500 kg. What is today's rate?");
-  assert.equal(quoteHrefFor(picked), "/contact#product=tmt-bars&category=structural-items&size=12+mm&qty=500+kg");
-  assert.equal(quoteHrefFor(base), "/contact#product=tmt-bars&category=structural-items");
-  assert.equal(sizeWords({ height: "5 ft", opening: '2"' }, "en"), '2" mesh, 5 ft high');
+test("a quantity is written only when a real amount was typed", () => {
   assert.equal(quantityWords("1", "roll", "en"), "1 roll");
   assert.equal(quantityWords("5", "roll", "hi"), "5 रोल");
   for (const bad of ["", "0", ".", "abc"]) assert.equal(quantityWords(bad, "kg", "en"), "");

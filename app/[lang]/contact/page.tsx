@@ -5,7 +5,7 @@ import { baseUrl, entityIds, site } from "@/lib/site";
 import { buildPageMeta, pageUrl } from "@/lib/seo";
 import { siteHi } from "@/content/hi/site";
 import { tt, type Lang } from "@/lib/locale";
-import { collectStrings } from "@/lib/localize";
+import { tr } from "@/lib/localize";
 import { categories } from "@/content/products";
 import { stockedBrands } from "@/content/stockedBrands";
 import { inHouseBrands } from "@/content/brands";
@@ -89,7 +89,15 @@ export default async function ContactPage(props: { params: Promise<{ lang: strin
           </div>
         </div>
         <div className="q-side">
-          <QuoteFormWrapper tx={collectStrings([categories.map((c) => ({ n: c.name, p: c.products.map((x) => x.name) })), stockedBrands.map((b) => b.name), inHouseBrands.map((b) => b.name)], lang)} />
+          <QuoteFormWrapper
+            names={{
+              categories: Object.fromEntries(categories.map((c) => [c.slug, tr(c.name, lang)])),
+              brands: [
+                ...stockedBrands.map((b) => ({ key: b.name, en: b.name, label: tr(b.name, lang) })),
+                ...inHouseBrands.map((b) => ({ key: b.id, en: b.name, label: tr(b.name, lang), own: true })),
+              ],
+            }}
+          />
         </div>
       </div>
 

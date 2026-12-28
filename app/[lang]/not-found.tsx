@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "@/components/LocaleLink";
-import { categories } from "@/content/products";
 import { PageHero } from "@/components/site/PageHero";
 import { ClosingBand } from "@/components/site/ClosingBand";
 import { T, useT } from "@/lib/i18n";
-import { catNameHi } from "@/content/hi/names";
+import { categoryNames, catNameHi } from "@/content/hi/names";
 import "@/components/catalog/catalog.css";
 
 export default function NotFound() {
@@ -31,9 +30,9 @@ export default function NotFound() {
         <div className="page-container two two-stick">
           <h2 id="nf-cats" className="h-md">{t("Or open a range", "या कोई रेंज खोलिए")}</h2>
           <ul className="rows">
-            {categories.map((c) => (
-              <li key={c.slug} className="rows-a">
-                <Link href={`/categories/${c.slug}`}>{hi ? catNameHi[c.slug] ?? c.name : c.name}</Link>
+            {categoryNames.map(([slug, name]) => (
+              <li key={slug} className="rows-a">
+                <Link href={`/categories/${slug}`}>{hi ? catNameHi[slug] ?? name : name}</Link>
               </li>
             ))}
           </ul>

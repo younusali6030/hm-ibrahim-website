@@ -13,11 +13,13 @@ type Props = {
   posts: { slug: string; title: string; lang?: Lang }[];
   /** Shop reviews, placed between the guide and the questions. */
   reviews?: ReactNode;
+  /** Small lots, bulk, delivery and payment: the first thing under "Before you buy". */
+  ordering?: ReactNode;
   lang?: Lang;
 };
 
 /** Everything under the spec sheet: similar products, the buying guide, reviews, questions and reading. */
-export function ProductSeoContent({ content, category, similar, posts, reviews, lang = "en" }: Props) {
+export function ProductSeoContent({ content, category, similar, posts, reviews, ordering, lang = "en" }: Props) {
   const t = tt(lang);
   const guide: [string, string][] = [
     [t("Overview", "संक्षिप्त परिचय"), content.overview],
@@ -38,7 +40,7 @@ export function ProductSeoContent({ content, category, similar, posts, reviews, 
                 </Link>
               )}
             </div>
-            <ul className="pts pts-row">
+            <ul className="pts pts-row" data-list="related_alternatives">
               {similar.map((s) => (
                 <ProductTile key={s.slug} item={s} />
               ))}
@@ -51,6 +53,14 @@ export function ProductSeoContent({ content, category, similar, posts, reviews, 
         <div className="page-container pd-ask">
           <h2 id="guide-heading">{t("Before you buy", "खरीदने से पहले")}</h2>
           <div>
+            {ordering && (
+              <details className="acc" open>
+                <summary>
+                  <h3>{t("Ordering, delivery and payment", "ऑर्डर, डिलीवरी और भुगतान")}</h3>
+                </summary>
+                {ordering}
+              </details>
+            )}
             {guide
               .filter(([, text]) => text)
               .map(([title, text], i) => (

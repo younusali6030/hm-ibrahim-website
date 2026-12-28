@@ -1,15 +1,18 @@
 import type { ReactNode } from "react";
 import { BarCalculator } from "@/components/blog/BarCalculator";
 import { CoverBlockCalculator, FenceCalculator, NetCalculator, WireCalculator } from "./Calculators";
+import { VisitShop, WhichMesh } from "./GuideAsk";
 import type { Lang } from "@/lib/locale";
 
-/** A line on its own in a guide's Markdown, at the end of a section, puts that calculator there. */
+/** A line on its own in a guide's Markdown, at the end of a section, puts that calculator (or question) there. */
 export const GUIDE_CALCULATORS: Record<string, ReactNode> = {
   "<!-- bar-calculator -->": <BarCalculator />,
   "<!-- fence-calculator -->": <FenceCalculator />,
   "<!-- cover-block-calculator -->": <CoverBlockCalculator />,
   "<!-- net-calculator -->": <NetCalculator />,
   "<!-- wire-calculator -->": <WireCalculator />,
+  "<!-- visit-shop -->": <VisitShop />,
+  "<!-- which-mesh -->": <WhichMesh />,
 };
 
 type Entry = { title: [string, string]; say: [string, string]; calc: ReactNode };

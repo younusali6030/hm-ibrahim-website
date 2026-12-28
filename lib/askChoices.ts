@@ -24,12 +24,12 @@ export function sizeGroups(sizes: string[] | undefined, kind: SheetKind): SizeGr
     const m = raw.match(/^([^:]+):\s*(.+)$/);
     if (m) label = /height/i.test(m[1]) ? "height" : /mesh|opening/i.test(m[1]) ? "opening" : /coil/i.test(m[1]) ? "coil" : null;
     const value = (m ? m[2] : raw)
-      .replace(/\s+(cover|diameter)$/i, "")
+      .replace(/\s+(cover|diameter|coils?)$/i, "")
       .replace(/\s*\(stocked\)$/i, "")
       .replace(/^([\d.]+) mm x ([\d.]+) mm$/, "$1 x $2 mm")
       .trim();
     const key: SizeKey =
-      label ?? (/\b(swg|bwg)\b/i.test(value) ? "gauge" : /\bft$/.test(value) ? "length" : / x /.test(value) && kind === "mesh" ? "opening" : "size");
+      label ?? (/\b(swg|bwg)\b/i.test(value) ? "gauge" : / kg$/.test(value) ? "coil" : /\bft$/.test(value) ? "length" : / x /.test(value) && kind === "mesh" ? "opening" : "size");
     const list = groups.get(key) ?? [];
     if (value && !list.includes(value)) list.push(value);
     groups.set(key, list);
@@ -40,34 +40,13 @@ export function sizeGroups(sizes: string[] | undefined, kind: SheetKind): SizeGr
   });
 }
 
-export const SIZE_QUESTION: Record<SizeKey, { en: string; hi: string }> = {
-  opening: { en: "Which mesh opening?", hi: "जाली का छेद कितना?" },
-  size: { en: "Which size?", hi: "कौन सा साइज़?" },
-  gauge: { en: "Which gauge?", hi: "कौन सा गेज?" },
-  height: { en: "How high?", hi: "कितनी ऊँचाई?" },
-  length: { en: "Which length?", hi: "कितनी लंबाई?" },
-  coil: { en: "Which coil?", hi: "कौन सी कॉइल?" },
-};
-
-/** The picks as they are written in the message: `2" mesh, 5 ft high`. */
-export function sizeWords(picks: Partial<Record<SizeKey, string>>, lang: "en" | "hi"): string {
-  const hi = lang === "hi";
-  const say: Partial<Record<SizeKey, (v: string) => string>> = {
-    opening: (v) => (hi ? `${v} जाली` : `${v} mesh`),
-    height: (v) => (hi ? `${v} ऊँची` : `${v} high`),
-    length: (v) => (hi ? `${v} लंबाई` : `${v} long`),
-    coil: (v) => (hi ? `${v} कॉइल` : `${v} coil`),
-  };
-  return ORDER.flatMap((k) => (picks[k] ? [say[k]?.(picks[k]!) ?? picks[k]!] : [])).join(", ");
-}
-
 export type QtyUnit = "kg" | "tonne" | "metre" | "ft" | "sq m" | "roll" | "coil" | "sheet" | "piece" | "packet";
 
 export const UNIT_WORDS: Record<QtyUnit, { one: string; many: string; hi: string }> = {
   kg: { one: "kg", many: "kg", hi: "किलो" },
   tonne: { one: "tonne", many: "tonnes", hi: "टन" },
   metre: { one: "metre", many: "metres", hi: "मीटर" },
-  ft: { one: "foot", many: "feet", hi: "फुट" },
+  ft: { one: "foot", many: "feet", hi: "फीट" },
   "sq m": { one: "sq m", many: "sq m", hi: "वर्ग मीटर" },
   roll: { one: "roll", many: "rolls", hi: "रोल" },
   coil: { one: "coil", many: "coils", hi: "कॉइल" },

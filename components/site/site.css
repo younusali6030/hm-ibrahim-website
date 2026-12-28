@@ -371,3 +371,15 @@ select.fld {
     padding-inline: 1.5rem;
   }
 }
+
+/* One line of proof beside a decision. */
+.proof {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+.proof svg {
+  margin-top: 0.75rem;
+  color: hsl(var(--primary));
+}

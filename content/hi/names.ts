@@ -10,3 +10,16 @@ export const catNameHi: Record<string, string> = {
   nails: "कील",
   "safety-nets-equipments": "सेफ्टी नेट और सुरक्षा सामग्री",
 };
+
+/** The product ranges in catalogue order, for the footer and the not-found page (tests/relatedProducts.test.mjs compares them). */
+export const categoryNames: [slug: string, name: string][] = [
+  ["structural-items", "Structural Items"],
+  ["fencing-material", "Fencing Material"],
+  ["wiremesh", "Wiremesh"],
+  ["welded-mesh", "Welded Mesh"],
+  ["perforated-sheets", "Perforated Sheets"],
+  ["wires", "Wires"],
+  ["construction-tools", "Construction Tools"],
+  ["nails", "Nails"],
+  ["safety-nets-equipments", "Safety Nets & Equipment"],
+];

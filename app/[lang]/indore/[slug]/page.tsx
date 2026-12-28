@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { PageAsk } from "@/components/conversion/PageAsk";
 import { quoteLink } from "@/lib/enquiry";
 import { indorePageSlugs, getIndorePage } from "@/content/indorePages";
 import { getProductBySlug, getProductImages, getCategoryBySlug } from "@/content/products";
@@ -85,8 +86,15 @@ export default async function IndoreLandingPage(props: Props) {
     productsL.map((p) => ({ name: p.name, url: localePath(lang, `/products/${p.slug}`) }))
   );
 
+  const topicEn = base.topic ?? base.h1.replace(/ in Indore$/, "");
+  const topicHi = indorePagesHi[base.slug]?.topic ?? topic;
   return (
     <>
+      <PageAsk
+        en={`Hello HM Ibrahim & Co., I need ${topicEn}. Please share the rate and availability.\nSize: \nQuantity: `}
+        hi={`नमस्ते एचएम इब्राहिम एंड कंपनी, मुझे ${topicHi} चाहिए। कृपया रेट और उपलब्धता बताइए।\nसाइज़: \nमात्रा: `}
+        quoteHref={quoteLink({ product: base.productSlugs[0] })}
+      />
       {faqSchema && <SeoJsonLd data={faqSchema} lang={lang} />}
       {productsL.length > 0 && <SeoJsonLd data={productList} lang={lang} />}
       <JsonLdBreadcrumb
@@ -227,7 +235,7 @@ export default async function IndoreLandingPage(props: Props) {
           <section className="surface-dark hm-sec" aria-labelledby="related-heading">
             <div className="page-container">
               <h2 id="related-heading" className="h-md mb-7 md:mb-9">{t("Sizes and rates, item by item", "हर आइटम के साइज़ और रेट")}</h2>
-              <ul className="pts">
+              <ul className="pts" data-list="indore_page">
                 {products.map((p) => {
                   const item = tileFor(p, lang);
                   // The market rate above speaks for the page's own product: never two different rates for one item on a page.

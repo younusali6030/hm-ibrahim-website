@@ -15,6 +15,7 @@ export function WatchPlayer({ id, title }: { id: string; title: string }) {
     <video
       className="aspect-[9/16] w-full rounded-[5px] bg-[#1b252c] object-cover"
       poster={reelPoster(id)}
+      data-video={id}
       controls
       playsInline
       preload="metadata"

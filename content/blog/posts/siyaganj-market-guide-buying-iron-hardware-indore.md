@@ -48,6 +48,8 @@ What we keep ourselves: [wire](/categories/wires), [mesh](/categories/wiremesh),
 4. **A vehicle plan.** Long bars and mesh rolls need a tempo or a truck, and the lanes are tight.
 5. **Your GST number**, if you want a tax invoice.
 
+<!-- visit-shop -->
+
 ## How to compare rates
 
 Rates are quoted per kilo, per piece, per metre or per roll. Before you compare:

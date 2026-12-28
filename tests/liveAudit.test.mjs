@@ -47,10 +47,12 @@ test("every tel: link is the international +91 form", () => {
 });
 
 test("enquiry text names the product and the chosen brand and never fills in a size", () => {
-  const t = enquiryMessage({ productName: "Chain Link Fencing", brandName: "Tata Wiron" }, "en");
-  assert.equal(t, "Hi, I need Chain Link Fencing (Tata Wiron). What is today's rate?");
-  assert.equal(quoteHrefFor({ productSlug: "chain-link-fencing", categorySlug: "fencing-material", brandId: "tata" }), "/contact#product=chain-link-fencing&category=fencing-material&brand=tata");
-  assert.ok(!/brand=/.test(quoteHrefFor({ productSlug: "gi-wire", categorySlug: "wires", brandId: null })));
+  const chain = { slug: "chain-link-fencing", brandId: "tata", specs: [] };
+  const t = enquiryMessage([chain], "en");
+  assert.match(t, /quotation for Chain Link Fencing\.\n\nBrand: Tata Wiron\n\n/);
+  assert.ok(!/Size|Height|Quantity/.test(t));
+  assert.equal(quoteHrefFor(chain, "fencing-material"), "/contact#product=chain-link-fencing&category=fencing-material&brand=tata");
+  assert.ok(!/brand=/.test(quoteHrefFor({ slug: "gi-wire", brandId: null, specs: [] }, "wires")));
 });
 
 test("guide tail: quote and related-reading blocks leave the body, their guide links and review note are kept", () => {

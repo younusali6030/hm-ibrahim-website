@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { MessageCircle } from "lucide-react";
-import { site } from "@/content/site";
+import { CalcAsk, estimate } from "./CalcAsk";
+import type { EnquiryItem } from "@/lib/enquiry";
 import { useT } from "@/lib/i18n";
-import { getWhatsAppLink } from "@/lib/utils";
 import {
   BINDING_GAUGES,
   GI_GAUGES,
@@ -49,8 +48,8 @@ function Num({ label, value, onType, placeholder = "0" }: { label: string; value
 
 type Line = { label: string; value: string };
 
-/** The answer, straight away, and one button that sends the same list to the shop. */
-function Answer({ lines, wait, ask, note }: { lines: Line[] | null; wait: string; ask: string; note: ReactNode }) {
+/** The answer, straight away, and the ways to send the same list to the shop. */
+function Answer({ type, lines, items, wait, ask, note }: { type: string; lines: Line[] | null; items: EnquiryItem[]; wait: string; ask: string; note: ReactNode }) {
   const t = useT();
   const list = lines?.map((l) => `${l.label}: ${l.value}`) ?? [];
   const message = [ask, ...list, t("What is today's rate?", "आज का रेट क्या है?")].join("\n");
@@ -72,11 +71,7 @@ function Answer({ lines, wait, ask, note }: { lines: Line[] | null; wait: string
       </div>
       {lines && (
         <div className="barcalc-go">
-          <a className="btn btn-main" href={getWhatsAppLink(site.whatsapp, message)} target="_blank" rel="noopener noreferrer">
-            <MessageCircle className="h-5 w-5" aria-hidden />
-            {t("Ask the rate for this list", "इस लिस्ट का रेट पूछिए")}
-            <span className="sr-only"> {t("(opens WhatsApp in a new tab)", "(व्हाट्सएप नए टैब में खुलेगा)")}</span>
-          </a>
+          <CalcAsk type={type} items={items} message={message} />
         </div>
       )}
       <p className="calc-note">{note}</p>
@@ -101,6 +96,14 @@ export function FenceCalculator() {
   const total = w ? 2 * (l + w) : l;
   const r = l ? fence({ perimeter: toMetres(total, unit), gates: toMetres(readNumber(gate), unit), spacing, lines, mesh: height > 0 }) : null;
   const m = t("m", "मीटर");
+  const runs = r && (unit === "ft" ? [`${num(r.run / 0.3048)} ft`, `${num(r.run / 0.3048)} फीट`] : [`${num(r.run)} m`, `${num(r.run)} मीटर`]);
+  const about = r && runs && estimate(`${runs[0]} of fence, ${num(r.posts)} posts`, `${runs[1]} फेंस, ${num(r.posts)} पोस्ट`);
+  const items: EnquiryItem[] = r && about
+    ? [
+        ...(r.rolls ? [{ slug: "chain-link-fencing", specs: [{ k: "height" as const, en: `${height} ft`, hi: `${height} फीट` }, { k: "bundle" as const, en: `${ROLL_METRES} m`, hi: `${ROLL_METRES} मीटर` }, about], amount: num(r.rolls), unit: "roll" as const }] : []),
+        ...(r.barbed ? [{ slug: "barbed-wire", specs: [estimate(`${lines} ${lines === 1 ? "line" : "lines"}, ${runs![0]} of fence${r.rolls ? "" : `, ${num(r.posts)} posts`}`, `${lines} लाइन, ${runs![1]} फेंस${r.rolls ? "" : `, ${num(r.posts)} पोस्ट`}`)], amount: num(r.barbed), unit: "metre" as const }] : []),
+      ]
+    : [];
 
   return (
     <div className="barcalc surface-dark" data-track="fence_calculator">
@@ -126,6 +129,8 @@ export function FenceCalculator() {
         />
       </div>
       <Answer
+        type="fence"
+        items={items}
         wait={
           l
             ? t("The gate is wider than the fence. Please check the measurements.", "गेट फेंस से चौड़ा है। नाप एक बार फिर देख लीजिए।")
@@ -160,6 +165,10 @@ export function CoverBlockCalculator() {
   const u = unit === "ft" ? t("sq ft", "वर्ग फ़ुट") : t("sq m", "वर्ग मीटर");
   const blocks = a ? coverBlocks(unit === "ft" ? a * 0.3048 * 0.3048 : a, spacing) : 0;
 
+  const items: EnquiryItem[] = blocks
+    ? [{ slug: "concrete-cover-block", specs: [{ k: "cover", en: `${size} mm`, hi: `${size} mm` }, estimate(`slab of ${num(a, 1)} ${unit === "ft" ? "sq ft" : "sq m"}`, `${num(a, 1)} ${unit === "ft" ? "वर्ग फीट" : "वर्ग मीटर"} का स्लैब`)], amount: num(blocks), unit: "piece" }]
+    : [];
+
   return (
     <div className="barcalc surface-dark" data-track="cover_block_calculator">
       <Picks legend={t("Measure in", "नाप किसमें है?")} value={unit} onPick={setUnit} options={[{ v: "ft", label: t("Square feet", "वर्ग फ़ुट") }, { v: "m", label: t("Square metres", "वर्ग मीटर") }]} />
@@ -171,6 +180,8 @@ export function CoverBlockCalculator() {
         <Picks legend={t("One block every", "हर कितनी दूरी पर एक ब्लॉक")} value={spacing} onPick={setSpacing} options={[0.5, 0.75, 1].map((s) => ({ v: s, label: t(`${s} m`, `${s} मीटर`) }))} />
       </div>
       <Answer
+        type="cover_block"
+        items={items}
         wait={t("Type the slab area to see how many blocks you need.", "कितने ब्लॉक लगेंगे, यह देखने के लिए स्लैब का एरिया लिखिए।")}
         lines={
           blocks
@@ -202,6 +213,10 @@ export function NetCalculator() {
   const r = net(w, h, n);
   const ft = t("ft", "फ़ुट");
 
+  const items: EnquiryItem[] = r
+    ? [{ slug: "pigeon-nets", specs: [{ k: "size", en: `${num(r.w, 1)} x ${num(r.h, 1)} ft`, hi: `${num(r.w, 1)} x ${num(r.h, 1)} फीट` }, estimate(`for an opening of ${num(w, 1)} x ${num(h, 1)} ft`, `${num(w, 1)} x ${num(h, 1)} फीट की खुली जगह के लिए`)], amount: num(n), unit: "piece" }]
+    : [];
+
   return (
     <div className="barcalc surface-dark" data-track="pigeon_net_calculator">
       <div className="calc-nums !mt-0">
@@ -210,6 +225,8 @@ export function NetCalculator() {
         <Num label={t("How many like this?", "ऐसे कितने?")} value={count} onType={setCount} />
       </div>
       <Answer
+        type="pigeon_net"
+        items={items}
         wait={t("Type the width and height of the balcony or window opening.", "बालकनी या खिड़की के खुले हिस्से की चौड़ाई और ऊँचाई लिखिए।")}
         lines={
           r && [
@@ -250,6 +267,18 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
     { label: t("Weight", "वज़न"), value: `${num(kilos, kilos < 100 ? 1 : 0)} ${kg}` },
   ];
 
+  const gauge = `${swg} SWG (${SWG_MM[swg]} mm)`;
+  const items: EnquiryItem[] = n
+    ? [
+        {
+          slug: kind === "gi" ? "gi-wire" : "binding-wire",
+          specs: [{ k: "gauge", en: gauge, hi: gauge }, ...(from === "m" ? [estimate(`weight of ${num(metres)} m of wire`, `${num(metres)} मीटर तार का वज़न`)] : [])],
+          amount: num(kilos, kilos < 100 ? 1 : 0),
+          unit: "kg",
+        },
+      ]
+    : [];
+
   return (
     <div className="barcalc surface-dark" data-track="wire_calculator">
       <Picks
@@ -267,6 +296,8 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
         <Num label={from === "m" ? t("Metres of wire", "कितने मीटर तार") : t("Kilos of wire", "कितने किलो तार")} value={amount} onType={setAmount} />
       </div>
       <Answer
+        type="wire"
+        items={items}
         wait={from === "m" ? t("Type the metres to see the weight.", "वज़न देखने के लिए मीटर लिखिए।") : t("Type the kilos to see the length.", "लंबाई देखने के लिए किलो लिखिए।")}
         lines={n ? (from === "m" ? [...lines].reverse() : lines) : null}
         ask={t(`Hi, I need ${wire}, ${swg} SWG (${SWG_MM[swg]} mm):`, `नमस्ते, मुझे ${wire} चाहिए, ${swg} SWG (${SWG_MM[swg]} mm):`)}

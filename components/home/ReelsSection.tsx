@@ -78,6 +78,7 @@ function ReelCard({ id }: { id: string }) {
         <video
           ref={ref}
           data-reel
+          data-video={reel.id}
           className="h-full w-full object-cover"
           preload="none"
           playsInline

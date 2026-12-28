@@ -1,9 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { enquiryMessage, quoteHrefFor, type EnquiryContext } from "./enquiry";
+import { enquiryMessage, quoteHrefFor, type EnquiryItem } from "./enquiry";
+import { addItem } from "./quoteList";
 
-/* A tiny external store: the product page publishes the current selection, the header and the phone bar read it. */
+/**
+ * What the page on screen is about. A product page publishes the item as chosen so far; a guide, a range or a brand page
+ * publishes the question it raises. The header and the phone bar read it, so their links always fit the page.
+ */
+export type EnquiryContext =
+  | { item: EnquiryItem; categorySlug: string; town?: string; ask?: undefined }
+  | { ask: { en: string; hi: string; quoteHref: string }; item?: undefined };
+
 let current: EnquiryContext | null = null;
 let barYields = false;
 const listeners = new Set<() => void>();
@@ -38,7 +46,10 @@ export function useBarYields(): boolean {
  */
 let followed = false;
 export function noteQuoteLink(href: string): void {
-  if (/\/contact#/.test(href)) followed = true;
+  if (!/\/contact(#|$)/.test(href)) return;
+  followed = true;
+  // From a product page the form opens with exactly what was chosen, already on the list.
+  if (current?.item && new URLSearchParams(href.split("#")[1]).get("product") === current.item.slug) addItem(current.item, "quote_link");
 }
 export function takeQuoteLinkNote(): boolean {
   const was = followed;
@@ -46,9 +57,10 @@ export function takeQuoteLinkNote(): boolean {
   return was;
 }
 
-/** Client hook: the quote link and WhatsApp text for the current page (generic when no product is open). */
-export function useEnquiryLinks(lang: "en" | "hi", fallbackWa: string): { quoteHref: string; waText: string; hasContext: boolean } {
+/** Client hook: the quote link and WhatsApp text for the page on screen. */
+export function useEnquiryLinks(lang: "en" | "hi"): { quoteHref: string; waText: string; item: EnquiryItem | null } {
   const ctx = useSyncExternalStore(subscribeEnquiry, getEnquiryContext, () => null);
-  if (!ctx) return { quoteHref: "/contact", waText: fallbackWa, hasContext: false };
-  return { quoteHref: quoteHrefFor(ctx), waText: enquiryMessage(ctx, lang), hasContext: true };
+  if (ctx?.item) return { quoteHref: quoteHrefFor(ctx.item, ctx.categorySlug), waText: enquiryMessage([ctx.item], lang, { town: ctx.town }), item: ctx.item };
+  if (ctx?.ask) return { quoteHref: ctx.ask.quoteHref, waText: ctx.ask[lang], item: null };
+  return { quoteHref: "/contact", waText: enquiryMessage([], lang), item: null };
 }

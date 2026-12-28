@@ -54,14 +54,16 @@ test("product page: quote link carries the product to the form", async () => {
     const href = await p.locator('a[href*="/contact#product=binding-wire"]').first().getAttribute("href");
     // Tapped on the page, opened as a fresh address, and in the old "?" form people may have saved.
     for (const open of [
-      () => p.locator('main a[href*="/contact#product=binding-wire"]').last().click(),
+      () => p.locator(`main a[href="${href}"]`).last().click(),
       () => p.goto("about:blank").then(() => p.goto(BASE + href, { waitUntil: "load" })),
       () => p.goto(BASE + href.replace("#", "?"), { waitUntil: "load" }),
     ]) {
       await open();
-      await p.waitForURL(/\/contact#product=binding-wire/);
-      const items = await p.locator('textarea[name="items"]').inputValue();
-      assert.match(items.toLowerCase(), /binding wire/);
+      await p.waitForURL(/\/contact$/); // the product has become a line of the quotation list
+      const lines = p.locator(".q-form .ql-list li");
+      await lines.first().waitFor();
+      assert.equal(await lines.count(), 1, "one product, however often its link is opened");
+      assert.match((await lines.first().innerText()).toLowerCase(), /binding wire/);
       assert.equal(await p.evaluate(() => window.scrollY), 0, "the form page opens at the top");
     }
   } finally {

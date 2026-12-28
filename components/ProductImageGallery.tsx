@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
+import { trackOnce } from "@/lib/analytics";
 import type { ProductMediaItem } from "@/content/products";
 import { useLang } from "@/lib/i18n";
 import { blurFor, creditFor, isCutout, isIllustration, isTall } from "@/lib/media";
@@ -65,7 +66,10 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
     const el = scroller.current;
     if (!el || !el.clientWidth) return;
     const i = Math.round(el.scrollLeft / el.clientWidth);
-    if (i !== active) setActive(i);
+    if (i === active) return;
+    setActive(i);
+    // Once per product: it says the photos were looked through, not how many times.
+    trackOnce(`gallery-${productSlug ?? productName}`, "product_image_interaction", { item_id: productSlug, interaction: media[i]?.type === "video" ? "video" : "photo" });
   };
 
   if (media.length === 0) {
@@ -106,6 +110,7 @@ export function ProductImageGallery({ media: mediaProp, images: imagesProp, alt,
                   ref={(el) => {
                     videos.current[i] = el;
                   }}
+                  data-video={`gallery_${productSlug ?? "product"}`}
                   src={item.src}
                   // Posters are 150 to 190 KB each: only the slide on screen fetches one, so they do not
                   // compete with the first photo (the LCP element) on a phone connection.

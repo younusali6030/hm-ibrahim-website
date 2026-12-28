@@ -9,6 +9,7 @@ import { getWhatsAppLink, telHref } from "@/lib/utils";
 import { trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 import { T, useT, useLang } from "@/lib/i18n";
 import { useBarYields, useEnquiryLinks } from "@/lib/enquiryStore";
+import { useQuoteList } from "@/lib/quoteList";
 
 const FIELD = "input, textarea, select, [role='combobox'], [contenteditable='true']";
 
@@ -19,11 +20,9 @@ export function MobileStickyCTA() {
   const t = useT();
   const { lang } = useLang();
   const [typing, setTyping] = useState(false);
-  // The product page publishes what the visitor chose; everywhere else the bar is generic.
-  const { quoteHref, waText, hasContext } = useEnquiryLinks(
-    lang,
-    t("Hi, I'm interested in your products. Please share prices and availability.", "नमस्ते, मुझे आपके उत्पादों में रुचि है। कृपया भाव और उपलब्धता बताइए।")
-  );
+  // The page on screen says what it is about: a product with the choices made, a guide, a range (lib/enquiryStore.ts).
+  const { quoteHref, waText } = useEnquiryLinks(lang);
+  const { items } = useQuoteList();
   const onContact = /\/contact\/?$/.test(usePathname() ?? "");
 
   const yields = useBarYields();
@@ -47,15 +46,8 @@ export function MobileStickyCTA() {
   // The quote page is the form itself: nothing to point to.
   if (onContact) return null;
 
-  const main = "flex h-12 flex-1 items-center justify-center gap-2 rounded-[5px] bg-primary font-bold text-primary-foreground active:scale-[0.98]";
-  const side = "flex h-12 w-12 shrink-0 items-center justify-center rounded-[5px] bg-white/10 text-white active:scale-95";
+  const btn = "relative flex h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[5px] text-[0.8125rem] font-bold leading-none active:scale-[0.98]";
   const hide = typing || yields;
-  const call = (
-    <a href={telHref(site.phone)} onClick={() => trackCallClick("mobile_sticky")} className={side} aria-label={t("Call us", "कॉल करें")}>
-      <Phone className="h-5 w-5" aria-hidden />
-    </a>
-  );
-  const wa = { href: getWhatsAppLink(site.whatsapp, waText), onClick: () => trackWhatsAppClick("mobile_sticky"), target: "_blank", rel: "noopener noreferrer" };
 
   return (
     <div
@@ -67,27 +59,31 @@ export function MobileStickyCTA() {
       aria-label={t("Quick contact", "जल्दी संपर्क")}
       data-track="mobile_sticky"
     >
-      {hasContext ? (
-        // On a product the first thing to do is ask about it, with the size and quantity already written.
-        <>
-          <a {...wa} className={main}>
-            <MessageCircle className="h-5 w-5" aria-hidden />
-            <T en="Ask on WhatsApp" hi="व्हाट्सएप पर पूछें" />
-          </a>
-          {call}
-        </>
-      ) : (
-        <>
-          <Link href={quoteHref} className={main}>
-            <FileText className="h-5 w-5" aria-hidden />
-            <T en="Get a quote" hi="कोटेशन पाएँ" />
-          </Link>
-          {call}
-          <a {...wa} className={side} aria-label={t("WhatsApp us", "व्हाट्सएप करें")}>
-            <MessageCircle className="h-5 w-5" aria-hidden />
-          </a>
-        </>
-      )}
+      <a href={telHref(site.phone)} onClick={() => trackCallClick("mobile_sticky")} className={btn + " bg-white/10 text-white"}>
+        <Phone className="h-5 w-5" aria-hidden />
+        <T en="Call Now" hi="कॉल करें" />
+      </a>
+      <a
+        href={getWhatsAppLink(site.whatsapp, waText)}
+        onClick={() => trackWhatsAppClick("mobile_sticky")}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={btn + " bg-white/10 text-white"}
+      >
+        <MessageCircle className="h-5 w-5" aria-hidden />
+        <T en="WhatsApp" hi="व्हाट्सएप" />
+        <span className="sr-only"> {t("(opens in a new tab)", "(नए टैब में खुलेगा)")}</span>
+      </a>
+      <Link href={quoteHref} className={btn + " bg-primary text-primary-foreground"}>
+        <FileText className="h-5 w-5" aria-hidden />
+        <T en="Get Quote" hi="रेट पूछें" />
+        {items.length > 0 && (
+          <span className="absolute right-2 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#10171c] px-1 text-xs text-white">
+            {items.length}
+            <span className="sr-only"> {t("in your quotation", "आपके कोटेशन में")}</span>
+          </span>
+        )}
+      </Link>
     </div>
   );
 }

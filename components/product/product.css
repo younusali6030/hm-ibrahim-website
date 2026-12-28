@@ -45,7 +45,7 @@
 .pd-name .pd-say {
   font-size: 1.25rem;
 }
-.pd-name .pd-say b {
+.pd-name :is(.pd-say, .pd-range) b {
   color: #fff;
 }
 
@@ -134,25 +134,48 @@
   gap: 8px;
 }
 .msg {
-  position: relative;
-  padding: 0.75rem 0.9rem;
   border-radius: 5px;
   background: hsl(var(--background));
-  line-height: 1.4;
 }
-.msg::before {
-  content: "";
-  position: absolute;
-  left: 1.4rem;
-  top: -7px;
-  border: 8px solid transparent;
-  border-top: 0;
-  border-bottom-color: hsl(var(--background));
+.msg summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
-.msg span {
-  display: block;
-  font-size: 0.95rem;
-  color: hsl(var(--muted-foreground));
+.msg summary:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.msg p {
+  padding: 0 0.9rem 0.8rem;
+  white-space: pre-line;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.ask-more,
+.ask-more:first-child {
+  border-block: 1px solid hsl(var(--border));
+}
+.ask-more summary {
+  min-height: 52px;
+  font-weight: 700;
+}
+.ask-more > div {
+  display: grid;
+  gap: 1rem;
+  padding: 0.25rem 0 1.25rem;
+}
+.card-call > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
 }
 .card-call {
   display: flex;
@@ -318,4 +341,74 @@
 }
 html[lang="hi-IN"] .pd-name h1 {
   font-size: clamp(2.2rem, 8vw, 3.6rem);
+}
+
+/* You may also need: a ruled list, one row per product. */
+.also {
+  margin-top: 1.1rem;
+  border-top: 2px solid hsl(var(--foreground));
+}
+.also li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.also-pic {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+}
+.also-pic img {
+  object-fit: contain;
+}
+.also a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.also a:hover {
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-underline-offset: 4px;
+}
+.also p {
+  color: hsl(var(--muted-foreground));
+  line-height: 1.35;
+}
+.also .btn {
+  min-height: 48px;
+  padding-inline: 0.9rem;
+}
+@media (min-width: 900px) {
+  .also {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3.5rem;
+  }
+}
+.order + .btn {
+  margin: 1.25rem 0 1.5rem;
+}
+.askc .proof {
+  padding: 0 1.15rem 1.1rem;
+}
+/* Full sentences, not single values: under the label on phones, in normal weight. */
+.sheet.order dd {
+  font-weight: 400;
+}
+@media (max-width: 699px) {
+  .sheet.order > div {
+    display: block;
+  }
+  .sheet.order dt {
+    color: hsl(var(--foreground));
+    font-weight: 700;
+  }
 }

@@ -9,6 +9,7 @@ import { quoteLink } from "@/lib/enquiry";
 import { ProductTile, type TileItem } from "@/components/catalog/ProductTile";
 import { T, useT } from "@/lib/i18n";
 import { searchProducts, type SearchEntry } from "@/lib/productSearch";
+import { useSearchEvents } from "@/lib/searchEvents";
 import { site } from "@/content/site";
 import { getWhatsAppLink } from "@/lib/utils";
 import "@/components/catalog/catalog.css";
@@ -104,6 +105,7 @@ export function ProductsIndex({ categories }: { categories: IndexCategory[] }) {
   const view = useMemo(() => (selected ? matchView.filter((c) => c.slug === selected) : matchView), [matchView, selected]);
   const count = (list: IndexCategory[]) => list.reduce((n, c) => n + c.products.length, 0);
   const total = count(view);
+  useSearchEvents(q, total, "product_index", hydrated);
   const filtering = q.trim() !== "" || tata !== "off" || selected !== null;
 
   /** A filter tapped far down the page must show its first result, not the middle of a shorter list. */
@@ -272,7 +274,7 @@ export function ProductsIndex({ categories }: { categories: IndexCategory[] }) {
                     <T en={`More about ${c.name.toLowerCase()}`} hi={`${c.name} के बारे में`} />
                   </Link>
                 </div>
-                <ul className="pts">
+                <ul className="pts" data-list={`products_${c.slug}`}>
                   {c.products.map((p, j) => (
                     <ProductTile key={p.slug} item={p} eager={i === 0 && j < 4} />
                   ))}

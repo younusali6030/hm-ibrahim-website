@@ -9,6 +9,7 @@ import Link from "@/components/LocaleLink";
 import { useLang, useT } from "@/lib/i18n";
 import { localePath, type Lang } from "@/lib/locale";
 import { searchProducts } from "@/lib/productSearch";
+import { useSearchEvents } from "@/lib/searchEvents";
 import { findOpener } from "./open";
 import type { FindItem } from "./types";
 import "./find.css";
@@ -82,6 +83,8 @@ export function FindDialog({ open, onOpenChange, initialQuery }: { open: boolean
     const hit = new Set(ids);
     return items.filter((i) => hit.has(i.id)).slice(0, 24);
   }, [items, q]);
+
+  useSearchEvents(q, results.length, "header_search", open && !!items);
 
   const type = (v: string) => {
     setQ(v);

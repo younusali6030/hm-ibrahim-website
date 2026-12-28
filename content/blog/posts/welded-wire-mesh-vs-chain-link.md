@@ -56,6 +56,8 @@ In Siyaganj and Loha Mandi, contractors often use chain link for compound walls 
 
 Browse [Welded Mesh](/categories/welded-mesh) and [Fencing Material](/categories/fencing-material) for full ranges.
 
+<!-- which-mesh -->
+
 ## FAQs
 
 **Which lasts longer outdoors in Indore?**  

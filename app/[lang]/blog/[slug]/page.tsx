@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink";
+import { PageAsk } from "@/components/conversion/PageAsk";
 import { quoteLink } from "@/lib/enquiry";
 import Image from "next/image";
 import { blogBlur } from "@/lib/media-blog";
@@ -193,8 +194,13 @@ export default async function BlogPostPage(props: Props) {
 
   const waShare = `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`;
 
+  const ask = {
+    en: `Hello HM Ibrahim & Co., I read your guide "${post.title}" and need help with my requirement.\nProduct and size: \nQuantity: `,
+    hi: `नमस्ते एचएम इब्राहिम एंड कंपनी, मैंने आपकी गाइड "${post.title}" पढ़ी। मुझे यह माल चाहिए।\nउत्पाद और साइज़: \nमात्रा: `,
+  };
   return (
     <article className="blog-article">
+      <PageAsk en={ask.en} hi={ask.hi} quoteHref={quoteLink({ product: productCardsEn[0]?.slug })} />
       <JsonLdBreadcrumb items={breadcrumbItems} lang={lang} />
       <SeoJsonLd data={articleSchema} lang={lang} />
       {faqSchema && <SeoJsonLd data={faqSchema} lang={lang} />}
@@ -276,7 +282,7 @@ export default async function BlogPostPage(props: Props) {
             <div id="post-body">
               {post.video && (
                 <figure className="mb-10 max-w-xs">
-                  <video className="aspect-[9/16] w-full rounded-[5px] bg-[#1b252c] object-cover" poster={post.video.replace(/\.mp4$/, ".jpg")} controls muted playsInline preload="none">
+                  <video className="aspect-[9/16] w-full rounded-[5px] bg-[#1b252c] object-cover" poster={post.video.replace(/\.mp4$/, ".jpg")} controls muted playsInline preload="none" data-video={`guide_${slug}`}>
                     <source src={post.video} type="video/mp4" />
                   </video>
                   {post.videoCaption && <figcaption className="quiet mt-2">{post.videoCaption}</figcaption>}
@@ -324,7 +330,7 @@ export default async function BlogPostPage(props: Props) {
           <section className="surface-dark hm-sec" aria-labelledby="related-products-heading">
             <div className="page-container">
               <h2 id="related-products-heading" className="h-md mb-7 md:mb-9">{t("In this guide, on our shelf", "इस गाइड का माल, हमारी शेल्फ पर")}</h2>
-              <ul className="pts">
+              <ul className="pts" data-list="guide_products">
                 {productCardsEn.map((p) => (
                   <ProductTile key={p.slug} item={tileFor(p, lang)} />
                 ))}
@@ -350,7 +356,7 @@ export default async function BlogPostPage(props: Props) {
         </section>
       )}
 
-      <ClosingBand heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={quoteLink({ product: productCardsEn[0]?.slug })} waMessage={hi ? `नमस्ते, मैंने "${post.title}" पढ़ा। मुझे जो उत्पाद, साइज़ और मात्रा चाहिए: ` : `Hi, I read "${post.title}". Product, size and quantity I need: `} />
+      <ClosingBand heading={t("Ask the counter", "काउंटर से पूछिए")} headingId="post-visit-heading" quoteHref={quoteLink({ product: productCardsEn[0]?.slug })} waMessage={hi ? ask.hi : ask.en} />
     </article>
   );
 }

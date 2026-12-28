@@ -103,43 +103,12 @@
 .q-phone .fld {
   padding-left: 3.3rem;
 }
-/* What was chosen on the product page. */
-.q-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.6rem;
-  padding-right: 1rem;
-  border-radius: 5px;
-  background: hsl(var(--card));
+.q-phone .q-abroad {
+  padding-left: 0.95rem;
 }
-.q-pic {
-  position: relative;
-  width: 104px;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 3px;
-}
-.q-pic img {
-  object-fit: cover;
-}
-.q-logo img {
-  object-fit: contain;
-}
-.q-item b,
-.q-item div > span {
-  display: block;
-  line-height: 1.35;
-}
-.q-item b {
-  font-size: 1.125rem;
-}
-.q-item div > span {
-  color: hsl(var(--muted-foreground));
-}
-.q-item strong {
-  color: hsl(var(--foreground));
+.q-h {
+  font-size: 1.9rem;
+  line-height: 1.05;
 }
 .q-file {
   position: relative;

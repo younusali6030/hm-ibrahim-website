@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import { QuoteForm } from "./QuoteForm";
+import { QuoteForm, type FormNames } from "./QuoteForm";
 import { readQuoteDetails } from "@/lib/enquiry";
 import { takeQuoteLinkNote } from "@/lib/enquiryStore";
 import { T } from "@/lib/i18n";
@@ -11,7 +11,7 @@ import { T } from "@/lib/i18n";
  * after "#", and Next.js writes it to the address bar only when the new page appears, so the form is mounted after the
  * address has been read. Mounting it earlier would lose the product and overwrite a saved draft.
  */
-export function QuoteFormWrapper({ tx }: { tx?: Record<string, string> }) {
+export function QuoteFormWrapper({ names }: { names: FormNames }) {
   const [details, setDetails] = useState<string | null>(null);
 
   useLayoutEffect(() => {
@@ -33,5 +33,5 @@ export function QuoteFormWrapper({ tx }: { tx?: Record<string, string> }) {
       </div>
     );
   }
-  return <QuoteForm key={details} details={details} tx={tx} />;
+  return <QuoteForm key={details} details={details} names={names} />;
 }

@@ -3,8 +3,9 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { trackPageView } from "@/lib/analytics";
-import { captureLanding } from "@/lib/attribution";
+import { analyticsAllowed, trackPageView } from "@/lib/analytics";
+import { captureLanding, keepFirstTouch } from "@/lib/attribution";
+import { CONSENT_EVENT } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
@@ -16,13 +17,20 @@ export function GoogleAnalytics() {
     if (GA_ID && pathname) trackPageView(pathname);
   }, [pathname]);
 
+  useEffect(() => {
+    const onChoice = () => keepFirstTouch();
+    window.addEventListener(CONSENT_EVENT, onChoice);
+    return () => window.removeEventListener(CONSENT_EVENT, onChoice);
+  }, []);
+
   // gtag.js (~180 KB, ~120 ms of main-thread time) loads on the first touch, key or scroll, or after 8 s idle.
   // The inline stub below queues every event meanwhile, so nothing is lost; only a visit that ends with no input
   // inside 8 s is not counted.
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!GA_ID || ready) return;
-    const go = () => setReady(true);
+    // Preview and local copies never load Google's script (lib/analytics.ts).
+    const go = () => analyticsAllowed() && setReady(true);
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
     events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
     const timer = window.setTimeout(go, 8000);

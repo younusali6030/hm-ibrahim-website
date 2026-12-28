@@ -1,23 +1,16 @@
 "use server";
 
 import { headers } from "next/headers";
-import { getCategoryBySlug } from "@/content/products";
+import { getCategoryBySlug, getProductBySlug } from "@/content/products";
 import { getCatalogData, type CatalogData } from "@/lib/catalog";
 import { sendCatalogToCustomer } from "@/lib/catalog-email";
 import { storeFailedLead } from "@/lib/leadFallback";
 import { rateLimited } from "@/lib/rateLimit";
-import { sendQuoteNotification } from "@/lib/quote-notification";
-import { appendQuoteToSheet } from "@/lib/quote-sheet";
-import {
-  ATTACHMENT_MAX_BYTES,
-  ATTACHMENT_MIME,
-  normalizeCustomerType,
-  normalizeDeliveryMode,
-  normalizeIndianMobile,
-  normalizeNeededBy,
-  sniffAttachment,
-  validEmail,
-} from "@/lib/quoteValidation";
+import { sendQuoteNotification, type QuoteSubmission } from "@/lib/quote-notification";
+import { appendQuoteToSheet, findReference } from "@/lib/quote-sheet";
+import { makeReference, readSubmission, referenceTail } from "@/lib/quoteLead";
+import { claimOrWait, settle } from "@/lib/submissionLock";
+import { ATTACHMENT_MAX_BYTES, ATTACHMENT_MIME, sniffAttachment, type QuoteFieldKey } from "@/lib/quoteValidation";
 
 export type QuoteResult =
   | {
@@ -31,7 +24,7 @@ export type QuoteResult =
       error: string;
       /** Machine-readable reason, so the form can show the message in the visitor's language. */
       code?: "invalid" | "rate_limited" | "not_saved";
-      fieldErrors?: Partial<Record<"name" | "phone" | "email" | "items", string>>;
+      fieldErrors?: Partial<Record<QuoteFieldKey, string>>;
     };
 
 /**
@@ -52,6 +45,7 @@ async function clientIp(): Promise<string> {
 }
 
 const RATE_SEARCH_BUDGET_MS = 4000;
+const LOOKUP_BUDGET_MS = 6000;
 const CUSTOMER_EMAIL_BUDGET_MS = 9000;
 
 function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
@@ -70,17 +64,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T
   });
 }
 
-function makeReference(now = new Date()): string {
-  const ist = new Date(now.getTime() + 5.5 * 3600 * 1000);
-  const yy = String(ist.getUTCFullYear()).slice(2);
-  const mm = String(ist.getUTCMonth() + 1).padStart(2, "0");
-  const dd = String(ist.getUTCDate()).padStart(2, "0");
-  const alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-  let tail = "";
-  for (let i = 0; i < 4; i++) tail += alphabet[Math.floor(Math.random() * alphabet.length)];
-  return `HM-${yy}${mm}${dd}-${tail}`;
-}
-
 function buildRateSharedWithCustomer(catalog: CatalogData): string {
   if (catalog.tentativeRates.length > 0) {
     return catalog.tentativeRates
@@ -96,51 +79,50 @@ function buildRateSharedWithCustomer(catalog: CatalogData): string {
   return "No specific rate in catalog (generic message shown).";
 }
 
+const ID = /^[a-z0-9-]{12,60}$/i;
+
 /**
  * Submit a quote request.
  *
  * Order matters. The lead is saved first (business email + Google Sheet when configured),
  * and the customer sees success as soon as at least one of those channels worked.
  * The customer's catalog email is best effort and can never lose or block the lead.
+ * A second try of the same submission gets the first one's answer (lib/submissionLock.ts).
  */
 export async function submitQuote(formData: FormData): Promise<QuoteResult> {
   if (formData.get("website")?.toString()) {
-    return { success: true, reference: makeReference(), catalogSent: false };
+    return { success: true, reference: makeReference(crypto.randomUUID()), catalogSent: false };
   }
 
-  const name = formData.get("name")?.toString().trim() ?? "";
-  const phoneRaw = formData.get("phone")?.toString().trim() ?? "";
-  const email = formData.get("email")?.toString().trim() ?? "";
-  const itemsRaw = formData.get("items")?.toString().trim() ?? "";
-  const productSlug = formData.get("product")?.toString().trim() || null;
-  const customerType = normalizeCustomerType(formData.get("customerType")?.toString() ?? "");
-  const categorySlug = formData.get("category")?.toString().trim() || "";
-  const quantity = (formData.get("quantity")?.toString().trim() || "").slice(0, 120);
-  const delivery = normalizeDeliveryMode(formData.get("delivery")?.toString() ?? "");
-  const deliveryLocation = (formData.get("deliveryLocation")?.toString().trim() || "").replace(/[\u0000-\u001f]/g, " ").slice(0, 160);
-  const neededBy = normalizeNeededBy(formData.get("neededBy")?.toString() ?? "");
-  const additionalNotes = (formData.get("notes")?.toString().trim() || "").slice(0, 1000);
-  // Attribution is for reporting only: short, printable, never trusted for anything else.
-  const clean = (k: string, max: number) =>
-    (formData.get(k)?.toString().trim() || "").replace(/[^\x20-\x7e]/g, "").slice(0, max);
-  const landingPage = clean("landing", 200);
-  const trafficSource = clean("source", 120);
+  const read = readSubmission(formData);
+  if (read.fieldErrors) return { success: false, error: "Please check the highlighted fields.", code: "invalid", fieldErrors: read.fieldErrors };
+  const { submission: fields, repeat } = read;
+  const known = ID.test(read.id);
+  const id = known ? read.id : crypto.randomUUID();
 
-  // Name and phone are what we need. The list is welcome but optional: a bare call-back request is a real lead.
-  const items = itemsRaw.length >= 3 ? itemsRaw : "Call back requested (no list given)";
+  // Saved a moment ago, and only the answer was lost on the way back? Then this is that enquiry, not a second one.
+  const first = await claimOrWait(id);
+  if (first.state === "done") return { success: true, reference: first.reference, catalogSent: false };
+  if (first.state === "busy") return { success: false, code: "not_saved", error: NOT_SAVED };
 
-  const fieldErrors: Partial<Record<"name" | "phone" | "email" | "items", string>> = {};
-  if (name.length < 2) fieldErrors.name = "Please enter your name.";
-  const phone = normalizeIndianMobile(phoneRaw);
-  if (!phone) fieldErrors.phone = "Enter a 10-digit mobile number, like 98260 53563.";
-  if (email && !validEmail(email)) fieldErrors.email = "That email looks incomplete.";
-  if (Object.keys(fieldErrors).length > 0 || !phone) {
-    return { success: false, error: "Please check the highlighted fields.", code: "invalid", fieldErrors };
+  let saved: string | null = null;
+  try {
+    if (repeat && known) saved = await withTimeout(findReference(referenceTail(id)), LOOKUP_BUDGET_MS, null);
+    if (saved) return { success: true, reference: saved, catalogSent: false };
+    const result = await save(fields, formData, id);
+    if (result.success) saved = result.reference;
+    return result;
+  } finally {
+    await settle(id, saved);
   }
+}
 
+const NOT_SAVED = "We could not register your request just now. Please call us or send it on WhatsApp, it takes a minute.";
+
+async function save(fields: QuoteSubmission, formData: FormData, id: string): Promise<QuoteResult> {
   // Per IP and per phone, only for requests that would otherwise be processed.
   const ip = await clientIp();
-  if ((await rateLimited(`ip:${ip}`, RATE_MAX, RATE_WINDOW_MS)) || (await rateLimited(`phone:${phone}`, RATE_MAX, RATE_WINDOW_MS))) {
+  if ((await rateLimited(`ip:${ip}`, RATE_MAX, RATE_WINDOW_MS)) || (await rateLimited(`phone:${fields.phone}`, RATE_MAX, RATE_WINDOW_MS))) {
     console.warn("[quote] rate limited");
     return {
       success: false,
@@ -149,9 +131,9 @@ export async function submitQuote(formData: FormData): Promise<QuoteResult> {
     };
   }
 
-  const category = categorySlug ? getCategoryBySlug(categorySlug) : null;
-  const productCategory = category?.name ?? categorySlug;
-  const reference = makeReference();
+  const reference = makeReference(id);
+  const { email, items } = fields;
+  const productSlug = fields.productSlug?.split(", ")[0] || null;
 
   // One optional file. A bad file never costs the lead: it is dropped and the request goes through without it.
   let attachment: { filename: string; contentType: string; content: Buffer } | null = null;
@@ -172,22 +154,10 @@ export async function submitQuote(formData: FormData): Promise<QuoteResult> {
     }
   }
 
-  const submission = {
-    name,
-    phone,
-    email,
-    customerType,
-    productCategory,
-    items,
-    quantity,
-    delivery,
-    additionalNotes,
+  const submission: QuoteSubmission = {
+    ...fields,
+    productCategory: getCategoryBySlug(fields.productCategory || (productSlug ? getProductBySlug(productSlug)?.categorySlug : "") || "")?.name ?? fields.productCategory,
     reference,
-    deliveryLocation,
-    neededBy,
-    productSlug: (productSlug ?? "").replace(/[^a-z0-9-]/gi, "").slice(0, 80),
-    landingPage,
-    trafficSource,
     attachment,
   };
 
@@ -223,11 +193,11 @@ export async function submitQuote(formData: FormData): Promise<QuoteResult> {
       console.error("[quote] lead saved to fallback store", reference);
       return { success: true, reference, catalogSent: false };
     }
-    console.error("[quote] LEAD NOT SAVED", JSON.stringify(submission));
+    console.error("[quote] LEAD NOT SAVED", JSON.stringify({ ...submission, attachment: attachment?.filename }));
     return {
       success: false,
       code: "not_saved",
-      error: "We could not register your request just now. Please call us or send it on WhatsApp, it takes a minute.",
+      error: NOT_SAVED,
     };
   }
 

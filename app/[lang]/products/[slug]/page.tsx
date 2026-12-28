@@ -7,7 +7,7 @@ import { getPostBySlug } from "@/content/blog/posts";
 import { baseUrl } from "@/lib/site";
 import { buildProductMeta, pageUrl } from "@/lib/seo";
 import { tt, type Lang } from "@/lib/locale";
-import { localize, collectStrings } from "@/lib/localize";
+import { localize, collectStrings, tr } from "@/lib/localize";
 import { inHouseBrands, getBrandById } from "@/content/brands";
 import { ProductCalculator } from "@/components/calc";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
@@ -19,13 +19,20 @@ import { ContextQuoteLinks } from "@/components/product/ContextQuoteLinks";
 import { Seam } from "@/components/site/Seam";
 import { tileFor } from "@/components/catalog/tile";
 import { localNameFor } from "@/content/localNames";
+import { AlsoNeed } from "@/components/product/AlsoNeed";
+import { Ordering } from "@/components/product/Ordering";
+import { ShopProof } from "@/components/trust/ShopProof";
+import { relatedProducts } from "@/content/relatedProducts";
 import { ProductReviewsRail } from "@/components/trust/ProductReviewsRail";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ids, productJsonLd } from "@/lib/schema";
-import { parseIndicativeRate, type RateUnit } from "@/lib/indicativeRate";
-import { indicativeRate, soldBy } from "@/lib/prices";
+import { parseIndicativeRate } from "@/lib/indicativeRate";
+import { indicativeRate } from "@/lib/prices";
+import { askFields } from "@/lib/enquiryFields";
+import { productUnits } from "@/content/productNames";
+import { sizeTag } from "@/components/catalog/ledger";
 import { rateText } from "@/lib/rateText";
 import { productHeadings } from "@/content/pageHeadings";
 import { manufacturedProductSlugs, localPageForProductSlug, getIndorePage } from "@/content/indorePages";
@@ -80,7 +87,10 @@ export default async function ProductDetailPage(props: Props) {
     ? relatedProductSlugs.map((r) => getProductBySlug(r)).filter((p): p is ProductWithCategory => p != null)
     : getRelatedProducts(slug, 6);
   // Four across on a desk, two by two on a phone: top the list up from the same range when it is short.
-  const similar = [...new Map([...relatedEn, ...getRelatedProducts(slug, 6)].map((p) => [p.slug, p])).values()].slice(0, 4).map((p) => tileFor(p, lang));
+  // What goes with the product has its own list above, so it is left out here.
+  const { accessories, alternatives } = relatedProducts[slug] ?? { accessories: [], alternatives: [] };
+  const bySlug = (list: string[]) => list.map((s) => getProductBySlug(s)).filter((p): p is ProductWithCategory => p != null);
+  const similar = [...new Map([...bySlug(alternatives), ...[...relatedEn, ...getRelatedProducts(slug, 6)].filter((p) => !accessories.includes(p.slug))].map((p) => [p.slug, p])).values()].slice(0, 4).map((p) => tileFor(p, lang));
   // Strings of this product, its category and the brand cards, for the client-side spec sheet.
   const tx = collectStrings([productEn, categoryEn, inHouseBrands], lang);
   const blogSlugs = getRelatedBlogSlugsForProduct(slug);
@@ -193,7 +203,9 @@ export default async function ProductDetailPage(props: Props) {
         product={productEn}
         category={categoryEn ?? null}
         rate={rateText(slug, lang)}
-        soldBy={soldBy(slug) as RateUnit | null}
+        fields={askFields(productEn, (s) => tr(s, "hi"))}
+        units={productUnits(slug)}
+        range={sizeTag(productEn, (s) => tr(s, lang))}
         tx={tx}
         heading={productHeadings[slug]?.[lang]}
         say={localNameFor(slug, product.name, lang)}
@@ -203,6 +215,8 @@ export default async function ProductDetailPage(props: Props) {
         sizes={<SizeTable table={sizeTable(product.slug)} lang={lang} />}
         calculator={<ProductCalculator slug={product.slug} lang={lang} />}
         afterSpecs={<ProductReference slug={product.slug} lang={lang} />}
+        also={<AlsoNeed items={bySlug(accessories).map((p) => tileFor(p, lang))} lang={lang} />}
+        proof={<ShopProof />}
       />
 
       {seoContent && (
@@ -210,13 +224,14 @@ export default async function ProductDetailPage(props: Props) {
           content={seoContent}
           category={category ?? null}
           similar={similar}
+          ordering={<Ordering slug={product.slug} category={product.categorySlug} lang={lang} />}
           posts={relatedBlogPosts}
           reviews={<ProductReviewsRail lang={lang} productSlug={product.slug} productName={product.name} max={3} />}
           lang={lang}
         />
       )}
       <Seam to="dark" />
-      <ContextQuoteLinks productSlug={product.slug} productName={product.name} categorySlug={product.categorySlug} lang={lang} />
+      <ContextQuoteLinks productSlug={product.slug} categorySlug={product.categorySlug} lang={lang} />
     </article>
   );
 }

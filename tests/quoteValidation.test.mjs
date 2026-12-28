@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizeIndianMobile, validEmail, validateQuoteFields } from "../lib/quoteValidation.ts";
+import { dialable, normalizeIndianMobile, normalizePhone, normalizePin, validEmail, validateQuoteFields } from "../lib/quoteValidation.ts";
 
 test("mobile numbers: accepted shapes", () => {
   for (const ok of ["9826053563", "98260 53563", "+91 98260 53563", "098260 53563", "91-9826053563", "6000000000"])
@@ -24,6 +24,22 @@ test("email: optional, but must look like one when given", () => {
 test("required: name (2+ characters) and phone", () => {
   assert.deepEqual(validateQuoteFields({ name: "A", phone: "123" }), { name: true, phone: true });
   assert.deepEqual(validateQuoteFields({ name: "  ", phone: "9826053563" }), { name: true });
+});
+
+test("numbers from abroad are kept whole; unclear ones are refused", () => {
+  assert.equal(normalizePhone("+91 98260 53563"), "9826053563");
+  assert.equal(normalizePhone("+971 50 123 4567"), "+971501234567");
+  assert.equal(normalizePhone("00971501234567"), "+971501234567");
+  for (const bad of ["971501234567", "+91 12345", "+91 5826053563", "+1", "+1 call me 4155550132", "+1234567890123456"]) assert.equal(normalizePhone(bad), null, bad);
+  assert.equal(dialable("9826053563"), "+919826053563");
+  assert.equal(dialable("+971501234567"), "+971501234567");
+});
+
+test("PIN code: optional, six digits", () => {
+  assert.equal(normalizePin(""), "");
+  assert.equal(normalizePin("452 007"), "452007");
+  for (const bad of ["45200", "052007", "abcdef"]) assert.equal(normalizePin(bad), null, bad);
+  assert.deepEqual(validateQuoteFields({ name: "Asha", phone: "9826053563", pin: "12" }), { pin: true });
 });
 
 import {
