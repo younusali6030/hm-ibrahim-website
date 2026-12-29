@@ -130,6 +130,7 @@ export default async function AboutPage(props: { params: Promise<{ lang: string 
       >
         <Link href="/contact" className="btn btn-main"><T en="Get a quote" hi="कोटेशन पाएँ" /></Link>
         <Link href="/brands" className="btn"><T en="Our brands" hi="हमारे ब्रांड" /></Link>
+        <Link href="/press" className="link self-center"><T en="Facts and logos for the press" hi="प्रेस के लिए जानकारी और लोगो" /></Link>
       </PageHero>
 
       {/* Story: copy is the shop's own, from the repo. */}

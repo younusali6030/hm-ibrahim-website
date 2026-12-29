@@ -50,6 +50,8 @@ A mesh called "50 x 50" can mean two things:
 
 We quote the clear opening. In small meshes and thick wire the difference in weight is large, so ask every seller which one they mean before you compare.
 
+![A 50 mm clear opening in 3 mm wire is 53 mm from the centre of one wire to the next](/diagrams/mesh-opening-and-pitch-en.svg)
+
 ## GI or MS weldmesh
 
 | | GI weldmesh | MS weldmesh |

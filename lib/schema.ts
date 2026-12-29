@@ -18,6 +18,7 @@ import { localePath, htmlLang, type Lang } from "@/lib/locale";
 import { siteHi } from "@/content/hi/site";
 import { catalogHi } from "@/content/hi/catalog";
 import { RATE_UNIT_CODE, type IndicativeRate } from "@/lib/indicativeRate";
+import { inHouseBrands, type BrandId } from "@/content/brands";
 
 type Json = Record<string, unknown>;
 
@@ -37,6 +38,23 @@ function cleanUrl(u: string): string {
   } catch {
     return u;
   }
+}
+
+/** Logos on a clear ground, as shown on the brand pages. */
+const BRAND_LOGO: Record<BrandId, string> = { cm: "/brands/cm-logo-clear.png", border: "/brands/border-logo-clear.png", tata: "/brands/tata-wiron.png" };
+
+/**
+ * One node per brand, with the same @id on every page and in both languages, so the shop, its products and the brand
+ * page all mean the same thing. It says nothing about who makes the brand: that is `manufacturer` on the product.
+ */
+export function brandNode(id: BrandId, lang: Lang = "en"): Json {
+  return {
+    "@type": "Brand",
+    "@id": `${baseUrl}/#brand-${id}`,
+    name: inHouseBrands.find((b) => b.id === id)!.name,
+    url: `${baseUrl}${localePath(lang, `/brands/${id}`)}`,
+    logo: `${baseUrl}${BRAND_LOGO[id]}`,
+  };
 }
 
 /** Real profile URLs only. Empty social fields in content/site.ts are skipped, never guessed. */
@@ -89,10 +107,11 @@ export function globalGraph(lang: Lang = "en"): Json {
         foundingDate: "1939",
         description: hi ? siteHi.description : site.description,
         alternateName: hi ? [...alternateName, siteHi.legalName] : alternateName,
-        brand: [
-          { "@type": "Brand", name: "CM", url: `${baseUrl}${localePath(lang, "/brands/cm")}` },
-          { "@type": "Brand", name: "Border", url: `${baseUrl}${localePath(lang, "/brands/border")}` },
-        ],
+        address: postalAddress(),
+        email: site.email,
+        ...(site.gstin ? { taxID: site.gstin } : {}),
+        // The shop's own two brands only. Tata Wiron is Tata's: the shop is its authorised dealer, not its owner.
+        brand: [brandNode("cm", lang), brandNode("border", lang)],
         contactPoint: [
           { "@type": "ContactPoint", contactType: "sales", telephone: phone, areaServed: "IN", availableLanguage: ["en", "hi"] },
           { "@type": "ContactPoint", contactType: "sales", telephone: phoneAlt, areaServed: "IN", availableLanguage: ["en", "hi"] },
@@ -227,7 +246,7 @@ export function productJsonLd(p: {
   category?: string;
   materials?: string[];
   specs?: { label: string; value: string }[];
-  brands?: string[];
+  brands?: BrandId[];
   rate: IndicativeRate;
 }): Json {
   const url = `${baseUrl}/products/${p.slug}`;
@@ -242,7 +261,7 @@ export function productJsonLd(p: {
     ...(p.images.length ? { image: p.images.map(abs) } : {}),
     ...(p.category ? { category: p.category } : {}),
     ...(p.materials?.length ? { material: p.materials.join(", ") } : {}),
-    ...(p.brands?.length ? { brand: p.brands.map((b) => ({ "@type": "Brand", name: b })) } : {}),
+    ...(p.brands?.length ? { brand: p.brands.map((b) => brandNode(b)) } : {}),
     ...(p.specs?.length
       ? { additionalProperty: p.specs.map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })) }
       : {}),
@@ -346,7 +365,7 @@ export function sanitizeJsonLd<T>(node: T, parentKey?: string): T {
   return out as unknown as T;
 }
 
-const ENTITY_ID = /#(organization|localbusiness|website)$/;
+const ENTITY_ID = /#(organization|localbusiness|website|brand-[a-z]+)$/;
 
 /**
  * Point a page-level schema node at the Hindi URLs. Internal page URLs (no file extension, not an entity @id)

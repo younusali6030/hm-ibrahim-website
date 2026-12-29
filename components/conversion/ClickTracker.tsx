@@ -79,6 +79,12 @@ function onLink(a: HTMLAnchorElement): void {
     } else trackDirectionsClick(source, extra);
     return;
   }
+  // A file to keep: a plan, a sheet, a drawing or a logo. Google's own file_download covers only some of them.
+  if (a.hasAttribute("download") && href.startsWith("/")) {
+    const file = href.split("/").pop()!;
+    trackEvent("resource_download", { item_id: file, catalogue_format: file.split(".").pop(), source: placeOf(a) });
+    return;
+  }
   const product = stripLocale(href.split(/[?#]/)[0]).path.match(/^\/products\/([a-z0-9-]+)$/)?.[1];
   if (!product) return;
   const list = a.closest("[data-list]")?.getAttribute("data-list") ?? pageType(window.location.pathname);
@@ -90,7 +96,7 @@ function onLink(a: HTMLAnchorElement): void {
 function onQuestion(summary: Element): void {
   const box = summary.parentElement;
   const section = summary.closest("section[aria-labelledby]");
-  if (!(box instanceof HTMLDetailsElement) || box.open || !section) return;
+  if (!(box instanceof HTMLDetailsElement) || box.open || !section || summary.closest(".barcalc")) return;
   const n = [...section.querySelectorAll("details")].indexOf(box) + 1;
   trackEvent("faq_open", { faq_id: `${section.getAttribute("aria-labelledby")}-${n}`, page_path: stripLocale(window.location.pathname).path });
 }

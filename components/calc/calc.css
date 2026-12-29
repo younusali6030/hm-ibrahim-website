@@ -249,3 +249,152 @@
   gap: 0.5rem 1.2rem;
   margin-top: 1rem;
 }
+
+/* Under every result: own rate, how it is worked out, print and share. */
+.calc-tools {
+  margin-top: 1.1rem;
+  border-top: 1px solid #2c3840;
+}
+.calc-tools details {
+  border-bottom: 1px solid #2c3840;
+}
+.calc-tools summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.calc-tools summary::-webkit-details-marker {
+  display: none;
+}
+.calc-tools summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.calc-tools details[open] > summary::after {
+  content: "\2212";
+}
+.calc-tools summary:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.calc-tools details .calc-nums {
+  margin-top: 0.3rem;
+}
+.calc-tools details .calc-out {
+  margin-top: 0.8rem;
+}
+.calc-tools details .calc-note {
+  margin-bottom: 1rem;
+}
+.calc-how {
+  margin: 0.2rem 0 1.1rem;
+  padding-left: 1.3rem;
+  list-style: decimal;
+  color: #dbe2e5;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.calc-how li + li {
+  margin-top: 0.35rem;
+}
+.calc-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.6rem;
+  padding-top: 0.4rem;
+}
+.calc-acts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.calc-acts button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The printed sheet (components/calc/ResultTools.tsx). Never seen on the screen. */
+#calc-print {
+  display: none;
+}
+@media print {
+  .calc-printing body > *:not(#calc-print) {
+    display: none !important;
+  }
+  .calc-printing body {
+    display: block !important;
+    background: #fff !important;
+  }
+  .calc-printing #calc-print {
+    display: block;
+    color: #000;
+    font-family: var(--font-sans), var(--font-deva), sans-serif;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  #calc-print h1 {
+    font-size: 20pt;
+    line-height: 1.2;
+    color: #000;
+  }
+  #calc-print h2 {
+    margin-top: 16pt;
+    font-size: 13pt;
+    color: #000;
+  }
+  #calc-print table {
+    width: 100%;
+    margin: 12pt 0;
+    border-collapse: collapse;
+  }
+  #calc-print :is(th, td) {
+    padding: 6pt 0;
+    border-bottom: 1px solid #999;
+    text-align: left;
+    font-weight: 400;
+  }
+  #calc-print td {
+    text-align: right;
+    font-weight: 700;
+  }
+  #calc-print ol {
+    padding-left: 16pt;
+    list-style: decimal;
+  }
+  #calc-print ol + p {
+    margin-top: 16pt;
+  }
+}
+
+/* A calculator inside another website (app/embed). */
+.embed {
+  padding: 0.75rem;
+  background: hsl(var(--background));
+}
+.embed > h1 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.embed > .barcalc {
+  max-width: none;
+  margin: 0.75rem 0;
+}
+.embed > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

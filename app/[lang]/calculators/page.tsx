@@ -120,6 +120,8 @@ export default async function CalculatorsPage(props: Props) {
           </div>
           <p className="hm-links">
             <Link href="/blog" className="link">{t("All buying guides", "सारी खरीदारी गाइड")}</Link>
+            <Link href="/resources" className="link">{t("Excel sheets, tables and a fence plan", "Excel शीट, तालिकाएँ और फेंस का प्लान")}</Link>
+            <Link href="/resources#embed" className="link">{t("Put a calculator on your website", "अपनी वेबसाइट पर कैलकुलेटर लगाइए")}</Link>
             <Link href="/indore/rate-list" className="link">{t("Approximate rates", "अनुमानित रेट")}</Link>
           </p>
         </div>

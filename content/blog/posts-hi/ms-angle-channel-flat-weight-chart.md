@@ -63,6 +63,8 @@ image3Alt: "अलग-अलग साइज़ के एमएस एंगल
 
 सरिये के लिए [सरिया का वजन चार्ट](/blog/tmt-bar-weight-chart-size-guide-indore) देखिए, उसमें बंडल के बार भी हैं।
 
+साथ रखने के लिए: [स्टील और जाली के वज़न की Excel शीट](/downloads/steel-mesh-weight-sheet.xlsx) और [तालिकाएँ PDF में](/downloads/steel-wire-mesh-tables-hi.pdf)।
+
 ## उदाहरण: फेंस के खंभे
 
 आपको 50 x 50 x 5 mm एंगल के 40 खंभे चाहिए, हर एक 7 फ़ुट (2.13 मीटर) का।

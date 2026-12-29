@@ -35,6 +35,8 @@ Type the length and width of your plot, or the full boundary if you have measure
 
 You need the rolls or the coils, not both, unless you top the jali with barbed wire. Posts are at 2.5 m, plus 4 for corners and gates. Rolls and coils include 5% for joints. The coils are 12 x 14 gauge barbed wire with a barb every 75 mm, which runs about 200 to 230 m to a coil. A long, narrow plot has a longer boundary than a square one of the same area, so measure yours before you order.
 
+To keep the sum on your own computer, take the [fence material list in Excel](/downloads/fence-material-list.xlsx). It has a column for the rates you were quoted.
+
 ## Step 1: Measure the Perimeter
 
 - Walk or measure the boundary line where the fence will go.

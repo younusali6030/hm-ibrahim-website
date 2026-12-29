@@ -7,6 +7,7 @@ import { movedAddress } from "@/lib/movedLinks";
  *   /hi/products   -> app/[lang]/products with lang = "hi"
  *   /en/products   -> 308 to /products (one URL per page, no duplicate English)
  *   /contact?product=x, /products?q=x -> 308 to the same page with the details after "#" (lib/movedLinks.ts)
+ * Calculators for other websites (/embed/en/..., app/embed) carry their language in the address and are left alone.
  * Static files, _next, api and the root sitemap/robots routes are excluded by the matcher.
  */
 export function proxy(req: NextRequest) {
@@ -37,5 +38,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/|_next/|.*\\..*).*)"],
+  matcher: ["/((?!api/|_next/|embed/|.*\\..*).*)"],
 };

@@ -1,6 +1,6 @@
 # HM Ibrahim & Co, Siyaganj, Indore
 
-> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, trading since 1939. Third-generation family business. Retail and wholesale. Makes barbed wire, chain link fencing and GI and MS wire mesh; own fencing brands CM and Border. Authorised Tata Wiron dealer. Approximate rates for almost every product are published on the website and listed below.
+> Iron, wire, mesh and hardware shop on Siyaganj Main Road, Indore, trading since 1939. Third-generation family business. Retail and wholesale. Makes barbed wire and chain link fencing only, in its own brands CM and Border; everything else, wire mesh and GI wire included, is stocked and supplied. Authorised Tata Wiron dealer. Approximate rates for almost every product are published on the website and listed below.
 
 Last verified: 28 December 2026
 
@@ -194,7 +194,9 @@ Sold retail (single pieces, cut lengths, small quantities) and wholesale or in b
 
 - [Home](https://www.hmibrahim.net/) / [होम](https://www.hmibrahim.net/hi)
 - [All products](https://www.hmibrahim.net/products) / [उत्पाद](https://www.hmibrahim.net/hi/products)
-- [Calculators: fencing, barbed wire, chain link, weldmesh, perforated sheet, steel weights, wire gauge and units, with the formulas and their sources](https://www.hmibrahim.net/calculators) / [कैलकुलेटर](https://www.hmibrahim.net/hi/calculators)
+- [Calculators: fencing, barbed wire, chain link, weldmesh, perforated sheet, expanded metal, steel weights, wire gauge and units, with the formulas and their sources](https://www.hmibrahim.net/calculators) / [कैलकुलेटर](https://www.hmibrahim.net/hi/calculators)
+- [Resources: a printable fence plan, Excel material and weight sheets, weight and gauge tables in PDF, and technical drawings, free in Hindi and English](https://www.hmibrahim.net/resources) / [काम की चीज़ें](https://www.hmibrahim.net/hi/resources)
+- [Press: checked company facts, logos and photos, and how to cite our tables](https://www.hmibrahim.net/press) / [प्रेस](https://www.hmibrahim.net/hi/press)
 - [Get a quote](https://www.hmibrahim.net/contact) / [कोटेशन माँगें](https://www.hmibrahim.net/hi/contact)
 - [Brands: CM, Border, Tata Wiron](https://www.hmibrahim.net/brands) / [ब्रांड](https://www.hmibrahim.net/hi/brands)
 - [About the shop](https://www.hmibrahim.net/about) / [हमारे बारे में](https://www.hmibrahim.net/hi/about)

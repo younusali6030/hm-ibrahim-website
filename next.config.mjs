@@ -31,6 +31,20 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Calculators for other websites (app/embed) may be framed anywhere. Everything else keeps both framing rules above.
+const embedHeaders = securityHeaders
+  .filter((h) => h.key !== "X-Frame-Options")
+  .map((h) => (h.key === "Content-Security-Policy" ? { ...h, value: csp.replace("frame-ancestors 'self'", "frame-ancestors *") } : h))
+  .concat({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+
+// A downloaded file is a copy of a page; this names the page for search engines.
+const site = "https://www.hmibrahim.net";
+const sameAs = (file, page) =>
+  [["en", ""], ["hi", "/hi"]].map(([lang, at]) => ({
+    source: `/downloads/${file}-${lang}.pdf`,
+    headers: [{ key: "Link", value: `<${site}${at}${page}>; rel="canonical"` }],
+  }));
+
 const nextConfig = {
   // Lets a verification build run beside a dev server without sharing .next.
   distDir: process.env.NEXT_DIST_DIR || ".next",
@@ -54,11 +68,19 @@ const nextConfig = {
     // so browsers and the CDN kept stale pages for 7 days (+30 days stale-while-revalidate). Match by file extension.
     const media = "public, max-age=604800, stale-while-revalidate=2592000";
     const ext = "(jpg|jpeg|png|webp|avif|gif|svg|mp4|webm|vtt)";
-    const mediaRules = ["img", "hero", "reels", "stock", "videos", "blog", "products", "brands"].map((dir) => ({
+    const mediaRules = ["img", "hero", "reels", "stock", "videos", "blog", "products", "brands", "diagrams"].map((dir) => ({
       source: `/${dir}/:path*.${ext}`,
       headers: [{ key: "Cache-Control", value: media }],
     }));
-    return [{ source: "/:path*", headers: securityHeaders }, ...mediaRules];
+    return [
+      { source: "/((?!embed/).*)", headers: securityHeaders },
+      { source: "/embed/:path*", headers: embedHeaders },
+      { source: "/downloads/:path*.(pdf|xlsx)", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
+      ...sameAs("fence-plan", "/blog/farm-fencing-madhya-pradesh-posts-wire-angle-plan"),
+      ...sameAs("steel-wire-mesh-tables", "/calculators"),
+      ...sameAs("company-fact-sheet", "/press"),
+      ...mediaRules,
+    ];
   },
   async redirects() {
     return [

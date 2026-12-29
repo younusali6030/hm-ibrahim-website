@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { estimate } from "./CalcAsk";
 import { Answer, Card, Num, Picks, num } from "./parts";
+import type { OwnRate } from "./ResultTools";
 import type { EnquiryItem } from "@/lib/enquiry";
 import { useT } from "@/lib/i18n";
-import { ROLL_METRES, barbedNeed, chainLink, fence, readNumber, squareSide, toMetres, type LengthUnit } from "@/lib/calculators";
+import { ROLL_METRES, barbedNeed, barbedReach, chainLink, fence, readNumber, squareSide, toMetres, type LengthUnit } from "@/lib/calculators";
 import { BARBED_G, UNITS, chainLinkKg, costRange } from "@/lib/weights";
 
 /** The approximate rate per kg that the product page shows today, or null when it shows none. Comes from the server. */
@@ -80,6 +81,33 @@ export function FenceCalculator({ barbedRate = null }: { barbedRate?: KgRate }) 
         ]
       : [];
 
+  const gateM = toMetres(readNumber(gate), unit);
+  const m1 = (x: number) => num(x, 1);
+  const grew = 1 + extra / 100;
+  const how = r
+    ? [
+        ...(assumed
+          ? [t(`A square of ${num(sqm)} sq m has a boundary of 4 x √${num(sqm)} = ${m1(total)} m.`, `${num(sqm)} वर्ग मीटर के चौकोर प्लॉट की बाउंड्री: 4 x √${num(sqm)} = ${m1(total)} मीटर।`)]
+          : [t(`Boundary: ${m1(total)} m.`, `बाउंड्री: ${m1(total)} मीटर।`)]),
+        ...(gateM ? [t(`Less the gate: ${m1(total)} − ${m1(gateM)} = ${m1(r.run)} m of fence.`, `गेट घटाकर: ${m1(total)} − ${m1(gateM)} = ${m1(r.run)} मीटर फेंस।`)] : []),
+        ...(r.rolls ? [t(`Chain link: ${m1(r.run)} m x ${num(grew, 2)} ÷ ${ROLL_METRES} m a roll = ${num(r.rolls)} rolls, rounded up.`, `चेन लिंक: ${m1(r.run)} मीटर x ${num(grew, 2)} ÷ ${ROLL_METRES} मीटर का रोल = ${num(r.rolls)} रोल, ऊपर की तरफ़ पूरा करके।`)] : []),
+        ...(wire
+          ? [
+              t(`Barbed wire: ${m1(r.run)} m x ${lines} x ${num(grew, 2)} = ${num(r.barbed)} m.`, `कांटेदार तार: ${m1(r.run)} मीटर x ${lines} x ${num(grew, 2)} = ${num(r.barbed)} मीटर।`),
+              t(`Its weight: ${num(r.barbed)} m x ${USUAL[3]} to ${USUAL[4]} g a metre (IS 278:2009) = ${span(Math.round(wire.kg[0]), Math.round(wire.kg[1]))} kg.`, `उसका वज़न: ${num(r.barbed)} मीटर x ${USUAL[3]} से ${USUAL[4]} ग्राम प्रति मीटर (IS 278:2009) = ${span(Math.round(wire.kg[0]), Math.round(wire.kg[1]))} किलो।`),
+            ]
+          : []),
+        t(`Posts: ${m1(r.run)} m ÷ ${spacing} m, rounded up, and 4 more for corners and the gate = ${num(r.posts)}.`, `पोस्ट: ${m1(r.run)} मीटर ÷ ${spacing} मीटर, ऊपर की तरफ़ पूरा करके, और कोनों व गेट के 4 = ${num(r.posts)}।`),
+      ]
+    : [];
+  const own: OwnRate[] = r
+    ? [
+        ...(r.rolls ? [{ key: "roll", name: t("Chain link", "चेन लिंक"), per: t("per roll", "प्रति रोल"), low: r.rolls, high: r.rolls }] : []),
+        ...(wire ? [{ key: "barbed", name: t("Barbed wire", "कांटेदार तार"), per: t("per kg", "प्रति किलो"), low: wire.kg[0], high: wire.kg[1] }] : []),
+        { key: "post", name: t("Posts", "पोस्ट"), per: t("each", "एक का"), low: r.posts, high: r.posts },
+      ]
+    : [];
+
   return (
     <Card type="fence">
       <Picks
@@ -133,6 +161,12 @@ export function FenceCalculator({ barbedRate = null }: { barbedRate?: KgRate }) 
       <Answer
         type="fence"
         items={items}
+        what={t(
+          `Fence${r?.rolls ? `, chain link ${height} ft high` : ""}${lines ? `, ${lines} ${lines === 1 ? "line" : "lines"} of barbed wire` : ""}, posts every ${spacing} m`,
+          `फेंस${r?.rolls ? `, चेन लिंक ${height} फ़ुट ऊँची` : ""}${lines ? `, कांटेदार तार की ${lines} लाइन` : ""}, हर ${spacing} मीटर पर पोस्ट`,
+        )}
+        how={how}
+        own={own}
         wait={
           total
             ? t("The gate is wider than the fence. Please check the measurements.", "गेट फेंस से चौड़ा है। नाप एक बार फिर देख लीजिए।")
@@ -177,26 +211,60 @@ export function BarbedWireCalculator({ rate = null }: { rate?: KgRate }) {
   const t = useT();
   const say = useLengths();
   const [unit, setUnit] = useState<LengthUnit>("ft");
+  const [know, setKnow] = useState<"boundary" | "stock">("boundary");
   const [boundary, setBoundary] = useState("");
+  const [stock, setStock] = useState("");
   const [lines, setLines] = useState(4);
   const [spec, setSpec] = useState(2);
   const [coil, setCoil] = useState(25);
   const [extra, setExtra] = useState(5);
 
-  const run = toMetres(readNumber(boundary), unit);
+  const run = know === "boundary" ? toMetres(readNumber(boundary), unit) : 0;
+  const kilos = know === "stock" ? readNumber(stock) : 0;
   const metres = run * lines * (1 + extra / 100);
   const [line, barb, gap, least, most] = BARBED_G[spec];
   const need = run ? barbedNeed(metres, [least, most], coil) : null;
+  const reach = kilos ? barbedReach(kilos, [least, most], lines, extra / 100) : null;
   const size = `${line} x ${barb.toFixed(1)} mm`;
+  const grew = num(1 + extra / 100, 2);
+  const how = need
+    ? [
+        t(`${num(run, 1)} m of boundary x ${lines} lines x ${grew} = ${num(metres)} m of wire.`, `${num(run, 1)} मीटर बाउंड्री x ${lines} लाइन x ${grew} = ${num(metres)} मीटर तार।`),
+        t(`${num(metres)} m x ${least} to ${most} g a metre (IS 278:2009) ÷ 1,000 = ${span(Math.round(need.kg[0]), Math.round(need.kg[1]))} kg.`, `${num(metres)} मीटर x ${least} से ${most} ग्राम प्रति मीटर (IS 278:2009) ÷ 1,000 = ${span(Math.round(need.kg[0]), Math.round(need.kg[1]))} किलो।`),
+        t(`Divided by ${coil} kg a coil and rounded up = ${span(...need.coils)} coils.`, `${coil} किलो के कॉइल से भाग देकर, ऊपर की तरफ़ पूरा करके = ${span(...need.coils)} कॉइल।`),
+      ]
+    : reach
+      ? [
+          t(`${num(kilos)} kg x 1,000 ÷ ${least} to ${most} g a metre (IS 278:2009) = ${span(Math.round(reach.wire[0]), Math.round(reach.wire[1]))} m of wire.`, `${num(kilos)} किलो x 1,000 ÷ ${least} से ${most} ग्राम प्रति मीटर (IS 278:2009) = ${span(Math.round(reach.wire[0]), Math.round(reach.wire[1]))} मीटर तार।`),
+          t(`Divided by ${lines} lines x ${grew} = ${span(Math.floor(reach.fence[0]), Math.floor(reach.fence[1]))} m of fence.`, `${lines} लाइन x ${grew} से भाग देकर = ${span(Math.floor(reach.fence[0]), Math.floor(reach.fence[1]))} मीटर फेंस।`),
+        ]
+      : [];
+  const reachSay = ([a, b]: [number, number]) => {
+    const [x, y] = [a, b].map((v) => Math.floor(unit === "ft" ? v / FT : v));
+    return unit === "ft" ? t(`${span(x, y)} ft`, `${span(x, y)} फ़ुट`) : t(`${span(x, y)} m`, `${span(x, y)} मीटर`);
+  };
   const items: EnquiryItem[] = need
     ? [{ slug: "barbed-wire", specs: [{ k: "coil", en: `${coil} kg`, hi: `${coil} किलो` }, estimate(`${size}, barb every ${gap} mm, ${lines} lines, ${say.written(run, unit)[0]} boundary`, `${size}, हर ${gap} mm पर काँटा, ${lines} लाइन, ${say.written(run, unit)[1]} बाउंड्री`)], amount: num(metres), unit: "metre" }]
     : [];
 
   return (
     <Card type="barbed_wire">
+      <Picks
+        legend={t("What do you know?", "आपको क्या पता है?")}
+        value={know}
+        onPick={setKnow}
+        options={[
+          { v: "boundary", label: t("My boundary", "मेरी बाउंड्री") },
+          { v: "stock", label: t("The kilos I have", "मेरे पास के किलो") },
+        ]}
+      />
       <UnitPicks unit={unit} onPick={setUnit} />
       <div className="calc-nums">
-        <Num label={unit === "ft" ? t("Boundary (ft)", "बाउंड्री (फ़ुट)") : t("Boundary (m)", "बाउंड्री (मीटर)")} value={boundary} onType={setBoundary} />
+        {know === "boundary" ? (
+          <Num label={unit === "ft" ? t("Boundary (ft)", "बाउंड्री (फ़ुट)") : t("Boundary (m)", "बाउंड्री (मीटर)")} value={boundary} onType={setBoundary} />
+        ) : (
+          <Num label={t("Barbed wire (kg)", "कांटेदार तार (किलो)")} value={stock} onType={setStock} />
+        )}
       </div>
       <div className="calc-more">
         <Picks legend={t("Lines of wire", "तार की लाइनें")} value={lines} onPick={setLines} options={[2, 3, 4, 5, 6, 7].map((v) => ({ v, label: String(v) }))} />
@@ -206,26 +274,47 @@ export function BarbedWireCalculator({ rate = null }: { rate?: KgRate }) {
           onPick={setSpec}
           options={SPECS.map((s) => ({ v: s.i, label: `${s.line} x ${s.barb.toFixed(1)}, ${s.gap} mm` }))}
         />
-        <Picks legend={t("Coil weight", "कॉइल का वज़न")} value={coil} onPick={setCoil} options={[10, 20, 25].map((v) => ({ v, label: t(`${v} kg`, `${v} किलो`) }))} />
+        {know === "boundary" && <Picks legend={t("Coil weight", "कॉइल का वज़न")} value={coil} onPick={setCoil} options={[10, 20, 25].map((v) => ({ v, label: t(`${v} kg`, `${v} किलो`) }))} />}
         <ExtraPicks value={extra} onPick={setExtra} />
       </div>
       <Answer
         type="barbed_wire"
         items={items}
-        wait={t("Type the length of the boundary. A square acre is about 835 ft.", "बाउंड्री की लंबाई लिखिए। एक एकड़ का चौकोर प्लॉट लगभग 835 फ़ुट होता है।")}
+        what={t(`Barbed wire, ${size}, barb every ${gap} mm, ${lines} lines`, `कांटेदार तार, ${size}, हर ${gap} mm पर काँटा, ${lines} लाइन`)}
+        how={how}
+        own={need ? [{ key: "wire", name: t("Barbed wire", "कांटेदार तार"), per: t("per kg", "प्रति किलो"), low: need.kg[0], high: need.kg[1] }] : []}
+        wait={
+          know === "boundary"
+            ? t("Type the length of the boundary. A square acre is about 835 ft.", "बाउंड्री की लंबाई लिखिए। एक एकड़ का चौकोर प्लॉट लगभग 835 फ़ुट होता है।")
+            : t("Type the kilos of wire you have, and see how much fence it will make.", "आपके पास कितने किलो तार है, लिखिए, और देखिए कितनी फेंस बनेगी।")
+        }
         lines={
-          need && [
+          reach
+            ? [
+                { label: t(`Fence it will make, ${lines} lines`, `इतनी फेंस बनेगी, ${lines} लाइन`), value: reachSay(reach.fence) },
+                { label: t("Wire in it", "इसमें तार"), value: reachSay(reach.wire) },
+              ]
+            : need && [
             { label: t("Wire needed", "कुल तार"), value: say.both(metres, unit) },
             { label: t("Weight", "वज़न"), value: t(`${span(Math.round(need.kg[0]), Math.round(need.kg[1]))} kg`, `${span(Math.round(need.kg[0]), Math.round(need.kg[1]))} किलो`) },
             { label: t(`Coils of ${coil} kg`, `${coil} किलो के कॉइल`), value: span(...need.coils) },
             ...(rate ? [{ label: t("Approx. cost of the wire", "तार की लगभग लागत"), value: costRange(rate, ...need.kg) }] : []),
           ]
         }
-        ask={t(`Hi, I need barbed wire, ${size}, barb every ${gap} mm:`, `नमस्ते, मुझे कांटेदार तार चाहिए, ${size}, हर ${gap} mm पर काँटा:`)}
-        note={t(
-          "Weights are the least and the most allowed by IS 278:2009 for two twisted line wires, so the answer is a range. 2.5 x 2.0 mm is close to 12 x 14 gauge. Posts and tying wire are extra. The cost uses the approximate rate on our barbed wire page; it is not a quotation.",
-          "वज़न IS 278:2009 की कम से कम और ज़्यादा से ज़्यादा सीमा से है, दो बटे हुए तारों के लिए, इसलिए जवाब दो अंकों के बीच में है। 2.5 x 2.0 mm लगभग 12 x 14 गेज होता है। पोस्ट और बाँधने का तार अलग। लागत हमारे कांटेदार तार पेज के अनुमानित रेट से है, यह कोटेशन नहीं।",
-        )}
+        ask={
+          reach
+            ? t(`Hi, I have ${num(kilos)} kg of barbed wire, ${size}, barb every ${gap} mm, and may need more:`, `नमस्ते, मेरे पास ${num(kilos)} किलो कांटेदार तार है, ${size}, हर ${gap} mm पर काँटा, और शायद और चाहिए:`)
+            : t(`Hi, I need barbed wire, ${size}, barb every ${gap} mm:`, `नमस्ते, मुझे कांटेदार तार चाहिए, ${size}, हर ${gap} mm पर काँटा:`)
+        }
+        note={[
+          t(
+            "Weights are the least and the most allowed by IS 278:2009 for two twisted line wires, so the answer is a range. 2.5 x 2.0 mm is close to 12 x 14 gauge. Posts and tying wire are extra.",
+            "वज़न IS 278:2009 की कम से कम और ज़्यादा से ज़्यादा सीमा से है, दो बटे हुए तारों के लिए, इसलिए जवाब दो अंकों के बीच में है। 2.5 x 2.0 mm लगभग 12 x 14 गेज होता है। पोस्ट और बाँधने का तार अलग।",
+          ),
+          rate && t("The cost uses the approximate rate on our barbed wire page; it is not a quotation.", "लागत हमारे कांटेदार तार पेज के अनुमानित रेट से है, यह कोटेशन नहीं।"),
+        ]
+          .filter(Boolean)
+          .join(" ")}
       />
     </Card>
   );
@@ -274,6 +363,16 @@ export function ChainLinkCalculator({ rate = null }: { rate?: KgRate }) {
       ]
     : [];
 
+  const per = chainLinkKg(inch * 25, wire);
+  const how = r
+    ? [
+        t(`${num(run, 1)} m of fence x ${num(1 + extra / 100, 2)} ÷ ${ROLL_METRES} m a roll = ${num(r.rolls)} rolls, rounded up.`, `${num(run, 1)} मीटर फेंस x ${num(1 + extra / 100, 2)} ÷ ${ROLL_METRES} मीटर का रोल = ${num(r.rolls)} रोल, ऊपर की तरफ़ पूरा करके।`),
+        t(`${num(r.rolls)} rolls x ${ROLL_METRES} m x ${num(height * FT, 2)} m high = ${num(r.area, 1)} sq m, or ${num(sqft)} sq ft.`, `${num(r.rolls)} रोल x ${ROLL_METRES} मीटर x ${num(height * FT, 2)} मीटर ऊँचाई = ${num(r.area, 1)} वर्ग मीटर, यानी ${num(sqft)} वर्ग फ़ुट।`),
+        t(`Weight of 1 sq m: 2 x (${wire}² ÷ 162) x 1,000 ÷ ${inch * 25} mm x 1.05 = ${num(per, 2)} kg.`, `1 वर्ग मीटर का वज़न: 2 x (${wire}² ÷ 162) x 1,000 ÷ ${inch * 25} mm x 1.05 = ${num(per, 2)} किलो।`),
+        t(`${num(r.area, 1)} sq m x ${num(per, 2)} kg = ${num(r.kg)} kg.`, `${num(r.area, 1)} वर्ग मीटर x ${num(per, 2)} किलो = ${num(r.kg)} किलो।`),
+      ]
+    : [];
+
   return (
     <Card type="chain_link">
       <UnitPicks unit={unit} onPick={setUnit} />
@@ -299,6 +398,9 @@ export function ChainLinkCalculator({ rate = null }: { rate?: KgRate }) {
       <Answer
         type="chain_link"
         items={items}
+        what={t(`Chain link jali, ${height} ft high, ${mesh.en} mesh, ${wire} mm wire`, `चेन लिंक जाली, ${height} फ़ुट ऊँची, ${inch} इंच खाना, ${wire} mm तार`)}
+        how={how}
+        own={r ? [{ key: "jali", name: t("Chain link", "चेन लिंक"), per: t("per kg", "प्रति किलो"), low: r.kg, high: r.kg }] : []}
         wait={total > 0 ? t("The gate is wider than the fence. Please check the measurements.", "गेट फेंस से चौड़ा है। नाप एक बार फिर देख लीजिए।") : t("Type the length of the fence.", "फेंस की लंबाई लिखिए।")}
         lines={
           r && [

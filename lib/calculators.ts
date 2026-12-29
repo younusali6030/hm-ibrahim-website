@@ -6,8 +6,9 @@ export type LengthUnit = "ft" | "m";
 export const FT = 0.3048;
 export const toMetres = (n: number, unit: LengthUnit) => (unit === "ft" ? n * FT : n);
 
-/** "12.5", "1,200 ft" or Hindi digits typed into a box becomes a number; anything unreadable is 0. */
+/** "12.5", "1,200 ft" or Hindi digits typed into a box becomes a number; anything unreadable, negative or over a million is 0. */
 export function readNumber(text: string): number {
+  if (/^\s*[-\u2212]/.test(text)) return 0; // no length, count or rate is below zero
   const s = text.replace(/[\u0966-\u096f]/g, (d) => String(d.charCodeAt(0) - 0x0966)).replace(/,/g, "");
   const n = Number(s.match(/\d+(\.\d+)?|\.\d+/)?.[0] ?? 0);
   return n < 1e6 ? n : 0;
@@ -57,6 +58,20 @@ export type Swg = keyof typeof SWG_MM;
 export const GI_GAUGES: Swg[] = [8, 10, 12, 14, 16, 18];
 export const BINDING_GAUGES: Swg[] = [16, 18];
 
+/** Wire gauges in mm: gauge, SWG (Imperial), BWG (Birmingham). Compared with published tables on 28 December 2026. */
+export const GAUGE_MM: readonly (readonly [number, number, number])[] = [
+  [1, 7.62, 7.62], [2, 7.01, 7.21], [3, 6.4, 6.58], [4, 5.89, 6.05], [5, 5.38, 5.59], [6, 4.88, 5.16], [7, 4.47, 4.57], [8, 4.06, 4.19],
+  [9, 3.66, 3.76], [10, 3.25, 3.4], [11, 2.95, 3.05], [12, 2.64, 2.77], [13, 2.34, 2.41], [14, 2.03, 2.11], [15, 1.83, 1.83], [16, 1.63, 1.65],
+  [17, 1.42, 1.47], [18, 1.22, 1.24], [19, 1.02, 1.07], [20, 0.91, 0.89], [21, 0.81, 0.81], [22, 0.71, 0.71], [23, 0.61, 0.64], [24, 0.56, 0.56],
+];
+/** The gauge closest to a measured thickness, in both systems. Null outside the table (thinner than 24 or thicker than 1). */
+export function nearestGauge(mm: number) {
+  if (!(mm >= 0.53) || mm > 7.95) return null;
+  const pick = (col: 1 | 2) => GAUGE_MM.reduce((best, g) => (Math.abs(g[col] - mm) < Math.abs(best[col] - mm) ? g : best));
+  const [s, b] = [pick(1), pick(2)];
+  return { swg: s[0], swgMm: s[1], bwg: b[0], bwgMm: b[2] };
+}
+
 /** Steel wire weighs d² ÷ 162 kg per metre, like a bar. */
 export const wireKgPerMetre = (swg: Swg) => (SWG_MM[swg] * SWG_MM[swg]) / 162;
 
@@ -67,6 +82,24 @@ export const squareSide = (squareMetres: number) => 4 * Math.sqrt(squareMetres);
 export function barbedNeed(metres: number, grams: readonly [number, number], coilKg: number) {
   const kg: [number, number] = [(metres * grams[0]) / 1000, (metres * grams[1]) / 1000];
   return { kg, coils: [up(kg[0] / coilKg), up(kg[1] / coilKg)] as [number, number] };
+}
+
+/** The other way round: how much fence the wire already bought will make. The heavier the wire, the shorter it runs. */
+export function barbedReach(kg: number, grams: readonly [number, number], lines: number, extra: number) {
+  const wire: [number, number] = [(kg * 1000) / grams[1], (kg * 1000) / grams[0]];
+  const each = lines * (1 + extra);
+  return { wire, fence: [wire[0] / each, wire[1] / each] as [number, number] };
+}
+
+/** Cost of parts at the rates a visitor typed. Null when nothing is priced. */
+export function ownCost(parts: { low: number; high: number; rate: number }[]): [number, number] | null {
+  if (!parts.length) return null;
+  return parts.reduce<[number, number]>((sum, p) => [sum[0] + p.low * p.rate, sum[1] + p.high * p.rate], [0, 0]);
+}
+/** "₹9,200" or "₹9,200–10,720", to the rupee. */
+export function rupees([low, high]: [number, number]): string {
+  const [a, b] = [low, high].map((n) => Math.round(n).toLocaleString("en-IN"));
+  return a === b ? `₹${a}` : `₹${a}–${b}`;
 }
 
 /** Chain link: rolls to buy, the area they cover and what they weigh. */

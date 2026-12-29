@@ -14,6 +14,7 @@ export const calculatorCards: CalculatorCard[] = [
   { slug: "ms-angle-channel-flat-weight-chart", marker: "<!-- steel-calculator -->", name: b("Angle, channel, flat, bar and sheet", "एंगल, चैनल, पट्टी, बार और चादर"), gives: b("Kilos for any length and number of pieces.", "किसी भी लंबाई और गिनती के किलो।") },
   { slug: "tmt-bar-weight-chart-size-guide-indore", marker: "<!-- bar-calculator -->", name: b("TMT bar (sariya)", "सरिया (टीएमटी)"), gives: b("Total weight for a mixed list of bar sizes.", "अलग-अलग साइज़ के सरिये की लिस्ट का कुल वज़न।") },
   { slug: "wire-gauge-chart-swg-bwg-mm-guide", marker: "<!-- wire-calculator -->", name: b("GI wire and binding wire", "जीआई तार और बाइंडिंग तार"), gives: b("Metres to kilos and back, by gauge or by mm.", "मीटर से किलो और किलो से मीटर, गेज या mm से।") },
+  { slug: "expanded-metal-mesh-uses-types-indore", marker: "<!-- expanded-calculator -->", name: b("Expanded metal", "एक्सपैंडेड मेटल"), gives: b("Weight of a sheet from the diamond, the strand and the thickness.", "डायमंड, पट्टी और मोटाई से शीट का वज़न।") },
   { slug: "wire-mesh-count-opening-selection-guide", marker: "<!-- mesh-count-calculator -->", name: b("Mesh count to mm", "मेश काउंट से mm"), gives: b("The clear opening and the open area of a fine mesh.", "बारीक जाली का खुला खाना और खुला हिस्सा।") },
   { slug: "concrete-cover-blocks-why-cover-matters-slab-beam-column", marker: "<!-- cover-block-calculator -->", name: b("Cover blocks", "कवर ब्लॉक"), gives: b("How many blocks a slab needs.", "स्लैब में कितने ब्लॉक लगेंगे।") },
   { slug: "pigeon-net-balcony-indore-mesh-size-fixing-guide", marker: "<!-- net-calculator -->", name: b("Pigeon net", "कबूतर जाली"), gives: b("The net to order for a balcony or window.", "बालकनी या खिड़की के लिए कितनी जाली मँगाएँ।") },
@@ -26,6 +27,7 @@ export const formulas: { what: Bi; formula: Bi; source: Bi }[] = [
   { what: b("Barbed wire", "कांटेदार तार"), formula: b("Boundary x lines x grams per metre", "बाउंड्री x लाइनें x प्रति मीटर ग्राम"), source: b("Least and most weight in IS 278:2009", "IS 278:2009 में कम से कम और ज़्यादा से ज़्यादा वज़न") },
   { what: b("Weldmesh and chain link", "वेल्डमेश और चेन लिंक"), formula: b("Metres of wire in 1 sq m x kg per metre", "1 वर्ग मीटर में तार के मीटर x किलो प्रति मीटर"), source: b("Geometry. Chain link adds 5% for bends and edges", "ज्यामिति। चेन लिंक में मोड़ और किनारों के 5% जोड़े हैं") },
   { what: b("Perforated sheet, round holes", "छेद वाली शीट, गोल छेद"), formula: b("Open % = 90.7 x (hole ÷ pitch)², staggered", "खुला % = 90.7 x (छेद ÷ पिच)², तिरछी कतार"), source: b("Geometry", "ज्यामिति") },
+  { what: b("Expanded metal, raised", "एक्सपैंडेड मेटल, उभरी हुई"), formula: b("Thickness x 7.85 x 2 x strand ÷ SWD = kg per sq m, in mm", "मोटाई x 7.85 x 2 x पट्टी ÷ SWD = किलो प्रति वर्ग मीटर, mm में"), source: b("Geometry, compared with a maker's table", "ज्यामिति, एक निर्माता की तालिका से मिलाया हुआ") },
   { what: b("Square plot from its area", "एरिया से चौकोर प्लॉट"), formula: b("4 x square root of the area", "4 x एरिया का वर्गमूल"), source: b("Geometry. A long plot needs more", "ज्यामिति। लंबे प्लॉट में ज़्यादा लगता है") },
 ];
 
@@ -53,6 +55,13 @@ export const calculatorPage = {
       a: b(
         "No. Where a cost is shown, it uses the approximate rate on our product page that day. The firm rate depends on the size, the quality and the quantity, so send us the list.",
         "नहीं। जहाँ खर्च दिखता है, वह उस दिन हमारे उत्पाद पेज के अनुमानित रेट से निकला है। पक्का रेट साइज़, क्वालिटी और मात्रा पर निर्भर है, इसलिए लिस्ट हमें भेज दीजिए।",
+      ),
+    },
+    {
+      q: b("Can I use my own rate?", "क्या मैं अपना रेट लगा सकता हूँ?"),
+      a: b(
+        "Yes. Under each result, open \"Work out the cost at your own rate\" and type the rate you were quoted. We do not record what you type, and it is not put in the WhatsApp message. Transport, labour and tax are not added.",
+        "हाँ। हर नतीजे के नीचे \"अपने रेट से लागत निकालिए\" खोलिए और जो रेट आपको मिला है वह लिखिए। आपका लिखा रेट हम दर्ज नहीं करते, और वह व्हाट्सएप मैसेज में भी नहीं जाता। भाड़ा, मज़दूरी और टैक्स नहीं जुड़ते।",
       ),
     },
     {

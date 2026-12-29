@@ -33,6 +33,8 @@ The solid strip between two holes is called the bridge. Pitch minus hole size gi
 - **Straight (90 degree).** Holes in neat rows and columns. Square grid look. Lower open area.
 - **Staggered (60 degree).** Every second row is shifted half a pitch. Stronger sheet, more holes in the same area, the usual choice for round holes.
 
+![Staggered and straight rows of round holes, with the hole size d and the pitch p marked](/diagrams/perforated-hole-and-pitch-en.svg)
+
 ## Open area: how much air or light passes
 
 Open area is the share of the sheet that is hole. It decides airflow, light and weight.
@@ -109,3 +111,5 @@ We stock the common patterns and can arrange others. Send us the drawing.
 - [Perforated sheets in Indore](/indore/perforated-sheets)
 - [Perforated sheets: MS vs GI](/blog/perforated-sheets-ms-vs-ss-applications)
 - [Expanded metal mesh (jali)](/blog/expanded-metal-mesh-uses-types-indore)
+
+*The open area rules are the geometry of the pattern: one hole for each repeat, π ÷ (2√3) = 90.7% for staggered rows at 60 degrees and π ÷ 4 = 78.5% for straight rows. They leave out any plain border round the sheet.*

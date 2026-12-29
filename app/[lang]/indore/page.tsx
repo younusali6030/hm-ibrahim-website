@@ -352,6 +352,14 @@ export default async function IndoreIndexPage(props: { params: Promise<{ lang: s
                 </li>
               ))}
             </ul>
+            <h3 className="h-sm mt-8">{outsideIndore.toolsHeading[lang]}</h3>
+            <ul className="mt-2">
+              {outsideIndore.tools.map((l) => (
+                <li key={l.href} className="py-1.5">
+                  <Link href={l.href} className="link">{l[lang]}</Link>
+                </li>
+              ))}
+            </ul>
             <Link href="/contact" className="btn btn-main mt-8">
               {t("Send your list", "अपनी लिस्ट भेजें")}
             </Link>

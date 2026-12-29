@@ -14,7 +14,7 @@ image3Alt: "MS angle, used for fence posts"
 
 A farm fence is not about looks. It is about keeping cattle, nilgai, thieves and neighbours out season after season. How long it lasts depends on the materials, how it is installed and how it is maintained.
 
-Most failures come from one of three mistakes: posts too far apart, wire too thin for the animal, or no plan for the corners. This guide sets out a plan you can hand to a contractor.
+Most failures come from one of three mistakes: posts too far apart, wire too thin for the animal, or no plan for the corners. This guide sets out a plan you can hand to a contractor. There is also a [one-page fence plan to print](/downloads/fence-plan-en.pdf), with blanks for your plot.
 
 ## Step 1: decide what the fence is for
 
@@ -48,6 +48,8 @@ A rough guide:
 - **Corner and gate posts** heavier and set in concrete, with a diagonal brace.
 - **Height** 7 feet of post for a 5 foot fence. Two feet goes into the ground.
 
+![A 5 ft chain link fence with braced corner posts, posts about 3 m apart and 2 ft in the ground](/diagrams/fence-parts-en.svg)
+
 ## Step 4: build the corners first
 
 Wire pulls. A corner post that leans will drag every post in the line with it. Set corners and ends in concrete, brace them diagonally, and strain the wire against them. Line posts are only guides.
@@ -74,6 +76,15 @@ These are working numbers for the assumptions above. Each gate opening adds two 
 ## Send us your plot
 
 Send the length of each side, the height you want and the main threat. We will tell you what is in stock and call back with the quantities. See [fencing material](/categories/fencing-material).
+
+## Buying from another town in Madhya Pradesh
+
+Our shop is in Siyaganj, Indore, and farmers come to it from all over the state. Two things save a second trip:
+
+- **Send the list first.** Item, size, quantity and the name of your town, on WhatsApp. A photo of a handwritten list is fine. Come when the material is ready.
+- **Ask for the freight separately.** Posts are long and need the right vehicle; jali and barbed wire travel in rolls and coils. With the freight on its own line you can compare our rate with one nearer home.
+
+[How ordering from outside Indore works](/indore#outside-indore) has the steps.
 
 ## FAQs
 

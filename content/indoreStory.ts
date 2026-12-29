@@ -178,6 +178,12 @@ export const outsideIndore = {
     { en: "Collect from the shop, or agree the delivery with the quotation. Ask for the freight separately, so you can compare rates fairly.", hi: "दुकान से उठाइए, या कोटेशन के साथ डिलीवरी तय कीजिए। भाड़ा अलग से पूछिए, ताकि रेट की तुलना सही हो।" },
     { en: "Collecting it yourself? Tell us the vehicle. Sariya and pipes are long; mesh and wire travel in rolls and coils.", hi: "खुद उठा रहे हैं? गाड़ी बता दीजिए। सरिया और पाइप लंबे होते हैं; जाली और तार रोल और कॉइल में जाते हैं।" },
   ],
+  toolsHeading: { en: "Work out the list before you travel", hi: "निकलने से पहले लिस्ट बना लीजिए" },
+  tools: [
+    { href: "/blog/how-to-estimate-material-quantity-fencing", en: "Posts, jali and wire for your plot", hi: "आपके प्लॉट के खंभे, जाली और तार" },
+    { href: "/calculators", en: "Weight of steel, mesh and wire", hi: "स्टील, जाली और तार का वज़न" },
+    { href: "/resources", en: "A fence plan to print, and Excel sheets", hi: "प्रिंट करने का फेंस प्लान और Excel शीट" },
+  ],
   linksHeading: { en: "What are you buying for?", hi: "किस काम के लिए चाहिए?" },
   links: [
     { href: "/indore/fencing", en: "A farm or plot boundary", hi: "खेत या प्लॉट की बाउंड्री" },

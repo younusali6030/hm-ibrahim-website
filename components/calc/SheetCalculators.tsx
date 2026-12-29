@@ -6,7 +6,7 @@ import { Answer, Card, Num, Picks, num } from "./parts";
 import type { EnquiryItem } from "@/lib/enquiry";
 import { useT } from "@/lib/i18n";
 import { readNumber, toMetres, type LengthUnit } from "@/lib/calculators";
-import { SHEET_DENSITY, UNITS, meshOpening, openShare, weldmeshKg, wovenOpenArea, type HolePattern, type SheetMetal } from "@/lib/weights";
+import { SHEET_DENSITY, UNITS, expandedKg, meshOpening, openShare, roundKg, weldmeshKg, wovenOpenArea, type HolePattern, type SheetMetal } from "@/lib/weights";
 
 const kgSay = (kg: number) => num(kg, kg < 100 ? 1 : 0);
 
@@ -34,6 +34,14 @@ export function WeldmeshCalculator({ start = "gi" }: { start?: "gi" | "ms" }) {
     ? [{ slug: `${metal}-weldmesh`, specs: [{ k: "opening", en: opening, hi: opening }, { k: "wire", en: `${wire} mm`, hi: `${wire} mm` }, estimate(`${opening}, ${wire} mm, piece ${piece[0]}, ${kgSay(per * area)} kg`, `${opening}, ${wire} mm, पीस ${piece[1]}, ${kgSay(per * area)} किलो`)], amount: num(pieces), unit: "piece" }]
     : [];
 
+  const how = ok
+    ? [
+        t(`Wires one way: 1,000 ÷ (${num(o1, 1)} + ${wire}) = ${num(1000 / (o1 + wire), 1)} in a metre. The other way: 1,000 ÷ (${num(o2, 1)} + ${wire}) = ${num(1000 / (o2 + wire), 1)}.`, `एक तरफ़ के तार: 1,000 ÷ (${num(o1, 1)} + ${wire}) = एक मीटर में ${num(1000 / (o1 + wire), 1)}। दूसरी तरफ़: 1,000 ÷ (${num(o2, 1)} + ${wire}) = ${num(1000 / (o2 + wire), 1)}।`),
+        t(`${wire} mm wire weighs ${wire}² ÷ 162 = ${num(roundKg(wire), 4)} kg a metre, so 1 sq m weighs ${num(per, 2)} kg.`, `${wire} mm तार का वज़न ${wire}² ÷ 162 = ${num(roundKg(wire), 4)} किलो प्रति मीटर, इसलिए 1 वर्ग मीटर ${num(per, 2)} किलो का है।`),
+        t(`${num(area, 2)} sq m in all x ${num(per, 2)} kg = ${kgSay(per * area)} kg.`, `कुल ${num(area, 2)} वर्ग मीटर x ${num(per, 2)} किलो = ${kgSay(per * area)} किलो।`),
+      ]
+    : [];
+
   return (
     <Card type="weldmesh">
       <Picks legend={t("Which weldmesh?", "कौन सी वेल्डमेश?")} value={metal} onPick={setMetal} options={[{ v: "gi", label: t("GI", "जीआई") }, { v: "ms", label: t("MS (black)", "एमएस (काली)") }]} />
@@ -53,6 +61,9 @@ export function WeldmeshCalculator({ start = "gi" }: { start?: "gi" | "ms" }) {
       <Answer
         type="weldmesh"
         items={items}
+        what={t(`${metal === "gi" ? "GI" : "MS"} weldmesh, ${opening} opening, ${wire} mm wire, ${num(pieces)} of ${piece[0]}`, `${metal === "gi" ? "जीआई" : "एमएस"} वेल्डमेश, खाना ${opening}, तार ${wire} mm, ${piece[1]} के ${num(pieces)} पीस`)}
+        how={how}
+        own={ok ? [{ key: "mesh", name: t("Weldmesh", "वेल्डमेश"), per: t("per kg", "प्रति किलो"), low: per * area, high: per * area }] : []}
         wait={fits ? t("Type the width, the length and how many.", "चौड़ाई, लंबाई और गिनती लिखिए।") : t("Type the opening in mm, from 5 to 300.", "खाना mm में लिखिए, 5 से 300 तक।")}
         lines={
           ok
@@ -87,18 +98,27 @@ export function PerforatedCalculator({ start = "ms" }: { start?: "ms" | "gi" }) 
   const [hole, setHole] = useState("5");
   const [pitch, setPitch] = useState("8");
   const [thick, setThick] = useState("1");
+  const [unit, setUnit] = useState<LengthUnit>("ft");
   const [width, setWidth] = useState("4");
   const [length, setLength] = useState("8");
   const [count, setCount] = useState("1");
+  const pickUnit = (v: LengthUnit) => {
+    setUnit(v);
+    if (["4 x 8", "1.22 x 2.44"].includes(`${width} x ${length}`)) {
+      setWidth(v === "m" ? "1.22" : "4");
+      setLength(v === "m" ? "2.44" : "8");
+    }
+  };
+  const u = unit === "ft" ? t("ft", "फ़ुट") : t("m", "मीटर");
 
   const [d, p, th] = [readNumber(hole), readNumber(pitch), readNumber(thick)];
   const pieces = Math.floor(readNumber(count));
   const share = openShare(pattern, d, p);
-  const area = readNumber(width) * readNumber(length) * UNITS.area.sqft * pieces;
+  const area = toMetres(readNumber(width), unit) * toMetres(readNumber(length), unit) * pieces;
   const ok = share !== null && th > 0 && th <= 12 && area > 0;
   const plain = SHEET_DENSITY[metal] * th * area;
   const kind = PATTERNS.find((x) => x.v === pattern)!;
-  const sheet = [`${width} x ${length} ft`, `${width} x ${length} फीट`];
+  const sheet = [`${width} x ${length} ${unit}`, `${width} x ${length} ${unit === "ft" ? "फीट" : "मीटर"}`];
   const sold = metal === "ms" || metal === "gi";
   const items: EnquiryItem[] =
     ok && sold
@@ -107,21 +127,45 @@ export function PerforatedCalculator({ start = "ms" }: { start?: "ms" | "gi" }) 
   const metals: { v: SheetMetal; label: string }[] = [{ v: "ms", label: t("MS", "एमएस") }, { v: "gi", label: t("GI", "जीआई") }, { v: "ss", label: t("SS 304", "एसएस 304") }, { v: "al", label: t("Aluminium", "एल्युमिनियम") }];
   const name = metals.find((x) => x.v === metal)!.label;
 
+  const RULE: Record<HolePattern, string> = {
+    round60: `90.7 x (${num(d, 2)} ÷ ${num(p, 2)})²`,
+    round90: `78.5 x (${num(d, 2)} ÷ ${num(p, 2)})²`,
+    square: `100 x (${num(d, 2)} ÷ ${num(p, 2)})²`,
+    hex: `100 x (${num(d, 2)} ÷ ${num(p, 2)})²`,
+  };
+  const how = ok
+    ? [
+        t(`Open area for this pattern: ${RULE[pattern]} = ${num(share * 100, 1)}%.`, `इस पैटर्न का खुला हिस्सा: ${RULE[pattern]} = ${num(share * 100, 1)}%।`),
+        t(`Plain sheet: ${SHEET_DENSITY[metal]} kg for each mm on 1 sq m x ${num(th, 2)} mm x ${num(area, 2)} sq m = ${kgSay(plain)} kg.`, `सादी शीट: 1 वर्ग मीटर पर हर mm के ${SHEET_DENSITY[metal]} किलो x ${num(th, 2)} mm x ${num(area, 2)} वर्ग मीटर = ${kgSay(plain)} किलो।`),
+        t(`After punching: ${kgSay(plain)} kg x (100 − ${num(share * 100, 1)})% = ${kgSay(plain * (1 - share))} kg.`, `छेद के बाद: ${kgSay(plain)} किलो x (100 − ${num(share * 100, 1)})% = ${kgSay(plain * (1 - share))} किलो।`),
+      ]
+    : [];
+
   return (
     <Card type="perforated_sheet">
       <Picks legend={t("Metal", "मटीरियल")} value={metal} onPick={setMetal} options={metals} />
       <Picks legend={t("Holes", "छेद")} value={pattern} onPick={setPattern} options={PATTERNS.map((x) => ({ v: x.v, label: t(x.en, x.hi) }))} />
+      <Picks legend={t("Sheet measured in", "शीट का नाप किसमें है?")} value={unit} onPick={pickUnit} options={[{ v: "ft", label: t("Feet", "फ़ुट") }, { v: "m", label: t("Metres", "मीटर") }]} />
       <div className="calc-nums">
         <Num label={t("Hole size (mm)", "छेद का साइज़ (mm)")} value={hole} onType={setHole} />
         <Num label={t("Pitch, centre to centre (mm)", "पिच, बीच से बीच (mm)")} value={pitch} onType={setPitch} />
         <Num label={t("Thickness (mm)", "मोटाई (mm)")} value={thick} onType={setThick} />
-        <Num label={t("Sheet width (ft)", "शीट की चौड़ाई (फ़ुट)")} value={width} onType={setWidth} />
-        <Num label={t("Sheet length (ft)", "शीट की लंबाई (फ़ुट)")} value={length} onType={setLength} />
+        <Num label={t(`Sheet width (${u})`, `शीट की चौड़ाई (${u})`)} value={width} onType={setWidth} />
+        <Num label={t(`Sheet length (${u})`, `शीट की लंबाई (${u})`)} value={length} onType={setLength} />
         <Num label={t("How many?", "कितनी?")} value={count} onType={setCount} />
       </div>
       <Answer
         type="perforated_sheet"
         items={items}
+        what={t(`Perforated sheet: ${name}, ${th} mm, ${kind.en.toLowerCase()} holes ${d} mm at ${p} mm pitch, ${num(pieces)} of ${sheet[0]}`, `छेद वाली शीट: ${name}, ${th} mm, ${d} mm के ${kind.hi} छेद, पिच ${p} mm, ${sheet[1]} की ${num(pieces)} शीट`)}
+        how={how}
+        own={
+          ok
+            ? [
+                { key: "punched", name: t("Weight after punching", "छेद के बाद का वज़न"), per: t("per kg", "प्रति किलो"), low: plain * (1 - share), high: plain * (1 - share) },
+              ]
+            : []
+        }
         wait={
           d && p && share === null
             ? t("The pitch must be bigger than the hole, or no metal is left between them.", "पिच छेद से बड़ी होनी चाहिए, नहीं तो बीच में धातु बचेगी ही नहीं।")
@@ -167,6 +211,16 @@ export function MeshCountCalculator() {
       <Answer
         type="mesh_count"
         items={[]}
+        what={t(`Wire mesh, ${count} mesh, ${wire} mm wire`, `तार जाली, ${count} मेश, ${wire} mm तार`)}
+        how={
+          o
+            ? [
+                t(`One hole and one wire: 25.4 mm ÷ ${num(c, 1)} = ${num(25.4 / c, 3)} mm.`, `एक खाना और एक तार: 25.4 mm ÷ ${num(c, 1)} = ${num(25.4 / c, 3)} mm।`),
+                t(`Less the wire: ${num(25.4 / c, 3)} − ${num(w, 3)} = ${num(o, 3)} mm.`, `तार घटाकर: ${num(25.4 / c, 3)} − ${num(w, 3)} = ${num(o, 3)} mm।`),
+                t(`Open area: (${num(o, 3)} ÷ ${num(25.4 / c, 3)})² = ${num(wovenOpenArea(o, w) * 100, 1)}%.`, `खुला हिस्सा: (${num(o, 3)} ÷ ${num(25.4 / c, 3)})² = ${num(wovenOpenArea(o, w) * 100, 1)}%।`),
+              ]
+            : []
+        }
         wait={c && w ? t("That wire is too thick for this count: no hole is left. Please check both numbers.", "इस काउंट के लिए तार बहुत मोटा है: खाना बचता ही नहीं। दोनों नंबर फिर देखिए।") : t("Type the count and the wire thickness.", "काउंट और तार की मोटाई लिखिए।")}
         lines={
           o
@@ -178,6 +232,88 @@ export function MeshCountCalculator() {
         }
         ask={t(`Hi, I need wire mesh, ${count} mesh, ${wire} mm wire:`, `नमस्ते, मुझे तार जाली चाहिए, ${count} मेश, ${wire} mm तार:`)}
         note={t("For square woven mesh with the same count both ways. Opening = 25.4 ÷ count − wire, in mm.", "चौकोर बुनी जाली के लिए, जिसमें दोनों तरफ़ काउंट एक जैसा हो। खाना = 25.4 ÷ काउंट − तार, mm में।")}
+      />
+    </Card>
+  );
+}
+
+/** Pitches and thicknesses on our product page (content/products.ts), short way x long way. */
+const DIAMONDS = [[10, 20], [20, 40]] as const;
+
+export function ExpandedCalculator() {
+  const t = useT();
+  const [pitch, setPitch] = useState<number>(20);
+  const [ownPitch, setOwnPitch] = useState("");
+  const [thick, setThick] = useState("1");
+  const [strand, setStrand] = useState("");
+  const [unit, setUnit] = useState<LengthUnit>("m");
+  const [width, setWidth] = useState("1.2");
+  const [length, setLength] = useState("2.4");
+  const [count, setCount] = useState("1");
+
+  const swd = pitch || readNumber(ownPitch);
+  const [th, st] = [readNumber(thick), readNumber(strand)];
+  const pieces = Math.floor(readNumber(count));
+  const per = th <= 10 && swd <= 200 ? expandedKg(st, th, swd) : null;
+  const area = toMetres(readNumber(width), unit) * toMetres(readNumber(length), unit) * pieces;
+  const ok = per !== null && area > 0;
+  const u = unit === "ft" ? t("ft", "फ़ुट") : t("m", "मीटर");
+  const total = (per ?? 0) * area;
+  const sheet = [`${width} x ${length} ${unit}`, `${width} x ${length} ${unit === "ft" ? "फीट" : "मीटर"}`];
+  const size = `${num(th, 2)} mm, ${num(swd, 1)} mm SWD`;
+  const items: EnquiryItem[] = ok
+    ? [{ slug: "expanded-metal-mesh", specs: [estimate(`${size}, strand ${num(st, 2)} mm, sheet ${sheet[0]}, ${kgSay(total)} kg`, `${size}, स्ट्रैंड ${num(st, 2)} mm, शीट ${sheet[1]}, ${kgSay(total)} किलो`)], amount: num(pieces), unit: "piece" }]
+    : [];
+
+  return (
+    <Card type="expanded_metal">
+      <Picks
+        legend={t("Short way of the diamond (SWD)", "डायमंड की छोटी तरफ़ (SWD)")}
+        value={pitch}
+        onPick={setPitch}
+        options={[...DIAMONDS.map(([s, l]) => ({ v: s as number, label: `${s} mm (${s} x ${l})` })), { v: 0, label: t("Another size", "दूसरा साइज़") }]}
+      />
+      <Picks legend={t("Sheet measured in", "शीट का नाप किसमें है?")} value={unit} onPick={setUnit} options={[{ v: "m", label: t("Metres", "मीटर") }, { v: "ft", label: t("Feet", "फ़ुट") }]} />
+      <div className="calc-nums">
+        {!pitch && <Num label={t("SWD, centre to centre (mm)", "SWD, बीच से बीच (mm)")} value={ownPitch} onType={setOwnPitch} />}
+        <Num label={t("Thickness of the steel (mm)", "स्टील की मोटाई (mm)")} value={thick} onType={setThick} />
+        <Num label={t("Width of one strand (mm)", "एक पट्टी की चौड़ाई (mm)")} value={strand} onType={setStrand} />
+        <Num label={t(`Sheet width (${u})`, `शीट की चौड़ाई (${u})`)} value={width} onType={setWidth} />
+        <Num label={t(`Sheet length (${u})`, `शीट की लंबाई (${u})`)} value={length} onType={setLength} />
+        <Num label={t("How many?", "कितनी?")} value={count} onType={setCount} />
+      </div>
+      <Answer
+        type="expanded_metal"
+        items={items}
+        what={t(`Expanded metal, ${size}, strand ${num(st, 2)} mm, ${num(pieces)} of ${sheet[0]}`, `एक्सपैंडेड मेटल, ${size}, स्ट्रैंड ${num(st, 2)} mm, ${sheet[1]} की ${num(pieces)} शीट`)}
+        how={
+          ok
+            ? [
+                t(`Plain sheet of ${num(th, 2)} mm: ${num(th, 2)} x 7.85 = ${num(th * 7.85, 2)} kg a sq m.`, `${num(th, 2)} mm की सादी चादर: ${num(th, 2)} x 7.85 = ${num(th * 7.85, 2)} किलो प्रति वर्ग मीटर।`),
+                t(`Once stretched, steel covers 2 x ${num(st, 2)} ÷ ${num(swd, 1)} = ${num((200 * st) / swd, 1)}% of that: ${num(per, 2)} kg a sq m.`, `खिंचने के बाद स्टील उसका 2 x ${num(st, 2)} ÷ ${num(swd, 1)} = ${num((200 * st) / swd, 1)}% रहता है: ${num(per, 2)} किलो प्रति वर्ग मीटर।`),
+                t(`${num(area, 2)} sq m in all x ${num(per, 2)} kg = ${kgSay(total)} kg.`, `कुल ${num(area, 2)} वर्ग मीटर x ${num(per, 2)} किलो = ${kgSay(total)} किलो।`),
+              ]
+            : []
+        }
+        own={ok ? [{ key: "sheet", name: t("Expanded metal", "एक्सपैंडेड मेटल"), per: t("per kg", "प्रति किलो"), low: total, high: total }] : []}
+        wait={
+          st && swd && st * 2 >= swd
+            ? t("That strand is too wide for this diamond: no hole is left. Please check both numbers.", "इस डायमंड के लिए पट्टी बहुत चौड़ी है: खाना बचता ही नहीं। दोनों नंबर फिर देखिए।")
+            : t("Measure the width of one strand and type it, with the thickness (up to 10 mm) and the sheet size.", "एक पट्टी की चौड़ाई नापकर लिखिए, साथ में मोटाई (10 mm तक) और शीट का साइज़।")
+        }
+        lines={
+          ok
+            ? [
+                { label: t("Weight, about", "वज़न, लगभग"), value: t(`${kgSay(total)} kg`, `${kgSay(total)} किलो`) },
+                { label: t("Per sq m", "प्रति वर्ग मीटर"), value: t(`${num(per, 2)} kg`, `${num(per, 2)} किलो`) },
+              ]
+            : null
+        }
+        ask={t(`Hi, I need expanded metal mesh, ${size}, strand ${num(st, 2)} mm, ${num(pieces)} of ${sheet[0]}:`, `नमस्ते, मुझे एक्सपैंडेड मेटल जाली चाहिए, ${size}, स्ट्रैंड ${num(st, 2)} mm, ${sheet[1]} की ${num(pieces)} शीट:`)}
+        note={t(
+          "For raised mild steel mesh, before zinc or paint. SWD is measured from the centre of one joint to the next, across the short way. Makers allow about 10% either way, so the weighed sheet decides.",
+          "यह उभरी हुई एमएस जाली का हिसाब है, जिंक या पेंट से पहले। SWD छोटी तरफ़ एक जोड़ के बीच से अगले जोड़ के बीच तक नापी जाती है। बनाने वाले लगभग 10% कम-ज़्यादा की छूट रखते हैं, इसलिए तौला हुआ वज़न ही माना जाता है।",
+        )}
       />
     </Card>
   );

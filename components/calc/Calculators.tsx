@@ -5,7 +5,7 @@ import { estimate } from "./CalcAsk";
 import { Answer, Card, Num, Picks, num, type Line } from "./parts";
 import type { EnquiryItem } from "@/lib/enquiry";
 import { useT } from "@/lib/i18n";
-import { BINDING_GAUGES, GI_GAUGES, SWG_MM, coverBlocks, net, readNumber, wireKgPerMetre, type LengthUnit, type Swg } from "@/lib/calculators";
+import { BINDING_GAUGES, GI_GAUGES, SWG_MM, coverBlocks, net, readNumber, toMetres, wireKgPerMetre, type LengthUnit, type Swg } from "@/lib/calculators";
 import { roundKg } from "@/lib/weights";
 import "./calc.css";
 
@@ -18,7 +18,8 @@ export function CoverBlockCalculator() {
 
   const a = readNumber(area);
   const u = unit === "ft" ? t("sq ft", "वर्ग फ़ुट") : t("sq m", "वर्ग मीटर");
-  const blocks = a ? coverBlocks(unit === "ft" ? a * 0.3048 * 0.3048 : a, spacing) : 0;
+  const sqm = unit === "ft" ? a * 0.3048 * 0.3048 : a;
+  const blocks = a ? coverBlocks(sqm, spacing) : 0;
 
   const items: EnquiryItem[] = blocks
     ? [{ slug: "concrete-cover-block", specs: [{ k: "cover", en: `${size} mm`, hi: `${size} mm` }, estimate(`slab of ${num(a, 1)} ${unit === "ft" ? "sq ft" : "sq m"}`, `${num(a, 1)} ${unit === "ft" ? "वर्ग फीट" : "वर्ग मीटर"} का स्लैब`)], amount: num(blocks), unit: "piece" }]
@@ -37,6 +38,16 @@ export function CoverBlockCalculator() {
       <Answer
         type="cover_block"
         items={items}
+        what={t(`Cover blocks, ${size} mm, one every ${spacing} m, slab of ${num(a, 1)} ${u}`, `कवर ब्लॉक, ${size} mm, हर ${spacing} मीटर पर एक, ${num(a, 1)} ${u} का स्लैब`)}
+        how={
+          blocks
+            ? [
+                t(`${num(sqm, 2)} sq m ÷ (${spacing} x ${spacing}) = ${num(sqm / (spacing * spacing), 1)} blocks.`, `${num(sqm, 2)} वर्ग मीटर ÷ (${spacing} x ${spacing}) = ${num(sqm / (spacing * spacing), 1)} ब्लॉक।`),
+                t(`With 10% extra, rounded up to the next ten = ${num(blocks)}.`, `10% अतिरिक्त जोड़कर, अगली दहाई तक पूरा करके = ${num(blocks)}।`),
+              ]
+            : []
+        }
+        own={blocks ? [{ key: "block", name: t("Cover blocks", "कवर ब्लॉक"), per: t("each", "एक का"), low: blocks, high: blocks }] : []}
         wait={t("Type the slab area to see how many blocks you need.", "कितने ब्लॉक लगेंगे, यह देखने के लिए स्लैब का एरिया लिखिए।")}
         lines={
           blocks
@@ -58,13 +69,15 @@ export function CoverBlockCalculator() {
 
 export function NetCalculator() {
   const t = useT();
+  const [unit, setUnit] = useState<LengthUnit>("ft");
   const [width, setWidth] = useState("");
   const [height, setHeight] = useState("");
   const [count, setCount] = useState("1");
 
   const n = Math.floor(readNumber(count));
-  const w = readNumber(width);
-  const h = readNumber(height);
+  // The net is sold and cut in feet, so metres are turned into feet first.
+  const [w, h] = [width, height].map((x) => toMetres(readNumber(x), unit) / 0.3048);
+  const u = unit === "ft" ? t("ft", "फ़ुट") : t("m", "मीटर");
   const r = net(w, h, n);
   const ft = t("ft", "फ़ुट");
 
@@ -74,14 +87,25 @@ export function NetCalculator() {
 
   return (
     <Card type="pigeon_net">
-      <div className="calc-nums !mt-0">
-        <Num label={t("Opening width (ft)", "खुले हिस्से की चौड़ाई (फ़ुट)")} value={width} onType={setWidth} />
-        <Num label={t("Opening height (ft)", "खुले हिस्से की ऊँचाई (फ़ुट)")} value={height} onType={setHeight} />
+      <Picks legend={t("Measure in", "नाप किसमें है?")} value={unit} onPick={setUnit} options={[{ v: "ft", label: t("Feet", "फ़ुट") }, { v: "m", label: t("Metres", "मीटर") }]} />
+      <div className="calc-nums">
+        <Num label={t(`Opening width (${u})`, `खुले हिस्से की चौड़ाई (${u})`)} value={width} onType={setWidth} />
+        <Num label={t(`Opening height (${u})`, `खुले हिस्से की ऊँचाई (${u})`)} value={height} onType={setHeight} />
         <Num label={t("How many like this?", "ऐसे कितने?")} value={count} onType={setCount} />
       </div>
       <Answer
         type="pigeon_net"
         items={items}
+        what={t(`Pigeon net for ${num(n)} ${n === 1 ? "opening" : "openings"} of ${num(w, 1)} x ${num(h, 1)} ft`, `${num(w, 1)} x ${num(h, 1)} फ़ुट के ${num(n)} खुले हिस्से के लिए कबूतर जाली`)}
+        how={
+          r
+            ? [
+                t(`6 inches more on every side: ${num(w, 1)} + 1 = ${num(r.w, 1)} ft, and ${num(h, 1)} + 1 = ${num(r.h, 1)} ft.`, `हर तरफ़ 6 इंच ज़्यादा: ${num(w, 1)} + 1 = ${num(r.w, 1)} फ़ुट, और ${num(h, 1)} + 1 = ${num(r.h, 1)} फ़ुट।`),
+                t(`${num(r.w, 1)} x ${num(r.h, 1)}${n > 1 ? ` x ${num(n)}` : ""} = ${num(r.area)} sq ft, rounded up.`, `${num(r.w, 1)} x ${num(r.h, 1)}${n > 1 ? ` x ${num(n)}` : ""} = ${num(r.area)} वर्ग फ़ुट, ऊपर की तरफ़ पूरा करके।`),
+              ]
+            : []
+        }
+        own={r ? [{ key: "net", name: t("Net", "जाली"), per: t("per sq ft", "प्रति वर्ग फ़ुट"), low: r.area, high: r.area }] : []}
         wait={t("Type the width and height of the balcony or window opening.", "बालकनी या खिड़की के खुले हिस्से की चौड़ाई और ऊँचाई लिखिए।")}
         lines={
           r && [
@@ -107,7 +131,7 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
   const [kind, setKind] = useState<"gi" | "binding">(start);
   const [swg, setSwg] = useState<Swg | 0>(start === "gi" ? 12 : 18);
   const [own, setOwn] = useState("");
-  const [from, setFrom] = useState<"m" | "kg">("m");
+  const [from, setFrom] = useState<"m" | "ft" | "kg">("m");
   const [amount, setAmount] = useState("");
 
   const gauges = kind === "gi" ? GI_GAUGES : BINDING_GAUGES;
@@ -116,8 +140,8 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
   const typed = readNumber(own);
   const mm = swg ? SWG_MM[swg] : typed <= 12 ? typed : 0;
   const per = swg ? wireKgPerMetre(swg) : roundKg(mm);
-  const metres = from === "m" ? n : n / per;
-  const kilos = from === "kg" ? n : n * per;
+  const metres = from === "kg" ? n / per : toMetres(n, from);
+  const kilos = from === "kg" ? n : metres * per;
   const kg = t("kg", "किलो");
   const m = t("m", "मीटर");
   const wire = kind === "gi" ? t("GI wire", "जीआई तार") : t("Binding wire", "बाइंडिंग तार");
@@ -132,7 +156,7 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
     ? [
         {
           slug: kind === "gi" ? "gi-wire" : "binding-wire",
-          specs: [{ k: "gauge", en: gauge, hi: gauge, ...(swg ? {} : { own: true as const }) }, ...(from === "m" ? [estimate(`weight of ${num(metres)} m of wire`, `${num(metres)} मीटर तार का वज़न`)] : [])],
+          specs: [{ k: "gauge", en: gauge, hi: gauge, ...(swg ? {} : { own: true as const }) }, ...(from !== "kg" ? [estimate(`weight of ${num(metres)} m of wire`, `${num(metres)} मीटर तार का वज़न`)] : [])],
           amount: num(kilos, kilos < 100 ? 1 : 0),
           unit: "kg",
         },
@@ -151,16 +175,28 @@ export function WireCalculator({ start = "gi" }: { start?: "gi" | "binding" }) {
         options={[{ v: "gi", label: t("GI wire", "जीआई तार") }, { v: "binding", label: t("Binding wire", "बाइंडिंग तार") }]}
       />
       <Picks legend={t("Gauge", "गेज")} value={swg} onPick={setSwg} options={[...gauges.map((g) => ({ v: g as Swg | 0, label: `${g} SWG` })), { v: 0, label: t("Size in mm", "mm में साइज़") }]} />
-      <Picks legend={t("What do you know?", "आपको क्या पता है?")} value={from} onPick={setFrom} options={[{ v: "m", label: t("Length", "लंबाई") }, { v: "kg", label: t("Weight", "वज़न") }]} />
+      <Picks legend={t("What do you know?", "आपको क्या पता है?")} value={from} onPick={setFrom} options={[{ v: "m", label: t("Metres", "मीटर") }, { v: "ft", label: t("Feet", "फ़ुट") }, { v: "kg", label: t("Kilos", "किलो") }]} />
       <div className="calc-nums">
         {!swg && <Num label={t("Wire thickness (mm)", "तार की मोटाई (mm)")} value={own} onType={setOwn} />}
-        <Num label={from === "m" ? t("Metres of wire", "कितने मीटर तार") : t("Kilos of wire", "कितने किलो तार")} value={amount} onType={setAmount} />
+        <Num label={{ m: t("Metres of wire", "कितने मीटर तार"), ft: t("Feet of wire", "कितने फ़ुट तार"), kg: t("Kilos of wire", "कितने किलो तार") }[from]} value={amount} onType={setAmount} />
       </div>
       <Answer
         type="wire"
         items={items}
-        wait={!mm ? t("Type the wire thickness in mm, up to 12 mm.", "तार की मोटाई mm में लिखिए, 12 mm तक।") : from === "m" ? t("Type the metres to see the weight.", "वज़न देखने के लिए मीटर लिखिए।") : t("Type the kilos to see the length.", "लंबाई देखने के लिए किलो लिखिए।")}
-        lines={ready ? (from === "m" ? [...lines].reverse() : lines) : null}
+        what={`${wire}, ${gauge}`}
+        how={
+          ready
+            ? [
+                t(`${mm}² ÷ 162 = ${num(per, 4)} kg a metre.`, `${mm}² ÷ 162 = ${num(per, 4)} किलो प्रति मीटर।`),
+                from === "kg"
+                  ? t(`${num(kilos, 2)} kg ÷ ${num(per, 4)} = ${num(metres)} m.`, `${num(kilos, 2)} किलो ÷ ${num(per, 4)} = ${num(metres)} मीटर।`)
+                  : t(`${num(metres, 1)} m x ${num(per, 4)} = ${num(kilos, 2)} kg.`, `${num(metres, 1)} मीटर x ${num(per, 4)} = ${num(kilos, 2)} किलो।`),
+              ]
+            : []
+        }
+        own={ready ? [{ key: "wire", name: wire, per: t("per kg", "प्रति किलो"), low: kilos, high: kilos }] : []}
+        wait={!mm ? t("Type the wire thickness in mm, up to 12 mm.", "तार की मोटाई mm में लिखिए, 12 mm तक।") : from !== "kg" ? t("Type the length to see the weight.", "वज़न देखने के लिए लंबाई लिखिए।") : t("Type the kilos to see the length.", "लंबाई देखने के लिए किलो लिखिए।")}
+        lines={ready ? (from !== "kg" ? [...lines].reverse() : lines) : null}
         ask={t(`Hi, I need ${wire}, ${gauge}:`, `नमस्ते, मुझे ${wire} चाहिए, ${gauge}:`)}
         note={t(
           `${swg ? `${swg} SWG is ${mm} mm. ` : ""}The weight is theoretical, so the weighed coil can differ a little.`,

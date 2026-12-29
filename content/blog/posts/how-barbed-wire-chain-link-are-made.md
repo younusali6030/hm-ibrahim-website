@@ -39,6 +39,8 @@ The Indian standard for barbed wire, IS 278, sets the sizes of the line and barb
 | Twist | Regular | Loose stretches |
 | Barb points | Sharp, slant cut | Blunt or short |
 
+![Two twisted line wires with a barb every 75 mm or 150 mm](/diagrams/barbed-wire-parts-en.svg)
+
 ## How chain link is made
 
 1. One wire is fed round a flat blade that turns, and comes out as a zigzag.

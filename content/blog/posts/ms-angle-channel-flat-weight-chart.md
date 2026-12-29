@@ -67,6 +67,8 @@ Pick the section, the size, the length and the number of pieces.
 
 For sariya, use the [TMT bar weight chart](/blog/tmt-bar-weight-chart-size-guide-indore), which has bars per bundle too.
 
+To keep: the [steel and mesh weight sheet in Excel](/downloads/steel-mesh-weight-sheet.xlsx) and the [tables in PDF](/downloads/steel-wire-mesh-tables-en.pdf).
+
 ## Worked example: posts for a fence
 
 You need 40 posts of 50 x 50 x 5 mm angle, each 7 ft (2.13 m) long.

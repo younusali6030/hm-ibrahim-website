@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="Parts of a barbed wire" font-family="'Source Sans 3','Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI',Arial,sans-serif">
+<title>Parts of a barbed wire</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b95300"/></marker></defs>
+<rect width="800" height="400" fill="#ffffff"/>
+<text x="32" y="44" font-size="26" font-weight="700" fill="#10171c" text-anchor="start">Parts of a barbed wire</text>
+<path d="M40 170Q55 186 70 170T100 170Q115 186 130 170T160 170Q175 186 190 170T220 170Q235 186 250 170T280 170Q295 186 310 170T340 170Q355 186 370 170T400 170Q415 186 430 170T460 170Q475 186 490 170T520 170Q535 186 550 170T580 170Q595 186 610 170T640 170Q655 186 670 170T700 170Q715 186 730 170T760 170" fill="none" stroke="#8b979e" stroke-width="9"/><path d="M40 170Q55 154 70 170T100 170Q115 154 130 170T160 170Q175 154 190 170T220 170Q235 154 250 170T280 170Q295 154 310 170T340 170Q355 154 370 170T400 170Q415 154 430 170T460 170Q475 154 490 170T520 170Q535 154 550 170T580 170Q595 154 610 170T640 170Q655 154 670 170T700 170Q715 154 730 170T760 170" fill="none" stroke="#5b6870" stroke-width="9"/>
+<g stroke="#10171c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M195 156v28M205 156v28M195 158L170 124M195 182L174 216M205 158L230 124M205 182L234 216"/></g><g stroke="#10171c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M595 156v28M605 156v28M595 158L570 124M595 182L574 216M605 158L630 124M605 182L634 216"/></g>
+<line x1="200" y1="250" x2="600" y2="250" stroke="#b95300" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="400" y="278" font-size="22" font-weight="700" fill="#b95300" text-anchor="middle">A barb every 75 mm or 150 mm</text>
+<text x="404" y="130" font-size="18" font-weight="700" fill="#10171c" text-anchor="middle">Two line wires, twisted together</text>
+<text x="204" y="92" font-size="18" font-weight="400" fill="#10171c" text-anchor="middle">Barb: 13 to 18 mm</text>
+<text x="32" y="322" font-size="18" font-weight="400" fill="#10171c" text-anchor="start">12 x 14 gauge means a 12 gauge line wire and a 14 gauge barb wire.</text>
+<text x="32" y="348" font-size="18" font-weight="400" fill="#10171c" text-anchor="start">Twice the gap between barbs means a lighter wire: compare the rate per metre too.</text>
+<text x="32" y="382" font-size="15" font-weight="400" fill="#5b6870" text-anchor="start">Not to scale. Drawing: HM Ibrahim &amp; Co, Siyaganj, Indore. Free to use.</text>
+</svg>

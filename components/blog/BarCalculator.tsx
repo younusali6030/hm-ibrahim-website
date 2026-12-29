@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { CalcAsk, estimate } from "@/components/calc/CalcAsk";
 import { Card } from "@/components/calc/parts";
+import { ResultTools } from "@/components/calc/ResultTools";
 import { useT } from "@/lib/i18n";
-import { BAR_SIZES, barsWeight, orderWeight, readCount, type BarLength, type BarSize } from "@/lib/barWeight";
+import { BAR_LENGTHS, BAR_SIZES, barsWeight, orderWeight, readCount, type BarLength, type BarSize } from "@/lib/barWeight";
 import "@/components/calc/calc.css";
 
 const kg = (n: number) => n.toLocaleString("en-IN", { maximumFractionDigits: 1 });
@@ -87,6 +88,21 @@ export function BarCalculator() {
               {t("Clear", "मिटाइए")}
             </button>
           </div>
+        )}
+        {picked.length > 0 && (
+          <ResultTools
+            type="tmt_bar"
+            title={t(`TMT bars (sariya), each ${long[length]} long`, `टीएमटी सरिया, हर छड़ ${long[length]} की`)}
+            lines={[
+              ...picked.map((s) => ({ label: t(`${s} mm, ${counts[s]} bars`, `${s} mm, ${counts[s]} छड़ें`), value: `${kg(barsWeight(s, length, counts[s] ?? 0))} ${t("kg", "किलो")}` })),
+              { label: t("Total weight", "कुल वज़न"), value: `${kg(total)} ${t("kg", "किलो")}` },
+            ]}
+            how={[
+              ...picked.map((s) => `${s} mm: ${s}² ÷ 162 x ${BAR_LENGTHS[length]} ${t("m", "मीटर")} x ${counts[s]} = ${kg(barsWeight(s, length, counts[s] ?? 0))} ${t("kg", "किलो")}`),
+              t("A bundle may weigh a little less or more than this; the weighbridge decides the bill.", "असली बंडल थोड़ा हल्का या भारी निकल सकता है; बिल काँटे के वज़न से बनता है।"),
+            ]}
+            own={[{ key: "bar", name: t("Sariya", "सरिया"), per: t("per kg", "प्रति किलो"), low: total, high: total }]}
+          />
         )}
       </div>
     </Card>

@@ -1,6 +1,8 @@
 import Link from "@/components/LocaleLink";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CopyTable } from "@/components/blog/CopyTable";
+import { diagramHeight } from "@/content/diagrams";
 import { slugifyHeading } from "@/content/blog/toc";
 import "@/components/blog/article.css";
 import type { Lang } from "@/lib/locale";
@@ -39,6 +41,13 @@ function fitsPhone(table?: HastNode): boolean {
   return width + columns * 1.5 <= 42;
 }
 
+/** A table of figures, worth taking away: four rows or more, and at least half of the cells hold a number. */
+function hasFigures(table?: HastNode): boolean {
+  if (!table) return false;
+  const cells = hastFind(table, "td").map(hastText);
+  return hastFind(table, "tr").length > 4 && cells.filter((c) => /\d/.test(c)).length * 2 >= cells.length;
+}
+
 /** Server-rendered Markdown with anchored headings, scrollable tables and callouts. */
 export function MarkdownContent({ content, className = "", lang = "en" }: Props) {
   const hi = lang === "hi";
@@ -65,12 +74,21 @@ export function MarkdownContent({ content, className = "", lang = "en" }: Props)
               {children}
             </h3>
           ),
+          // A picture alone on its line becomes a figure, which may not stand inside a paragraph.
+          p: ({ children, node }) => {
+            const kids = (node as HastNode | undefined)?.children ?? [];
+            return kids.length === 1 && kids[0].tagName === "img" ? <>{children}</> : <p>{children}</p>;
+          },
           table: ({ children, node }) => {
+            const copy = hasFigures(node as HastNode | undefined) && <CopyTable />;
             if (fitsPhone(node as HastNode | undefined))
               return (
-                <div className="blog-table-scroll blog-table-fit">
-                  <table>{children}</table>
-                </div>
+                <>
+                  <div className="blog-table-scroll blog-table-fit">
+                    <table>{children}</table>
+                  </div>
+                  {copy}
+                </>
               );
             return (
               <>
@@ -78,6 +96,7 @@ export function MarkdownContent({ content, className = "", lang = "en" }: Props)
                   <table>{children}</table>
                 </div>
                 <p className="blog-table-hint" aria-hidden="true">{hi ? "तालिका बगल में खिसकती है" : "Table scrolls sideways"}</p>
+                {copy}
               </>
             );
           },
@@ -85,14 +104,25 @@ export function MarkdownContent({ content, className = "", lang = "en" }: Props)
             const text = node ? hastText(node as HastNode).trim() : "";
             return <td className={isFigure(text) ? "fig" : undefined}>{children}</td>;
           },
-          img: ({ src, alt }) => (
+          img: ({ src, alt }) => {
+            const h = typeof src === "string" ? diagramHeight(src) : undefined;
+            return (
             <figure className="my-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" decoding="async" className="w-full rounded-[5px]" />
+              <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} width={h && 800} height={h} loading="lazy" decoding="async" className="w-full rounded-[5px]" />
               {alt && <figcaption className="quiet mt-2">{alt}</figcaption>}
             </figure>
-          ),
+            );
+          },
           a: ({ href, children }) => {
+            // A file is the same in both languages' addresses, so it gets no /hi in front.
+            if (href?.startsWith("/downloads/")) {
+              return (
+                <a href={href} download>
+                  {children}
+                </a>
+              );
+            }
             if (href?.startsWith("/")) {
               return (
                 <Link href={href}>

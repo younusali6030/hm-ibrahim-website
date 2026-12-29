@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { CalcAsk } from "./CalcAsk";
+import { ResultTools, type OwnRate } from "./ResultTools";
 import { trackOnce } from "@/lib/analytics";
 import type { EnquiryItem } from "@/lib/enquiry";
 import { useT } from "@/lib/i18n";
@@ -45,8 +46,24 @@ export function Num({ label, value, onType, placeholder = "0" }: { label: string
 
 export type Line = { label: string; value: string };
 
+type AnswerProps = {
+  type: string;
+  lines: Line[] | null;
+  items: EnquiryItem[];
+  wait: string;
+  /** First line of the WhatsApp message. */
+  ask: string;
+  /** What was worked out, for the printed sheet and for sharing: "Barbed wire, 2.5 x 2.0 mm, 4 lines". */
+  what: string;
+  /** The steps, with the visitor's own numbers in them. */
+  how: string[];
+  /** The parts a visitor can put their own rate on. */
+  own?: OwnRate[];
+  note: ReactNode;
+};
+
 /** The answer, straight away, and the ways to send the same list to the shop. */
-export function Answer({ type, lines, items, wait, ask, note }: { type: string; lines: Line[] | null; items: EnquiryItem[]; wait: string; ask: string; note: ReactNode }) {
+export function Answer({ type, lines, items, wait, ask, what, how, own, note }: AnswerProps) {
   const t = useT();
   const list = lines?.map((l) => `${l.label}: ${l.value}`) ?? [];
   const message = [ask, ...list, t("What is today's rate?", "आज का रेट क्या है?")].join("\n");
@@ -72,6 +89,7 @@ export function Answer({ type, lines, items, wait, ask, note }: { type: string; 
         </div>
       )}
       <p className="calc-note">{note}</p>
+      {lines && <ResultTools type={type} title={what} lines={lines} how={how} own={own} />}
     </div>
   );
 }

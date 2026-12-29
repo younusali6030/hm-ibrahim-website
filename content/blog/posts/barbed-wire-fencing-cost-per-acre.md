@@ -14,7 +14,7 @@ image3Alt: "MS angle, used for fence posts"
 
 ## Barbed wire calculator
 
-Type your boundary, choose the lines and the wire, and see the metres, the weight and the coils.
+Type your boundary, choose the lines and the wire, and see the metres, the weight and the coils. If you already have some wire, choose "The kilos I have" to see how much fence it will make.
 
 <!-- barbed-wire-calculator -->
 

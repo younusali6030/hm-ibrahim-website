@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { Check, MessageCircle, Plus } from "lucide-react";
+import { EmbedHome } from "./ResultTools";
 import { openQuote, warmQuote } from "@/components/quote/open";
 import { site } from "@/content/site";
 import { trackEvent, trackOnce } from "@/lib/analytics";
@@ -21,6 +22,7 @@ const earlier = (i: EnquiryItem) =>
 /** The two ways on from a result: ask on WhatsApp now, or put it in the quotation and go on looking. */
 export function CalcAsk({ type, items, message }: { type: string; items: EnquiryItem[]; message: string }) {
   const t = useT();
+  const embedded = useContext(EmbedHome) !== null;
   const { items: list } = useQuoteList();
   const on = items.every((i) => list.some((x) => x.id === itemId(i) && x.amount === i.amount));
 
@@ -50,7 +52,7 @@ export function CalcAsk({ type, items, message }: { type: string; items: Enquiry
         {t("Ask the rate for this list", "इस लिस्ट का रेट पूछिए")}
         <span className="sr-only"> {t("(opens WhatsApp in a new tab)", "(व्हाट्सएप नए टैब में खुलेगा)")}</span>
       </a>
-      {items.length > 0 && (
+      {items.length > 0 && !embedded && (
         <button type="button" className="btn" onPointerDown={on ? warmQuote : undefined} onClick={press} aria-haspopup={on ? "dialog" : undefined}>
           {on ? <Check className="h-5 w-5" aria-hidden /> : <Plus className="h-5 w-5" aria-hidden />}
           {on ? t(`In your quotation (${list.length})`, `कोटेशन में है (${list.length})`) : t("Add to quotation", "कोटेशन में जोड़ें")}

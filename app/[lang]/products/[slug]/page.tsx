@@ -29,7 +29,7 @@ import { ProductReviewsRail } from "@/components/trust/ProductReviewsRail";
 import { JsonLdBreadcrumb } from "@/components/JsonLdBreadcrumb";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
-import { ids, productJsonLd } from "@/lib/schema";
+import { brandNode, ids, productJsonLd } from "@/lib/schema";
 import { parseIndicativeRate } from "@/lib/indicativeRate";
 import { indicativeRate, RATE_FOR } from "@/lib/prices";
 import { askFields } from "@/lib/enquiryFields";
@@ -113,9 +113,7 @@ export default async function ProductDetailPage(props: Props) {
   const rate = parseIndicativeRate(indicativeRate(slug));
   const allImages = images.map((img) => (img.startsWith("http") ? img : `${baseUrl}${img}`));
   const productUrl = pageUrl(`products/${product.slug}`, lang);
-  const brandNames = (productEn.brandVariants ?? [])
-    .map((v) => getBrandById(v.brandId)?.name)
-    .filter((n): n is string => !!n);
+  const brandIds = (productEn.brandVariants ?? []).map((v) => v.brandId).filter((id) => !!getBrandById(id));
 
   // Per-make variants, each with its own brand and maker. Shop-made brands point at the organisation by @id.
   const variantNodes = (productEn.brandVariants ?? []).length > 1
@@ -129,7 +127,7 @@ export default async function ProductDetailPage(props: Props) {
             "@type": "Product",
             "@id": `${productUrl}#${v.brandId}`,
             name: `${product.name} (${b.name})`,
-            brand: { "@type": "Brand", name: b.name },
+            brand: brandNode(v.brandId, lang),
             manufacturer: madeByShop ? { "@id": ids.organization } : { "@type": "Organization", name: "Tata Steel (Tata Wiron)" },
             ...(first ? { image: (first.startsWith("http") ? first : `${baseUrl}${first}`) } : {}),
             ...(v.specs?.length
@@ -150,7 +148,7 @@ export default async function ProductDetailPage(props: Props) {
       materials: product.materials,
       specs: product.specs,
       // A rate that is not for the Tata line must not stand beside its name.
-      brands: RATE_FOR[slug] ? [] : brandNames,
+      brands: RATE_FOR[slug] ? [] : brandIds,
       rate,
     }),
     "@id": `${productUrl}#product`,

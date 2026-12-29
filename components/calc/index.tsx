@@ -5,7 +5,7 @@ import { rateOf } from "@/lib/sizeTables";
 import { CoverBlockCalculator, NetCalculator, WireCalculator } from "./Calculators";
 import { BarbedWireCalculator, ChainLinkCalculator, FenceCalculator } from "./FencingCalculators";
 import { VisitShop, WhichMesh } from "./GuideAsk";
-import { MeshCountCalculator, PerforatedCalculator, WeldmeshCalculator } from "./SheetCalculators";
+import { ExpandedCalculator, MeshCountCalculator, PerforatedCalculator, WeldmeshCalculator } from "./SheetCalculators";
 import { SteelCalculator, type SteelShape } from "./SteelCalculators";
 import type { Lang } from "@/lib/locale";
 
@@ -32,6 +32,7 @@ export const GUIDE_CALCULATORS: Record<string, () => ReactNode> = {
   "<!-- chain-link-calculator -->": chain,
   "<!-- weldmesh-calculator -->": () => <WeldmeshCalculator />,
   "<!-- perforated-calculator -->": () => <PerforatedCalculator />,
+  "<!-- expanded-calculator -->": () => <ExpandedCalculator />,
   "<!-- mesh-count-calculator -->": () => <MeshCountCalculator />,
   "<!-- steel-calculator -->": () => steel(),
   "<!-- cover-block-calculator -->": () => <CoverBlockCalculator />,
@@ -39,6 +40,15 @@ export const GUIDE_CALCULATORS: Record<string, () => ReactNode> = {
   "<!-- wire-calculator -->": () => <WireCalculator />,
   "<!-- visit-shop -->": () => <VisitShop />,
   "<!-- which-mesh -->": () => <WhichMesh />,
+};
+
+/** On other websites (app/embed): the same calculators without our own approximate rates. */
+export const EMBED_CALCULATORS: Record<string, () => ReactNode> = {
+  ...GUIDE_CALCULATORS,
+  "<!-- fence-calculator -->": () => <FenceCalculator barbedRate={null} />,
+  "<!-- barbed-wire-calculator -->": () => <BarbedWireCalculator rate={null} />,
+  "<!-- chain-link-calculator -->": () => <ChainLinkCalculator rate={null} />,
+  "<!-- steel-calculator -->": () => <SteelCalculator rates={{}} />,
 };
 
 type Entry = { title: [string, string]; say: [string, string]; calc: () => ReactNode };
@@ -63,6 +73,11 @@ const PRODUCT_CALCULATORS: Record<string, Entry> = {
   "ms-weldmesh": { title: ["Weldmesh weight calculator", "वेल्डमेश वज़न कैलकुलेटर"], say: meshSay, calc: () => <WeldmeshCalculator start="ms" /> },
   "gi-perforated-sheet": { title: ["Perforated sheet calculator", "छेद वाली शीट का कैलकुलेटर"], say: sheetSay, calc: () => <PerforatedCalculator start="gi" /> },
   "ms-perforated-sheet": { title: ["Perforated sheet calculator", "छेद वाली शीट का कैलकुलेटर"], say: sheetSay, calc: () => <PerforatedCalculator /> },
+  "expanded-metal-mesh": {
+    title: ["Expanded metal weight calculator", "एक्सपैंडेड मेटल वज़न कैलकुलेटर"],
+    say: ["Type the thickness, the strand and the sheet size, and see the weight.", "मोटाई, पट्टी की चौड़ाई और शीट का साइज़ लिखिए, और वज़न देखिए।"],
+    calc: () => <ExpandedCalculator />,
+  },
   "ms-angles": { title: ["Angle weight calculator", "एंगल वज़न कैलकुलेटर"], say: steelSay, calc: () => steel("angle") },
   "ms-flats": { title: ["Flat bar weight calculator", "पट्टी वज़न कैलकुलेटर"], say: steelSay, calc: () => steel("flat") },
   "ms-channels": { title: ["Channel weight calculator", "चैनल वज़न कैलकुलेटर"], say: steelSay, calc: () => steel("channel") },

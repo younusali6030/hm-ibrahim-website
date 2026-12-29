@@ -89,7 +89,9 @@ export default async function BlogIndexPage(props: { params: Promise<{ lang: str
           <h2 id="jobs-heading" className="h-md">{t("Find it by job", "काम देखकर ढूँढिए")}</h2>
           <p className="answer">
             {t("Know your measurements already?", "नाप पहले से पता है?")}{" "}
-            <Link href="/calculators" className="link">{t("Go to the calculators", "कैलकुलेटर पर जाइए")}</Link>
+            <Link href="/calculators" className="link">{t("Go to the calculators", "कैलकुलेटर पर जाइए")}</Link>{" "}
+            {t("or take", "या लीजिए:")}{" "}
+            <Link href="/resources" className="link">{t("tables, Excel sheets and a fence plan", "तालिकाएँ, Excel शीट और फेंस का प्लान")}</Link>
           </p>
           <div className="mt-7 grid gap-x-10 pb-10 sm:grid-cols-2 lg:pb-14 lg:grid-cols-4 lg:gap-y-10">
             {guideGroups.map((g) => (

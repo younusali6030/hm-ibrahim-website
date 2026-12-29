@@ -55,6 +55,27 @@ Four things describe the mesh:
 
 If you have a sample, bring it. Measure the long way of the diamond with a ruler and tell us the thickness of the steel.
 
+![One diamond of expanded metal: the long way (LWD), the short way (SWD), and the width and thickness of a strand](/diagrams/expanded-metal-sizes-en.svg)
+
+## Expanded metal weight calculator
+
+Measure the width of one strand, choose the diamond and the thickness, and see the weight of your sheets.
+
+<!-- expanded-calculator -->
+
+## Expanded metal weight in kg per sq m
+
+Weight = thickness x 7.85 x 2 x strand width ÷ SWD, with every size in mm. The strand widths here are examples to show how much they matter; measure yours.
+
+| Thickness, SWD | Strand 1.5 mm | Strand 2 mm | Strand 3 mm |
+|---|---|---|---|
+| 0.5 mm, 10 mm | 1.18 | 1.57 | 2.36 |
+| 1 mm, 10 mm | 2.36 | 3.14 | 4.71 |
+| 1 mm, 20 mm | 1.18 | 1.57 | 2.36 |
+| 1.5 mm, 20 mm | 1.77 | 2.36 | 3.53 |
+
+This is raised mesh in mild steel, before zinc or paint.
+
 ## Expanded mesh vs welded mesh vs wire mesh
 
 | | Expanded | Welded | Woven wire |
@@ -105,3 +126,5 @@ Both. Tell us the size.
 - [Wire mesh in Indore](/indore/wire-mesh)
 - [Welded mesh vs chain link](/blog/welded-wire-mesh-vs-chain-link)
 - [Perforated sheets in Indore](/indore/perforated-sheets)
+
+*The weight rule follows from how the mesh is made: each stroke stretches one strand width of sheet to half the short pitch. It was compared with a maker's published table for raised carbon steel mesh ([AMICO](https://www.buildsite.com/pdf/amico/AMICO-Industrial-Expanded-Metal-2243830.pdf)) on 28 December 2026. Makers allow about 10% either way.*

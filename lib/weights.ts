@@ -71,6 +71,15 @@ export function openShare(pattern: HolePattern, hole: number, pitch: number): nu
   const r = (hole / pitch) ** 2;
   return { round60: (Math.PI / (2 * Math.sqrt(3))) * r, round90: (Math.PI / 4) * r, square: r, hex: r }[pattern];
 }
+/**
+ * kg per sq m of raised expanded metal, all sizes in mm. Every stroke feeds one strand width of plain sheet and stretches
+ * it to half the short pitch, so the mesh is the plain sheet's weight x 2 x strand ÷ SWD. Null when no hole is left.
+ */
+export function expandedKg(strand: number, thickness: number, swd: number): number | null {
+  if (!(strand > 0) || !(thickness > 0) || !(swd > 2 * strand)) return null;
+  return (thickness * 7.85 * 2 * strand) / swd;
+}
+
 /** kg per sq m for each mm of thickness. */
 export const SHEET_DENSITY = { ms: 7.85, gi: 7.85, ss: 7.93, al: 2.7 } as const;
 export type SheetMetal = keyof typeof SHEET_DENSITY;

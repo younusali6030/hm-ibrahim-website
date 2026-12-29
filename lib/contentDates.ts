@@ -12,13 +12,16 @@ export const CONTENT_DATES = {
   contact: "2026-12-24",
   wholesale: "2026-12-28",
   calculators: "2026-12-28",
+  /** /resources and /press (TASK-051). */
+  resources: "2026-12-28",
+  press: "2026-12-28",
   brands: "2026-12-28",
   /** /brands/cm and /brands/border. */
   brandPages: "2026-12-28",
   /** /brands/tata: authorised Tata Wiron dealer wording (TASK-047). */
   brandTata: "2026-12-28",
   catalog: "2026-12-24",
-  indore: "2026-12-24",
+  indore: "2026-12-28",
   blogIndex: "2026-12-24",
   categories: "2026-12-24",
   /** Product catalog data (content/products.ts) and SEO copy (content/productSeoContent.ts). */

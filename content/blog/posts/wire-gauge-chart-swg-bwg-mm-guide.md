@@ -15,19 +15,34 @@ image3Alt: "Tata GI wire strands, close up"
 
 ## SWG and BWG to mm chart
 
-SWG is Standard Wire Gauge, also called Imperial. BWG is Birmingham Wire Gauge, seen on some tube and steel wire specs.
+SWG is Standard Wire Gauge, also called Imperial. BWG is Birmingham Wire Gauge, seen on some tube and steel wire specs. The table runs from gauge 1, the thickest, to 24. If you have measured a wire in mm, the [gauge converter](/calculators#units-heading) finds the nearest gauge. The same table is in our [weight and gauge tables, PDF](/downloads/steel-wire-mesh-tables-en.pdf).
 
 | Gauge | SWG (mm) | BWG (mm) |
 |---|---|---|
+| 1 | 7.62 | 7.62 |
+| 2 | 7.01 | 7.21 |
+| 3 | 6.40 | 6.58 |
+| 4 | 5.89 | 6.05 |
+| 5 | 5.38 | 5.59 |
 | 6 | 4.88 | 5.16 |
+| 7 | 4.47 | 4.57 |
 | 8 | 4.06 | 4.19 |
+| 9 | 3.66 | 3.76 |
 | 10 | 3.25 | 3.40 |
+| 11 | 2.95 | 3.05 |
 | 12 | 2.64 | 2.77 |
+| 13 | 2.34 | 2.41 |
 | 14 | 2.03 | 2.11 |
+| 15 | 1.83 | 1.83 |
 | 16 | 1.63 | 1.65 |
+| 17 | 1.42 | 1.47 |
 | 18 | 1.22 | 1.24 |
+| 19 | 1.02 | 1.07 |
 | 20 | 0.91 | 0.89 |
+| 21 | 0.81 | 0.81 |
 | 22 | 0.71 | 0.71 |
+| 23 | 0.61 | 0.64 |
+| 24 | 0.56 | 0.56 |
 
 See the gauges and coils we keep: [GI wire](/products/gi-wire) for fencing and outdoor tying, and [binding wire (kala taar)](/products/binding-wire) in 16 and 18 SWG for sariya. On barbed wire two gauges are written together, line wire first: see [barbed wire gauges and metres per coil](/products/barbed-wire).
 

@@ -22,7 +22,7 @@ import { ClosingBand } from "@/components/site/ClosingBand";
 import { Faqs } from "@/components/site/Faqs";
 import { MarketSizes } from "@/components/product/MarketSizes";
 import { brandGuides } from "@/content/brandGuides";
-import { faqPage } from "@/lib/schema";
+import { brandNode, faqPage } from "@/lib/schema";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -130,12 +130,10 @@ export default async function BrandPage(props: Props) {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Brand",
+    ...brandNode(brand.id, lang),
     name: brand.name,
-    url: pageUrl(`brands/${slug}`, lang),
-    logo: `${baseUrl}${visuals.logoClear}`,
+    ...(brand.name !== brandEn.name ? { alternateName: brandEn.name } : {}),
     description: subtitle,
-    brand: { "@type": "Organization", name: hi ? siteHi.name : site.name },
   };
 
   return (
