@@ -29,13 +29,16 @@ const HOME_GUIDES = [
 
 export async function generateMetadata(props: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const params = await props.params;
-  return buildPageMeta({
+  const meta = buildPageMeta({
     lang: params.lang as Lang,
     title: "Iron, Wire and Mesh in Indore since 1939",
     description:
       "Iron, wire and mesh from Siyaganj Main Road, Indore, since 1939. Wire mesh, jali, barbed wire, TMT bars, perforated sheets. Retail and wholesale. Ask for the rate.",
     path: "",
   });
+  if (params.lang !== "en") return meta;
+  // Bing Webmaster Tools checks this tag on the main homepage again and again: keep it, or the site loses verification.
+  return { ...meta, verification: { other: { "msvalidate.01": "2DEB3F669D6CAB65636E56BFF195FE69" } } };
 }
 
 export default async function HomePage(props: { params: Promise<{ lang: string }> }) {
